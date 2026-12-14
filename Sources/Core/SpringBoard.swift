@@ -55,7 +55,7 @@ struct SBSliderSpec {
 enum SBCatalog {
     static let groups: [String] = [
         "Dynamic Island", "Lock Screen", "Power", "Date & Time", "Status Bar",
-        "AirDrop", "Writing Direction", "Liquid Glass", "Animations", "Camera",
+        "AirDrop", "Writing Direction", "Liquid Glass", "Animations", "Experimental", "Camera",
         "Display", "Safari", "Clipboard", "Accessibility", "Developer",
     ]
 
@@ -201,6 +201,31 @@ enum SBCatalog {
         SBTweak(key: "SBDisableIconFlyInAnimation", domain: .globalPreferences, group: "Animations",
                 titleKey: "Disable icon fly-in animation",
                 detailKey: "Skips the animation of Home Screen icons flying in after unlocking or closing an app."),
+        // Experimental (iOS 27.3 keys \u2014 available to every user to try)
+        SBTweak(key: "SBForceAllAppsToSupportLimitedResizing", domain: .globalPreferences, group: "Experimental",
+                titleKey: "Force all apps to support limited resizing",
+                detailKey: "Lets every app be resized into the new limited window sizes, even apps that do not opt in."),
+        SBTweak(key: "SBForceButterfly", domain: .globalPreferences, group: "Experimental",
+                titleKey: "Force Butterfly",
+                detailKey: "Forces the internal \u201cButterfly\u201d layout mode on."),
+        SBTweak(key: "SBHomeScreenShowsSearchButton", domain: .globalPreferences, group: "Experimental",
+                titleKey: "Show Home Screen search button",
+                detailKey: "Shows the Search button above the dock on the Home Screen."),
+        SBTweak(key: "SBHorizontalReachabilityEnabledIfSupported", domain: .globalPreferences, group: "Experimental",
+                titleKey: "Horizontal Reachability",
+                detailKey: "Enables horizontal Reachability on devices that support it."),
+        SBTweak(key: "SBRequireFreshTouch", domain: .globalPreferences, group: "Experimental",
+                titleKey: "Require fresh touch",
+                detailKey: "Requires a new, fresh touch before certain gestures are recognized."),
+        SBTweak(key: "SBShouldSupportVerticalBars", domain: .globalPreferences, group: "Experimental",
+                titleKey: "Support vertical bars",
+                detailKey: "Enables the vertical status-bar layout where supported."),
+        SBTweak(key: "SBShowHingeAngleHUD", domain: .globalPreferences, group: "Experimental",
+                titleKey: "Show hinge angle HUD",
+                detailKey: "Shows a developer overlay with the device hinge angle (foldable hardware)."),
+        SBTweak(key: "SBStatusBarSingleTapOpensControlCenter", domain: .globalPreferences, group: "Experimental",
+                titleKey: "Single-tap status bar opens Control Center",
+                detailKey: "Opens Control Center with a single tap on the status bar instead of a swipe."),
         // Developer
         SBTweak(key: "MetalForceHudEnabled", domain: .globalPreferences, group: "Developer",
                 titleKey: "Metal performance HUD",

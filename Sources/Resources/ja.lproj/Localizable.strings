@@ -190,3 +190,47 @@
 "Turns off the Liquid Glass treatment across the Lock Screen." = "ロック画面全体の Liquid Glass 効果をオフにします。";
 "Disable icon fly-in animation" = "アイコンのフライイン動作を無効化";
 "Skips the animation of Home Screen icons flying in after unlocking or closing an app." = "ロック解除やアプリを閉じた後のホーム画面アイコンのフライイン動作を省略します。";
+
+/* Skip apps + Configuration Profiles */
+"Skip Clock" = "時計をスキップ";
+"Skip Calendar" = "カレンダーをスキップ";
+"Leave These Apps Alone" = "これらのアプリはそのまま";
+"Clock and Calendar animate their icons (seconds hand, today’s date). Theming them freezes that, so they are skipped by default." = "時計とカレンダーのアイコンは動きます（秒針・今日の日付）。テーマを当てると止まるため、既定でスキップします。";
+"Configuration Profiles" = "構成プロファイル";
+"Edit restriction & supervision switches" = "制限・監視スイッチを編集";
+"Edit the restriction and supervision switches stored in the device configuration profiles. Originals are backed up before the first change." = "デバイスの構成プロファイルに保存された制限・監視スイッチを編集します。最初の変更前に原本をバックアップします。";
+"Restrictions (UserSettings)" = "制限（UserSettings）";
+"Supervision (CloudConfigurationDetails)" = "監視（CloudConfigurationDetails）";
+"Changes here take effect after you reboot the device." = "ここでの変更はデバイスを再起動すると反映されます。";
+"Loading…" = "読み込み中…";
+"No editable switches were found." = "編集可能なスイッチが見つかりませんでした。";
+"%d switches" = "%d 個のスイッチ";
+"Search switches" = "スイッチを検索";
+"Restore original" = "原本を復元";
+"Restore original profile?" = "元の構成を復元しますか？";
+"Writes the backed-up copy from before your first edit." = "最初の編集前にバックアップしたコピーを書き戻します。";
+"Reboot to apply." = "再起動して反映します。";
+"Saved." = "保存しました。";
+"Saved. Reboot your device to apply the changes." = "保存しました。デバイスを再起動して変更を反映してください。";
+"%@ was not found on this device." = "このデバイスに %@ が見つかりませんでした。";
+"%@ could not be read." = "%@ を読み取れませんでした。";
+
+/* Experimental iOS 27.3 tweaks */
+"Experimental" = "実験的";
+"These keys are from iOS 27.3. They are unlocked here for every user to try, but may have no effect on earlier versions." = "これらのキーは iOS 27.3 のものです。すべてのユーザーが試せるよう開放していますが、以前のバージョンでは効果がない場合があります。";
+"Force all apps to support limited resizing" = "すべてのアプリで制限付きリサイズを強制";
+"Lets every app be resized into the new limited window sizes, even apps that do not opt in." = "対応を宣言していないアプリも含め、すべてのアプリを新しい制限付きウィンドウサイズに変更できます。";
+"Force Butterfly" = "Butterfly を強制";
+"Forces the internal “Butterfly” layout mode on." = "内部の「Butterfly」レイアウトモードを強制的に有効にします。";
+"Show Home Screen search button" = "ホーム画面に検索ボタンを表示";
+"Shows the Search button above the dock on the Home Screen." = "ホーム画面の Dock の上に検索ボタンを表示します。";
+"Horizontal Reachability" = "横方向の簡単アクセス";
+"Enables horizontal Reachability on devices that support it." = "対応するデバイスで横方向の簡単アクセスを有効にします。";
+"Require fresh touch" = "新しいタッチを要求";
+"Requires a new, fresh touch before certain gestures are recognized." = "特定のジェスチャを認識する前に新しいタッチを必要とします。";
+"Support vertical bars" = "縦型バーに対応";
+"Enables the vertical status-bar layout where supported." = "対応する場合に縦型ステータスバーのレイアウトを有効にします。";
+"Show hinge angle HUD" = "ヒンジ角度 HUD を表示";
+"Shows a developer overlay with the device hinge angle (foldable hardware)." = "デバイスのヒンジ角度を示す開発者オーバーレイを表示します（折りたたみ端末）。";
+"Single-tap status bar opens Control Center" = "ステータスバーのシングルタップでコントロールセンター";
+"Opens Control Center with a single tap on the status bar instead of a swipe." = "スワイプではなくステータスバーのシングルタップでコントロールセンターを開きます。";

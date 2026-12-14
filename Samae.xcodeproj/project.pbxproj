@@ -41,6 +41,7 @@
 		686752BEC30783DAB88809B7 /* SamaeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9007D22C660F0307EA895822 /* SamaeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		6BFB30A0963EF0BEE53E2CFE /* ToolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462F8E921BFE4796F2CCA65A /* ToolsView.swift */; };
 		7E5E68EEAFCEC00CEFBBFD85 /* LockScreenTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79958A1FEF5C44BBBC9960EE /* LockScreenTool.swift */; };
+		8396E4C36F15FA3D90BC4991 /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B263DEC8473507451A3BA10 /* ProfileStore.swift */; };
 		83C779C3C31C227691081327 /* BadgeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0404C39E563FB695C458FA99 /* BadgeStore.swift */; };
 		93E6721ED9ACECD7CDC79AB7 /* AirBeepStartSilence.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5C405A64ABBAC30A78A19961 /* AirBeepStartSilence.m4a */; };
 		963C3D0041177A16CAF15817 /* ToneStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96D9ADEA21B6BAC8CBF178DD /* ToneStore.swift */; };
@@ -52,6 +53,7 @@
 		AB33E7AFE906F9FB15AE654B /* IconThemeRepoBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A315CBF7040387F34726A75 /* IconThemeRepoBrowser.swift */; };
 		AE0A57EE1E552E56AEA1ABD1 /* IconLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BD9140B24A45B08BC949381 /* IconLayout.swift */; };
 		B881C3069CE5C1FC3504A404 /* StatusBar.m in Sources */ = {isa = PBXBuildFile; fileRef = FC8CAFD2CFD2BFE4F69188AF /* StatusBar.m */; };
+		BDA38F324BAE2D732E6F6FC1 /* ProfilesTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A2DBCB5C088CD9C1CF101C5 /* ProfilesTool.swift */; };
 		BDF8607B8344A0C0F60714CD /* PlistStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2D088A56E88A7F72380AB7F /* PlistStore.swift */; };
 		BF549FF592C6D240093389DA /* StatusBarArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22250123169289B04E66773 /* StatusBarArchive.swift */; };
 		C00FF27907C3ACC745DAC3A6 /* Hotd0g.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3DCAD5EFFBA7C264D1F73F /* Hotd0g.swift */; };
@@ -107,6 +109,7 @@
 		0DC974B4E07A11771F2ADF37 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
 		195B1B6E1B8FB5D444A18487 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		19ABF345FBE3BC0A32A77082 /* KeypadThemeImportSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeypadThemeImportSession.swift; sourceTree = "<group>"; };
+		1B263DEC8473507451A3BA10 /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
 		227F9C71365FC80975B23D43 /* TendiesCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TendiesCatalog.swift; sourceTree = "<group>"; };
 		2BB1E7131E17A5C7BB9D6E87 /* StoredFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredFile.swift; sourceTree = "<group>"; };
 		2CAC0ACC21437505ACAADC2D /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
@@ -114,6 +117,7 @@
 		31FD7E3BF90FCA4FBB6860C3 /* AirBeepStopSilence.caf */ = {isa = PBXFileReference; path = AirBeepStopSilence.caf; sourceTree = "<group>"; };
 		3219ACE8FC4D1D4C230EC87B /* BinaryPlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinaryPlist.swift; sourceTree = "<group>"; };
 		33BFDAD9A6BF8DB143877B0B /* StatusBarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarStore.swift; sourceTree = "<group>"; };
+		36871EC5ABBA44E546FB62FD /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
 		377E6AB222E88234EC3CD00A /* PasscodeThemeErrorText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasscodeThemeErrorText.swift; sourceTree = "<group>"; };
 		3C159041E4C8AB69A6D7FF38 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		41197D525E345C3DBFE908E1 /* Samae.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Samae.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -136,6 +140,7 @@
 		74CAAF419DF40AA0B88DAF8D /* IconBatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconBatchView.swift; sourceTree = "<group>"; };
 		79958A1FEF5C44BBBC9960EE /* LockScreenTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenTool.swift; sourceTree = "<group>"; };
 		79FA7C216CFBA11229CAF2BC /* bookmark.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bookmark.h; sourceTree = "<group>"; };
+		7A2DBCB5C088CD9C1CF101C5 /* ProfilesTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilesTool.swift; sourceTree = "<group>"; };
 		7CFAE92ADD7EE675848ADC1E /* PosterTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PosterTool.swift; sourceTree = "<group>"; };
 		82D74D6D7544F575B360C80F /* TemporaryExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemporaryExport.swift; sourceTree = "<group>"; };
 		836356980F2053F831612942 /* SpringBoardTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringBoardTool.swift; sourceTree = "<group>"; };
@@ -215,6 +220,7 @@
 				B2D088A56E88A7F72380AB7F /* PlistStore.swift */,
 				8DBB0DCEB1DBB6E9C50617F9 /* PortableSettings.swift */,
 				BC86B84CF142D47855427A03 /* PosterStore.swift */,
+				1B263DEC8473507451A3BA10 /* ProfileStore.swift */,
 				FA48B5D39D3F2734F34DF29C /* Skins.swift */,
 				F35C241E0EBA98D52813934D /* SpringBoard.swift */,
 				A22250123169289B04E66773 /* StatusBarArchive.swift */,
@@ -291,6 +297,7 @@
 				79958A1FEF5C44BBBC9960EE /* LockScreenTool.swift */,
 				886DC1D65772F84DFC72FAE1 /* NeoSpringView.swift */,
 				7CFAE92ADD7EE675848ADC1E /* PosterTool.swift */,
+				7A2DBCB5C088CD9C1CF101C5 /* ProfilesTool.swift */,
 				2CAC0ACC21437505ACAADC2D /* RootView.swift */,
 				CD29CE94E8B2923F5CF2239A /* SamaeLog.swift */,
 				5C26C015B54189A0F3BA3C58 /* SettingsTransfer.swift */,
@@ -391,6 +398,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				ar,
 				en,
 				ja,
 				"zh-Hans",
@@ -483,6 +491,8 @@
 				63A3D510413734FB7F8452DF /* PortableSettings.swift in Sources */,
 				35E045CF042A158D278D7653 /* PosterStore.swift in Sources */,
 				3EB9A3691FE2AFF8E85EAB32 /* PosterTool.swift in Sources */,
+				8396E4C36F15FA3D90BC4991 /* ProfileStore.swift in Sources */,
+				BDA38F324BAE2D732E6F6FC1 /* ProfilesTool.swift in Sources */,
 				CBDF84345CF31E4D576D3A46 /* RootView.swift in Sources */,
 				0EE1BBA6017F7C111F21A7ED /* SamaeLog.swift in Sources */,
 				D93898CBDE23F159B54519EC /* SettingsTransfer.swift in Sources */,
@@ -531,6 +541,7 @@
 		C4ECC2D79BC47345CB9CDC18 /* Localizable.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
+				36871EC5ABBA44E546FB62FD /* ar */,
 				0D1CFD84336D35B1EA04712B /* en */,
 				6182C82948A301036AAE5324 /* ja */,
 				A9085DC5CAEB23F3049A3502 /* zh-Hans */,
@@ -598,7 +609,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.4;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -685,7 +696,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.4;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

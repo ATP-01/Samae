@@ -15,7 +15,7 @@ struct SpringBoardTool: View {
     var body: some View {
         List {
             ForEach(SBCatalog.availableGroups(for: domains), id: \.self) { group in
-                Section(L(group)) {
+                Section {
                     ForEach(SBCatalog.tweaks(in: group, domains: domains)) { tweak in
                         VStack(alignment: .leading, spacing: 8) {
                             Toggle(isOn: binding(for: tweak.key)) {
@@ -44,6 +44,13 @@ struct SpringBoardTool: View {
                                 }
                             }
                         }
+                    }
+                } header: {
+                    Text(L(group))
+                } footer: {
+                    if group == "Experimental" {
+                        Text(L("These keys are from iOS 27.3. They are unlocked here for every user to try, but may have no effect on earlier versions."))
+                            .foregroundStyle(.orange)
                     }
                 }
             }

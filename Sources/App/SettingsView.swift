@@ -15,6 +15,7 @@ struct SettingsView: View {
     private let languages: [(code: String, name: String)] = [
         ("", L("System Default")),
         ("en", "English"),
+        ("ar", "العربية"),
         ("zh-Hans", "简体中文"),
         ("zh-Hant", "繁體中文"),
         ("ja", "日本語"),

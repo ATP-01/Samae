@@ -555,3 +555,46 @@
 "Turns off the Liquid Glass treatment across the Lock Screen." = "關閉整個鎖定畫面的 Liquid Glass 效果。";
 "Disable icon fly-in animation" = "停用圖示飛入動畫";
 "Skips the animation of Home Screen icons flying in after unlocking or closing an app." = "略過解鎖或關閉 App 後主畫面圖示飛入的動畫。";
+
+/* Skip apps + Configuration Profiles */
+"Skip Clock" = "略過時鐘";
+"Skip Calendar" = "略過行事曆";
+"Leave These Apps Alone" = "保持這些 App 不變";
+"Clock and Calendar animate their icons (seconds hand, today’s date). Theming them freezes that, so they are skipped by default." = "時鐘和行事曆的圖示是動態的（秒針、當天日期）。換裝會讓它們靜止，因此預設略過。";
+"Configuration Profiles" = "設定描述檔";
+"Edit restriction & supervision switches" = "編輯限制與監管開關";
+"Edit the restriction and supervision switches stored in the device configuration profiles. Originals are backed up before the first change." = "編輯儲存在裝置設定描述檔中的限制與監管開關。首次變更前會備份原始檔案。";
+"Restrictions (UserSettings)" = "限制（UserSettings）";
+"Supervision (CloudConfigurationDetails)" = "監管（CloudConfigurationDetails）";
+"Changes here take effect after you reboot the device." = "此處的變更需重新啟動裝置後生效。";
+"Loading…" = "正在載入…";
+"No editable switches were found." = "找不到可編輯的開關。";
+"%d switches" = "%d 個開關";
+"Search switches" = "搜尋開關";
+"Restore original" = "還原原始";
+"Restore original profile?" = "還原原始描述檔？";
+"Writes the backed-up copy from before your first edit." = "寫回你首次編輯前備份的副本。";
+"Reboot to apply." = "重新啟動以生效。";
+"Saved." = "已儲存。";
+"Saved. Reboot your device to apply the changes." = "已儲存。重新啟動裝置以套用變更。";
+"%@ was not found on this device." = "在此裝置上找不到 %@。";
+"%@ could not be read." = "無法讀取 %@。";
+
+/* Experimental iOS 27.3 tweaks */
+"These keys are from iOS 27.3. They are unlocked here for every user to try, but may have no effect on earlier versions." = "這些鍵來自 iOS 27.3。此處向所有使用者開放試用，但在更早的版本上可能無效。";
+"Force all apps to support limited resizing" = "強制所有 App 支援有限調整大小";
+"Lets every app be resized into the new limited window sizes, even apps that do not opt in." = "讓每個 App 都能調整為新的有限視窗尺寸，即使未宣告支援的 App 也可以。";
+"Force Butterfly" = "強制 Butterfly";
+"Forces the internal “Butterfly” layout mode on." = "強制開啟內部的「Butterfly」版面模式。";
+"Show Home Screen search button" = "顯示主畫面搜尋按鈕";
+"Shows the Search button above the dock on the Home Screen." = "在主畫面 Dock 上方顯示搜尋按鈕。";
+"Horizontal Reachability" = "橫向觸及";
+"Enables horizontal Reachability on devices that support it." = "在支援的裝置上啟用橫向觸及。";
+"Require fresh touch" = "需要重新觸控";
+"Requires a new, fresh touch before certain gestures are recognized." = "在辨識某些手勢前需要一次新的觸控。";
+"Support vertical bars" = "支援直向狀態列";
+"Enables the vertical status-bar layout where supported." = "在支援的情況下啟用直向狀態列版面。";
+"Show hinge angle HUD" = "顯示鉸鏈角度 HUD";
+"Shows a developer overlay with the device hinge angle (foldable hardware)." = "顯示帶有裝置鉸鏈角度的開發者浮層（可折疊硬體）。";
+"Single-tap status bar opens Control Center" = "單擊狀態列開啟控制中心";
+"Opens Control Center with a single tap on the status bar instead of a swipe." = "在狀態列單擊即可開啟控制中心，無需下滑。";

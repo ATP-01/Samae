@@ -106,6 +106,13 @@ struct ToolsView: View {
                             title: L("Call Recording Tones"),
                             detail: L("Silence the disclosure beeps"))
                 }
+                NavigationLink {
+                    ProfilesTool()
+                } label: {
+                    ToolRow(icon: "checklist", tint: .gray,
+                            title: L("Configuration Profiles"),
+                            detail: L("Edit restriction & supervision switches"))
+                }
             }
 
             Section {

@@ -625,6 +625,23 @@ final class IconThemeStore {
     /// A URL that relaunches the real app if the WebClip ever falls back to its
     /// URL instead of its ApplicationBundleIdentifier (some system apps do).
     /// Known app schemes keep the icon opening the app, never a web page.
+    /// Bundle IDs the user excluded from theming. Clock and Calendar are
+    /// excluded by default because their icons animate (seconds hand, date).
+    static let clockBundleID = "com.apple.mobiletimer"
+    static let calendarBundleID = "com.apple.mobilecal"
+
+    static func isThemeSkipEnabled(_ key: String) -> Bool {
+        let d = UserDefaults.standard
+        return d.object(forKey: key) == nil ? true : d.bool(forKey: key)
+    }
+
+    static var themeSkippedBundleIDs: Set<String> {
+        var set = Set<String>()
+        if isThemeSkipEnabled("Samae.skipClockTheme") { set.insert(clockBundleID) }
+        if isThemeSkipEnabled("Samae.skipCalendarTheme") { set.insert(calendarBundleID) }
+        return set
+    }
+
     static func launchURL(for bundleID: String) -> String {
         let schemes: [String: String] = [
             "com.apple.Passbook": "shoebox://",
@@ -743,7 +760,7 @@ final class IconThemeModel: ObservableObject {
         let installed = await Task.detached(priority: .userInitiated) {
             IconThemeStore.installedBundleIDs()
         }.value
-        let targets: [IconImport]
+        var targets: [IconImport]
         var skipped = 0
         if installed.isEmpty {
             targets = icons
@@ -751,6 +768,18 @@ final class IconThemeModel: ObservableObject {
             targets = icons.filter { installed.contains($0.id) }
             skipped = icons.count - targets.count
             if skipped > 0 { collector.add("skipped \(skipped) icon(s) for apps not installed") }
+        }
+        // Apps the user chose to leave untouched (Clock/Calendar update their
+        // icons live, so a themed WebClip would freeze them).
+        let excluded = IconThemeStore.themeSkippedBundleIDs
+        if !excluded.isEmpty {
+            let before = targets.count
+            targets = targets.filter { !excluded.contains($0.id) }
+            let n = before - targets.count
+            if n > 0 {
+                skipped += n
+                collector.add("skipped \(n) excluded app icon(s)")
+            }
         }
         guard !targets.isEmpty else {
             busy = false

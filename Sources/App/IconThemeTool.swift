@@ -20,6 +20,8 @@ struct IconThemeTool: View {
     @State private var showThemes = false
     @State private var showFolder = false
     @State private var importError: String?
+    @AppStorage("Samae.skipClockTheme") private var skipClock = true
+    @AppStorage("Samae.skipCalendarTheme") private var skipCalendar = true
 
     var body: some View {
         List {
@@ -60,6 +62,15 @@ struct IconThemeTool: View {
                 Label(L("Icon Themes"), systemImage: "paintpalette")
             } footer: {
                 Text(L("Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first."))
+            }
+
+            Section {
+                Toggle(L("Skip Clock"), isOn: $skipClock)
+                Toggle(L("Skip Calendar"), isOn: $skipCalendar)
+            } header: {
+                Label(L("Leave These Apps Alone"), systemImage: "hand.raised")
+            } footer: {
+                Text(L("Clock and Calendar animate their icons (seconds hand, today\u{2019}s date). Theming them freezes that, so they are skipped by default."))
             }
 
             if !model.records.isEmpty {
