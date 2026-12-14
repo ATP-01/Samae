@@ -129,3 +129,55 @@
 "Report an issue on GitHub" = "GitHub で問題を報告";
 "Join the Discord" = "Discord に参加";
 "Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates." = "寄付は任意で、いつでも感謝します。不具合の報告は GitHub、ヘルプや更新情報は Discord をご利用ください。";
+
+/* Icon Themes redesign */
+"Icon Themes" = "アイコンテーマ";
+"Browse icon themes" = "アイコンテーマを見る";
+"Online themes and your saved ones, in one place" = "オンラインテーマと保存済みを一か所に";
+"Import theme from a folder" = "フォルダからテーマを読み込む";
+"Set one app’s icon" = "1つのアプリのアイコンを設定";
+"Advanced: pick PNG files" = "詳細：PNG ファイルを選択";
+"Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first." = "テーマをタップで適用。インストール済みのアプリのみ変更し、先に配置をバックアップします。";
+"Import Failed" = "読み込みに失敗";
+
+/* Wallpapers redesign */
+"Browse Wallpapers" = "壁紙を見る";
+"Animated previews, sorted by category and awards" = "動くプレビュー、カテゴリと受賞順で整理";
+"Import .tendies" = ".tendies を読み込む";
+"Get Wallpapers" = "壁紙を入手";
+"Nothing added yet. Browse or import a wallpaper to get started." = "まだ追加されていません。壁紙を見るか読み込んで始めましょう。";
+"Remove All" = "すべて削除";
+"Ready to Apply" = "適用待ち";
+"More than 5 packs at once is not recommended — apply in smaller batches." = "一度に 5 個を超えるのは非推奨です。少しずつ適用してください。";
+"Import up to about 5 wallpaper packs at a time. Importing many at once is not recommended." = "一度に読み込むのは 5 個程度までにしてください。大量の読み込みは非推奨です。";
+"Apply Wallpapers" = "壁紙を適用";
+"Writes the imported wallpaper packs into PosterBoard. Open PosterBoard afterwards and close it from the App Switcher to apply." = "読み込んだ壁紙パックを PosterBoard に書き込みます。その後 PosterBoard を開き、App スイッチャーから閉じると適用されます。";
+"Remove all added wallpapers?" = "追加した壁紙をすべて削除しますか？";
+"Open PosterBoard" = "PosterBoard を開く";
+"Applying…" = "適用中…";
+"Applied %d descriptor(s). Open PosterBoard, then close it from the App Switcher to finish." = "%d 個の記述子を適用しました。PosterBoard を開き、App スイッチャーから閉じて完了です。";
+"Search wallpapers" = "壁紙を検索";
+"Animate previews" = "プレビューを再生";
+"Reload" = "再読み込み";
+"Wallpaper Source…" = "壁紙のソース…";
+"Wallpaper Source" = "壁紙のソース";
+"Paste a JSON feed in the Nugget-Wallpapers format, or use the built-in repo." = "Nugget-Wallpapers 形式の JSON を貼り付けるか、内蔵リポジトリを使用します。";
+"Loading wallpapers…" = "壁紙を読み込み中…";
+"Category" = "カテゴリ";
+"%d wallpapers" = "%d 件の壁紙";
+"Sort" = "並べ替え";
+"No results" = "結果なし";
+"Remove from Ready to Apply" = "適用待ちから削除";
+"Add to Ready to Apply" = "適用待ちに追加";
+"Apple" = "Apple";
+"Community" = "コミュニティ";
+"%d ready to apply" = "%d 件が適用待ち";
+"More than 5 at once is not recommended" = "一度に 5 個超は非推奨";
+"Couldn't load wallpapers" = "壁紙を読み込めませんでした";
+"All" = "すべて";
+"Featured" = "おすすめ";
+"Name (A–Z)" = "名前（A–Z）";
+"Newest first" = "新しい順";
+"Contest winners first" = "受賞作品を先に";
+"Contest winners" = "受賞作品";
+"Everything else" = "その他";

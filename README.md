@@ -58,12 +58,18 @@ An iOS customization toolbox: custom icons, wallpapers, the Lock Screen passcode
 
 ## Screenshots
 
-<p align="center">
-  <img src="docs/facet-tools.png" alt="Tools" width="22%">
-  <img src="docs/app-card-list.png" alt="Wallet Cards" width="22%">
-  <img src="docs/statusbar-page.png" alt="Status Bar" width="22%">
-  <img src="docs/facet-about.png" alt="About" width="22%">
-</p>
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/01-tools.png" alt="Tools" width="220"><br><b>Tools</b></td>
+    <td align="center"><img src="docs/screenshots/02-system-tweaks.png" alt="System Tweaks" width="220"><br><b>System Tweaks</b></td>
+    <td align="center"><img src="docs/screenshots/03-right-to-left.png" alt="Force right-to-left layout" width="220"><br><b>Right-to-left layout</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/04-status-bar.png" alt="Status Bar" width="220"><br><b>Status Bar</b></td>
+    <td align="center"><img src="docs/screenshots/05-call-recording-tones.png" alt="Call Recording Tones" width="220"><br><b>Call Recording Tones</b></td>
+    <td align="center"><img src="docs/screenshots/06-about.png" alt="About" width="220"><br><b>About</b></td>
+  </tr>
+</table>
 
 ## Support
 

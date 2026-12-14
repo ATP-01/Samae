@@ -17,22 +17,49 @@ struct IconThemeTool: View {
     @State private var restoreLayout = false
     @State private var showSaveSheet = false
     @State private var presetName = ""
+    @State private var showThemes = false
+    @State private var showFolder = false
+    @State private var importError: String?
 
     var body: some View {
         List {
             Section {
                 Button {
+                    showThemes = true
+                } label: {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L("Browse icon themes"))
+                            Text(L("Online themes and your saved ones, in one place"))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    } icon: {
+                        Image(systemName: "square.grid.2x2.fill").foregroundStyle(.tint)
+                    }
+                }
+                .disabled(model.busy)
+                Button {
+                    showFolder = true
+                } label: {
+                    Label(L("Import theme from a folder"), systemImage: "folder")
+                }
+                .disabled(model.busy)
+                Button {
                     showEditor = true
                 } label: {
-                    Label(L("Add Custom Icon"), systemImage: "plus.app")
+                    Label(L("Set one app\u{2019}s icon"), systemImage: "plus.app")
                 }
                 .disabled(model.busy)
                 Button {
                     showBatch = true
                 } label: {
-                    Label(L("Import icon theme"), systemImage: "square.grid.2x2")
+                    Label(L("Advanced: pick PNG files"), systemImage: "doc.badge.gearshape")
                 }
                 .disabled(model.busy)
+            } header: {
+                Label(L("Icon Themes"), systemImage: "paintpalette")
+            } footer: {
+                Text(L("Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first."))
             }
 
             if !model.records.isEmpty {
@@ -126,6 +153,20 @@ struct IconThemeTool: View {
         .sheet(isPresented: $showBatch) {
             IconBatchView()
         }
+        .sheet(isPresented: $showThemes) {
+            ThemeRepoBrowser(kind: .icon, onIcons: { imported in
+                Task { await model.applyBatch(imported, hideOriginal: true) }
+            })
+        }
+        .sheet(isPresented: $showFolder) {
+            ThemeFolderPicker { url in readFolder(url) }
+                .ignoresSafeArea()
+        }
+        .alert(L("Import Failed"), isPresented: Binding(
+            get: { importError != nil }, set: { if !$0 { importError = nil } }
+        )) {
+            Button(L("OK"), role: .cancel) {}
+        } message: { Text(importError ?? "") }
         .sheet(isPresented: $showEditor) {
             IconThemeEditorSheet(homeApps: model.homeApps) { bundleID, title, png, hideOriginal in
                 Task { await model.apply(bundleID: bundleID, title: title, iconPNG: png, hideOriginal: hideOriginal) }
@@ -176,6 +217,20 @@ struct IconThemeTool: View {
             Button(L("Cancel"), role: .cancel) {}
         } message: {
             Text(L("Save the current Home Screen layout and applied theme under a name."))
+        }
+    }
+
+    private func readFolder(_ url: URL) {
+        importError = nil
+        Task {
+            do {
+                let icons = try await Task.detached(priority: .userInitiated) {
+                    try IconThemeRepo.icons(fromFolder: url)
+                }.value
+                await model.applyBatch(icons, hideOriginal: true)
+            } catch {
+                importError = error.localizedDescription
+            }
         }
     }
 
@@ -310,7 +365,7 @@ private struct IconThemeEditorSheet: View {
                                         }
                                 )
                                 .onAppear { viewportSize = vp }
-                                .onChange(of: vp) { newSize in
+                                .onChange(of: vp) { _, newSize in
                                     viewportSize = newSize
                                     offset = clampedOffset(offset, zoom: zoom, viewport: newSize)
                                     lastOffset = offset
@@ -398,7 +453,7 @@ private struct IconThemeEditorSheet: View {
                 }
             }
             .photosPicker(isPresented: $showPhotoPicker, selection: $pickerItem, matching: .images)
-            .onChange(of: pickerItem) { item in
+            .onChange(of: pickerItem) { _, item in
                 guard let item else { return }
                 Task {
                     if let data = try? await item.loadTransferable(type: Data.self),

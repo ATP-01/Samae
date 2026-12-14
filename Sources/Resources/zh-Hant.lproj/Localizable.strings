@@ -507,3 +507,42 @@
 "Report an issue on GitHub" = "在 GitHub 回報問題";
 "Join the Discord" = "加入 Discord";
 "Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates." = "贊助完全自願，我們始終心懷感激。用 GitHub 回報錯誤，或在 Discord 取得協助與更新。";
+
+/* Icon Themes redesign */
+"Icon Themes" = "圖示主題";
+"Browse icon themes" = "瀏覽圖示主題";
+"Online themes and your saved ones, in one place" = "線上主題與已儲存主題，集中一處";
+"Import theme from a folder" = "從檔案夾匯入主題";
+"Set one app’s icon" = "設定單一 App 圖示";
+"Advanced: pick PNG files" = "進階：選擇 PNG 檔案";
+"Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first." = "點按主題即可套用。僅為已安裝的 App 換裝，並會先備份你的版面。";
+
+/* Wallpapers redesign */
+"Animated previews, sorted by category and awards" = "動態預覽，依分類與得獎排序";
+"Get Wallpapers" = "取得背景圖片";
+"Nothing added yet. Browse or import a wallpaper to get started." = "尚未加入。瀏覽或匯入一張背景圖片即可開始。";
+"Remove All" = "全部移除";
+"Ready to Apply" = "待套用";
+"More than 5 packs at once is not recommended — apply in smaller batches." = "不建議一次超過 5 個背景包——請分批套用。";
+"Remove all added wallpapers?" = "移除所有已加入的背景圖片？";
+"Animate previews" = "動態預覽";
+"Reload" = "重新載入";
+"Wallpaper Source…" = "背景來源…";
+"Wallpaper Source" = "背景來源";
+"Paste a JSON feed in the Nugget-Wallpapers format, or use the built-in repo." = "貼上 Nugget-Wallpapers 格式的 JSON 連結，或使用內建儲存庫。";
+"Category" = "分類";
+"%d wallpapers" = "%d 張背景圖片";
+"Sort" = "排序";
+"Remove from Ready to Apply" = "從待套用中移除";
+"Add to Ready to Apply" = "加入待套用";
+"Apple" = "Apple";
+"Community" = "社群";
+"%d ready to apply" = "%d 個待套用";
+"More than 5 at once is not recommended" = "不建議一次超過 5 個";
+"All" = "全部";
+"Featured" = "精選";
+"Name (A–Z)" = "名稱（A–Z）";
+"Newest first" = "最新優先";
+"Contest winners first" = "得獎作品優先";
+"Contest winners" = "得獎作品";
+"Everything else" = "其他";

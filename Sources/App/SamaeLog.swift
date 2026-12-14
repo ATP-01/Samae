@@ -10,13 +10,13 @@ import UIKit
 
 @MainActor
 final class SamaeLog: ObservableObject {
-    static let shared = SamaeLog()
+    nonisolated(unsafe) static let shared = SamaeLog()
 
     @Published private(set) var lines: [String] = []
     private let capacity = 1200
     private var observer: NSObjectProtocol?
 
-    private init() {
+    nonisolated private init() {
         // The hotd0g access layer forwards every step over this notification
         // (connected / bootstrap / carrier / grant / lease …), so the session
         // log reads like GestaltX's [worse_query] lines.
@@ -30,7 +30,7 @@ final class SamaeLog: ObservableObject {
         }
     }
 
-    private static let formatter: DateFormatter = {
+    nonisolated(unsafe) private static let formatter: DateFormatter = {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "HH:mm:ss"

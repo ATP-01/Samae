@@ -45,7 +45,7 @@ struct SettingsView: View {
                 } label: {
                     Text(L("Language"))
                 }
-                .onChange(of: language) { newValue in
+                .onChange(of: language) { _, newValue in
                     applyLanguage(newValue)
                     showRestart = true
                 }

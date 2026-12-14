@@ -45,7 +45,7 @@ struct NeoSpringView: View {
             #endif
         }
         .onAppear { SamaeLog.shared.append("[springboard] NeoSpring started") }
-        .onChange(of: timedOut) { didTimeOut in
+        .onChange(of: timedOut) { _, didTimeOut in
             if didTimeOut { SamaeLog.shared.append("[springboard] NeoSpring timed out; the OS build may not support it") }
         }
         .onDisappear {

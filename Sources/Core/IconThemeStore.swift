@@ -233,7 +233,7 @@ final class IconThemeStore {
             "IconIsPrecomposed": true,
             "IconIsScreenShotBased": false,
             "RemovalDisallowed": false,
-            "URL": "https://facet.local",
+            "URL": IconThemeStore.launchURL(for: cleanID),
         ]
         guard let infoData = try? PropertyListSerialization.data(fromPropertyList: info, format: .binary, options: 0) else {
             throw IconThemeError.io("could not encode WebClip Info.plist")
@@ -620,6 +620,39 @@ final class IconThemeStore {
         }
         let last = bundleID.split(separator: ".").last.map(String.init) ?? bundleID
         return last
+    }
+
+    /// A URL that relaunches the real app if the WebClip ever falls back to its
+    /// URL instead of its ApplicationBundleIdentifier (some system apps do).
+    /// Known app schemes keep the icon opening the app, never a web page.
+    static func launchURL(for bundleID: String) -> String {
+        let schemes: [String: String] = [
+            "com.apple.Passbook": "shoebox://",
+            "com.apple.Preferences": "prefs:",
+            "com.apple.mobilephone": "tel:",
+            "com.apple.MobileSMS": "sms:",
+            "com.apple.mobilesafari": "x-web-search://",
+            "com.apple.mobilemail": "message://",
+            "com.apple.mobilecal": "calshow://",
+            "com.apple.mobilenotes": "mobilenotes://",
+            "com.apple.Maps": "maps://",
+            "com.apple.Music": "music://",
+            "com.apple.AppStore": "itms-apps://",
+            "com.apple.camera": "camera://",
+            "com.apple.mobileslideshow": "photos-redirect://",
+            "com.apple.weather": "weather://",
+            "com.apple.mobiletimer": "clock-alarm://",
+            "com.apple.calculator": "calc://",
+            "com.apple.Health": "x-apple-health://",
+            "com.apple.facetime": "facetime://",
+            "com.apple.shortcuts": "shortcuts://",
+            "com.apple.DocumentsApp": "shareddocuments://",
+            "com.apple.reminders": "x-apple-reminderkit://",
+            "com.apple.stocks": "stocks://",
+            "com.apple.news": "applenews://",
+            "com.apple.podcasts": "podcasts://",
+        ]
+        return schemes[bundleID] ?? "itms-apps://"
     }
 }
 

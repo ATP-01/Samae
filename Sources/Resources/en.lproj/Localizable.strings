@@ -507,3 +507,42 @@
 "Report an issue on GitHub" = "Report an issue on GitHub";
 "Join the Discord" = "Join the Discord";
 "Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates." = "Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates.";
+
+/* Icon Themes redesign */
+"Icon Themes" = "Icon Themes";
+"Browse icon themes" = "Browse icon themes";
+"Online themes and your saved ones, in one place" = "Online themes and your saved ones, in one place";
+"Import theme from a folder" = "Import theme from a folder";
+"Set one app’s icon" = "Set one app’s icon";
+"Advanced: pick PNG files" = "Advanced: pick PNG files";
+"Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first." = "Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first.";
+
+/* Wallpapers redesign */
+"Animated previews, sorted by category and awards" = "Animated previews, sorted by category and awards";
+"Get Wallpapers" = "Get Wallpapers";
+"Nothing added yet. Browse or import a wallpaper to get started." = "Nothing added yet. Browse or import a wallpaper to get started.";
+"Remove All" = "Remove All";
+"Ready to Apply" = "Ready to Apply";
+"More than 5 packs at once is not recommended — apply in smaller batches." = "More than 5 packs at once is not recommended — apply in smaller batches.";
+"Remove all added wallpapers?" = "Remove all added wallpapers?";
+"Animate previews" = "Animate previews";
+"Reload" = "Reload";
+"Wallpaper Source…" = "Wallpaper Source…";
+"Wallpaper Source" = "Wallpaper Source";
+"Paste a JSON feed in the Nugget-Wallpapers format, or use the built-in repo." = "Paste a JSON feed in the Nugget-Wallpapers format, or use the built-in repo.";
+"Category" = "Category";
+"%d wallpapers" = "%d wallpapers";
+"Sort" = "Sort";
+"Remove from Ready to Apply" = "Remove from Ready to Apply";
+"Add to Ready to Apply" = "Add to Ready to Apply";
+"Apple" = "Apple";
+"Community" = "Community";
+"%d ready to apply" = "%d ready to apply";
+"More than 5 at once is not recommended" = "More than 5 at once is not recommended";
+"All" = "All";
+"Featured" = "Featured";
+"Name (A–Z)" = "Name (A–Z)";
+"Newest first" = "Newest first";
+"Contest winners first" = "Contest winners first";
+"Contest winners" = "Contest winners";
+"Everything else" = "Everything else";

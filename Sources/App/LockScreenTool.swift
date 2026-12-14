@@ -15,7 +15,6 @@ struct LockScreenTool: View {
     @State private var name = ""
     @State private var items: [LockScreenLibrary.Item] = []
     @State private var selected: (id: UUID, design: LockScreenDesign)?
-    @State private var deleting: LockScreenLibrary.Item?
     @State private var feedback: OperationFeedback?
     @State private var confirmKeypadApply = false
     @State private var confirmKeypadRestore = false
@@ -29,6 +28,8 @@ struct LockScreenTool: View {
     @State private var hasSavedArtwork = false
     @State private var showKeypadDetails = false
     @State private var showSaveEditor = false
+    /// The library theme the user picked last; restored when the page opens.
+    @AppStorage("Samae.passcodeSelectedThemeID") private var savedSelectionID = ""
     private let library = LockScreenLibrary()
     private let keypadStore: KeypadThemeStore
     private let refreshSpringBoard: @MainActor () -> Void
@@ -106,6 +107,7 @@ struct LockScreenTool: View {
             artworkName = output.filename
             systemKeypadMessage = ""
             selected = nil
+            autoSaveImported(title: output.title, filename: output.filename)
         }
         .sheet(isPresented: $showPasscodeRepo) {
             ThemeRepoBrowser(kind: .passcode, onPasscode: { url in
@@ -205,6 +207,7 @@ struct LockScreenTool: View {
                     name = ""
                     artworkName = ""
                     selected = nil
+                    savedSelectionID = ""
                     systemKeypadMessage = ""
                     themeImport.clearFeedback()
                 } label: {
@@ -510,7 +513,7 @@ struct LockScreenTool: View {
                 TextField(text: $name) {
                     Text(verbatim: "Theme name")
                 }
-                .onChange(of: name) { name = String($0.prefix(48)) }
+                .onChange(of: name) { _, newValue in name = String(newValue.prefix(48)) }
                 .submitLabel(.done)
                 .accessibilityIdentifier("lockscreen-theme-name")
                 Button {
@@ -519,6 +522,7 @@ struct LockScreenTool: View {
                         let item = try await Task.detached { try store.save(snapshot, name: title) }.value
                         await reload()
                         selected = (item.id, design)
+                        savedSelectionID = item.id.uuidString
                         artworkName = item.name
                         name = ""
                         showSaveEditor = false
@@ -546,6 +550,7 @@ struct LockScreenTool: View {
                         artworkName = item.name
                         systemKeypadMessage = ""
                         selected = (item.id, design)
+                        savedSelectionID = item.id.uuidString
                         themeImport.clearFeedback()
                     }
                 } label: {
@@ -564,12 +569,13 @@ struct LockScreenTool: View {
                 }
                 .accessibilityIdentifier("lockscreen-saved-\(item.id.uuidString)")
                 .accessibilityValue(Text(verbatim: selected?.id == item.id && selected?.design == design ? "Selected" : ""))
-                .swipeActions {
+                .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                     Button(role: .destructive) {
-                        deleting = item
+                        deleteTheme(item)
                     } label: {
-                        Text(verbatim: "Delete")
+                        Label { Text(verbatim: "Delete") } icon: { Image(systemName: "trash") }
                     }
+                    .tint(.red)
                 }
             }
         } header: {
@@ -577,23 +583,20 @@ struct LockScreenTool: View {
         } footer: {
             Text(verbatim: "Themes are saved on this device. Swipe left to delete.")
         }
-        .confirmationDialog(String("Delete saved theme?"), isPresented: Binding(
-            get: { deleting != nil }, set: { if !$0 { deleting = nil } }
-        ), presenting: deleting) { item in
-            Button(role: .destructive) {
-                perform {
-                    try library.delete(item)
-                    if selected?.id == item.id { selected = nil }
-                    await reload()
-                }
-            } label: {
-                Text(verbatim: "Delete")
+    }
+
+    /// Swipe-to-delete removes the theme right away (no extra menu).
+    private func deleteTheme(_ item: LockScreenLibrary.Item) {
+        let store = library
+        withAnimation { items.removeAll { $0.id == item.id } }
+        if selected?.id == item.id { selected = nil }
+        if savedSelectionID == item.id.uuidString { savedSelectionID = "" }
+        Task {
+            do { try await Task.detached { try store.delete(item) }.value }
+            catch {
+                feedback = OperationFeedback(message: PasscodeThemeErrorText.message(error), offersRefresh: false)
             }
-            Button(role: .cancel) {} label: {
-                Text(verbatim: "Cancel")
-            }
-        } message: { item in
-            Text(verbatim: item.name)
+            await reload()
         }
     }
 
@@ -636,7 +639,64 @@ struct LockScreenTool: View {
         do { items = try await Task.detached { try store.list() }.value }
         catch {
             feedback = OperationFeedback(message: PasscodeThemeErrorText.message(error), offersRefresh: false)
+            return
         }
+        await restoreSavedSelection()
+    }
+
+    /// Re-selects the theme the user picked last time, so leaving the page or
+    /// relaunching the app keeps it selected.
+    private func restoreSavedSelection() async {
+        guard design.digits.isEmpty, !savedSelectionID.isEmpty else { return }
+        guard let id = UUID(uuidString: savedSelectionID),
+              let item = items.first(where: { $0.id == id }) else {
+            savedSelectionID = "" // the theme was deleted
+            return
+        }
+        let store = library
+        guard let loaded = try? await Task.detached(operation: { try store.load(item) }).value,
+              design.digits.isEmpty else { return }
+        design = loaded
+        name = item.name
+        artworkName = item.name
+        selected = (item.id, loaded)
+    }
+
+    /// Every imported theme (file or online) goes into the Theme Library and
+    /// becomes the selection. Re-importing the same theme reuses its entry.
+    private func autoSaveImported(title: String, filename: String) {
+        guard design.digits.count == 10 else { return }
+        let snapshot = design
+        var themeName = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        if themeName.isEmpty {
+            themeName = (filename as NSString).deletingPathExtension
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        if themeName.isEmpty { themeName = "Imported theme" }
+        let finalName = String(themeName.prefix(48))
+        let store = library
+        Task {
+            do {
+                let item = try await Task.detached {
+                    try Self.saveOrReuse(snapshot, name: finalName, in: store)
+                }.value
+                items = (try? await Task.detached { try store.list() }.value) ?? items
+                guard design == snapshot else { return } // user moved on meanwhile
+                selected = (item.id, snapshot)
+                savedSelectionID = item.id.uuidString
+                artworkName = item.name
+            } catch {
+                feedback = OperationFeedback(message: PasscodeThemeErrorText.message(error), offersRefresh: false)
+            }
+        }
+    }
+
+    private nonisolated static func saveOrReuse(_ design: LockScreenDesign, name: String,
+                                                in store: LockScreenLibrary) throws -> LockScreenLibrary.Item {
+        for item in try store.list() where item.name == name {
+            if let existing = try? store.load(item), existing == design { return item }
+        }
+        return try store.save(design, name: name)
     }
 
     private func perform(title: String = "Working…", _ operation: @escaping @MainActor () async throws -> Void) {

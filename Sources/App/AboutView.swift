@@ -9,14 +9,18 @@ struct AboutView: View {
     var body: some View {
         List {
             Section {
-                HStack(spacing: 12) {
-                    BrandMark(size: 44)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(Brand.name).font(.headline)
-                        Text(L("A toolbox for your iPhone")).font(.caption).foregroundStyle(.secondary)
-                    }
+                VStack(spacing: 10) {
+                    BrandMark(size: 96)
+                        .shadow(color: .black.opacity(0.15), radius: 10, y: 5)
+                    Text(Brand.name)
+                        .font(.largeTitle.weight(.bold))
+                    Text(L("A toolbox for your iPhone"))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                 }
-                .padding(.vertical, 6)
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+                .padding(.vertical, 14)
                 Link(destination: Brand.paypal) {
                     Label(L("Donate via PayPal"), systemImage: "heart.fill")
                 }
