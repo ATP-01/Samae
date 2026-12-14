@@ -465,15 +465,35 @@ final class IconThemeStore {
     /// LSApplicationWorkspace API. Returns an empty set if the API is unavailable
     /// (callers then skip filtering rather than block every icon).
     static func installedBundleIDs() -> Set<String> {
-        guard let cls = objc_getClass("LSApplicationWorkspace") as? NSObject.Type else { return [] }
-        let ws = cls.perform(Selector(("defaultWorkspace")))?.takeUnretainedValue() as? NSObject
-        guard let apps = ws?.perform(Selector(("allInstalledApplications")))?
-            .takeUnretainedValue() as? [NSObject] else { return [] }
         var ids = Set<String>()
-        for app in apps {
-            if let bid = app.perform(Selector(("bundleIdentifier")))?
-                .takeUnretainedValue() as? String, !bid.isEmpty {
-                ids.insert(bid)
+
+        // Primary, always-available source: the real app bundle IDs already on
+        // this device, read from IconState.plist (home screens, folders, dock)
+        // through the same hotd0g access the icon tool uses. This does not need
+        // any private entitlement.
+        if let apps = try? shared.scanHomeScreenApps() {
+            for app in apps where app.bundleID.contains(".") {
+                ids.insert(app.bundleID)
+            }
+        }
+
+        // Best-effort union with LSApplicationWorkspace. On a self-signed build
+        // without the private entitlement this returns nothing on iOS 26/27, so
+        // it only ever *adds* apps (e.g. App Library entries not in IconState).
+        if let cls = objc_getClass("LSApplicationWorkspace") as? NSObject.Type,
+           let ws = cls.perform(Selector(("defaultWorkspace")))?.takeUnretainedValue() as? NSObject {
+            for listSel in ["allInstalledApplications", "allApplications"] {
+                guard let apps = ws.perform(Selector((listSel)))?
+                    .takeUnretainedValue() as? [NSObject] else { continue }
+                for app in apps {
+                    for idSel in ["bundleIdentifier", "applicationIdentifier"] {
+                        if let bid = app.perform(Selector((idSel)))?
+                            .takeUnretainedValue() as? String, bid.contains(".") {
+                            ids.insert(bid)
+                            break
+                        }
+                    }
+                }
             }
         }
         return ids
