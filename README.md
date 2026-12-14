@@ -19,23 +19,25 @@
 
 <p align="center"><b>💖 Love Samae? A little donation helps keep this project up! 💖</b></p>
 
-An iOS customization toolbox: custom icons, wallpapers, the Lock Screen passcode theme, badges, the status bar, hidden system tweaks, and more. **No jailbreak** — just pick a folder once to grant access. Requires **iOS 26.0 or later**.
+An iOS customization toolbox: custom app icons and themes, animated wallpapers, the Lock Screen passcode theme, Home Screen presets, badges, the status bar, hidden system tweaks, and the device restriction switches — all with automatic backups. **No jailbreak** — just pick a folder once to grant access. Requires **iOS 26.0 or later**.
 
 ## Features
 
 | Tool | What it does |
 | --- | --- |
-| **Custom App Icons** | Set your own icon for any app, or import full icon themes — from an online theme repo (paste your own JSON too) or a theme folder named by bundle ID. Only themes apps you actually have installed. Backs up and restores your icon layout. |
-| **Wallpapers** | Import and apply PosterBoard `.tendies` wallpaper packs, or browse a built-in online wallpaper catalogue. |
-| **Passcode Theme** | Replace the Lock Screen passcode key artwork from a ZIP / `.passthm` set, with automatic backup and one-tap restore. |
+| **Custom App Icons** | Set your own icon for any app, or apply full icon themes from a modern grid/list browser — online theme repos (paste your own JSON), your saved themes, or a theme folder named by bundle ID. Only themes apps you actually have installed, and you can leave Clock and Calendar untouched so their live icons keep animating. |
+| **Home Screen Presets** | Save your whole Home Screen — layout **and** the applied theme — under a name, then switch back to any saved look anytime. |
+| **Wallpapers** | Browse an animated wallpaper catalogue with live GIF previews, category tabs (Community / Apple), and sorting (Featured, Name, Newest, Contest winners). Add the ones you like, then apply the PosterBoard `.tendies` packs. Paste your own JSON feed too. |
+| **Passcode Theme** | Replace the Lock Screen passcode key artwork from a ZIP / `.passthm` set or an online passcode-theme repo. Remembers your selected theme, with automatic backup and one-tap restore. |
+| **Configuration Profiles** | Edit the device restriction and supervision switches (the `allow*` keys in `UserSettings.plist` and `CloudConfigurationDetails.plist`) with search. Originals are backed up; UserSettings changes apply after a reboot. |
 | **App Badges** | Set a custom number or text badge on any app, or clear all red badges at once. |
 | **Status Bar** | Override carrier name (dual-SIM), signal bars, clock text, battery %, Wi-Fi, and hide system icons. One-tap restore. |
 | **Camera** | Turn on hidden native Camera features (histogram, zoom PIP, shutter speed / white balance, dual video). |
-| **System Tweaks** | Hidden toggles: Liquid Glass options, Dynamic Island, Lock Screen, power, clock seconds, Lock Screen idle time, and more — plus a shortcut to Reduce Motion. |
+| **System Tweaks** | A big set of hidden preference toggles, grouped: **Liquid Glass** (glass dock, specular highlights, buttons, Lock Screen), **Animations** (icon fly-in), **Display** (external high refresh rate & VRR), **Safari** (unlimited tabs, auto dark mode), **Clipboard**, **Accessibility** (Music Haptics, Back Tap, AssistiveTouch), **Writing Direction** (force RTL / LTR), **AirDrop** (keep on Everyone), Dynamic Island, Lock Screen, Power, Date & Time, plus an **Experimental** group of iOS 27.3 keys you can try on any version. |
 | **Call Recording Tones** | Silence the call-recording start/stop beeps, with backup and restore. |
 | **Wallet Card Face** | Replace the artwork on your Wallet passes, with backup history and restore. |
 | **Shortcuts & Control Center** | Siri Shortcuts and Control Center buttons for clearing badges and refreshing SpringBoard. |
-| **Settings** | Switch between glass or colored tool icons, and change the app language (English · 中文 · 日本語). |
+| **Settings** | Switch between glass or colored tool icons, and change the app language — **English · العربية · 简体中文 · 繁體中文 · 日本語**. |
 
 ## Install
 
@@ -54,6 +56,8 @@ An iOS customization toolbox: custom icons, wallpapers, the Lock Screen passcode
 | I want my original icons back | **Custom App Icons → Restore All & Original Layout**, or **Restore icon layout from backup**. |
 | The app is stuck in the wrong language | **Settings → Language**, choose a language, then quit and reopen the app. |
 | A change didn't stick after Apply | Reboot the device — some keys are only picked up on a fresh boot. |
+| A Configuration Profiles switch didn't change anything | **UserSettings** changes only apply after a full **reboot**. If you want the original state back, use **Restore original** in that editor. |
+| A wallpaper preview won't animate / the page feels heavy | Turn off **Animate previews** from the **⋯** menu in the wallpaper browser. |
 | Anything else | [Open an issue on GitHub](https://github.com/Mikasa-san/Samae/issues). |
 
 ## Screenshots
