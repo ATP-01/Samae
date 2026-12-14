@@ -326,6 +326,80 @@ final class IconThemeStore {
         }
     }
 
+    // MARK: - Home Screen Presets
+
+    private var presetsDir: URL { baseDir.appendingPathComponent("Presets", isDirectory: true) }
+
+    struct HomePreset: Identifiable, Hashable {
+        let name: String
+        let date: Date
+        var id: String { name }
+    }
+
+    func listPresets() -> [HomePreset] {
+        let dirs = (try? fm.contentsOfDirectory(
+            at: presetsDir, includingPropertiesForKeys: [.contentModificationDateKey, .isDirectoryKey],
+            options: [.skipsHiddenFiles])) ?? []
+        return dirs.compactMap { url -> HomePreset? in
+            guard (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else { return nil }
+            let date = (try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+            return HomePreset(name: url.lastPathComponent, date: date)
+        }.sorted { $0.date > $1.date }
+    }
+
+    /// Snapshots the current IconState.plist + DesiredIconState.plist (and the
+    /// themed-icon records) under a name, so the whole Home Screen — including
+    /// whichever theme is applied — can be restored later.
+    @discardableResult
+    func savePreset(name: String, log: (String) -> Void = { _ in }) throws -> HomePreset {
+        try Hotd0g.grant(libraryRoot)
+        let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !clean.isEmpty else { throw IconThemeError.invalidInput(L("Enter a name for this Home Screen.")) }
+        let safe = clean.replacingOccurrences(of: "/", with: "-")
+        let dir = presetsDir.appendingPathComponent(safe, isDirectory: true)
+        try? fm.removeItem(at: dir)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        var saved = 0
+        for (path, file) in [(iconStatePath, "IconState.plist"), (desiredIconStatePath, "DesiredIconState.plist")] {
+            if let data = fm.contents(atPath: path) {
+                try data.write(to: dir.appendingPathComponent(file), options: .atomic)
+                saved += 1
+            }
+        }
+        guard saved > 0 else { throw IconThemeError.io(L("Could not read the current Home Screen state.")) }
+        if let recs = try? Data(contentsOf: recordsURL) {
+            try? recs.write(to: dir.appendingPathComponent("records.json"), options: .atomic)
+        }
+        log("saved Home Screen preset \(safe) (\(saved) layout file(s))")
+        return HomePreset(name: safe, date: Date())
+    }
+
+    /// Writes a saved preset's IconState back to the device via hotd0g.
+    func restorePreset(name: String, log: (String) -> Void = { _ in }) throws {
+        try Hotd0g.grant(libraryRoot)
+        let dir = presetsDir.appendingPathComponent(name, isDirectory: true)
+        guard fm.fileExists(atPath: dir.path) else { throw IconThemeError.io(L("That Home Screen backup is missing.")) }
+        var wrote = 0
+        for (path, file) in [(iconStatePath, "IconState.plist"), (desiredIconStatePath, "DesiredIconState.plist")] {
+            let src = dir.appendingPathComponent(file)
+            guard let data = try? Data(contentsOf: src) else { continue }
+            _ = try PropertyListSerialization.propertyList(from: data, options: [], format: nil)
+            try writeRawFile(path, data: data)
+            wrote += 1
+            log("restored \(file)")
+        }
+        guard wrote > 0 else { throw IconThemeError.io(L("That Home Screen backup is empty.")) }
+        let recSrc = dir.appendingPathComponent("records.json")
+        if let recs = try? Data(contentsOf: recSrc) {
+            try? fm.createDirectory(at: baseDir, withIntermediateDirectories: true)
+            try? recs.write(to: recordsURL, options: .atomic)
+        }
+    }
+
+    func deletePreset(name: String) {
+        try? fm.removeItem(at: presetsDir.appendingPathComponent(name, isDirectory: true))
+    }
+
     // MARK: - IconState.plist Helpers
 
     private func backupIconStateIfNeeded(_ log: (String) -> Void) throws {
@@ -540,7 +614,10 @@ final class IconThemeStore {
             "com.apple.Health": "Health · 健康",
             "com.apple.facetime": "FaceTime",
         ]
-        if let name = known[bundleID] { return name }
+        if let name = known[bundleID] {
+            if let dot = name.range(of: " · ") { return String(name[..<dot.lowerBound]) }
+            return name
+        }
         let last = bundleID.split(separator: ".").last.map(String.init) ?? bundleID
         return last
     }
@@ -555,6 +632,7 @@ final class IconThemeModel: ObservableObject {
     @Published var log: [String] = []
     @Published var alertMessage: String?
     @Published var offerRespring = false
+    @Published var presets: [IconThemeStore.HomePreset] = []
 
     var hasLayoutBackup: Bool { IconThemeStore.shared.hasLayoutBackup }
 
@@ -568,6 +646,49 @@ final class IconThemeModel: ObservableObject {
         }.value
         homeApps = apps
         records = IconThemeStore.shared.loadRecords()
+        presets = IconThemeStore.shared.listPresets()
+    }
+
+    func refreshPresets() { presets = IconThemeStore.shared.listPresets() }
+
+    func savePreset(name: String) async {
+        guard !busy else { return }
+        busy = true; busyTitle = L("Saving Home Screen…"); log = []; offerRespring = false
+        let collector = LineCollector(tag: "preset")
+        let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
+            do { try IconThemeStore.shared.savePreset(name: name, log: { collector.add($0) }); return .success(()) }
+            catch { return .failure(error) }
+        }.value
+        presets = IconThemeStore.shared.listPresets()
+        busy = false; log = collector.snapshot
+        switch result {
+        case .success: alertMessage = L("Home Screen saved.")
+        case .failure(let e): alertMessage = L("Couldn\u{2019}t save: ") + e.localizedDescription
+        }
+    }
+
+    func restorePreset(_ preset: IconThemeStore.HomePreset) async {
+        guard !busy else { return }
+        busy = true; busyTitle = L("Restoring Home Screen…"); log = []; offerRespring = false
+        let collector = LineCollector(tag: "preset")
+        let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
+            do { try IconThemeStore.shared.restorePreset(name: preset.name, log: { collector.add($0) }); return .success(()) }
+            catch { return .failure(error) }
+        }.value
+        await refreshApps()
+        busy = false; log = collector.snapshot
+        switch result {
+        case .success:
+            offerRespring = true
+            alertMessage = L("Home Screen restored. Refresh SpringBoard to see it.")
+        case .failure(let e):
+            alertMessage = L("Couldn\u{2019}t restore: ") + e.localizedDescription
+        }
+    }
+
+    func deletePreset(_ preset: IconThemeStore.HomePreset) {
+        IconThemeStore.shared.deletePreset(name: preset.name)
+        presets = IconThemeStore.shared.listPresets()
     }
 
     func apply(bundleID: String, title: String, iconPNG: Data, hideOriginal: Bool) async {

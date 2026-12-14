@@ -52,7 +52,7 @@ final class ToneStore {
                      resource: "AirBeepStartSilence", ext: "caf", optional: true),
         ToneFileSpec(name: "StopDisclosure.caf",
                      systemPath: "/private/var/mobile/Library/CallServices/Greetings/default/StopDisclosure.caf",
-                     resource: "AirBeepStopSilence", ext: "caf", optional: false),
+                     resource: "AirBeepStopSilence", ext: "caf", optional: true),
     ]
 
     private var backupDir: URL {
@@ -71,11 +71,27 @@ final class ToneStore {
         return try? Data(contentsOf: url)
     }
 
+    /// Safely reads a tone file, returning `nil` if absent or replaced with a directory by another tool.
+    private func readToneFile(_ path: String) throws -> Data? {
+        do {
+            return try Hotd0g.readOptional(path)
+        } catch {
+            let ns = error as NSError
+            if ns.domain == NSPOSIXErrorDomain && ns.code == Int(EISDIR) {
+                return nil
+            }
+            if error.localizedDescription.contains("Is a directory") || error.localizedDescription.contains("errno 21") {
+                return nil
+            }
+            throw error
+        }
+    }
+
     /// True when every present, readable tone equals the bundled silence.
     func isSilenced() -> Bool {
         var sawOne = false
         for spec in files {
-            let current = try? Hotd0g.readOptional(spec.systemPath)
+            let current = try? readToneFile(spec.systemPath)
             guard let bytes = current ?? nil else {
                 if spec.optional { continue }
                 return false
@@ -101,7 +117,7 @@ final class ToneStore {
         for spec in files {
             let dest = backupDir.appendingPathComponent(spec.name)
             if fm.fileExists(atPath: dest.path) { continue }
-            guard let data = try Hotd0g.readOptional(spec.systemPath) else {
+            guard let data = try readToneFile(spec.systemPath) else {
                 continue // absent (optional tone or not shipped)
             }
             try data.write(to: dest, options: .atomic)
@@ -113,8 +129,9 @@ final class ToneStore {
         SamaeLog.shared.append("[tones] silence requested")
         if isLocked() { throw ToneStoreError.locked }
         try backupIfNeeded(log)
+        var silencedCount = 0
         for spec in files {
-            guard (try Hotd0g.readOptional(spec.systemPath)) != nil else {
+            guard (try readToneFile(spec.systemPath)) != nil else {
                 if spec.optional { continue }
                 throw ToneStoreError.io(spec.name + " " + L("is missing"))
             }
@@ -123,10 +140,14 @@ final class ToneStore {
                 throw ToneStoreError.missingAsset
             }
             try Hotd0g.write(spec.systemPath, silent)
-            if try Hotd0g.readOptional(spec.systemPath) != silent {
+            if try readToneFile(spec.systemPath) != silent {
                 throw ToneStoreError.io(L("verification failed: ") + spec.name)
             }
+            silencedCount += 1
             log("silenced \(spec.name)")
+        }
+        if silencedCount == 0 {
+            throw ToneStoreError.io(L("No modifiable disclosure tone files were found."))
         }
     }
 
@@ -151,7 +172,7 @@ final class ToneStore {
         }
         for (spec, data) in originals {
             try Hotd0g.write(spec.systemPath, data)
-            guard try Hotd0g.readOptional(spec.systemPath) == data else {
+            guard try readToneFile(spec.systemPath) == data else {
                 throw ToneStoreError.io(L("verification failed: ") + spec.name)
             }
             log("restored \(spec.name)")
@@ -164,7 +185,7 @@ final class ToneStore {
 
     func setLocked(_ locked: Bool, log: (String) -> Void) throws {
         for spec in files {
-            let present = ((try? Hotd0g.readOptional(spec.systemPath)) ?? nil) != nil
+            let present = ((try? readToneFile(spec.systemPath)) ?? nil) != nil
             guard present else { continue }
             try Hotd0g.setLocked(spec.systemPath, locked)
             log("\(locked ? "locked" : "unlocked") \(spec.name)")
@@ -175,7 +196,7 @@ final class ToneStore {
         var lines: [String] = ["signing: " + Hotd0g.signingSummary()]
         lines.append("connect: " + (Hotd0g.connect() ? "ok" : "failed"))
         for spec in files {
-            let present = ((try? Hotd0g.readOptional(spec.systemPath)) ?? nil) != nil
+            let present = ((try? readToneFile(spec.systemPath)) ?? nil) != nil
             lines.append("\(spec.name): present=\(present)")
         }
         lines.append("silenced=\(isSilenced()) locked=\(isLocked()) backup=\(hasBackup)")

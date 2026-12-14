@@ -441,3 +441,69 @@
 "Choose the app language. Restart the app to apply." = "Choose the app language. Restart the app to apply.";
 "Restart required" = "Restart required";
 "Change the language, then quit and reopen the app." = "Change the language, then quit and reopen the app.";
+
+
+/* Theme browser */
+"Saved" = "Saved";
+"Online" = "Online";
+"Paste any Cowabunga-format themes JSON URL, or use the built-in repo." = "Paste any Cowabunga-format themes JSON URL, or use the built-in repo.";
+"Browse Passcode Themes" = "Browse Passcode Themes";
+
+
+/* Home Screen presets + theme browser */
+"Save current Home Screen" = "Save current Home Screen";
+"Home Screen Presets" = "Home Screen Presets";
+"Save the whole Home Screen — including the current theme — then switch back anytime." = "Save the whole Home Screen — including the current theme — then switch back anytime.";
+"Save Home Screen" = "Save Home Screen";
+"Save the current Home Screen layout and applied theme under a name." = "Save the current Home Screen layout and applied theme under a name.";
+"Home Screen" = "Home Screen";
+"Saving Home Screen…" = "Saving Home Screen…";
+"Restoring Home Screen…" = "Restoring Home Screen…";
+"Home Screen saved." = "Home Screen saved.";
+"Home Screen restored. Refresh SpringBoard to see it." = "Home Screen restored. Refresh SpringBoard to see it.";
+"Couldn’t save: " = "Couldn’t save: ";
+"Couldn’t restore: " = "Couldn’t restore: ";
+"Enter a name for this Home Screen." = "Enter a name for this Home Screen.";
+"Could not read the current Home Screen state." = "Could not read the current Home Screen state.";
+"That Home Screen backup is missing." = "That Home Screen backup is missing.";
+"That Home Screen backup is empty." = "That Home Screen backup is empty.";
+"Loading" = "Loading";
+
+/* view toggle */
+"View" = "View";
+"Grid" = "Grid";
+"List" = "List";
+
+/* System tweaks: Display/Safari/Clipboard/Accessibility + tone */
+"Display" = "Display";
+"Safari" = "Safari";
+"Clipboard" = "Clipboard";
+"Accessibility" = "Accessibility";
+"External display high refresh rate & VRR" = "External display high refresh rate & VRR";
+"Unlimited Safari tabs" = "Unlimited Safari tabs";
+"Safari automatic dark mode for web pages" = "Safari automatic dark mode for web pages";
+"Disable Universal Clipboard only" = "Disable Universal Clipboard only";
+"Announce all silent pastes" = "Announce all silent pastes";
+"Play sound on paste" = "Play sound on paste";
+"Hide Back Tap confirmation banner" = "Hide Back Tap confirmation banner";
+"Music Haptics enhanced percussion" = "Music Haptics enhanced percussion";
+"Music Haptics enhanced vocals" = "Music Haptics enhanced vocals";
+"AssistiveTouch bubble mode" = "AssistiveTouch bubble mode";
+"Unlocks high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays." = "Unlocks high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays.";
+"Removes Safari’s 500-tab limit." = "Removes Safari’s 500-tab limit.";
+"Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+)." = "Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+).";
+"Stops cross-device clipboard sync while keeping Handoff enabled." = "Stops cross-device clipboard sync while keeping Handoff enabled.";
+"Forces the top paste banner even for silently allowed background reads." = "Forces the top paste banner even for silently allowed background reads.";
+"Plays a system alert sound whenever an app reads or pastes from the clipboard." = "Plays a system alert sound whenever an app reads or pastes from the clipboard.";
+"Suppresses the top notification banner when triggering Back Tap." = "Suppresses the top notification banner when triggering Back Tap.";
+"Boosts drum and percussion tactile feedback in Music Haptics." = "Boosts drum and percussion tactile feedback in Music Haptics.";
+"Boosts vocal tactile feedback in Music Haptics." = "Boosts vocal tactile feedback in Music Haptics.";
+"Enables the floating bubble interaction style for AssistiveTouch." = "Enables the floating bubble interaction style for AssistiveTouch.";
+"No modifiable disclosure tone files were found." = "No modifiable disclosure tone files were found.";
+
+/* Support links */
+"Support" = "Support";
+"Donate via PayPal" = "Donate via PayPal";
+"Report an issue on GitHub" = "Report an issue on GitHub";
+"Join the Discord" = "Join the Discord";
+"Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates." = "Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates.";

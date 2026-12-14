@@ -57,6 +57,12 @@ An iOS customization toolbox: custom icons, wallpapers, the Lock Screen passcode
   <img src="docs/facet-about.png" alt="About" width="22%">
 </p>
 
+## Support
+
+- **Donate:** [paypal.me/hitoris](https://www.paypal.me/hitoris) — optional and always appreciated.
+- **Report a bug / request a feature:** [GitHub Issues](https://github.com/Mikasa-san/Samae/issues)
+- **Chat & updates:** [Discord](https://discord.gg/RXvDMtuXsD)
+
 ## Credits
 
 - [huami1314 — Facet (base project)](https://github.com/huami1314/Facet)

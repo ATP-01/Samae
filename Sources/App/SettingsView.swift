@@ -57,6 +57,23 @@ struct SettingsView: View {
             }
 
             Section {
+                Link(destination: Brand.paypal) {
+                    Label(L("Donate via PayPal"), systemImage: "heart.fill")
+                }
+                Link(destination: Brand.issues) {
+                    Label(L("Report an issue on GitHub"), systemImage: "exclamationmark.bubble")
+                }
+                Link(destination: Brand.discord) {
+                    Label(L("Join the Discord"), systemImage: "bubble.left.and.bubble.right")
+                }
+            } header: {
+                Label(L("Support"), systemImage: "hands.sparkles")
+            } footer: {
+                Text(L("Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates."))
+                    .font(.footnote)
+            }
+
+            Section {
                 NavigationLink {
                     AboutView()
                 } label: {

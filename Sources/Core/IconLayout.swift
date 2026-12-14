@@ -40,10 +40,18 @@ enum IconLayout {
         }
 
         guard let hideOriginal else {
+            // Restore: the original is coming back to the Home Screen, so it must
+            // no longer be ignored — otherwise SpringBoard keeps it App-Library-only.
+            setIgnored(&layout, bundle: bundle, add: false)
             return false
         }
         if hideOriginal && hasOriginal {
             edit(&layout) { $0 == bundle ? clip : $0 }
+            // Removing the original from iconLists is not enough: SpringBoard
+            // re-adds any installed app that is not in `ignored`, which is why
+            // the original kept reappearing next to the custom icon. Mark it
+            // ignored so it stays in the App Library only.
+            setIgnored(&layout, bundle: bundle, add: true)
             return true
         }
         if !keptClip {
@@ -56,7 +64,21 @@ enum IconLayout {
             }
             layout["iconLists"] = pages
         }
+        setIgnored(&layout, bundle: bundle, add: hideOriginal)
         return hideOriginal && keptClip && wasReplaced
+    }
+
+    /// Adds or removes a bundle identifier from the Home-Screen `ignored` list.
+    /// Apps in this list stay installed but live only in the App Library, so a
+    /// themed app does not come back onto the Home Screen next to its WebClip.
+    static func setIgnored(_ layout: inout Layout, bundle: String, add: Bool) {
+        var ids = (layout["ignored"] as? [Any])?.compactMap { $0 as? String } ?? []
+        if add {
+            if !ids.contains(bundle) { ids.append(bundle) }
+        } else {
+            ids.removeAll { $0 == bundle }
+        }
+        layout["ignored"] = ids
     }
 
     static func contains(_ id: String, in layout: Layout) -> Bool {

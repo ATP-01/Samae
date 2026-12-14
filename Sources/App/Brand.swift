@@ -15,6 +15,9 @@ enum Brand {
     static let name = "Samae"
     static let developer = "Mikasa-san"
     static let github = URL(string: "https://github.com/Mikasa-san/Samae")!
+    static let issues = URL(string: "https://github.com/Mikasa-san/Samae/issues")!
+    static let discord = URL(string: "https://discord.gg/RXvDMtuXsD")!
+    static let paypal = URL(string: "https://www.paypal.me/hitoris")!
 
     static var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"

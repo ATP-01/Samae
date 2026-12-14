@@ -140,10 +140,10 @@ struct IconBatchView: View {
                 }
             }
             .sheet(isPresented: $showRepo) {
-                IconThemeRepoBrowser { imported in
+                ThemeRepoBrowser(kind: .icon, onIcons: { imported in
                     icons = imported
                     failure = nil
-                }
+                })
             }
             .sheet(isPresented: $showFolder) {
                 ThemeFolderPicker { url in

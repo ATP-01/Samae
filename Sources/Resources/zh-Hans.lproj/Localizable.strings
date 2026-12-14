@@ -441,3 +441,69 @@
 "Choose the app language. Restart the app to apply." = "选择应用语言。重启应用以应用。";
 "Restart required" = "需要重启";
 "Change the language, then quit and reopen the app." = "更改语言后，请退出并重新打开应用。";
+
+
+/* Theme browser */
+"Saved" = "已保存";
+"Online" = "在线";
+"Paste any Cowabunga-format themes JSON URL, or use the built-in repo." = "粘贴任意 Cowabunga 格式的主题 JSON 链接，或使用内置仓库。";
+"Browse Passcode Themes" = "浏览密码主题";
+
+
+/* Home Screen presets + theme browser */
+"Save current Home Screen" = "保存当前主屏幕";
+"Home Screen Presets" = "主屏幕预设";
+"Save the whole Home Screen — including the current theme — then switch back anytime." = "保存整个主屏幕（包含当前主题），随时切换回来。";
+"Save Home Screen" = "保存主屏幕";
+"Save the current Home Screen layout and applied theme under a name." = "将当前主屏幕布局和已应用主题以名称保存。";
+"Home Screen" = "主屏幕";
+"Saving Home Screen…" = "正在保存主屏幕…";
+"Restoring Home Screen…" = "正在恢复主屏幕…";
+"Home Screen saved." = "主屏幕已保存。";
+"Home Screen restored. Refresh SpringBoard to see it." = "主屏幕已恢复。刷新 SpringBoard 以查看。";
+"Couldn’t save: " = "无法保存：";
+"Couldn’t restore: " = "无法恢复：";
+"Enter a name for this Home Screen." = "请为此主屏幕输入名称。";
+"Could not read the current Home Screen state." = "无法读取当前主屏幕状态。";
+"That Home Screen backup is missing." = "找不到该主屏幕备份。";
+"That Home Screen backup is empty." = "该主屏幕备份为空。";
+"Loading" = "加载中";
+
+/* view toggle */
+"View" = "视图";
+"Grid" = "网格";
+"List" = "列表";
+
+/* System tweaks: Display/Safari/Clipboard/Accessibility + tone */
+"Display" = "显示";
+"Safari" = "Safari";
+"Clipboard" = "剪贴板";
+"Accessibility" = "辅助功能";
+"External display high refresh rate & VRR" = "外接显示器高刷新率与 VRR";
+"Unlimited Safari tabs" = "无限 Safari 标签页";
+"Safari automatic dark mode for web pages" = "Safari 网页自动深色模式";
+"Disable Universal Clipboard only" = "仅停用通用剪贴板";
+"Announce all silent pastes" = "提示所有静默粘贴";
+"Play sound on paste" = "粘贴时播放声音";
+"Hide Back Tap confirmation banner" = "隐藏轻点背面确认横幅";
+"Music Haptics enhanced percussion" = "音乐触感增强打击乐";
+"Music Haptics enhanced vocals" = "音乐触感增强人声";
+"AssistiveTouch bubble mode" = "辅助触控气泡模式";
+"Unlocks high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays." = "在外接 USB-C 显示器上解锁高刷新率与可变刷新率（VRR）。";
+"Removes Safari’s 500-tab limit." = "移除 Safari 的 500 个标签页上限。";
+"Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+)." = "为浅色网站启用 Safari 内置的自动深色外观（iOS 27+）。";
+"Stops cross-device clipboard sync while keeping Handoff enabled." = "停止跨设备剪贴板同步，同时保留接力（Handoff）。";
+"Forces the top paste banner even for silently allowed background reads." = "即使是被静默允许的后台读取，也强制显示顶部粘贴横幅。";
+"Plays a system alert sound whenever an app reads or pastes from the clipboard." = "每当应用读取或粘贴剪贴板内容时播放系统提示音。";
+"Suppresses the top notification banner when triggering Back Tap." = "触发轻点背面时抑制顶部通知横幅。";
+"Boosts drum and percussion tactile feedback in Music Haptics." = "增强音乐触感中的鼓点与打击乐触觉反馈。";
+"Boosts vocal tactile feedback in Music Haptics." = "增强音乐触感中的人声触觉反馈。";
+"Enables the floating bubble interaction style for AssistiveTouch." = "为辅助触控启用悬浮气泡交互样式。";
+"No modifiable disclosure tone files were found." = "未找到可修改的提示音文件。";
+
+/* Support links */
+"Support" = "支持";
+"Donate via PayPal" = "通过 PayPal 捐赠";
+"Report an issue on GitHub" = "在 GitHub 上报告问题";
+"Join the Discord" = "加入 Discord";
+"Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates." = "捐赠完全自愿，我们始终心怀感激。用 GitHub 报告错误，或在 Discord 获取帮助与更新。";

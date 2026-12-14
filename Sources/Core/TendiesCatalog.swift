@@ -21,30 +21,57 @@ struct Tendies: Identifiable, Codable, Hashable {
     let authors: String?
     let contest: String?
 
-    private static let base = "https://raw.githubusercontent.com/SerStars/Nugget-Wallpapers/main/"
-    var previewURL: URL? { URL(string: Self.base + preview) }
-    var downloadURL: URL? { URL(string: Self.base + url) }
+    /// Directory the JSON was fetched from; relative preview/url paths resolve
+    /// against it, so a custom repo works as well as the default one.
+    var base: String = "https://raw.githubusercontent.com/SerStars/Nugget-Wallpapers/main/"
+
+    enum CodingKeys: String, CodingKey { case id, name, description, url, preview, authors, contest }
+
+    private func resolve(_ path: String) -> URL? {
+        if let direct = URL(string: path), direct.scheme != nil { return direct }
+        return URL(string: base + path)
+    }
+    var previewURL: URL? { resolve(preview) }
+    var downloadURL: URL? { resolve(url) }
 }
 
 // MARK: - Catalogue service
 
 struct TendiesService {
-    private let custom = URL(string: "https://raw.githubusercontent.com/SerStars/Nugget-Wallpapers/main/wallpapers-custom.json")!
-    private let apple = URL(string: "https://raw.githubusercontent.com/SerStars/Nugget-Wallpapers/main/wallpapers-apple.json")!
+    static let defaultURLs = [
+        "https://raw.githubusercontent.com/SerStars/Nugget-Wallpapers/main/wallpapers-custom.json",
+        "https://raw.githubusercontent.com/SerStars/Nugget-Wallpapers/main/wallpapers-apple.json",
+    ]
+
+    let urls: [URL]
+
+    /// Empty string → the built-in SerStars repo (both JSON feeds). A non-empty
+    /// string → that single custom JSON feed only.
+    init(urlString: String = "") {
+        let trimmed = urlString.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmed.isEmpty, let custom = URL(string: trimmed) {
+            urls = [custom]
+        } else {
+            urls = TendiesService.defaultURLs.compactMap { URL(string: $0) }
+        }
+    }
 
     private func fetch(from url: URL) async throws -> [Tendies] {
         let (data, response) = try await URLSession.shared.data(from: url)
         guard let http = response as? HTTPURLResponse, 200..<300 ~= http.statusCode else {
             throw URLError(.badServerResponse)
         }
-        return try JSONDecoder().decode([Tendies].self, from: data)
+        let base = url.deletingLastPathComponent().absoluteString
+        let items = try JSONDecoder().decode([Tendies].self, from: data)
+        return items.map { var t = $0; t.base = base; return t }
     }
 
     func fetchAll() async throws -> [Tendies] {
-        async let custom = fetch(from: custom)
-        async let apple = fetch(from: apple)
-        let (c, a) = try await (custom, apple)
-        return (c + a).uniqued()
+        if urls.count == 1 { return try await fetch(from: urls[0]).uniqued() }
+        var all: [Tendies] = []
+        for url in urls { all += (try? await fetch(from: url)) ?? [] }
+        guard !all.isEmpty else { throw URLError(.badServerResponse) }
+        return all.uniqued()
     }
 }
 
@@ -121,11 +148,12 @@ final class PosterImports: ObservableObject {
 
 @MainActor
 final class TendiesVM: ObservableObject {
-    private let service = TendiesService()
+    private static let repoKey = "wallpaperRepoURL"
     @Published var wallpapers: [Tendies] = []
     @Published var query = ""
     @Published var loading = false
     @Published var errorMessage: String?
+    @Published var repoURL: String = UserDefaults.standard.string(forKey: TendiesVM.repoKey) ?? ""
 
     var filtered: [Tendies] {
         guard !query.isEmpty else { return wallpapers }
@@ -140,8 +168,16 @@ final class TendiesVM: ObservableObject {
         guard !loading else { return }
         loading = true
         errorMessage = nil
-        do { wallpapers = try await service.fetchAll() }
+        let trimmed = repoURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.isEmpty { UserDefaults.standard.removeObject(forKey: TendiesVM.repoKey) }
+        else { UserDefaults.standard.set(trimmed, forKey: TendiesVM.repoKey) }
+        do { wallpapers = try await TendiesService(urlString: trimmed).fetchAll() }
         catch { errorMessage = error.localizedDescription }
         loading = false
+    }
+
+    func useDefaultRepo() {
+        repoURL = ""
+        UserDefaults.standard.removeObject(forKey: TendiesVM.repoKey)
     }
 }

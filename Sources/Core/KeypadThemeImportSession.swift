@@ -68,6 +68,23 @@ final class KeypadThemeImportSession: ObservableObject {
     /// Acquire access before returning to UIKit and hold it until the bounded,
     /// coordinated read completes. The importer works on immutable bytes after
     /// staging; neither sheet state nor later URL availability is involved.
+    /// Imports a theme file already on disk (e.g. downloaded from a repo),
+    /// bypassing the document picker. No `presentation` is set, so no sheet
+    /// appears; the result still arrives through `output`.
+    @discardableResult
+    func importDownloaded(_ url: URL, diagnosticContext: String = "") -> Task<Void, Never>? {
+        guard !isBusy else { return nil }
+        attempt = UUID()
+        acknowledged = nil
+        dismissedWithoutSelection = false
+        output = nil
+        filename = ""
+        failureMessage = ""
+        phase = .choosing
+        log("direct import \(diagnosticContext)")
+        return select([url], attempt: attempt)
+    }
+
     @discardableResult
     func select(_ urls: [URL], attempt id: UUID) -> Task<Void, Never>? {
         guard id == attempt,

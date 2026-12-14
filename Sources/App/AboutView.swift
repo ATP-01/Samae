@@ -29,6 +29,15 @@ struct AboutView: View {
                             .foregroundStyle(Color(uiColor: .label))
                     }
                 }
+                Link(destination: Brand.issues) {
+                    Label(L("Report an issue on GitHub"), systemImage: "exclamationmark.bubble")
+                }
+                Link(destination: Brand.discord) {
+                    Label(L("Join the Discord"), systemImage: "bubble.left.and.bubble.right")
+                }
+                Link(destination: Brand.paypal) {
+                    Label(L("Donate via PayPal"), systemImage: "heart.fill")
+                }
             }
 
             Section {

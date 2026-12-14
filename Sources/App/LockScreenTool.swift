@@ -10,6 +10,7 @@ struct LockScreenTool: View {
         SamaeLog.shared.append("[KeypadImport] \(message)")
     })
     @State private var busy = false
+    @State private var showPasscodeRepo = false
     @State private var busyTitle = "Working…"
     @State private var name = ""
     @State private var items: [LockScreenLibrary.Item] = []
@@ -106,6 +107,11 @@ struct LockScreenTool: View {
             systemKeypadMessage = ""
             selected = nil
         }
+        .sheet(isPresented: $showPasscodeRepo) {
+            ThemeRepoBrowser(kind: .passcode, onPasscode: { url in
+                themeImport.importDownloaded(url, diagnosticContext: "repo")
+            })
+        }
         .sheet(item: $themeImport.presentation) { presentation in
             KeypadThemePicker(session: themeImport, attempt: presentation.id)
                 .disabled(false)
@@ -154,6 +160,13 @@ struct LockScreenTool: View {
                 actionLabel("Import Theme", systemImage: "square.and.arrow.down")
             }
             .accessibilityIdentifier("keypad-import-button")
+            Button {
+                feedback = nil
+                showPasscodeRepo = true
+            } label: {
+                actionLabel("Browse Passcode Themes", systemImage: "square.grid.2x2")
+            }
+            .disabled(themeImport.isBusy)
             importStatus
         } header: {
             Text(verbatim: "Import")

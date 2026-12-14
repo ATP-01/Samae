@@ -142,7 +142,9 @@ struct TendiesBrowser: View {
 
     var body: some View {
         NavigationStack {
-            Group {
+            VStack(spacing: 0) {
+                repoBar
+                Group {
                 if vm.loading && vm.wallpapers.isEmpty {
                     ProgressView(L("Loading wallpapers…"))
                 } else if let error = vm.errorMessage, vm.wallpapers.isEmpty {
@@ -158,6 +160,7 @@ struct TendiesBrowser: View {
                     .padding()
                 } else {
                     grid
+                }
                 }
             }
             .navigationTitle(Text(verbatim: "Wallpapers"))
@@ -183,6 +186,30 @@ struct TendiesBrowser: View {
         } message: { Text(importError ?? "") }
     }
 
+    private var repoBar: some View {
+        VStack(spacing: 8) {
+            TextField(L("Repository JSON URL"), text: $vm.repoURL)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .font(.caption.monospaced())
+                .textFieldStyle(.roundedBorder)
+            HStack {
+                Button(L("Load")) { Task { await vm.load() } }
+                    .disabled(vm.loading)
+                Spacer()
+                Button(L("Use default repo")) {
+                    vm.useDefaultRepo()
+                    Task { await vm.load() }
+                }
+                .foregroundStyle(.secondary)
+            }
+            .font(.footnote)
+        }
+        .padding(.horizontal)
+        .padding(.vertical, 8)
+        .background(.bar)
+    }
+
     private var grid: some View {
         ScrollView {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 16), GridItem(.flexible(), spacing: 16)], spacing: 16) {
@@ -202,24 +229,10 @@ struct TendiesBrowser: View {
 
     private func cell(_ wallpaper: Tendies) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            AsyncImage(url: wallpaper.previewURL) { phase in
-                switch phase {
-                case .success(let image):
-                    image.resizable().scaledToFit()
-                        .frame(maxWidth: .infinity)
-                        .background(.quaternary)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                case .failure:
-                    Image(systemName: "photo").font(.title2).foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, minHeight: 220)
-                        .background(.quaternary)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                default:
-                    ProgressView().frame(maxWidth: .infinity, minHeight: 220)
-                        .background(.quaternary)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                }
-            }
+            AnimatedImageView(url: wallpaper.previewURL, contentMode: .scaleAspectFit)
+                .frame(maxWidth: .infinity, minHeight: 220)
+                .background(.quaternary)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
             HStack {
                 Text(wallpaper.name).lineLimit(1).font(.subheadline)
                 Spacer(minLength: 0)

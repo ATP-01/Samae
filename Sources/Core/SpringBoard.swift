@@ -27,6 +27,8 @@ struct SBTweak: Identifiable {
     var internalOnly: Bool = false
     /// Optional non-boolean value to write when toggled on (nil writes `true`).
     var onValue: Any? = nil
+    /// Minimum major iOS version this tweak applies to; hidden on older systems.
+    var minOSMajor: Int? = nil
     /// Companion boolean keys in the same domain toggled alongside `key`.
     var companionKeys: [String] = []
     /// When set, this is a numeric value driven by a slider instead of a plain
@@ -53,7 +55,8 @@ struct SBSliderSpec {
 enum SBCatalog {
     static let groups: [String] = [
         "Dynamic Island", "Lock Screen", "Power", "Date & Time", "Status Bar",
-        "AirDrop", "Writing Direction", "Liquid Glass", "Camera", "Developer",
+        "AirDrop", "Writing Direction", "Liquid Glass", "Camera",
+        "Display", "Safari", "Clipboard", "Accessibility", "Developer",
     ]
 
     static let tweaks: [SBTweak] = [
@@ -127,6 +130,43 @@ enum SBCatalog {
         SBTweak(key: "CAMUserPreferenceEnableFrontRearSimultaneousVideo", domain: .camera, group: "Camera",
                 titleKey: "Dual front & rear video",
                 detailKey: "Enables simultaneous front and rear video recording in Camera."),
+        // Display (QuartzCore / CoreAnimation)
+        SBTweak(key: "CAEnableExternalHighRefreshRateAndVRR", domain: .coreAnimation, group: "Display",
+                titleKey: "External display high refresh rate & VRR",
+                detailKey: "Unlocks high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays."),
+        // Safari
+        SBTweak(key: "DebugUnlimitedTabsEnabled", domain: .safari, group: "Safari",
+                titleKey: "Unlimited Safari tabs",
+                detailKey: "Removes Safari’s 500-tab limit."),
+        SBTweak(key: "WBSAutoDarkModeEnabled", domain: .safari, group: "Safari",
+                titleKey: "Safari automatic dark mode for web pages",
+                detailKey: "Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+).",
+                minOSMajor: 27),
+        // Clipboard
+        SBTweak(key: "UseContinuity", domain: .pasteboard, group: "Clipboard",
+                titleKey: "Disable Universal Clipboard only",
+                detailKey: "Stops cross-device clipboard sync while keeping Handoff enabled.",
+                onValue: false),
+        SBTweak(key: "AnnounceAllPastes", domain: .pasteboard, group: "Clipboard",
+                titleKey: "Announce all silent pastes",
+                detailKey: "Forces the top paste banner even for silently allowed background reads."),
+        SBTweak(key: "PlaySoundOnPaste", domain: .pasteboard, group: "Clipboard",
+                titleKey: "Play sound on paste",
+                detailKey: "Plays a system alert sound whenever an app reads or pastes from the clipboard."),
+        // Accessibility & Haptics
+        SBTweak(key: "AXSBackTapConfirmationBannerEnabled", domain: .accessibility, group: "Accessibility",
+                titleKey: "Hide Back Tap confirmation banner",
+                detailKey: "Suppresses the top notification banner when triggering Back Tap.",
+                onValue: false),
+        SBTweak(key: "AXSHapticMusicEnhancedPercussion", domain: .accessibility, group: "Accessibility",
+                titleKey: "Music Haptics enhanced percussion",
+                detailKey: "Boosts drum and percussion tactile feedback in Music Haptics."),
+        SBTweak(key: "AXSHapticMusicEnhancedVocals", domain: .accessibility, group: "Accessibility",
+                titleKey: "Music Haptics enhanced vocals",
+                detailKey: "Boosts vocal tactile feedback in Music Haptics."),
+        SBTweak(key: "AXSAssistiveTouchBubbleModeEnabled", domain: .accessibility, group: "Accessibility",
+                titleKey: "AssistiveTouch bubble mode",
+                detailKey: "Enables the floating bubble interaction style for AssistiveTouch."),
         // AirDrop
         SBTweak(key: "OverrideTimeLimitEveryoneMode", domain: .sharingd, group: "AirDrop",
                 titleKey: "Keep AirDrop on Everyone",
@@ -171,7 +211,10 @@ enum SBCatalog {
     /// Every catalog tweak is shown so the SpringBoard-domain switches can be
     /// tested on iOS 27 too; `springboardDomainWritable` still reports whether
     /// those writes are expected to stick.
-    static var availableTweaks: [SBTweak] { tweaks }
+    static var availableTweaks: [SBTweak] {
+        let major = ProcessInfo.processInfo.operatingSystemVersion.majorVersion
+        return tweaks.filter { ($0.minOSMajor ?? 0) <= major }
+    }
 
     static var availableGroups: [String] {
         let active = Set(availableTweaks.map(\.group))

@@ -104,7 +104,7 @@ struct SpringBoardTool: View {
     }
 
     private func openReduceMotionSettings() {
-        guard let motion = URL(string: "App-Prefs:root=ACCESSIBILITY&path=MOTION") else { return }
+        guard let motion = URL(string: "App-Prefs:root=ACCESSIBILITY&path=MOTION_TITLE") else { return }
         UIApplication.shared.open(motion, options: [:]) { ok in
             if !ok, let fallback = URL(string: UIApplication.openSettingsURLString) {
                 UIApplication.shared.open(fallback)

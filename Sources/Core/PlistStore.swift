@@ -11,6 +11,10 @@ enum PlistDomain: String, CaseIterable {
     case globalPreferences = ".GlobalPreferences"
     case camera = "com.apple.camera"
     case sharingd = "com.apple.sharingd"
+    case coreAnimation = "com.apple.coreanimation"
+    case pasteboard = "com.apple.Pasteboard"
+    case accessibility = "com.apple.Accessibility"
+    case safari = "com.apple.mobilesafari"
 
     var fileName: String { rawValue + ".plist" }
 }

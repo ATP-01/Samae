@@ -15,6 +15,8 @@ struct IconThemeTool: View {
     @State private var showEditor = false
     @State private var confirmRestoreAll = false
     @State private var restoreLayout = false
+    @State private var showSaveSheet = false
+    @State private var presetName = ""
 
     var body: some View {
         List {
@@ -86,6 +88,37 @@ struct IconThemeTool: View {
                     }
                 }
             }
+
+            Section {
+                Button {
+                    presetName = Self.defaultPresetName()
+                    showSaveSheet = true
+                } label: {
+                    Label(L("Save current Home Screen"), systemImage: "square.and.arrow.down.on.square")
+                }
+                .disabled(model.busy)
+                ForEach(model.presets) { preset in
+                    HStack(spacing: 12) {
+                        Image(systemName: "rectangle.on.rectangle.angled")
+                            .foregroundStyle(.secondary)
+                            .frame(width: 30)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(preset.name).font(.body.weight(.medium)).lineLimit(1)
+                            Text(preset.date.formatted(date: .abbreviated, time: .shortened))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 8)
+                        Button(L("Apply")) { Task { await model.restorePreset(preset) } }
+                            .buttonStyle(.bordered).controlSize(.small).disabled(model.busy)
+                    }
+                    .padding(.vertical, 3)
+                }
+                .onDelete { idx in for i in idx { model.deletePreset(model.presets[i]) } }
+            } header: {
+                Text(L("Home Screen Presets"))
+            } footer: {
+                Text(L("Save the whole Home Screen \u{2014} including the current theme \u{2014} then switch back anytime."))
+            }
         }
         .navigationTitle(L("Custom App Icons"))
         .navigationBarTitleDisplayMode(.inline)
@@ -134,6 +167,21 @@ struct IconThemeTool: View {
                 }
             }
         )
+        .alert(L("Save Home Screen"), isPresented: $showSaveSheet) {
+            TextField(L("Name"), text: $presetName)
+            Button(L("Save")) {
+                let name = presetName
+                Task { await model.savePreset(name: name) }
+            }
+            Button(L("Cancel"), role: .cancel) {}
+        } message: {
+            Text(L("Save the current Home Screen layout and applied theme under a name."))
+        }
+    }
+
+    static func defaultPresetName() -> String {
+        let df = DateFormatter(); df.dateFormat = "MMM d, HH:mm"
+        return L("Home Screen") + " " + df.string(from: Date())
     }
 }
 

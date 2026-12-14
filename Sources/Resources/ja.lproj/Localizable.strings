@@ -54,3 +54,78 @@
 "Imported" = "読み込み済み";
 "Credits & Licenses" = "クレジットとライセンス";
 "A toolbox for your iPhone" = "iPhoneのためのツールボックス";
+
+
+/* Theme browser */
+"Saved" = "保存済み";
+"Online" = "オンライン";
+"Paste any Cowabunga-format themes JSON URL, or use the built-in repo." = "Cowabunga 形式のテーマ JSON の URL を貼り付けるか、内蔵リポジトリを使用します。";
+"Browse Passcode Themes" = "パスコードテーマを見る";
+
+
+/* Home Screen presets + theme browser */
+"Save current Home Screen" = "現在のホーム画面を保存";
+"Home Screen Presets" = "ホーム画面プリセット";
+"Save the whole Home Screen — including the current theme — then switch back anytime." = "現在のテーマを含むホーム画面全体を保存し、いつでも切り替えられます。";
+"Save Home Screen" = "ホーム画面を保存";
+"Name" = "名前";
+"Save" = "保存";
+"Save the current Home Screen layout and applied theme under a name." = "現在のホーム画面の配置と適用中のテーマを名前を付けて保存します。";
+"Home Screen" = "ホーム画面";
+"Saving Home Screen…" = "ホーム画面を保存中…";
+"Restoring Home Screen…" = "ホーム画面を復元中…";
+"Home Screen saved." = "ホーム画面を保存しました。";
+"Home Screen restored. Refresh SpringBoard to see it." = "ホーム画面を復元しました。SpringBoard を更新して確認してください。";
+"Couldn’t save: " = "保存できませんでした：";
+"Couldn’t restore: " = "復元できませんでした：";
+"Enter a name for this Home Screen." = "このホーム画面の名前を入力してください。";
+"Could not read the current Home Screen state." = "現在のホーム画面の状態を読み取れませんでした。";
+"That Home Screen backup is missing." = "そのホーム画面バックアップが見つかりません。";
+"That Home Screen backup is empty." = "そのホーム画面バックアップは空です。";
+"Could not download the theme." = "テーマをダウンロードできませんでした。";
+"Loading" = "読み込み中";
+"Downloading" = "ダウンロード中";
+"This theme has no valid download URL." = "このテーマには有効なダウンロード URL がありません。";
+"Repository JSON URL" = "リポジトリ JSON URL";
+"Use default repo" = "既定リポジトリを使用";
+"Loading themes…" = "テーマを読み込み中…";
+"The theme archive could not be opened." = "テーマアーカイブを開けませんでした。";
+
+/* view toggle */
+"View" = "表示";
+"Grid" = "グリッド";
+"List" = "リスト";
+
+/* System tweaks: Display/Safari/Clipboard/Accessibility + tone */
+"Display" = "ディスプレイ";
+"Safari" = "Safari";
+"Clipboard" = "クリップボード";
+"Accessibility" = "アクセシビリティ";
+"External display high refresh rate & VRR" = "外部ディスプレイの高リフレッシュレートと VRR";
+"Unlimited Safari tabs" = "Safari の無制限タブ";
+"Safari automatic dark mode for web pages" = "Safari のウェブページ自動ダークモード";
+"Disable Universal Clipboard only" = "ユニバーサルクリップボードのみ無効化";
+"Announce all silent pastes" = "すべてのサイレント貼り付けを通知";
+"Play sound on paste" = "貼り付け時にサウンドを再生";
+"Hide Back Tap confirmation banner" = "バックタップ確認バナーを非表示";
+"Music Haptics enhanced percussion" = "ミュージック触覚の打楽器を強調";
+"Music Haptics enhanced vocals" = "ミュージック触覚のボーカルを強調";
+"AssistiveTouch bubble mode" = "AssistiveTouch バブルモード";
+"Unlocks high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays." = "外部 USB-C ディスプレイで高リフレッシュレートと可変リフレッシュレート（VRR）を解放します。";
+"Removes Safari’s 500-tab limit." = "Safari の 500 タブ制限を解除します。";
+"Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+)." = "明るいウェブサイトに Safari 内蔵の自動ダーク表示を有効にします（iOS 27+）。";
+"Stops cross-device clipboard sync while keeping Handoff enabled." = "Handoff を有効にしたまま、デバイス間のクリップボード同期を停止します。";
+"Forces the top paste banner even for silently allowed background reads." = "静かに許可されたバックグラウンド読み取りでも、上部の貼り付けバナーを強制表示します。";
+"Plays a system alert sound whenever an app reads or pastes from the clipboard." = "アプリがクリップボードを読み取り/貼り付けるたびにシステム警告音を再生します。";
+"Suppresses the top notification banner when triggering Back Tap." = "バックタップ実行時に上部の通知バナーを抑制します。";
+"Boosts drum and percussion tactile feedback in Music Haptics." = "ミュージック触覚でドラムと打楽器の触覚フィードバックを強化します。";
+"Boosts vocal tactile feedback in Music Haptics." = "ミュージック触覚でボーカルの触覚フィードバックを強化します。";
+"Enables the floating bubble interaction style for AssistiveTouch." = "AssistiveTouch にフローティングバブルの操作スタイルを有効にします。";
+"No modifiable disclosure tone files were found." = "変更可能な通知トーンファイルが見つかりませんでした。";
+
+/* Support links */
+"Support" = "サポート";
+"Donate via PayPal" = "PayPal で寄付";
+"Report an issue on GitHub" = "GitHub で問題を報告";
+"Join the Discord" = "Discord に参加";
+"Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates." = "寄付は任意で、いつでも感謝します。不具合の報告は GitHub、ヘルプや更新情報は Discord をご利用ください。";
