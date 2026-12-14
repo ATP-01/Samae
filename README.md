@@ -5,10 +5,14 @@
 <h1 align="center">Samae</h1>
 
 <p align="center">
-  <a href="https://github.com/Mikasa-san/Samae/releases/latest"><img src="https://img.shields.io/badge/version-1.0-blue" alt="Version"></a>
+  <a href="https://github.com/Mikasa-san/Samae/releases/latest"><img src="https://img.shields.io/badge/version-1.2-blue" alt="Version"></a>
   <a href="#install"><img src="https://img.shields.io/badge/iOS-26.0%2B-black?logo=apple" alt="Platform"></a>
   <a href="https://github.com/Mikasa-san/Samae"><img src="https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift" alt="SwiftUI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv3-blue" alt="License"></a>
+</p>
+
+<p align="center">
+  <a href="https://www.paypal.me/hitoris"><img src="https://img.shields.io/badge/Donate-PayPal-00457C?logo=paypal&logoColor=white" alt="Donate via PayPal"></a>
 </p>
 
 An iOS customization toolbox: custom icons, wallpapers, the Lock Screen passcode theme, badges, the status bar, hidden system tweaks, and more. **No jailbreak** — just pick a folder once to grant access. Requires **iOS 26.0 or later**.

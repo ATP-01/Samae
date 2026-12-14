@@ -17,6 +17,9 @@ struct AboutView: View {
                     }
                 }
                 .padding(.vertical, 6)
+                Link(destination: Brand.paypal) {
+                    Label(L("Donate via PayPal"), systemImage: "heart.fill")
+                }
                 Link(destination: Brand.github) {
                     Label {
                         Text(L("GitHub Repository"))
@@ -34,9 +37,6 @@ struct AboutView: View {
                 }
                 Link(destination: Brand.discord) {
                     Label(L("Join the Discord"), systemImage: "bubble.left.and.bubble.right")
-                }
-                Link(destination: Brand.paypal) {
-                    Label(L("Donate via PayPal"), systemImage: "heart.fill")
                 }
             }
 
