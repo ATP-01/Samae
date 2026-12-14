@@ -201,13 +201,13 @@ enum SBCatalog {
         SBTweak(key: "SBDisableIconFlyInAnimation", domain: .globalPreferences, group: "Animations",
                 titleKey: "Disable icon fly-in animation",
                 detailKey: "Skips the animation of Home Screen icons flying in after unlocking or closing an app."),
-        // Experimental (iOS 27.3 keys \u2014 available to every user to try)
+        // Experimental (iOS 27.3 keys — available to every user to try)
         SBTweak(key: "SBForceAllAppsToSupportLimitedResizing", domain: .globalPreferences, group: "Experimental",
                 titleKey: "Force all apps to support limited resizing",
                 detailKey: "Lets every app be resized into the new limited window sizes, even apps that do not opt in."),
         SBTweak(key: "SBForceButterfly", domain: .globalPreferences, group: "Experimental",
                 titleKey: "Force Butterfly",
-                detailKey: "Forces the internal \u201cButterfly\u201d layout mode on."),
+                detailKey: "Forces the internal “Butterfly” layout mode on."),
         SBTweak(key: "SBHomeScreenShowsSearchButton", domain: .globalPreferences, group: "Experimental",
                 titleKey: "Show Home Screen search button",
                 detailKey: "Shows the Search button above the dock on the Home Screen."),
