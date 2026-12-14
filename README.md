@@ -12,8 +12,12 @@
 </p>
 
 <p align="center">
-  <a href="https://www.paypal.me/hitoris"><img src="https://img.shields.io/badge/Donate-PayPal-00457C?logo=paypal&logoColor=white" alt="Donate via PayPal"></a>
+  <a href="https://www.paypal.me/hitoris">
+    <img src="https://img.shields.io/badge/%F0%9F%92%96%20Donate-Keep%20this%20project%20up-ff5fa2?style=for-the-badge&logo=paypal&logoColor=white&labelColor=ff8fc7" alt="Donate via PayPal" height="46">
+  </a>
 </p>
+
+<p align="center"><b>💖 Love Samae? A little donation helps keep this project up! 💖</b></p>
 
 An iOS customization toolbox: custom icons, wallpapers, the Lock Screen passcode theme, badges, the status bar, hidden system tweaks, and more. **No jailbreak** — just pick a folder once to grant access. Requires **iOS 26.0 or later**.
 
