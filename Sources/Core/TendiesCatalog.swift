@@ -1,0 +1,147 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+//  TendiesCatalog.swift
+//  Online .tendies wallpaper catalogue + local import storage.
+//
+//  Catalogue data comes from the community Nugget-Wallpapers repo. Downloads
+//  and imports live in the app sandbox (Documents/Facet/PosterImports), so no
+//  Hotd0g access is needed until the user taps Apply (see PosterStore).
+//
+
+import Foundation
+
+// MARK: - Model
+
+struct Tendies: Identifiable, Codable, Hashable {
+    let id: Int
+    let name: String
+    let description: String?
+    let url: String
+    let preview: String
+    let authors: String?
+    let contest: String?
+
+    private static let base = "https://raw.githubusercontent.com/SerStars/Nugget-Wallpapers/main/"
+    var previewURL: URL? { URL(string: Self.base + preview) }
+    var downloadURL: URL? { URL(string: Self.base + url) }
+}
+
+// MARK: - Catalogue service
+
+struct TendiesService {
+    private let custom = URL(string: "https://raw.githubusercontent.com/SerStars/Nugget-Wallpapers/main/wallpapers-custom.json")!
+    private let apple = URL(string: "https://raw.githubusercontent.com/SerStars/Nugget-Wallpapers/main/wallpapers-apple.json")!
+
+    private func fetch(from url: URL) async throws -> [Tendies] {
+        let (data, response) = try await URLSession.shared.data(from: url)
+        guard let http = response as? HTTPURLResponse, 200..<300 ~= http.statusCode else {
+            throw URLError(.badServerResponse)
+        }
+        return try JSONDecoder().decode([Tendies].self, from: data)
+    }
+
+    func fetchAll() async throws -> [Tendies] {
+        async let custom = fetch(from: custom)
+        async let apple = fetch(from: apple)
+        let (c, a) = try await (custom, apple)
+        return (c + a).uniqued()
+    }
+}
+
+private extension Array where Element: Hashable {
+    func uniqued() -> [Element] {
+        var seen = Set<Element>()
+        return filter { seen.insert($0).inserted }
+    }
+}
+
+// MARK: - Local imports
+
+/// The folder `.tendies` packs are staged in before they are applied.
+enum PosterPaths {
+    static var importsDir: URL {
+        let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Facet/PosterImports", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+}
+
+@MainActor
+func downloadTendies(_ wallpaper: Tendies) async throws -> URL {
+    guard let url = wallpaper.downloadURL else { throw URLError(.badURL) }
+    let (data, response) = try await URLSession.shared.data(from: url)
+    guard let http = response as? HTTPURLResponse, 200..<300 ~= http.statusCode else {
+        throw URLError(.badServerResponse)
+    }
+    let dest = PosterPaths.importsDir.appendingPathComponent(url.lastPathComponent)
+    try data.write(to: dest, options: .atomic)
+    return dest
+}
+
+/// Observable list of staged `.tendies` files the user has imported.
+@MainActor
+final class PosterImports: ObservableObject {
+    @Published private(set) var files: [URL] = []
+
+    init() { reload() }
+
+    func reload() {
+        let urls = (try? FileManager.default.contentsOfDirectory(
+            at: PosterPaths.importsDir, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles])) ?? []
+        files = urls.sorted { $0.lastPathComponent.localizedCaseInsensitiveCompare($1.lastPathComponent) == .orderedAscending }
+    }
+
+    /// Copies a user-picked file into the imports folder (security-scoped safe).
+    func append(_ url: URL) {
+        let needsStop = url.startAccessingSecurityScopedResource()
+        defer { if needsStop { url.stopAccessingSecurityScopedResource() } }
+        let dest = PosterPaths.importsDir.appendingPathComponent(url.lastPathComponent)
+        if url.standardizedFileURL != dest.standardizedFileURL {
+            try? FileManager.default.removeItem(at: dest)
+            try? FileManager.default.copyItem(at: url, to: dest)
+        }
+        reload()
+    }
+
+    func remove(at offsets: IndexSet) {
+        for index in offsets where files.indices.contains(index) {
+            try? FileManager.default.removeItem(at: files[index])
+        }
+        reload()
+    }
+
+    func clear() {
+        for file in files { try? FileManager.default.removeItem(at: file) }
+        reload()
+    }
+}
+
+// MARK: - Catalogue view-model
+
+@MainActor
+final class TendiesVM: ObservableObject {
+    private let service = TendiesService()
+    @Published var wallpapers: [Tendies] = []
+    @Published var query = ""
+    @Published var loading = false
+    @Published var errorMessage: String?
+
+    var filtered: [Tendies] {
+        guard !query.isEmpty else { return wallpapers }
+        return wallpapers.filter {
+            $0.name.localizedCaseInsensitiveContains(query) ||
+            ($0.description ?? "").localizedCaseInsensitiveContains(query) ||
+            ($0.authors ?? "").localizedCaseInsensitiveContains(query)
+        }
+    }
+
+    func load() async {
+        guard !loading else { return }
+        loading = true
+        errorMessage = nil
+        do { wallpapers = try await service.fetchAll() }
+        catch { errorMessage = error.localizedDescription }
+        loading = false
+    }
+}

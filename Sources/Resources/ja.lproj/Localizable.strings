@@ -1,0 +1,56 @@
+/* Japanese (core UI; untranslated keys fall back to English) */
+"Tools" = "ツール";
+"Backups" = "バックアップ";
+"Settings" = "設定";
+"About" = "情報";
+"Wallet" = "ウォレット";
+"System" = "システム";
+"Access" = "アクセス";
+
+"Custom App Icons" = "カスタムアプリアイコン";
+"Replace icons & auto-hide originals" = "アイコンを置き換え、元のアイコンを自動的に隠す";
+"App Badges" = "アプリバッジ";
+"Customize or clear Home Screen red badges" = "ホーム画面の赤いバッジを変更・消去";
+"Status Bar" = "ステータスバー";
+"Carrier, battery and bars (dual-SIM)" = "キャリア・バッテリー・電波（デュアルSIM）";
+"Camera" = "カメラ";
+"Hidden camera switches" = "隠しカメラ設定";
+"System Tweaks" = "システム調整";
+"Hidden preference toggles" = "隠し設定スイッチ";
+"Call Recording Tones" = "通話録音トーン";
+"Silence the disclosure beeps" = "通知音を消す";
+"Wallet Card Face" = "ウォレットカードの外観";
+"Replace pass artwork" = "パスの画像を置き換え";
+"Refresh SpringBoard" = "SpringBoardを更新";
+"Reload the home screen to apply system changes" = "ホーム画面を再読み込みして変更を適用";
+"Session Log" = "セッションログ";
+"What each operation did" = "各操作の内容";
+"Wallpapers" = "壁紙";
+"Apply PosterBoard .tendies packs" = "PosterBoardの.tendiesパックを適用";
+
+"Apply" = "適用";
+"OK" = "OK";
+"Cancel" = "キャンセル";
+"Done" = "完了";
+"Restore" = "復元";
+"Later" = "後で";
+"Load" = "読み込む";
+"Try Again" = "再試行";
+"Failed: " = "失敗: ";
+
+"Appearance" = "外観";
+"Glass tool icons" = "ガラス風ツールアイコン";
+"Use Liquid Glass icon badges instead of the colored ones." = "カラーの代わりにLiquid Glassのアイコンバッジを使用します。";
+"Language" = "言語";
+"System Default" = "システムのデフォルト";
+"Choose the app language. Restart the app to apply." = "アプリの言語を選択します。適用するにはアプリを再起動してください。";
+"Restart required" = "再起動が必要です";
+"Change the language, then quit and reopen the app." = "言語を変更したら、アプリを終了して再度開いてください。";
+
+"Import icon theme" = "アイコンテーマを読み込む";
+"Add Custom Icon" = "カスタムアイコンを追加";
+"Browse Theme Repo" = "テーマリポジトリを見る";
+"Import Theme Folder" = "テーマフォルダを読み込む";
+"Imported" = "読み込み済み";
+"Credits & Licenses" = "クレジットとライセンス";
+"A toolbox for your iPhone" = "iPhoneのためのツールボックス";

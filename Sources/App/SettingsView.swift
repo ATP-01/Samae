@@ -1,0 +1,84 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+//  SettingsView.swift
+//  Settings tab: appearance, language and About.
+//
+
+import SwiftUI
+
+struct SettingsView: View {
+    @AppStorage(IconStyleSetting.key) private var useGlassIcons = false
+    @AppStorage("Samae.language") private var language = ""   // "" = follow system
+    @State private var showRestart = false
+
+    /// Code → native display name. "" means follow the system language.
+    private let languages: [(code: String, name: String)] = [
+        ("", L("System Default")),
+        ("en", "English"),
+        ("zh-Hans", "简体中文"),
+        ("zh-Hant", "繁體中文"),
+        ("ja", "日本語"),
+    ]
+
+    var body: some View {
+        List {
+            Section {
+                Toggle(isOn: $useGlassIcons) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("Glass tool icons"))
+                        Text(L("Use Liquid Glass icon badges instead of the colored ones."))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            } header: {
+                Label(L("Appearance"), systemImage: "paintbrush")
+            } footer: {
+                Text(L("Glass badges use native Liquid Glass on iOS 26+, with a translucent fallback on earlier versions."))
+                    .font(.footnote)
+            }
+
+            Section {
+                Picker(selection: $language) {
+                    ForEach(languages, id: \.code) { lang in
+                        Text(lang.name).tag(lang.code)
+                    }
+                } label: {
+                    Text(L("Language"))
+                }
+                .onChange(of: language) { newValue in
+                    applyLanguage(newValue)
+                    showRestart = true
+                }
+            } header: {
+                Label(L("Language"), systemImage: "globe")
+            } footer: {
+                Text(L("Choose the app language. Restart the app to apply."))
+                    .font(.footnote)
+            }
+
+            Section {
+                NavigationLink {
+                    AboutView()
+                } label: {
+                    Label(L("About"), systemImage: "info.circle")
+                }
+            }
+        }
+        .navigationTitle(L("Settings"))
+        .alert(L("Restart required"), isPresented: $showRestart) {
+            Button(L("OK"), role: .cancel) {}
+        } message: {
+            Text(L("Change the language, then quit and reopen the app."))
+        }
+    }
+
+    /// Overrides the app's localization by writing AppleLanguages. Takes effect
+    /// on the next launch. Empty code clears the override (follow the system).
+    private func applyLanguage(_ code: String) {
+        if code.isEmpty {
+            UserDefaults.standard.removeObject(forKey: "AppleLanguages")
+        } else {
+            UserDefaults.standard.set([code], forKey: "AppleLanguages")
+        }
+    }
+}
