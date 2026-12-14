@@ -1,2 +1,12 @@
+# macOS
 .DS_Store
-Build
+._*
+
+# Xcode / build output
+build/
+Build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.dSYM.zip

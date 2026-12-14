@@ -546,3 +546,12 @@
 "Contest winners first" = "Contest winners first";
 "Contest winners" = "Contest winners";
 "Everything else" = "Everything else";
+
+/* Glass + animation tweaks */
+"Animations" = "Animations";
+"Disallow glass buttons" = "Disallow glass buttons";
+"Stops SpringBoard buttons from using the Liquid Glass material." = "Stops SpringBoard buttons from using the Liquid Glass material.";
+"Disallow glass on the Lock Screen" = "Disallow glass on the Lock Screen";
+"Turns off the Liquid Glass treatment across the Lock Screen." = "Turns off the Liquid Glass treatment across the Lock Screen.";
+"Disable icon fly-in animation" = "Disable icon fly-in animation";
+"Skips the animation of Home Screen icons flying in after unlocking or closing an app." = "Skips the animation of Home Screen icons flying in after unlocking or closing an app.";

@@ -546,3 +546,12 @@
 "Contest winners first" = "得獎作品優先";
 "Contest winners" = "得獎作品";
 "Everything else" = "其他";
+
+/* Glass + animation tweaks */
+"Animations" = "動畫";
+"Disallow glass buttons" = "停用玻璃按鈕";
+"Stops SpringBoard buttons from using the Liquid Glass material." = "阻止 SpringBoard 按鈕使用 Liquid Glass 材質。";
+"Disallow glass on the Lock Screen" = "鎖定畫面停用玻璃效果";
+"Turns off the Liquid Glass treatment across the Lock Screen." = "關閉整個鎖定畫面的 Liquid Glass 效果。";
+"Disable icon fly-in animation" = "停用圖示飛入動畫";
+"Skips the animation of Home Screen icons flying in after unlocking or closing an app." = "略過解鎖或關閉 App 後主畫面圖示飛入的動畫。";

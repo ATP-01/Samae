@@ -181,3 +181,12 @@
 "Contest winners first" = "受賞作品を先に";
 "Contest winners" = "受賞作品";
 "Everything else" = "その他";
+
+/* Glass + animation tweaks */
+"Animations" = "アニメーション";
+"Disallow glass buttons" = "ガラスボタンを無効化";
+"Stops SpringBoard buttons from using the Liquid Glass material." = "SpringBoard のボタンで Liquid Glass 素材を使わないようにします。";
+"Disallow glass on the Lock Screen" = "ロック画面でガラスを無効化";
+"Turns off the Liquid Glass treatment across the Lock Screen." = "ロック画面全体の Liquid Glass 効果をオフにします。";
+"Disable icon fly-in animation" = "アイコンのフライイン動作を無効化";
+"Skips the animation of Home Screen icons flying in after unlocking or closing an app." = "ロック解除やアプリを閉じた後のホーム画面アイコンのフライイン動作を省略します。";

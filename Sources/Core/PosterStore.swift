@@ -109,7 +109,7 @@ enum PosterStore {
             guard !descriptors.isEmpty else { throw PosterError.noDescriptors(url) }
 
             for (ext, folders) in descriptors {
-                for folder in folders where folder.lastPathComponent != "__MACOSX" {
+                for folder in folders where !isJunk(folder) && isDirectory(folder) {
                     if ext != mercuryExt { randomizeID(in: folder) }
                     try writeDescriptor(at: folder, container: container, ext: ext)
                     written += 1
@@ -149,19 +149,72 @@ enum PosterStore {
         try fm.createDirectory(at: dest, withIntermediateDirectories: true)
         do { try fm.unzipItem(at: url, to: dest) }
         catch { throw PosterError.invalidArchive(url, String(describing: error)) }
-        log("unpacked \(url.lastPathComponent) (\(data.count) bytes)")
+        let removed = purgeJunk(in: dest)
+        log("unpacked \(url.lastPathComponent) (\(data.count) bytes)"
+            + (removed > 0 ? ", removed \(removed) junk file(s)" : ""))
         return dest
     }
 
-    private static func findDescriptors(in root: URL) throws -> [String: [URL]] {
+    /// Files that archivers on macOS/Windows add and that are never part of a
+    /// wallpaper: Finder metadata, AppleDouble resource forks, thumbnails.
+    static func isJunk(_ url: URL) -> Bool {
+        let name = url.lastPathComponent
+        switch name.lowercased() {
+        case ".ds_store", "__macosx", ".localized", "thumbs.db", "desktop.ini",
+             ".spotlight-v100", ".trashes", ".fseventsd", ".apdisk":
+            return true
+        default:
+            return name.hasPrefix("._")
+        }
+    }
+
+    private static func isDirectory(_ url: URL) -> Bool {
+        (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
+    }
+
+    /// Deletes junk from the unpacked archive (app sandbox temp dir, so a plain
+    /// FileManager removal is fine). Returns how many items were removed.
+    @discardableResult
+    private static func purgeJunk(in root: URL) -> Int {
+        var junk: [URL] = []
+        if let walker = fm.enumerator(at: root, includingPropertiesForKeys: [.isDirectoryKey], options: []) {
+            for case let item as URL in walker where isJunk(item) {
+                junk.append(item)
+                if isDirectory(item) { walker.skipDescendants() }
+            }
+        }
+        var removed = 0
+        for item in junk where (try? fm.removeItem(at: item)) != nil { removed += 1 }
+        return removed
+    }
+
+    /// Some packs wrap everything in one extra folder (e.g. "iPhone 18 Pro/Container/…").
+    /// Step into such single-folder wrappers until something recognizable appears.
+    private static func unwrap(_ root: URL) -> URL {
+        var current = root
+        for _ in 0..<4 {
+            let items = ((try? fm.contentsOfDirectory(at: current, includingPropertiesForKeys: [.isDirectoryKey], options: [])) ?? [])
+                .filter { !isJunk($0) }
+            guard items.count == 1, let only = items.first, isDirectory(only) else { break }
+            let name = only.lastPathComponent.lowercased()
+            if name == "container" || isDescriptorContainer(only) { break }
+            current = only
+        }
+        return current
+    }
+
+    private static func findDescriptors(in unpacked: URL) throws -> [String: [URL]] {
         var result: [String: [URL]] = [:]
+        let root = unwrap(unpacked)
         let top = try fm.contentsOfDirectory(at: root, includingPropertiesForKeys: [.isDirectoryKey], options: [])
+            .filter { !isJunk($0) }
 
         // Packs that ship a full "container" tree.
         if let container = top.first(where: { $0.lastPathComponent.lowercased() == "container" }) {
             let extDir = extensionsRoot(container: container)
             if fm.fileExists(atPath: extDir.path) {
-                for ext in (try? fm.contentsOfDirectory(at: extDir, includingPropertiesForKeys: nil, options: [])) ?? [] {
+                for ext in (try? fm.contentsOfDirectory(at: extDir, includingPropertiesForKeys: [.isDirectoryKey], options: [])) ?? []
+                where !isJunk(ext) && isDirectory(ext) {
                     let d = ext.appendingPathComponent("descriptors")
                     if fm.fileExists(atPath: d.path) {
                         result[ext.lastPathComponent, default: []].append(contentsOf: descriptorFolders(in: d))
@@ -190,7 +243,7 @@ enum PosterStore {
         if let enumerator = fm.enumerator(at: root, includingPropertiesForKeys: [.isDirectoryKey],
                                           options: [.skipsHiddenFiles, .skipsPackageDescendants]) {
             for case let dir as URL in enumerator {
-                guard dir.lastPathComponent != "__MACOSX",
+                guard !isJunk(dir),
                       (try? dir.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true else { continue }
                 if isDescriptorContainer(dir) {
                     result[posterExtension(for: dir), default: []].append(contentsOf: descriptorFolders(in: dir))
@@ -204,8 +257,8 @@ enum PosterStore {
     }
 
     private static func descriptorFolders(in dir: URL) -> [URL] {
-        ((try? fm.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil, options: [])) ?? [])
-            .filter { $0.lastPathComponent != "__MACOSX" }
+        ((try? fm.contentsOfDirectory(at: dir, includingPropertiesForKeys: [.isDirectoryKey], options: [])) ?? [])
+            .filter { !isJunk($0) && isDirectory($0) }
     }
 
     private static func isDescriptorContainer(_ dir: URL) -> Bool {
@@ -225,6 +278,11 @@ enum PosterStore {
     }
 
     private static func posterExtension(for dir: URL) -> String {
+        // ".../Extensions/<provider id>/descriptors" — trust the real provider id.
+        let parent = dir.deletingLastPathComponent().lastPathComponent
+        if dir.lastPathComponent.lowercased() == "descriptors", parent.hasPrefix("com.apple.") {
+            return parent
+        }
         let name = dir.lastPathComponent.lowercased()
         if name.hasPrefix("video") { return photosExt }
         if name.hasPrefix("mercury") { return mercuryExt }
@@ -250,9 +308,9 @@ enum PosterStore {
     private static func copyTree(from src: URL, to dest: URL) throws {
         try ensureDirectory(dest)
         let items = try fm.contentsOfDirectory(at: src, includingPropertiesForKeys: [.isDirectoryKey], options: [])
-        for item in items where item.lastPathComponent != "__MACOSX" {
+        for item in items where !isJunk(item) {
             let target = dest.appendingPathComponent(item.lastPathComponent)
-            if (try? item.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true {
+            if isDirectory(item) {
                 try copyTree(from: item, to: target)
             } else {
                 let data = try Data(contentsOf: item)

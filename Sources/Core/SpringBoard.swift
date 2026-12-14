@@ -55,7 +55,7 @@ struct SBSliderSpec {
 enum SBCatalog {
     static let groups: [String] = [
         "Dynamic Island", "Lock Screen", "Power", "Date & Time", "Status Bar",
-        "AirDrop", "Writing Direction", "Liquid Glass", "Camera",
+        "AirDrop", "Writing Direction", "Liquid Glass", "Animations", "Camera",
         "Display", "Safari", "Clipboard", "Accessibility", "Developer",
     ]
 
@@ -191,6 +191,16 @@ enum SBCatalog {
         SBTweak(key: "SBIconVisibility", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Icon visibility override",
                 detailKey: "Toggles the SBIconVisibility override. Test the effect on your build."),
+        SBTweak(key: "SBDisallowGlassButtons", domain: .globalPreferences, group: "Liquid Glass",
+                titleKey: "Disallow glass buttons",
+                detailKey: "Stops SpringBoard buttons from using the Liquid Glass material."),
+        SBTweak(key: "SBDisallowGlassLockScreen", domain: .globalPreferences, group: "Liquid Glass",
+                titleKey: "Disallow glass on the Lock Screen",
+                detailKey: "Turns off the Liquid Glass treatment across the Lock Screen."),
+        // Animations
+        SBTweak(key: "SBDisableIconFlyInAnimation", domain: .globalPreferences, group: "Animations",
+                titleKey: "Disable icon fly-in animation",
+                detailKey: "Skips the animation of Home Screen icons flying in after unlocking or closing an app."),
         // Developer
         SBTweak(key: "MetalForceHudEnabled", domain: .globalPreferences, group: "Developer",
                 titleKey: "Metal performance HUD",
