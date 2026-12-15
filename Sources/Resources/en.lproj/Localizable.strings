@@ -646,3 +646,12 @@
 "Use a passcode theme" = "Use a passcode theme";
 "Passcode Themes" = "Passcode Themes";
 "No saved passcode themes. Create one in Passcode Theme first." = "No saved passcode themes. Create one in Passcode Theme first.";
+
+/* Update notification */
+"Update available: %@" = "Update available: %@";
+"You have %@. Tap to view the release." = "You have %@. Tap to view the release.";
+"Get update" = "Get update";
+"Dismiss" = "Dismiss";
+"Check for updates" = "Check for updates";
+"You’re up to date." = "You’re up to date.";
+"Current version: %@" = "Current version: %@";

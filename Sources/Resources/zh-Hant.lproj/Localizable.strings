@@ -646,3 +646,12 @@
 "Use a passcode theme" = "使用密碼主題";
 "Passcode Themes" = "密碼主題";
 "No saved passcode themes. Create one in Passcode Theme first." = "沒有已儲存的密碼主題。請先在「密碼主題」中建立。";
+
+/* Update notification */
+"Update available: %@" = "有可用更新：%@";
+"You have %@. Tap to view the release." = "你的版本為 %@。點按查看發佈。";
+"Get update" = "取得更新";
+"Dismiss" = "忽略";
+"Check for updates" = "檢查更新";
+"You’re up to date." = "已是最新版本。";
+"Current version: %@" = "目前版本：%@";

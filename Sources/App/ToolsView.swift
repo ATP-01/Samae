@@ -10,10 +10,39 @@ import UIKit
 
 struct ToolsView: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var updates: UpdateModel
     @State private var showCarrierPicker = false
 
     var body: some View {
         List {
+            if let update = updates.available {
+                Section {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 10) {
+                            Image(systemName: "arrow.down.circle.fill")
+                                .font(.title2).foregroundStyle(.tint)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(String(format: L("Update available: %@"), update.version))
+                                    .font(.headline)
+                                Text(String(format: L("You have %@. Tap to view the release."), Brand.version))
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        HStack {
+                            Link(destination: update.url) {
+                                Label(L("Get update"), systemImage: "arrow.up.right.square")
+                            }
+                            .buttonStyle(.borderedProminent)
+                            Spacer()
+                            Button(L("Dismiss")) { updates.dismiss() }
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+            }
+
             Section {
                 Button {
                     showCarrierPicker = true

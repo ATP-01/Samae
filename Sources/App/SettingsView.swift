@@ -7,9 +7,12 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @EnvironmentObject private var updates: UpdateModel
     @AppStorage(IconStyleSetting.key) private var useGlassIcons = false
     @AppStorage("Samae.language") private var language = ""   // "" = follow system
     @State private var showRestart = false
+    @State private var checkingUpdate = false
+    @State private var upToDate = false
 
     /// Code → native display name. "" means follow the system language.
     private let languages: [(code: String, name: String)] = [
@@ -75,6 +78,31 @@ struct SettingsView: View {
             }
 
             Section {
+                Button {
+                    Task {
+                        checkingUpdate = true
+                        await updates.checkIfDue(force: true)
+                        checkingUpdate = false
+                        upToDate = updates.available == nil
+                    }
+                } label: {
+                    HStack {
+                        Label(L("Check for updates"), systemImage: "arrow.triangle.2.circlepath")
+                        Spacer()
+                        if checkingUpdate { ProgressView() }
+                    }
+                }
+                .disabled(checkingUpdate)
+                if let update = updates.available {
+                    Link(destination: update.url) {
+                        Label(String(format: L("Update available: %@"), update.version), systemImage: "arrow.down.circle")
+                    }
+                }
+            } footer: {
+                Text(String(format: L("Current version: %@"), Brand.version))
+            }
+
+            Section {
                 NavigationLink {
                     AboutView()
                 } label: {
@@ -83,6 +111,9 @@ struct SettingsView: View {
             }
         }
         .navigationTitle(L("Settings"))
+        .alert(L("You’re up to date."), isPresented: $upToDate) {
+            Button(L("OK"), role: .cancel) {}
+        }
         .alert(L("Restart required"), isPresented: $showRestart) {
             Button(L("OK"), role: .cancel) {}
         } message: {

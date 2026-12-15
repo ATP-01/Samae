@@ -282,3 +282,12 @@
 "Use a passcode theme" = "パスコードテーマを使う";
 "Passcode Themes" = "パスコードテーマ";
 "No saved passcode themes. Create one in Passcode Theme first." = "保存済みのパスコードテーマがありません。先にパスコードテーマで作成してください。";
+
+/* Update notification */
+"Update available: %@" = "アップデートがあります：%@";
+"You have %@. Tap to view the release." = "現在のバージョンは %@ です。タップしてリリースを表示。";
+"Get update" = "アップデートを入手";
+"Dismiss" = "閉じる";
+"Check for updates" = "アップデートを確認";
+"You’re up to date." = "最新の状態です。";
+"Current version: %@" = "現在のバージョン：%@";

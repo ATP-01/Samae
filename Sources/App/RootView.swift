@@ -8,6 +8,7 @@ import SwiftUI
 
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var updates: UpdateModel
     @AppStorage("Facet.acceptedWelcome.v2") private var acceptedWelcome = false
     @State private var tab = 0
 
@@ -25,6 +26,7 @@ struct RootView: View {
         }
         .tint(.blue)
         .task { await model.bootstrap() }
+        .task { await updates.checkIfDue() }
         .sheet(isPresented: Binding(get: { !acceptedWelcome }, set: { _ in })) {
             WelcomeView { acceptedWelcome = true }
         }

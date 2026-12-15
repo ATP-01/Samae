@@ -15,6 +15,7 @@ struct SamaeApp: App {
     @StateObject private var tones = ToneModel()
     @StateObject private var iconTheme = IconThemeModel()
     @StateObject private var badges = BadgeModel()
+    @StateObject private var updates = UpdateModel()
 
     init() {
         UIDocumentPickerViewController.samaeInstallFolderPickerFix()
@@ -29,6 +30,7 @@ struct SamaeApp: App {
                 .environmentObject(tones)
                 .environmentObject(iconTheme)
                 .environmentObject(badges)
+                .environmentObject(updates)
         }
     }
 }

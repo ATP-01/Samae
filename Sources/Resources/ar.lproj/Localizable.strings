@@ -594,3 +594,12 @@
 "Use a passcode theme" = "استخدام ثيم رمز المرور";
 "Passcode Themes" = "ثيمات رمز المرور";
 "No saved passcode themes. Create one in Passcode Theme first." = "لا توجد ثيمات رمز مرور محفوظة. أنشئ واحدًا في «ثيم رمز المرور» أولًا.";
+
+/* Update notification */
+"Update available: %@" = "يتوفّر تحديث: %@";
+"You have %@. Tap to view the release." = "لديك %@. انقر لعرض الإصدار.";
+"Get update" = "الحصول على التحديث";
+"Dismiss" = "تجاهل";
+"Check for updates" = "التحقّق من التحديثات";
+"You’re up to date." = "أنت على أحدث إصدار.";
+"Current version: %@" = "الإصدار الحالي: %@";
