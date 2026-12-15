@@ -48,6 +48,10 @@ struct DisplayPreset: Codable, Identifiable, Hashable {
 enum ResolutionStore {
     static let plistPath = "/private/var/mobile/Library/Preferences/com.apple.iokit.IOMobileGraphicsFamily.plist"
     private static let dir = "/private/var/mobile/Library/Preferences"
+    /// Granting the Library root (not just Preferences) lets a plain write
+    /// create the file when it does not exist — the same path PlistStore uses.
+    private static let libraryRoot = "/private/var/mobile/Library"
+    private static var plistURL: URL { URL(fileURLWithPath: plistPath) }
 
     private static let fm = FileManager.default
 
@@ -76,8 +80,8 @@ enum ResolutionStore {
     // MARK: - Read
 
     private static func readDict() throws -> [String: Any] {
-        try? Hotd0g.grant(dir)
-        guard let data = try Hotd0g.readOptional(plistPath), !data.isEmpty else { return [:] }
+        try? Hotd0g.grant(libraryRoot)
+        guard fm.fileExists(atPath: plistPath), let data = try? Data(contentsOf: plistURL), !data.isEmpty else { return [:] }
         guard let dict = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any]
         else { return [:] }
         return dict
@@ -93,19 +97,24 @@ enum ResolutionStore {
 
     static func setResolution(width: Int, height: Int, log: (String) -> Void = { _ in }) throws {
         guard width >= 320, height >= 480, width <= 4096, height <= 4096 else { throw ResolutionError.outOfBounds }
-        try? Hotd0g.grant(dir)
+        try Hotd0g.grant(libraryRoot)
         try backupIfNeeded(log: log)
 
         var dict = (try? readDict()) ?? [:]
+        let existed = fm.fileExists(atPath: plistPath)
         dict["canvas_width"] = width
         dict["canvas_height"] = height
         guard let data = try? PropertyListSerialization.data(fromPropertyList: dict, format: .binary, options: 0) else {
             throw ResolutionError.io("encode plist")
         }
-        try Hotd0g.writeCreating(plistPath, data)
-        log("set resolution \(width)×\(height)")
+        // A plain write creates the file when it is absent (the Library grant
+        // covers the whole subtree), so Change Resolution works on a fresh device.
+        do { try data.write(to: plistURL) }
+        catch { throw ResolutionError.io(error.localizedDescription) }
+        log(existed ? "updated resolution plist → \(width)×\(height)"
+                    : "created resolution plist → \(width)×\(height)")
 
-        guard let saved = currentOverride(), saved.width == width, saved.height == height else {
+        guard let check = try? Data(contentsOf: plistURL), check == data else {
             throw ResolutionError.verifyFailed
         }
     }
@@ -113,7 +122,7 @@ enum ResolutionStore {
     private static func backupIfNeeded(log: (String) -> Void) throws {
         guard !hasBackup else { return }
         try fm.createDirectory(at: backupDir, withIntermediateDirectories: true)
-        if let data = try Hotd0g.readOptional(plistPath), !data.isEmpty {
+        if fm.fileExists(atPath: plistPath), let data = try? Data(contentsOf: plistURL), !data.isEmpty {
             try data.write(to: backupFile, options: .atomic)
             log("backed up original resolution plist")
         } else {
@@ -124,12 +133,12 @@ enum ResolutionStore {
 
     /// Restores the original plist (or deletes the file if it did not exist before).
     static func restore(log: (String) -> Void = { _ in }) throws {
-        try? Hotd0g.grant(dir)
+        try Hotd0g.grant(libraryRoot)
         if let data = try? Data(contentsOf: backupFile) {
-            try Hotd0g.writeCreating(plistPath, data)
+            try data.write(to: plistURL)
             log("restored original resolution plist")
         } else if fm.fileExists(atPath: absentMarker.path) {
-            try? Hotd0g.remove(plistPath)
+            if (try? fm.removeItem(at: plistURL)) == nil { try? Hotd0g.remove(plistPath) }
             log("removed resolution plist (was originally absent)")
         } else {
             throw ResolutionError.io(L("No resolution backup is available."))
