@@ -234,3 +234,51 @@
 "Shows a developer overlay with the device hinge angle (foldable hardware)." = "デバイスのヒンジ角度を示す開発者オーバーレイを表示します（折りたたみ端末）。";
 "Single-tap status bar opens Control Center" = "ステータスバーのシングルタップでコントロールセンター";
 "Opens Control Center with a single tap on the status bar instead of a swipe." = "スワイプではなくステータスバーのシングルタップでコントロールセンターを開きます。";
+
+/* Dialer Theme */
+"Dialer Theme" = "ダイヤラーテーマ";
+"Replace the Phone dialpad key artwork" = "電話のダイヤルキーの画像を置き換え";
+"Could not find the Phone app's dialer cache. Open the Phone app once, then try again." = "電話アプリのダイヤラーキャッシュが見つかりません。電話アプリを一度開いてから再試行してください。";
+"No dialer key images were found to theme." = "テーマを適用できるダイヤルキー画像が見つかりませんでした。";
+"No dialer backup is available." = "利用できるダイヤラーのバックアップがありません。";
+"Discard changes" = "変更を破棄";
+"Reload current keys" = "現在のキーを再読み込み";
+"Restore original dialer keys" = "元のダイヤルキーを復元";
+"Restore original dialer keys?" = "元のダイヤルキーを復元しますか？";
+"Writes the backed-up original key images. Open the Phone app and switch appearance afterwards." = "バックアップした元のキー画像を書き戻します。その後、電話アプリを開いて外観を切り替えてください。";
+"Tap a key to pick an image, then Apply. Images are resized to the original key size." = "キーをタップして画像を選び、適用します。画像は元のキーサイズに調整されます。";
+"Done. Open the Phone app and switch its appearance (or restart) until the new keys appear. Do not force-quit the Phone app." = "完了。新しいキーが表示されるまで電話アプリを開いて外観を切り替える（または再起動）してください。電話アプリを強制終了しないでください。";
+
+/* Change Resolution + passcode-to-dialer */
+"Change Resolution" = "解像度を変更";
+"Set a custom render resolution" = "カスタムのレンダリング解像度を設定";
+"Resolution" = "解像度";
+"This device" = "このデバイス";
+"Current override" = "現在の上書き";
+"New resolution" = "新しい解像度";
+"Choose a preset" = "プリセットを選択";
+"Width" = "幅";
+"Height" = "高さ";
+"Apply resolution" = "解像度を適用";
+"Apply this resolution?" = "この解像度を適用しますか？";
+"Restore original resolution" = "元の解像度を復元";
+"Restore original resolution?" = "元の解像度を復元しますか？";
+"Width 320–4096, height 480–4096. Portrait pixel values (e.g. 1179 × 2556)." = "幅 320–4096、高さ 480–4096。縦向きのピクセル値（例：1179 × 2556）。";
+"Changing the resolution can make the UI blurry or unusable. Respring or reboot to apply, and use Restore if anything looks wrong." = "解像度を変更すると UI がぼやけたり使えなくなることがあります。SpringBoard の更新か再起動で反映し、異常があれば復元してください。";
+"The original plist is backed up first. Respring or reboot to see the change." = "元の plist を先にバックアップします。SpringBoard の更新か再起動で変更を確認してください。";
+"Writes back the original plist (or removes it if it did not exist). Respring or reboot to apply." = "元の plist を書き戻します（存在しなかった場合は削除）。SpringBoard の更新か再起動で反映します。";
+"Resolution set to " = "解像度を次に設定: ";
+"Respring or reboot to apply." = "SpringBoard の更新か再起動で反映します。";
+"Original resolution restored. Respring or reboot to apply." = "元の解像度を復元しました。SpringBoard の更新か再起動で反映します。";
+"Presets" = "プリセット";
+"Model or dimensions" = "モデルまたは寸法";
+"Similar aspect ratio" = "似たアスペクト比";
+"Other iPhones" = "その他の iPhone";
+"iPads" = "iPad";
+"Custom dimensions" = "カスタム寸法";
+"Resolution is out of the safe range (320×480 to 4096×4096)." = "解像度が安全範囲（320×480〜4096×4096）を超えています。";
+"The resolution override could not be verified after writing." = "書き込み後に解像度の上書きを確認できませんでした。";
+"No resolution backup is available." = "利用できる解像度のバックアップがありません。";
+"Use a passcode theme" = "パスコードテーマを使う";
+"Passcode Themes" = "パスコードテーマ";
+"No saved passcode themes. Create one in Passcode Theme first." = "保存済みのパスコードテーマがありません。先にパスコードテーマで作成してください。";

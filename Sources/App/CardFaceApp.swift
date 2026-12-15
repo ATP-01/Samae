@@ -4,6 +4,8 @@
 //
 
 import SwiftUI
+import UIKit
+import UniformTypeIdentifiers
 
 @main
 struct SamaeApp: App {
@@ -13,6 +15,10 @@ struct SamaeApp: App {
     @StateObject private var tones = ToneModel()
     @StateObject private var iconTheme = IconThemeModel()
     @StateObject private var badges = BadgeModel()
+
+    init() {
+        UIDocumentPickerViewController.samaeInstallFolderPickerFix()
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -24,5 +30,25 @@ struct SamaeApp: App {
                 .environmentObject(iconTheme)
                 .environmentObject(badges)
         }
+    }
+}
+
+extension UIDocumentPickerViewController {
+    /// On newer iOS the system can force `asCopy = true` on a folder picker,
+    /// which returns a URL whose bookmark lacks the FileProvider identifier the
+    /// carrier folder needs — so Hotd0g.saveCarrier rejects an otherwise valid
+    /// folder. Swizzle the initializer so folder pickers always open in place.
+    static func samaeInstallFolderPickerFix() {
+        guard let original = class_getInstanceMethod(
+                self, #selector(UIDocumentPickerViewController.init(forOpeningContentTypes:asCopy:))),
+              let replacement = class_getInstanceMethod(
+                self, #selector(UIDocumentPickerViewController.samae_init(forOpeningContentTypes:asCopy:)))
+        else { return }
+        method_exchangeImplementations(original, replacement)
+    }
+
+    @objc func samae_init(forOpeningContentTypes contentTypes: [UTType], asCopy: Bool) -> UIDocumentPickerViewController {
+        let copy = contentTypes.contains(.folder) ? false : asCopy
+        return samae_init(forOpeningContentTypes: contentTypes, asCopy: copy)
     }
 }

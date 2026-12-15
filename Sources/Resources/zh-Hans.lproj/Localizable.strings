@@ -598,3 +598,51 @@
 "Shows a developer overlay with the device hinge angle (foldable hardware)." = "显示带有设备铰链角度的开发者浮层（可折叠硬件）。";
 "Single-tap status bar opens Control Center" = "单击状态栏打开控制中心";
 "Opens Control Center with a single tap on the status bar instead of a swipe." = "在状态栏单击即可打开控制中心，无需下滑。";
+
+/* Dialer Theme */
+"Dialer Theme" = "拨号盘主题";
+"Replace the Phone dialpad key artwork" = "替换电话拨号盘按键图案";
+"Could not find the Phone app's dialer cache. Open the Phone app once, then try again." = "找不到电话应用的拨号盘缓存。先打开一次电话应用，然后重试。";
+"No dialer key images were found to theme." = "未找到可换装的拨号盘按键图像。";
+"No dialer backup is available." = "没有可用的拨号盘备份。";
+"Discard changes" = "放弃更改";
+"Reload current keys" = "重新加载当前按键";
+"Restore original dialer keys" = "恢复原始拨号盘按键";
+"Restore original dialer keys?" = "恢复原始拨号盘按键？";
+"Writes the backed-up original key images. Open the Phone app and switch appearance afterwards." = "写回已备份的原始按键图像。之后打开电话应用并切换外观。";
+"Tap a key to pick an image, then Apply. Images are resized to the original key size." = "点按某个按键选择图像，然后应用。图像会缩放到原始按键尺寸。";
+"Done. Open the Phone app and switch its appearance (or restart) until the new keys appear. Do not force-quit the Phone app." = "完成。打开电话应用并切换外观（或重启），直到新按键显示。不要强制退出电话应用。";
+
+/* Change Resolution + passcode-to-dialer */
+"Change Resolution" = "更改分辨率";
+"Set a custom render resolution" = "设置自定义渲染分辨率";
+"Resolution" = "分辨率";
+"This device" = "本设备";
+"Current override" = "当前覆盖";
+"New resolution" = "新分辨率";
+"Choose a preset" = "选择预设";
+"Width" = "宽度";
+"Height" = "高度";
+"Apply resolution" = "应用分辨率";
+"Apply this resolution?" = "应用此分辨率？";
+"Restore original resolution" = "恢复原始分辨率";
+"Restore original resolution?" = "恢复原始分辨率？";
+"Width 320–4096, height 480–4096. Portrait pixel values (e.g. 1179 × 2556)." = "宽度 320–4096，高度 480–4096。竖向像素值（例如 1179 × 2556）。";
+"Changing the resolution can make the UI blurry or unusable. Respring or reboot to apply, and use Restore if anything looks wrong." = "更改分辨率可能导致界面模糊或无法使用。重启 SpringBoard 或设备以生效，若有异常请用「恢复」。";
+"The original plist is backed up first. Respring or reboot to see the change." = "会先备份原始 plist。重启 SpringBoard 或设备以查看更改。";
+"Writes back the original plist (or removes it if it did not exist). Respring or reboot to apply." = "写回原始 plist（若原本不存在则删除）。重启 SpringBoard 或设备以生效。";
+"Resolution set to " = "分辨率已设为 ";
+"Respring or reboot to apply." = "重启 SpringBoard 或设备以生效。";
+"Original resolution restored. Respring or reboot to apply." = "已恢复原始分辨率。重启 SpringBoard 或设备以生效。";
+"Presets" = "预设";
+"Model or dimensions" = "型号或尺寸";
+"Similar aspect ratio" = "相似宽高比";
+"Other iPhones" = "其他 iPhone";
+"iPads" = "iPad";
+"Custom dimensions" = "自定义尺寸";
+"Resolution is out of the safe range (320×480 to 4096×4096)." = "分辨率超出安全范围（320×480 至 4096×4096）。";
+"The resolution override could not be verified after writing." = "写入后无法验证分辨率覆盖。";
+"No resolution backup is available." = "没有可用的分辨率备份。";
+"Use a passcode theme" = "使用密码主题";
+"Passcode Themes" = "密码主题";
+"No saved passcode themes. Create one in Passcode Theme first." = "没有已保存的密码主题。请先在「密码主题」中创建。";

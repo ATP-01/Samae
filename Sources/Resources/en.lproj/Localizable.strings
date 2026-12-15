@@ -598,3 +598,51 @@
 "Shows a developer overlay with the device hinge angle (foldable hardware)." = "Shows a developer overlay with the device hinge angle (foldable hardware).";
 "Single-tap status bar opens Control Center" = "Single-tap status bar opens Control Center";
 "Opens Control Center with a single tap on the status bar instead of a swipe." = "Opens Control Center with a single tap on the status bar instead of a swipe.";
+
+/* Dialer Theme */
+"Dialer Theme" = "Dialer Theme";
+"Replace the Phone dialpad key artwork" = "Replace the Phone dialpad key artwork";
+"Could not find the Phone app's dialer cache. Open the Phone app once, then try again." = "Could not find the Phone app's dialer cache. Open the Phone app once, then try again.";
+"No dialer key images were found to theme." = "No dialer key images were found to theme.";
+"No dialer backup is available." = "No dialer backup is available.";
+"Discard changes" = "Discard changes";
+"Reload current keys" = "Reload current keys";
+"Restore original dialer keys" = "Restore original dialer keys";
+"Restore original dialer keys?" = "Restore original dialer keys?";
+"Writes the backed-up original key images. Open the Phone app and switch appearance afterwards." = "Writes the backed-up original key images. Open the Phone app and switch appearance afterwards.";
+"Tap a key to pick an image, then Apply. Images are resized to the original key size." = "Tap a key to pick an image, then Apply. Images are resized to the original key size.";
+"Done. Open the Phone app and switch its appearance (or restart) until the new keys appear. Do not force-quit the Phone app." = "Done. Open the Phone app and switch its appearance (or restart) until the new keys appear. Do not force-quit the Phone app.";
+
+/* Change Resolution + passcode-to-dialer */
+"Change Resolution" = "Change Resolution";
+"Set a custom render resolution" = "Set a custom render resolution";
+"Resolution" = "Resolution";
+"This device" = "This device";
+"Current override" = "Current override";
+"New resolution" = "New resolution";
+"Choose a preset" = "Choose a preset";
+"Width" = "Width";
+"Height" = "Height";
+"Apply resolution" = "Apply resolution";
+"Apply this resolution?" = "Apply this resolution?";
+"Restore original resolution" = "Restore original resolution";
+"Restore original resolution?" = "Restore original resolution?";
+"Width 320–4096, height 480–4096. Portrait pixel values (e.g. 1179 × 2556)." = "Width 320–4096, height 480–4096. Portrait pixel values (e.g. 1179 × 2556).";
+"Changing the resolution can make the UI blurry or unusable. Respring or reboot to apply, and use Restore if anything looks wrong." = "Changing the resolution can make the UI blurry or unusable. Respring or reboot to apply, and use Restore if anything looks wrong.";
+"The original plist is backed up first. Respring or reboot to see the change." = "The original plist is backed up first. Respring or reboot to see the change.";
+"Writes back the original plist (or removes it if it did not exist). Respring or reboot to apply." = "Writes back the original plist (or removes it if it did not exist). Respring or reboot to apply.";
+"Resolution set to " = "Resolution set to ";
+"Respring or reboot to apply." = "Respring or reboot to apply.";
+"Original resolution restored. Respring or reboot to apply." = "Original resolution restored. Respring or reboot to apply.";
+"Presets" = "Presets";
+"Model or dimensions" = "Model or dimensions";
+"Similar aspect ratio" = "Similar aspect ratio";
+"Other iPhones" = "Other iPhones";
+"iPads" = "iPads";
+"Custom dimensions" = "Custom dimensions";
+"Resolution is out of the safe range (320×480 to 4096×4096)." = "Resolution is out of the safe range (320×480 to 4096×4096).";
+"The resolution override could not be verified after writing." = "The resolution override could not be verified after writing.";
+"No resolution backup is available." = "No resolution backup is available.";
+"Use a passcode theme" = "Use a passcode theme";
+"Passcode Themes" = "Passcode Themes";
+"No saved passcode themes. Create one in Passcode Theme first." = "No saved passcode themes. Create one in Passcode Theme first.";

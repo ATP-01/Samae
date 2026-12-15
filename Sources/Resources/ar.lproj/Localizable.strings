@@ -546,3 +546,51 @@
 "Shows a developer overlay with the device hinge angle (foldable hardware)." = "يُظهر عارض مطوّر بزاوية مفصّلة الجهاز (أجهزة قابلة للطيّ).";
 "Single-tap status bar opens Control Center" = "نقرة واحدة على شريط الحالة تفتح مركز التحكّم";
 "Opens Control Center with a single tap on the status bar instead of a swipe." = "يفتح مركز التحكّم بنقرة واحدة على شريط الحالة بدل السحب.";
+
+/* Dialer Theme */
+"Dialer Theme" = "ثيم لوحة الاتصال";
+"Replace the Phone dialpad key artwork" = "استبدل صور أزرار لوحة الاتصال في الهاتف";
+"Could not find the Phone app's dialer cache. Open the Phone app once, then try again." = "تعذّر العثور على ذاكرة لوحة الاتصال لتطبيق الهاتف. افتح تطبيق الهاتف مرة ثم أعد المحاولة.";
+"No dialer key images were found to theme." = "لم يُعثر على صور أزرار لوحة اتصال قابلة للتنميق.";
+"No dialer backup is available." = "لا تتوفّر نسخة احتياطية للوحة الاتصال.";
+"Discard changes" = "تجاهل التغييرات";
+"Reload current keys" = "إعادة تحميل الأزرار الحالية";
+"Restore original dialer keys" = "استعادة أزرار لوحة الاتصال الأصلية";
+"Restore original dialer keys?" = "استعادة أزرار لوحة الاتصال الأصلية؟";
+"Writes the backed-up original key images. Open the Phone app and switch appearance afterwards." = "يكتب صور الأزرار الأصلية المحفوظة. افتح تطبيق الهاتف وبدّل المظهر بعدها.";
+"Tap a key to pick an image, then Apply. Images are resized to the original key size." = "انقر على زرّ لاختيار صورة، ثم طبّق. تُحجَّم الصور إلى مقاس الزرّ الأصلي.";
+"Done. Open the Phone app and switch its appearance (or restart) until the new keys appear. Do not force-quit the Phone app." = "تم. افتح تطبيق الهاتف وبدّل مظهره (أو أعد التشغيل) حتى تظهر الأزرار الجديدة. لا تُغلق تطبيق الهاتف بالقوة.";
+
+/* Change Resolution + passcode-to-dialer */
+"Change Resolution" = "تغيير الدقة";
+"Set a custom render resolution" = "تعيين دقة عرض مخصّصة";
+"Resolution" = "الدقة";
+"This device" = "هذا الجهاز";
+"Current override" = "التجاوز الحالي";
+"New resolution" = "الدقة الجديدة";
+"Choose a preset" = "اختر إعدادًا مسبقًا";
+"Width" = "العرض";
+"Height" = "الارتفاع";
+"Apply resolution" = "تطبيق الدقة";
+"Apply this resolution?" = "تطبيق هذه الدقة؟";
+"Restore original resolution" = "استعادة الدقة الأصلية";
+"Restore original resolution?" = "استعادة الدقة الأصلية؟";
+"Width 320–4096, height 480–4096. Portrait pixel values (e.g. 1179 × 2556)." = "العرض 320–4096 والارتفاع 480–4096. قيم بكسل بالوضع الطولي (مثل 1179 × 2556).";
+"Changing the resolution can make the UI blurry or unusable. Respring or reboot to apply, and use Restore if anything looks wrong." = "تغيير الدقة قد يجعل الواجهة مشوّشة أو غير قابلة للاستخدام. نفّذ respring أو أعد التشغيل للتطبيق، واستخدم الاستعادة إن بدا شيء خطأ.";
+"The original plist is backed up first. Respring or reboot to see the change." = "يُنسخ ملف plist الأصلي احتياطيًا أولًا. نفّذ respring أو أعد التشغيل لرؤية التغيير.";
+"Writes back the original plist (or removes it if it did not exist). Respring or reboot to apply." = "يكتب ملف plist الأصلي مجددًا (أو يحذفه إن لم يكن موجودًا). نفّذ respring أو أعد التشغيل للتطبيق.";
+"Resolution set to " = "ضُبطت الدقة على ";
+"Respring or reboot to apply." = "نفّذ respring أو أعد التشغيل للتطبيق.";
+"Original resolution restored. Respring or reboot to apply." = "استُعيدت الدقة الأصلية. نفّذ respring أو أعد التشغيل للتطبيق.";
+"Presets" = "الإعدادات المسبقة";
+"Model or dimensions" = "الطراز أو الأبعاد";
+"Similar aspect ratio" = "نسبة أبعاد مشابهة";
+"Other iPhones" = "آيفونات أخرى";
+"iPads" = "أجهزة iPad";
+"Custom dimensions" = "أبعاد مخصّصة";
+"Resolution is out of the safe range (320×480 to 4096×4096)." = "الدقة خارج النطاق الآمن (320×480 إلى 4096×4096).";
+"The resolution override could not be verified after writing." = "تعذّر التحقّق من تجاوز الدقة بعد الكتابة.";
+"No resolution backup is available." = "لا تتوفّر نسخة احتياطية للدقة.";
+"Use a passcode theme" = "استخدام ثيم رمز المرور";
+"Passcode Themes" = "ثيمات رمز المرور";
+"No saved passcode themes. Create one in Passcode Theme first." = "لا توجد ثيمات رمز مرور محفوظة. أنشئ واحدًا في «ثيم رمز المرور» أولًا.";

@@ -58,6 +58,20 @@ struct ToolsView: View {
                             detail: "Customize system passcode key artwork")
                 }
                 NavigationLink {
+                    DialerThemeTool()
+                } label: {
+                    ToolRow(icon: "circle.grid.cross.fill", tint: .green,
+                            title: L("Dialer Theme"),
+                            detail: L("Replace the Phone dialpad key artwork"))
+                }
+                NavigationLink {
+                    ResolutionTool()
+                } label: {
+                    ToolRow(icon: "rectangle.ratio.3.to.4", tint: .indigo,
+                            title: L("Change Resolution"),
+                            detail: L("Set a custom render resolution"))
+                }
+                NavigationLink {
                     PosterTool()
                 } label: {
                     ToolRow(icon: "photo.on.rectangle.angled", tint: .cyan,
