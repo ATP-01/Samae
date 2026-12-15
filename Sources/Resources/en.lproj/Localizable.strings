@@ -687,7 +687,6 @@
 
 /* SBDisableProximity + System Actions */
 "Disable proximity sensor" = "Disable proximity sensor";
-"Writes SBDisableProximity explicitly. On = true (keeps the screen from blanking near your face on calls), Off = false. Default: on." = "Writes SBDisableProximity explicitly. On = true (keeps the screen from blanking near your face on calls), Off = false. Default: on.";
 "Screen Time" = "Screen Time";
 "Neutralize Screen Time Agent" = "Neutralize Screen Time Agent";
 "Screen Time Agent neutralized." = "Screen Time Agent neutralized.";
@@ -738,3 +737,28 @@
 "Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned." = "Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned.";
 "Show signal RSSI" = "Show signal RSSI";
 "Replaces the signal bars with the numeric RSSI (dBm) value in the status bar." = "Replaces the signal bars with the numeric RSSI (dBm) value in the status bar.";
+
+/* SBDisableProximity detail */
+
+/* WebClip removal */
+"Couldn't remove the WebClip. Reboot the device and try the restore again." = "Couldn't remove the WebClip. Reboot the device and try the restore again.";
+
+/* SBDisableProximity tri-state */
+"Controls SBDisableProximity. Starts unset (nothing written) — tap the button to pick true or false, or back to unset to remove it." = "Controls SBDisableProximity. Starts unset (nothing written) — tap the button to pick true or false, or back to unset to remove it.";
+
+/* Cleaner */
+"App Caches" = "App Caches";
+"Free cached data per app" = "Free cached data per app";
+"Logs" = "Logs";
+"Scan Logs" = "Scan Logs";
+"Clean Logs" = "Clean Logs";
+"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove.";
+"Cleaner" = "Cleaner";
+"Free app caches and logs" = "Free app caches and logs";
+"No app caches found. Tap Scan." = "No app caches found. Tap Scan.";
+"Clean all (%@)" = "Clean all (%@)";
+"%d apps" = "%d apps";
+"Scan" = "Scan";
+"Scanning…" = "Scanning…";
+"Cleaning…" = "Cleaning…";
+"Freed %@." = "Freed %@.";

@@ -48,6 +48,7 @@
 		8396E4C36F15FA3D90BC4991 /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B263DEC8473507451A3BA10 /* ProfileStore.swift */; };
 		83C779C3C31C227691081327 /* BadgeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0404C39E563FB695C458FA99 /* BadgeStore.swift */; };
 		860AD429F58685E0D9AF0344 /* SystemActionsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3E8CCE41B7173EA43C5B965 /* SystemActionsStore.swift */; };
+		8647693DB1E766FE180ED095 /* CleanerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24E9277D31C02F47AA4F472D /* CleanerView.swift */; };
 		93E6721ED9ACECD7CDC79AB7 /* AirBeepStartSilence.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5C405A64ABBAC30A78A19961 /* AirBeepStartSilence.m4a */; };
 		963C3D0041177A16CAF15817 /* ToneStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96D9ADEA21B6BAC8CBF178DD /* ToneStore.swift */; };
 		9A3BC7FCF04D99116F3907A7 /* BinaryPlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3219ACE8FC4D1D4C230EC87B /* BinaryPlist.swift */; };
@@ -77,6 +78,7 @@
 		E43EEB7B52268E890F960367 /* BackupsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E244F532513C452E019AC3 /* BackupsView.swift */; };
 		E5E682C5A57D29D0D5D3FDE8 /* BadgeIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74770ED0539BE1DB4833C190 /* BadgeIntents.swift */; };
 		E72A17B3E8D6360F84E9378A /* KeypadThemeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF1B8CD5838B7E876C876239 /* KeypadThemeStore.swift */; };
+		E7A0BF11F004AF15E129ACCE /* CleanerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CB4B7EDD992E2D7BEB9515 /* CleanerStore.swift */; };
 		ED200EC3823D8C13B5B2A3DA /* ResolutionTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE4026D698D7EF3A2BB6F1B5 /* ResolutionTool.swift */; };
 		EE9024542CC0AB808B51A828 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DC974B4E07A11771F2ADF37 /* Brand.swift */; };
 		EEA101067484FC5E3B5C0155 /* WalletCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5B494EA884A93A4B9F73562 /* WalletCard.swift */; };
@@ -119,10 +121,12 @@
 		0C947B6AA4429CF2639999EE /* IconThemeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconThemeStore.swift; sourceTree = "<group>"; };
 		0D1CFD84336D35B1EA04712B /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		0DC974B4E07A11771F2ADF37 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
+		18CB4B7EDD992E2D7BEB9515 /* CleanerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanerStore.swift; sourceTree = "<group>"; };
 		195B1B6E1B8FB5D444A18487 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		19ABF345FBE3BC0A32A77082 /* KeypadThemeImportSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeypadThemeImportSession.swift; sourceTree = "<group>"; };
 		1B263DEC8473507451A3BA10 /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
 		227F9C71365FC80975B23D43 /* TendiesCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TendiesCatalog.swift; sourceTree = "<group>"; };
+		24E9277D31C02F47AA4F472D /* CleanerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanerView.swift; sourceTree = "<group>"; };
 		2BB1E7131E17A5C7BB9D6E87 /* StoredFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredFile.swift; sourceTree = "<group>"; };
 		2CAC0ACC21437505ACAADC2D /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		2E224F42FBE8611A148E3CEB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -230,6 +234,7 @@
 				0404C39E563FB695C458FA99 /* BadgeStore.swift */,
 				3219ACE8FC4D1D4C230EC87B /* BinaryPlist.swift */,
 				D662767CB3C68210DE88D745 /* CardStore.swift */,
+				18CB4B7EDD992E2D7BEB9515 /* CleanerStore.swift */,
 				7E02903EF16C055F14D4E0B9 /* DialerThemeStore.swift */,
 				5C3DCAD5EFFBA7C264D1F73F /* Hotd0g.swift */,
 				6BD9140B24A45B08BC949381 /* IconLayout.swift */,
@@ -315,6 +320,7 @@
 				0DC974B4E07A11771F2ADF37 /* Brand.swift */,
 				59A1197B9DDFCE11AEC8498E /* CallToneTool.swift */,
 				E4B3A6D9EA14ED0F34CF7089 /* CardFaceApp.swift */,
+				24E9277D31C02F47AA4F472D /* CleanerView.swift */,
 				A14BC8FE407AD79AE6E69FF6 /* DialerThemeTool.swift */,
 				74CAAF419DF40AA0B88DAF8D /* IconBatchView.swift */,
 				0A315CBF7040387F34726A75 /* IconThemeRepoBrowser.swift */,
@@ -504,6 +510,8 @@
 				19E96BEB395170A8760447A5 /* CallToneTool.swift in Sources */,
 				01EC8D0AF2E6D9F26A567CE9 /* CardFaceApp.swift in Sources */,
 				DA115A9D9EF714364E4E7434 /* CardStore.swift in Sources */,
+				E7A0BF11F004AF15E129ACCE /* CleanerStore.swift in Sources */,
+				8647693DB1E766FE180ED095 /* CleanerView.swift in Sources */,
 				0A0C0179014076BB30B24E21 /* DialerThemeStore.swift in Sources */,
 				C1AF39F4D04E4B9841D919F2 /* DialerThemeTool.swift in Sources */,
 				C00FF27907C3ACC745DAC3A6 /* Hotd0g.swift in Sources */,
@@ -649,7 +657,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.6;
+				MARKETING_VERSION = 1.7;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -736,7 +744,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.6;
+				MARKETING_VERSION = 1.7;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

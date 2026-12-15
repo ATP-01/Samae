@@ -13,6 +13,7 @@
 
 import Foundation
 import UIKit
+import Darwin
 
 enum DialerThemeError: LocalizedError {
     case containerNotFound
@@ -76,7 +77,59 @@ enum DialerThemeStore {
                 }
             }
         }
+        // No populated cache found: make sure TelephonyUI-10 at least exists in
+        // the Phone app's container, creating it when missing, so the folder is
+        // ready for iOS to fill once the dialer is opened.
+        if let phone = phoneContainer(in: children) {
+            let cache = phone.appendingPathComponent("Library/Caches")
+                             .appendingPathComponent("TelephonyUI-10")
+            var isDir = ObjCBool(false)
+            if !(fm.fileExists(atPath: cache.path, isDirectory: &isDir) && isDir.boolValue) {
+                ensureDirectory(cache.path)
+                log("created dialer cache: \(phone.lastPathComponent)/TelephonyUI-10")
+            }
+            return cache
+        }
         throw DialerThemeError.containerNotFound
+    }
+
+    /// The MobilePhone data container: the one whose container metadata names
+    /// com.apple.mobilephone, else any container that already holds a
+    /// TelephonyUI-* cache folder.
+    private static func phoneContainer(in children: [URL]) -> URL? {
+        for child in children where metadataBundleID(child) == "com.apple.mobilephone" {
+            return child
+        }
+        for child in children {
+            let caches = child.appendingPathComponent("Library/Caches").path
+            if let names = try? fm.contentsOfDirectory(atPath: caches),
+               names.contains(where: { $0.hasPrefix("TelephonyUI-") }) {
+                return child
+            }
+        }
+        return nil
+    }
+
+    /// The app bundle id a container belongs to, from its metadata plist.
+    private static func metadataBundleID(_ container: URL) -> String? {
+        let meta = container.appendingPathComponent(".com.apple.mobile_container_manager.metadata.plist")
+        try? Hotd0g.grant(container.path)
+        let data = ((try? Hotd0g.readOptional(meta.path)) ?? nil) ?? (try? Data(contentsOf: meta))
+        guard let data,
+              let d = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any]
+        else { return nil }
+        return d["MCMMetadataIdentifier"] as? String
+    }
+
+    /// Creates `path` and any missing ancestors via mkdir, granting each parent
+    /// through hotd0g first (the sandbox extension is process-wide).
+    private static func ensureDirectory(_ path: String) {
+        var isDir = ObjCBool(false)
+        if fm.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue { return }
+        let parent = (path as NSString).deletingLastPathComponent
+        if parent.count > 1, !fm.fileExists(atPath: parent) { ensureDirectory(parent) }
+        try? Hotd0g.grant(parent)
+        _ = mkdir(path, 0o755)
     }
 
     private static func pngNames(in cache: URL) -> [String] {

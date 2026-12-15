@@ -518,18 +518,34 @@ final class IconThemeStore {
         try? Hotd0g.grant(dir)
         do {
             try fm.removeItem(atPath: dir)
+            return
         } catch CocoaError.fileNoSuchFile {
             // A prior attempt may have removed this clip before saving the records.
+            return
         } catch {
-            // Fallback: unlink each file through hotd0g (deepest first), then drop
-            // the now-empty directory.
+            // FileManager deletes through the app sandbox, which the WebClips
+            // grant does not always cover, so it fails with a permission error.
+            // Empty the clip through hotd0g (deepest first), then rmdir the
+            // directory with a direct syscall: the consumed sandbox extension is
+            // process-wide, so rmdir()/unlink() see the access FileManager lacks.
             if let subs = try? fm.subpathsOfDirectory(atPath: dir) {
                 for sub in subs.sorted(by: >) {
-                    try? Hotd0g.remove(dir + "/" + sub)
+                    let full = dir + "/" + sub
+                    var st = stat()
+                    if lstat(full, &st) == 0, (st.st_mode & S_IFMT) == S_IFDIR {
+                        _ = rmdir(full)
+                    } else {
+                        try? Hotd0g.remove(full)
+                    }
                 }
             }
+            try? Hotd0g.grant(webClipsDir)
+            if rmdir(dir) == 0 || !fm.fileExists(atPath: dir) { return }
+            // Last resort through FileManager.
             try? fm.removeItem(atPath: dir)
-            if fm.fileExists(atPath: dir) { throw error }
+            if fm.fileExists(atPath: dir) {
+                throw IconThemeError.io(L("Couldn't remove the WebClip. Reboot the device and try the restore again."))
+            }
         }
     }
 
@@ -575,55 +591,101 @@ final class IconThemeStore {
 
     static func friendlyName(for bundleID: String) -> String {
         let known: [String: String] = [
-            "com.tencent.xin": "WeChat · 微信",
+            "com.tencent.xin": "WeChat",
             "com.tencent.mqq": "QQ",
-            "com.alipay.iphoneclient": "Alipay · 支付宝",
-            "com.ss.iphone.ugc.Aweme": "Douyin · 抖音",
+            "com.alipay.iphoneclient": "Alipay",
+            "com.ss.iphone.ugc.Aweme": "Douyin",
             "com.zhiliaoapp.musically": "TikTok",
-            "com.xingin.discover": "Xiaohongshu · 小红书",
-            "tv.danmaku.bilianime": "Bilibili · 哔哩哔哩",
-            "com.taobao.taobao4iphone": "Taobao · 淘宝",
-            "com.360buy.jdmobile": "JD · 京东",
-            "com.sina.weibo": "Weibo · 微博",
-            "com.netease.cloudmusic": "NetEase Music · 网易云音乐",
-            "com.tencent.QQMusic": "QQ Music · QQ音乐",
-            "com.autonavi.amap": "Amap · 高德地图",
-            "com.baidu.map": "Baidu Maps · 百度地图",
+            "com.xingin.discover": "Xiaohongshu",
+            "tv.danmaku.bilianime": "Bilibili",
+            "com.taobao.taobao4iphone": "Taobao",
+            "com.360buy.jdmobile": "JD",
+            "com.sina.weibo": "Weibo",
+            "com.netease.cloudmusic": "NetEase Music",
+            "com.tencent.QQMusic": "QQ Music",
+            "com.autonavi.amap": "Amap",
+            "com.baidu.map": "Baidu Maps",
             "ph.telegra.Telegraph": "Telegram",
             "com.atebits.Tweetie2": "X",
             "com.burbn.instagram": "Instagram",
             "com.google.ios.youtube": "YouTube",
-            "com.apple.Preferences": "Settings · 设置",
-            "com.apple.mobilephone": "Phone · 电话",
-            "com.apple.MobileSMS": "Messages · 信息",
+            "com.apple.Preferences": "Settings",
+            "com.apple.mobilephone": "Phone",
+            "com.apple.MobileSMS": "Messages",
             "com.apple.mobilesafari": "Safari",
-            "com.apple.mobileslideshow": "Photos · 照片",
-            "com.apple.camera": "Camera · 相机",
-            "com.apple.Music": "Music · 音乐",
+            "com.apple.mobileslideshow": "Photos",
+            "com.apple.camera": "Camera",
+            "com.apple.Music": "Music",
             "com.apple.AppStore": "App Store",
-            "com.apple.Passbook": "Wallet · 钱包",
-            "com.apple.mobilemail": "Mail · 邮件",
-            "com.apple.mobilenotes": "Notes · 备忘录",
-            "com.apple.mobilecal": "Calendar · 日历",
-            "com.apple.mobiletimer": "Clock · 时钟",
-            "com.apple.weather": "Weather · 天气",
-            "com.apple.Maps": "Maps · 地图",
-            "com.apple.DocumentsApp": "Files · 文件",
-            "com.apple.shortcuts": "Shortcuts · 快捷指令",
-            "com.apple.calculator": "Calculator · 计算器",
-            "com.apple.Health": "Health · 健康",
+            "com.apple.Passbook": "Wallet",
+            "com.apple.mobilemail": "Mail",
+            "com.apple.mobilenotes": "Notes",
+            "com.apple.mobilecal": "Calendar",
+            "com.apple.mobiletimer": "Clock",
+            "com.apple.weather": "Weather",
+            "com.apple.Maps": "Maps",
+            "com.apple.DocumentsApp": "Files",
+            "com.apple.shortcuts": "Shortcuts",
+            "com.apple.calculator": "Calculator",
+            "com.apple.Health": "Health",
             "com.apple.facetime": "FaceTime",
+            "com.apple.MobileAddressBook": "Contacts",
+            "com.google.Tachyon": "Google Meet",
         ]
+        // 1) The real display name read straight from the app's bundle Info.plist
+        //    (CFBundleDisplayName / CFBundleName), same idea as kolbicz/WQApps.
+        if let real = displayNameMap()[bundleID], !real.isEmpty { return real }
+        // 2) Small curated list, for the few apps whose raw bundle name is ugly.
         if let name = known[bundleID] {
             if let dot = name.range(of: " · ") { return String(name[..<dot.lowerBound]) }
             return name
         }
-        // Ask the system for the real app name instead of guessing from the
-        // bundle id's last component (which gives wrong, lowercased labels).
+        // 3) LSApplicationProxy, where the private API is available.
         if let real = systemDisplayName(for: bundleID), !real.isEmpty { return real }
-        // Last resort: prettify the final bundle-id component.
+        // 4) Last resort: prettify the final bundle-id component.
         let last = bundleID.split(separator: ".").last.map(String.init) ?? bundleID
         return last.isEmpty ? bundleID : last.prefix(1).uppercased() + last.dropFirst()
+    }
+
+    /// bundleID → real display name, read once from every app bundle's
+    /// Info.plist and cached for the session. Scans the system app folder and
+    /// the user-app containers, reading each `<App>.app/Info.plist` through the
+    /// same hotd0g access the icon tool already uses.
+    private static var displayNameCache: [String: String]?
+    static func displayNameMap() -> [String: String] {
+        if let cached = displayNameCache { return cached }
+        let fm = FileManager.default
+        var map: [String: String] = [:]
+
+        func scanApp(_ appDir: String) {
+            let infoPath = appDir + "/Info.plist"
+            try? Hotd0g.grant(appDir)
+            let data: Data?
+            if let viaHotd0g = (try? Hotd0g.readOptional(infoPath)) ?? nil { data = viaHotd0g }
+            else { data = try? Data(contentsOf: URL(fileURLWithPath: infoPath)) }
+            guard let data,
+                  let info = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
+                  let bid = info["CFBundleIdentifier"] as? String, map[bid] == nil
+            else { return }
+            let name = (info["CFBundleDisplayName"] as? String) ?? (info["CFBundleName"] as? String)
+            if let name, !name.isEmpty { map[bid] = name }
+        }
+
+        for root in ["/Applications", "/private/var/containers/Bundle/Application"] {
+            try? Hotd0g.grant(root)
+            guard let entries = try? fm.contentsOfDirectory(atPath: root) else { continue }
+            for entry in entries {
+                let base = root + "/" + entry
+                if entry.hasSuffix(".app") { scanApp(base); continue }
+                // User-app container (a UUID folder): find the .app inside it.
+                try? Hotd0g.grant(base)
+                if let inner = try? fm.contentsOfDirectory(atPath: base) {
+                    for i in inner where i.hasSuffix(".app") { scanApp(base + "/" + i) }
+                }
+            }
+        }
+        displayNameCache = map
+        return map
     }
 
     /// The app's real display name via LSApplicationProxy, when available.
@@ -671,7 +733,7 @@ final class IconThemeStore {
         // use a harmless local placeholder instead. Wallet misbehaves unless
         // the URL is empty, so keep it empty there.
         if bundleID == "com.apple.Passbook" { return "" }
-        return "samae.local"
+        return "https://samae.local"
     }
 }
 

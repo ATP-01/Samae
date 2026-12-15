@@ -30,6 +30,29 @@ struct SpringBoardTool: View {
                                             .autocorrectionDisabled(true)
                                             .textInputAutocapitalization(.words)
                                     }
+                                } else if tweak.explicitTriState {
+                                    HStack(alignment: .top, spacing: 12) {
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(L(tweak.titleKey))
+                                            Text(L(tweak.detailKey))
+                                                .font(.caption).foregroundStyle(.secondary)
+                                        }
+                                        Spacer(minLength: 0)
+                                        let state = model.explicitState[tweak.key] ?? "unset"
+                                        Button {
+                                            // Cycle: unset → true → false → unset.
+                                            model.explicitState[tweak.key] =
+                                                state == "unset" ? "true" : (state == "true" ? "false" : "unset")
+                                        } label: {
+                                            Text(verbatim: state == "unset" ? "—" : state)
+                                                .font(.caption.monospaced().weight(.semibold))
+                                                .frame(minWidth: 52)
+                                        }
+                                        .buttonStyle(.bordered)
+                                        .buttonBorderShape(.capsule)
+                                        .tint(state == "true" ? .green : (state == "false" ? .red : .secondary))
+                                        .fixedSize()
+                                    }
                                 } else {
                                 Toggle(isOn: binding(for: tweak.key)) {
                                     VStack(alignment: .leading, spacing: 2) {

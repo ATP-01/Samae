@@ -325,7 +325,6 @@
 
 /* SBDisableProximity + System Actions */
 "Disable proximity sensor" = "近接センサーを無効化";
-"Writes SBDisableProximity explicitly. On = true (keeps the screen from blanking near your face on calls), Off = false. Default: on." = "SBDisableProximity を明示的に書き込みます。オン = true（通話中に顔に近づけても画面が消えない）、オフ = false。デフォルト：オン。";
 "Screen Time" = "スクリーンタイム";
 "Neutralize Screen Time Agent" = "スクリーンタイムエージェントを無効化";
 "Screen Time Agent neutralized." = "スクリーンタイムエージェントを無効化しました。";
@@ -377,3 +376,28 @@
 "Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned." = "画面をミラーリング/クローンしているときもシステムアパーチャ（動態島）を表示し続けます。";
 "Show signal RSSI" = "信号 RSSI を表示";
 "Replaces the signal bars with the numeric RSSI (dBm) value in the status bar." = "ステータスバーの信号バーを数値の RSSI（dBm）に置き換えます。";
+
+/* SBDisableProximity detail */
+
+/* WebClip removal */
+"Couldn't remove the WebClip. Reboot the device and try the restore again." = "WebClip を削除できませんでした。デバイスを再起動してから復元をやり直してください。";
+
+/* SBDisableProximity tri-state */
+"Controls SBDisableProximity. Starts unset (nothing written) — tap the button to pick true or false, or back to unset to remove it." = "SBDisableProximity を制御します。初期は未設定（書き込まない）——ボタンをタップして true か false を選ぶか、未設定に戻すと削除します。";
+
+/* Cleaner */
+"App Caches" = "App キャッシュ";
+"Free cached data per app" = "アプリごとにキャッシュを解放";
+"Logs" = "ログ";
+"Scan Logs" = "ログをスキャン";
+"Clean Logs" = "ログを消去";
+"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "/var/mobile/Library/Logs（クラッシュ・診断・システムログ）を消去します。削除しても安全です。";
+"Cleaner" = "クリーナー";
+"Free app caches and logs" = "アプリのキャッシュとログを解放";
+"No app caches found. Tap Scan." = "アプリキャッシュが見つかりません。スキャンをタップ。";
+"Clean all (%@)" = "すべて消去（%@）";
+"%d apps" = "%d 個のアプリ";
+"Scan" = "スキャン";
+"Scanning…" = "スキャン中…";
+"Cleaning…" = "消去中…";
+"Freed %@." = "%@ を解放しました。";

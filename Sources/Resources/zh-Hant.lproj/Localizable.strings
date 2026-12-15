@@ -687,7 +687,6 @@
 
 /* SBDisableProximity + System Actions */
 "Disable proximity sensor" = "停用接近感測器";
-"Writes SBDisableProximity explicitly. On = true (keeps the screen from blanking near your face on calls), Off = false. Default: on." = "明確寫入 SBDisableProximity。開 = true（通話時靠近臉部不熄屏），關 = false。預設：開。";
 "Screen Time" = "螢幕使用時間";
 "Neutralize Screen Time Agent" = "停用螢幕使用時間代理";
 "Screen Time Agent neutralized." = "已停用螢幕使用時間代理。";
@@ -738,3 +737,28 @@
 "Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned." = "在螢幕鏡像/複製時保持系統動態島可見。";
 "Show signal RSSI" = "顯示訊號 RSSI";
 "Replaces the signal bars with the numeric RSSI (dBm) value in the status bar." = "以數字 RSSI（dBm）值取代狀態列中的訊號格。";
+
+/* SBDisableProximity detail */
+
+/* WebClip removal */
+"Couldn't remove the WebClip. Reboot the device and try the restore again." = "無法移除 WebClip。請重新開機後再試一次還原。";
+
+/* SBDisableProximity tri-state */
+"Controls SBDisableProximity. Starts unset (nothing written) — tap the button to pick true or false, or back to unset to remove it." = "控制 SBDisableProximity。初始為未設定（不寫入）——點按按鈕選擇 true 或 false，或切回未設定以移除。";
+
+/* Cleaner */
+"App Caches" = "App 快取";
+"Free cached data per app" = "依 App 釋放快取資料";
+"Logs" = "記錄";
+"Scan Logs" = "掃描記錄";
+"Clean Logs" = "清理記錄";
+"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "清除 /var/mobile/Library/Logs（當機、診斷與系統記錄）。可安全移除。";
+"Cleaner" = "清理";
+"Free app caches and logs" = "釋放 App 快取與記錄";
+"No app caches found. Tap Scan." = "找不到 App 快取。點按掃描。";
+"Clean all (%@)" = "全部清理（%@）";
+"%d apps" = "%d 個 App";
+"Scan" = "掃描";
+"Scanning…" = "掃描中…";
+"Cleaning…" = "清理中…";
+"Freed %@." = "已釋放 %@。";

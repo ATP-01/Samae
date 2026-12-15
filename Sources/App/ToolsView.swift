@@ -163,6 +163,13 @@ struct ToolsView: View {
                             detail: L("Screen Time & watchOS compatibility"))
                 }
                 NavigationLink {
+                    CleanerView()
+                } label: {
+                    ToolRow(icon: "sparkles", tint: .mint,
+                            title: L("Cleaner"),
+                            detail: L("Free app caches and logs"))
+                }
+                NavigationLink {
                     CallToneTool()
                 } label: {
                     ToolRow(icon: "phone.badge.waveform", tint: .orange,

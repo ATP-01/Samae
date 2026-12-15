@@ -635,7 +635,6 @@
 
 /* SBDisableProximity + System Actions */
 "Disable proximity sensor" = "تعطيل مستشعر القرب";
-"Writes SBDisableProximity explicitly. On = true (keeps the screen from blanking near your face on calls), Off = false. Default: on." = "يكتب SBDisableProximity صراحةً. تشغيل = true (يمنع انطفاء الشاشة قرب وجهك أثناء المكالمات)، إيقاف = false. الافتراضي: تشغيل.";
 "Screen Time" = "وقت الشاشة";
 "Neutralize Screen Time Agent" = "تعطيل وكيل وقت الشاشة";
 "Screen Time Agent neutralized." = "تم تعطيل وكيل وقت الشاشة.";
@@ -686,3 +685,28 @@
 "Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned." = "يُبقي فتحة النظام (الجزيرة الديناميكية) ظاهرة عند عكس/استنساخ الشاشة.";
 "Show signal RSSI" = "إظهار RSSI للإشارة";
 "Replaces the signal bars with the numeric RSSI (dBm) value in the status bar." = "يستبدل أعمدة الإشارة بقيمة RSSI الرقمية (dBm) في شريط الحالة.";
+
+/* SBDisableProximity detail */
+
+/* WebClip removal */
+"Couldn't remove the WebClip. Reboot the device and try the restore again." = "تعذّر إزالة WebClip. أعد تشغيل الجهاز ثم أعد محاولة الاستعادة.";
+
+/* SBDisableProximity tri-state */
+"Controls SBDisableProximity. Starts unset (nothing written) — tap the button to pick true or false, or back to unset to remove it." = "يتحكّم في SBDisableProximity. يبدأ غير مضبوط (لا يُكتب) — اضغط الزر لاختيار true أو false، أو العودة إلى غير مضبوط لإزالته.";
+
+/* Cleaner */
+"App Caches" = "ذاكرة التطبيقات المؤقتة";
+"Free cached data per app" = "تحرير التخزين المؤقت لكل تطبيق";
+"Logs" = "السجلات";
+"Scan Logs" = "فحص السجلات";
+"Clean Logs" = "تنظيف السجلات";
+"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "يمسح /var/mobile/Library/Logs (سجلات الأعطال والتشخيص والنظام). آمن للإزالة.";
+"Cleaner" = "المنظّف";
+"Free app caches and logs" = "تحرير ذاكرة التطبيقات والسجلات";
+"No app caches found. Tap Scan." = "لا توجد ذاكرة مؤقتة. اضغط فحص.";
+"Clean all (%@)" = "تنظيف الكل (%@)";
+"%d apps" = "%d تطبيقات";
+"Scan" = "فحص";
+"Scanning…" = "جارٍ الفحص…";
+"Cleaning…" = "جارٍ التنظيف…";
+"Freed %@." = "تم تحرير %@.";

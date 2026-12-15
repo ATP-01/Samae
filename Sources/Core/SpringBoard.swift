@@ -43,10 +43,10 @@ struct SBTweak: Identifiable {
     /// Extra domains the same key/value is also written to on Apply (mirror),
     /// in addition to `domain`. Empty for the usual single-domain case.
     var mirrorDomains: [PlistDomain] = []
-    /// When set, this is a plain boolean that is always written explicitly as
-    /// `true` or `false` (never removed), with this value as the default when
-    /// the key is absent on disk. The toggle shows on = true, off = false.
-    var explicitDefault: Bool? = nil
+    /// When true this key is a three-state control: unset / true / false.
+    /// It starts unset (nothing written) and is only written once the user
+    /// picks true or false; picking unset again removes the key.
+    var explicitTriState: Bool = false
 
     var id: String { key }
 }
@@ -182,8 +182,8 @@ enum SBCatalog {
         // Display (QuartzCore / CoreAnimation)
         SBTweak(key: "SBDisableProximity", domain: .globalPreferences, group: "Display",
                 titleKey: "Disable proximity sensor",
-                detailKey: "Writes SBDisableProximity explicitly. On = true (keeps the screen from blanking near your face on calls), Off = false. Default: on.",
-                explicitDefault: true),
+                detailKey: "Controls SBDisableProximity. Starts unset (nothing written) — tap the button to pick true or false, or back to unset to remove it.",
+                explicitTriState: true),
         SBTweak(key: "CAEnableExternalHighRefreshRateAndVRR", domain: .coreAnimation, group: "Display",
                 titleKey: "External display high refresh rate & VRR",
                 detailKey: "Unlocks high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays."),
@@ -359,7 +359,9 @@ final class SpringBoardModel: ObservableObject {
     private var baselineSliders: [String: Double] = [:]
     /// Explicit-default bool keys that are not yet present on disk, so Apply
     /// writes them even when the toggle still shows the default value.
-    private var explicitAbsent: Set<String> = []
+    /// Three-state values for explicit tri-state keys: "unset" / "true" / "false".
+    @Published var explicitState: [String: String] = [:]
+    private var baselineExplicit: [String: String] = [:]
     /// Free-text values per text-field tweak, seeded from disk.
     @Published var textValues: [String: String] = [:]
     private var baselineText: [String: String] = [:]
@@ -378,8 +380,8 @@ final class SpringBoardModel: ObservableObject {
             if tweak.textField {
                 return (textValues[tweak.key] ?? "") != (baselineText[tweak.key] ?? "")
             }
-            if tweak.explicitDefault != nil {
-                return state[tweak.key] != baseline[tweak.key] || explicitAbsent.contains(tweak.key)
+            if tweak.explicitTriState {
+                return (explicitState[tweak.key] ?? "unset") != (baselineExplicit[tweak.key] ?? "unset")
             }
             if state[tweak.key] != baseline[tweak.key] { return true }
             if tweak.slider != nil, state[tweak.key] == true,
@@ -392,11 +394,11 @@ final class SpringBoardModel: ObservableObject {
         guard !loaded else { return }
         let store = PlistStore.shared
         let activeDomains = Array(Set(SBCatalog.availableTweaks.map(\.domain)))
-        let (snapshot, sliders, texts, absent): ([String: Bool], [String: Double], [String: String], Set<String>) = await Task.detached {
+        let (snapshot, sliders, texts, explicit): ([String: Bool], [String: Double], [String: String], [String: String]) = await Task.detached {
             var result: [String: Bool] = [:]
             var sliderResult: [String: Double] = [:]
             var textResult: [String: String] = [:]
-            var absentResult: Set<String> = []
+            var explicitResult: [String: String] = [:]
             for domain in activeDomains {
                 let dict = store.dictionary(for: domain)
                 for tweak in SBCatalog.tweaks(for: domain) {
@@ -404,13 +406,9 @@ final class SpringBoardModel: ObservableObject {
                         textResult[tweak.key] = dict[tweak.key] as? String ?? ""
                         continue
                     }
-                    if let def = tweak.explicitDefault {
-                        if let v = dict[tweak.key] as? Bool {
-                            result[tweak.key] = v
-                        } else {
-                            result[tweak.key] = def
-                            absentResult.insert(tweak.key)
-                        }
+                    if tweak.explicitTriState {
+                        if let v = dict[tweak.key] as? Bool { explicitResult[tweak.key] = v ? "true" : "false" }
+                        else { explicitResult[tweak.key] = "unset" }
                         continue
                     }
                     if let spec = tweak.slider {
@@ -428,11 +426,12 @@ final class SpringBoardModel: ObservableObject {
                     }
                 }
             }
-            return (result, sliderResult, textResult, absentResult)
+            return (result, sliderResult, textResult, explicitResult)
         }.value
         state = snapshot
         baseline = snapshot
-        explicitAbsent = absent
+        explicitState = explicit
+        baselineExplicit = explicit
         sliderValues = sliders
         baselineSliders = sliders
         textValues = texts
@@ -453,7 +452,8 @@ final class SpringBoardModel: ObservableObject {
         let baseSliders = baselineSliders
         let desiredText = textValues
         let baseText = baselineText
-        let absentExplicit = explicitAbsent
+        let desiredExplicit = explicitState
+        let baseExplicit = baselineExplicit
         let store = PlistStore.shared
         let targetDomains = PlistDomain.allCases.filter { domains.contains($0) }
 
@@ -483,11 +483,15 @@ final class SpringBoardModel: ObservableObject {
                             for d in targets { stage(value, forKey: tweak.key, in: d) }
                             continue
                         }
-                        if tweak.explicitDefault != nil {
-                            let changed = desired[tweak.key] != base[tweak.key]
-                                || absentExplicit.contains(tweak.key)
-                            guard changed else { continue }
-                            let value: Any? = (desired[tweak.key] == true)
+                        if tweak.explicitTriState {
+                            let want = desiredExplicit[tweak.key] ?? "unset"
+                            guard want != (baseExplicit[tweak.key] ?? "unset") else { continue }
+                            let value: Any?
+                            switch want {
+                            case "true": value = true
+                            case "false": value = false
+                            default: value = Optional<Any>.none
+                            }
                             for d in targets { stage(value, forKey: tweak.key, in: d) }
                             continue
                         }
@@ -537,7 +541,10 @@ final class SpringBoardModel: ObservableObject {
                     baselineText[tweak.key] = textValues[tweak.key] ?? ""
                     continue
                 }
-                if tweak.explicitDefault != nil { explicitAbsent.remove(tweak.key) }
+                if tweak.explicitTriState {
+                    baselineExplicit[tweak.key] = explicitState[tweak.key] ?? "unset"
+                    continue
+                }
                 baseline[tweak.key] = desired[tweak.key]
                 if tweak.slider != nil { baselineSliders[tweak.key] = desiredSliders[tweak.key] }
             }

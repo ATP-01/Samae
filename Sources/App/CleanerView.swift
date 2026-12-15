@@ -1,0 +1,182 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+//  CleanerView.swift
+//  Cleaner tools: per-app caches and the system Logs folder.
+//
+
+import SwiftUI
+
+private func formatBytes(_ bytes: Int64) -> String {
+    ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+}
+
+struct CleanerView: View {
+    @StateObject private var model = CleanerModel()
+
+    var body: some View {
+        List {
+            Section {
+                NavigationLink {
+                    AppCachesView(model: model)
+                } label: {
+                    ToolRow(icon: "app.badge", tint: .teal,
+                            title: L("App Caches"),
+                            detail: L("Free cached data per app"))
+                }
+            }
+
+            Section {
+                HStack {
+                    Label(L("Logs"), systemImage: "doc.text.magnifyingglass")
+                    Spacer()
+                    Text(model.logsSizeText)
+                        .foregroundStyle(.secondary).monospacedDigit()
+                }
+                Button {
+                    model.scanLogs()
+                } label: {
+                    Label(L("Scan Logs"), systemImage: "arrow.clockwise")
+                }
+                .disabled(model.busy)
+                Button(role: .destructive) {
+                    model.cleanLogs()
+                } label: {
+                    Label(L("Clean Logs"), systemImage: "trash")
+                }
+                .disabled(model.busy)
+            } header: {
+                Text(L("Logs"))
+            } footer: {
+                Text(L("Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove."))
+            }
+        }
+        .navigationTitle(L("Cleaner"))
+        .navigationBarTitleDisplayMode(.inline)
+        .overlay { if model.busy { ProgressView(model.busyText).padding(20).background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12)) } }
+        .task { if model.logsSize < 0 { model.scanLogs() } }
+        .alert(Brand.name, isPresented: Binding(
+            get: { model.message != nil }, set: { if !$0 { model.message = nil } }
+        )) { Button(L("OK")) { model.message = nil } } message: { Text(model.message ?? "") }
+    }
+}
+
+private struct AppCachesView: View {
+    @ObservedObject var model: CleanerModel
+
+    var body: some View {
+        List {
+            if model.caches.isEmpty && !model.busy {
+                Section { Text(L("No app caches found. Tap Scan.")).foregroundStyle(.secondary) }
+            }
+            if !model.caches.isEmpty {
+                Section {
+                    Button(role: .destructive) {
+                        model.cleanAllCaches()
+                    } label: {
+                        Label(String(format: L("Clean all (%@)"), formatBytes(model.totalCacheBytes)),
+                              systemImage: "trash")
+                    }
+                    .disabled(model.busy)
+                }
+                Section {
+                    ForEach(model.caches) { item in
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.displayName)
+                                Text(verbatim: item.bundleID)
+                                    .font(.caption2.monospaced()).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Text(formatBytes(item.bytes))
+                                .foregroundStyle(.secondary).monospacedDigit()
+                            Button {
+                                model.cleanCache(item)
+                            } label: {
+                                Image(systemName: "trash")
+                            }
+                            .buttonStyle(.borderless).tint(.red)
+                            .disabled(model.busy)
+                        }
+                    }
+                } header: {
+                    Text(String(format: L("%d apps"), model.caches.count))
+                }
+            }
+        }
+        .navigationTitle(L("App Caches"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(L("Scan")) { model.scanCaches() }.disabled(model.busy)
+            }
+        }
+        .overlay { if model.busy { ProgressView(model.busyText).padding(20).background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12)) } }
+        .task { if model.caches.isEmpty { model.scanCaches() } }
+    }
+}
+
+@MainActor
+final class CleanerModel: ObservableObject {
+    @Published var caches: [AppCacheItem] = []
+    @Published var logsSize: Int64 = -1
+    @Published var busy = false
+    @Published var busyText = ""
+    @Published var message: String?
+
+    var totalCacheBytes: Int64 { caches.reduce(0) { $0 + $1.bytes } }
+    var logsSizeText: String {
+        logsSize < 0 ? "—" : ByteCountFormatter.string(fromByteCount: logsSize, countStyle: .file)
+    }
+
+    func scanCaches() {
+        guard !busy else { return }
+        busy = true; busyText = L("Scanning…")
+        Task {
+            let items = await Task.detached(priority: .userInitiated) { CleanerStore.scanAppCaches() }.value
+            caches = items; busy = false
+        }
+    }
+
+    func cleanCache(_ item: AppCacheItem) {
+        guard !busy else { return }
+        busy = true; busyText = L("Cleaning…")
+        Task {
+            let freed = await Task.detached(priority: .userInitiated) { CleanerStore.cleanAppCache(item) }.value
+            caches.removeAll { $0.id == item.id }
+            busy = false
+            message = String(format: L("Freed %@."), ByteCountFormatter.string(fromByteCount: freed, countStyle: .file))
+        }
+    }
+
+    func cleanAllCaches() {
+        guard !busy else { return }
+        let items = caches
+        busy = true; busyText = L("Cleaning…")
+        Task {
+            let freed = await Task.detached(priority: .userInitiated) {
+                items.reduce(Int64(0)) { $0 + CleanerStore.cleanAppCache($1) }
+            }.value
+            caches = []; busy = false
+            message = String(format: L("Freed %@."), ByteCountFormatter.string(fromByteCount: freed, countStyle: .file))
+        }
+    }
+
+    func scanLogs() {
+        guard !busy else { return }
+        busy = true; busyText = L("Scanning…")
+        Task {
+            let size = await Task.detached(priority: .userInitiated) { CleanerStore.logsSize() }.value
+            logsSize = size; busy = false
+        }
+    }
+
+    func cleanLogs() {
+        guard !busy else { return }
+        busy = true; busyText = L("Cleaning…")
+        Task {
+            let freed = await Task.detached(priority: .userInitiated) { CleanerStore.cleanLogs() }.value
+            logsSize = 0; busy = false
+            message = String(format: L("Freed %@."), ByteCountFormatter.string(fromByteCount: freed, countStyle: .file))
+        }
+    }
+}
