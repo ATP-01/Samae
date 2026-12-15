@@ -205,17 +205,56 @@ private struct ProfileEditor: View {
         }
     }
 
-    /// Turns a camelCase restriction key into a readable label, e.g.
-    /// "allowCamera" → "Allow Camera", "safariAllowPopups" → "Safari Allow Popups".
+    /// Apple product words that must stay whole, with their display form.
+    private static let appleTokens: [(match: String, display: String)] = [
+        ("iPhone", "iPhone"), ("iPadOS", "iPadOS"), ("iPad", "iPad"), ("iPod", "iPod"),
+        ("iTunes", "iTunes"), ("ITunes", "iTunes"), ("iCloud", "iCloud"), ("iMessage", "iMessage"),
+        ("iBeacon", "iBeacon"), ("iMac", "iMac"), ("WiFi", "Wi-Fi"),
+    ]
+
+    /// Turns a camelCase restriction key into a readable label, keeping Apple
+    /// product words (iPhone, iTunes, Wi-Fi…), acronyms (VPN, NFC…) and numbers intact.
+    /// "allowiPhoneMirroring" → "Allow iPhone Mirroring", "safariAllowPopups" → "Safari Allow Popups".
     static func title(for key: String) -> String {
-        var out = ""
-        for (index, ch) in key.enumerated() {
-            if index > 0, ch.isUppercase || ch.isNumber,
-               let prev = out.last, !prev.isUppercase || ch.isNumber {
-                out.append(" ")
+        let chars = Array(key)
+        var words: [String] = []
+        var current = ""
+        func flush() { if !current.isEmpty { words.append(current); current = "" } }
+
+        var i = 0
+        outer: while i < chars.count {
+            for token in appleTokens {
+                let tc = Array(token.match)
+                if i + tc.count <= chars.count, Array(chars[i ..< i + tc.count]) == tc {
+                    flush()
+                    words.append(token.display)
+                    i += tc.count
+                    continue outer
+                }
             }
-            out.append(ch)
+            let c = chars[i]
+            let next: Character? = i + 1 < chars.count ? chars[i + 1] : nil
+            if c.isNumber {
+                if let last = current.last, !last.isNumber { flush() }
+                current.append(c); i += 1; continue
+            }
+            if c.isUppercase {
+                if let last = current.last, last.isUppercase, let n = next, n.isLowercase {
+                    flush()                 // acronym → word boundary (VPN|Creation)
+                } else if let last = current.last, !last.isUppercase {
+                    flush()                 // lowercase/digit → uppercase (new word)
+                }
+            }
+            current.append(c); i += 1
         }
-        return out.prefix(1).uppercased() + out.dropFirst()
+        flush()
+
+        let titled = words.map { word -> String in
+            if word.contains("-") { return word }                                                  // Wi-Fi
+            if word.count > 1, word.allSatisfy({ $0.isUppercase || $0.isNumber }) { return word }   // acronym
+            if word.first == "i", word.count > 1, word.dropFirst().first?.isUppercase == true { return word }  // iPhone
+            return word.prefix(1).uppercased() + word.dropFirst()
+        }
+        return titled.joined(separator: " ")
     }
 }
