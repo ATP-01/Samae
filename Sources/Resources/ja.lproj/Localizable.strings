@@ -291,3 +291,89 @@
 "Check for updates" = "アップデートを確認";
 "You’re up to date." = "最新の状態です。";
 "Current version: %@" = "現在のバージョン：%@";
+
+/* Solarium / explicit-bool tweaks */
+
+/* Glass specular/shadow toggles + notification idle timer */
+"sec" = "秒";
+"Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in seconds below." = "ロック画面が暗転/ロックするまでアイドル状態を保つ最短時間。秒単位で保存。下で秒単位で設定します。";
+
+/* Internet Sharing + icon visibility + snapshots/auto-dim */
+"Value" = "値";
+"Disable app snapshots" = "Appスナップショットを無効化";
+"Stops SpringBoard from taking the App Switcher preview snapshots when you leave an app." = "アプリを離れるときに App スイッチャー用のプレビュースナップショットを撮らないようにします。";
+"Disable auto-dim" = "自動減光を無効化";
+"Stops the screen from automatically dimming before it locks." = "ロック前に画面が自動的に暗くなるのを止めます。";
+
+/* Internet sharing detail (mirrored) */
+
+/* Internet sharing detail (GlobalPreferences) */
+
+/* Sandbox token (blobswap) */
+"Paste Token from Clipboard" = "クリップボードからトークンを貼り付け";
+"Clear Imported Tokens" = "インポートしたトークンを消去";
+"Imported tokens cleared." = "インポートしたトークンを消去しました。";
+"Activation Helper" = "アクティベーション補助";
+"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "blobswap hotd0g ヘルパーからコピーしたサンドボックストークンを貼り付けると、正確なプロファイル App ID がなくても任意の Bundle ID で Samae を実行できます。";
+"Active Token Paths" = "有効なトークンのパス";
+"Sandbox Token (blobswap)" = "サンドボックストークン（blobswap）";
+"Clipboard is empty." = "クリップボードが空です。";
+"Token imported and activated." = "トークンをインポートして有効化しました。";
+"Invalid or expired sandbox token." = "無効または期限切れのサンドボックストークンです。";
+"Sandbox Token" = "サンドボックストークン";
+"Run under any Bundle ID with a blobswap token" = "blobswap トークンで任意の Bundle ID で実行";
+
+/* SBDisableProximity + System Actions */
+"Disable proximity sensor" = "近接センサーを無効化";
+"Writes SBDisableProximity explicitly. On = true (keeps the screen from blanking near your face on calls), Off = false. Default: on." = "SBDisableProximity を明示的に書き込みます。オン = true（通話中に顔に近づけても画面が消えない）、オフ = false。デフォルト：オン。";
+"Screen Time" = "スクリーンタイム";
+"Neutralize Screen Time Agent" = "スクリーンタイムエージェントを無効化";
+"Screen Time Agent neutralized." = "スクリーンタイムエージェントを無効化しました。";
+"Restore Screen Time Agent" = "スクリーンタイムエージェントを復元";
+"Screen Time Agent restored." = "スクリーンタイムエージェントを復元しました。";
+"Replaces ScreenTimeAgent.plist with an empty file. A reboot is required for it to take effect." = "ScreenTimeAgent.plist を空のファイルに置き換えます。反映には再起動が必要です。";
+"watchOS Compatibility" = "watchOS 互換性";
+"Enable watchOS Compatibility" = "watchOS 互換性を有効化";
+"watchOS compatibility keys written." = "watchOS 互換性キーを書き込みました。";
+"Restore NanoRegistry" = "NanoRegistry を復元";
+"NanoRegistry restored." = "NanoRegistry を復元しました。";
+"Writes the NanoRegistry pairing keys to com.apple.NanoRegistry.plist, creating the file if it is missing. A reboot is required." = "NanoRegistry のペアリングキーを com.apple.NanoRegistry.plist に書き込みます。ファイルがなければ作成します。再起動が必要です。";
+"System Actions" = "システム操作";
+"Screen Time & watchOS compatibility" = "スクリーンタイムと watchOS 互換性";
+"The file could not be verified after writing." = "書き込み後にファイルを検証できませんでした。";
+
+/* Lock Screen footnote */
+"Lock Screen Footnote" = "ロック画面のフットノート";
+"Set the text shown at the bottom of the Lock Screen (LockScreenFootnote)." = "ロック画面の下部に表示されるテキスト（LockScreenFootnote）を設定します。";
+"Footnote text" = "フットノートのテキスト";
+"Leave empty to remove the footnote. Changes take effect after you reboot." = "空にするとフットノートを削除します。変更は再起動後に反映されます。";
+
+/* Gestures / Diagnostics / Developer keys */
+"Gestures" = "ジェスチャ";
+"Diagnostics" = "診断";
+"Enable gestures" = "ジェスチャを有効化";
+"Writes the GesturesEnabled preference." = "GesturesEnabled 設定を書き込みます。";
+"Wake gesture haptic" = "ウェイクジェスチャの触覚";
+"Plays a haptic tap when the raise-to-wake gesture fires (CoreMotion)." = "持ち上げてスリープ解除のジェスチャ時に触覚フィードバックを再生します（CoreMotion）。";
+"App Store debug gesture" = "App Store のデバッグジェスチャ";
+"Enables the hidden debug gesture in the App Store app." = "App Store アプリの隠しデバッグジェスチャを有効にします。";
+"iMessage diagnostics" = "iMessage 診断";
+"Enables the iMessage diagnostics logging preference." = "iMessage の診断ログ設定を有効にします。";
+"IDS diagnostics" = "IDS 診断";
+"Enables the Identity Services (IDS) diagnostics logging preference." = "Identity Services（IDS）の診断ログ設定を有効にします。";
+"VC diagnostics" = "VC 診断";
+"Enables the FaceTime/VideoConference diagnostics logging preference." = "FaceTime/ビデオ会議の診断ログ設定を有効にします。";
+"Visualize touches" = "タッチを可視化";
+"Shows on-screen touch points system-wide (backboardd)." = "システム全体で画面上のタッチ点を表示します（backboardd）。";
+"Hide Apple logo on launch" = "起動時に Apple ロゴを非表示";
+"Hides the Apple logo shown during boot/launch (backboardd)." = "起動時に表示される Apple ロゴを非表示にします（backboardd）。";
+
+/* System aperture + RSSI */
+"Always render aperture fill on GPU" = "アパーチャの塗りを常に GPU で描画";
+"Forces the system aperture (Dynamic Island) fill to always render on the GPU." = "システムアパーチャ（動態島）の塗りを常に GPU で描画させます。";
+"Never render aperture fill on GPU" = "アパーチャの塗りを GPU で描画しない";
+"Forces the system aperture (Dynamic Island) fill to never render on the GPU." = "システムアパーチャ（動態島）の塗りを GPU で描画しないようにします。";
+"Show aperture on cloned displays" = "ミラーリング時にアパーチャを表示";
+"Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned." = "画面をミラーリング/クローンしているときもシステムアパーチャ（動態島）を表示し続けます。";
+"Show signal RSSI" = "信号 RSSI を表示";
+"Replaces the signal bars with the numeric RSSI (dBm) value in the status bar." = "ステータスバーの信号バーを数値の RSSI（dBm）に置き換えます。";

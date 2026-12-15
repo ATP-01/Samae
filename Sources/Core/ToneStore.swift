@@ -57,7 +57,7 @@ final class ToneStore {
 
     private var backupDir: URL {
         fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Facet/ToneBackups", isDirectory: true)
+            .appendingPathComponent("Samae/ToneBackups", isDirectory: true)
     }
 
     // MARK: - State

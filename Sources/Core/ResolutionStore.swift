@@ -57,7 +57,7 @@ enum ResolutionStore {
 
     private static var backupDir: URL {
         fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Facet/ResolutionBackup", isDirectory: true)
+            .appendingPathComponent("Samae/ResolutionBackup", isDirectory: true)
     }
     private static var backupFile: URL { backupDir.appendingPathComponent("IOMobileGraphicsFamily.plist") }
     /// Marks that the plist did not exist before the first change, so Restore

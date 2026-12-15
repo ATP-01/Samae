@@ -60,7 +60,7 @@
 			<key>UTTypeDescription</key>
 			<string>Passcode Theme Archive</string>
 			<key>UTTypeIdentifier</key>
-			<string>com.huami.facet.passthm</string>
+			<string>com.hitori.samae.passthm</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>

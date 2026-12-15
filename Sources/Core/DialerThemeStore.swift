@@ -51,7 +51,7 @@ enum DialerThemeStore {
 
     private static var backupDir: URL {
         fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Facet/DialerBackups", isDirectory: true)
+            .appendingPathComponent("Samae/DialerBackups", isDirectory: true)
     }
 
     // MARK: - Locating the cache

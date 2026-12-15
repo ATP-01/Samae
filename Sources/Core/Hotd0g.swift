@@ -67,14 +67,120 @@ enum Hotd0g {
         }
     }
 
+    // MARK: - Sandbox tokens (blobswap helper)
+
+    /// Persisted sandbox-extension token strings copied from the blobswap
+    /// hotd0g helper. Consuming one gives this process direct file access to
+    /// the paths it covers, so the app runs under any Bundle ID without the
+    /// exact profile App ID — and, where a token covers the path, file I/O
+    /// skips the XPC grant dance entirely (the fast path below).
+    private static let tokenDefaultsKey = "Samae.sandboxTokens.v1"
+    private static let tokenLock = NSLock()
+    private static var consumedRoots: Set<String> = []
+
+    /// Absolute roots currently covered by a consumed token.
+    static var activeTokenPaths: [String] {
+        tokenLock.lock(); defer { tokenLock.unlock() }
+        return consumedRoots.sorted()
+    }
+
+    static var savedTokenStrings: [String] {
+        UserDefaults.standard.stringArray(forKey: tokenDefaultsKey) ?? []
+    }
+
+    /// A blobswap token ends with the absolute path it covers, after `;`.
+    private static func extractPath(from token: String) -> String? {
+        guard let last = token.split(separator: ";").last else { return nil }
+        let path = last.trimmingCharacters(in: .whitespacesAndNewlines)
+        return path.hasPrefix("/") ? path : nil
+    }
+
+    private static func normalizePath(_ path: String) -> String {
+        var p = path
+        while p.count > 1 && p.hasSuffix("/") { p.removeLast() }
+        if p.hasPrefix("/var/") { p = "/private" + p }
+        return p
+    }
+
+    /// True when a consumed token (or an unsandboxed build) already covers the
+    /// path, so a direct syscall works without any XPC grant.
+    static func hasTokenCoverage(for path: String) -> Bool {
+        if isUnsandboxed { return true }
+        let target = normalizePath(path)
+        tokenLock.lock(); let roots = consumedRoots; tokenLock.unlock()
+        for root in roots where target == root || target.hasPrefix(root + "/") {
+            return true
+        }
+        return false
+    }
+
+    /// Consumes any previously saved tokens on launch. Returns the live roots.
+    @discardableResult
+    static func consumeSavedTokens() -> [String] {
+        let saved = savedTokenStrings
+        guard !saved.isEmpty else { return [] }
+        var okRoots: Set<String> = []
+        for raw in saved where hd_consume_token(raw) >= 0 {
+            if let p = extractPath(from: raw) { okRoots.insert(normalizePath(p)) }
+        }
+        tokenLock.lock()
+        consumedRoots.formUnion(okRoots)
+        let all = consumedRoots.sorted()
+        tokenLock.unlock()
+        return all
+    }
+
+    /// Parses newline-separated tokens, consumes them now, and persists the
+    /// valid ones. Returns how many were consumed and the paths they added.
+    @discardableResult
+    static func importTokens(_ raw: String) -> (consumed: Int, paths: [String]) {
+        let candidates = raw.components(separatedBy: .newlines)
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+        var validTokens = savedTokenStrings
+        var consumedCount = 0
+        var addedPaths: [String] = []
+        for tok in candidates where hd_consume_token(tok) >= 0 {
+            consumedCount += 1
+            if let p = extractPath(from: tok) {
+                let norm = normalizePath(p)
+                tokenLock.lock(); consumedRoots.insert(norm); tokenLock.unlock()
+                addedPaths.append(norm)
+            }
+            if !validTokens.contains(tok) { validTokens.append(tok) }
+        }
+        if consumedCount > 0 {
+            UserDefaults.standard.set(validTokens, forKey: tokenDefaultsKey)
+        }
+        return (consumedCount, addedPaths)
+    }
+
+    static func clearImportedTokens() {
+        UserDefaults.standard.removeObject(forKey: tokenDefaultsKey)
+        tokenLock.lock(); consumedRoots.removeAll(); tokenLock.unlock()
+    }
+
     // MARK: - Connection
+
+    /// True when the binary carries the TrollStore no-sandbox entitlement, so
+    /// every system path is reachable with a plain syscall and the XPC grant
+    /// dance is unnecessary. Probed once against a directory no sandboxed app
+    /// can open and no token ever covers, so token order can't fool it.
+    static let isUnsandboxed: Bool = {
+        let fd = open("/private/var/mobile/Media", O_RDONLY | O_DIRECTORY)
+        if fd >= 0 { close(fd); return true }
+        return false
+    }()
 
     @discardableResult
     static func connect() -> Bool {
-        withTransportLock { dict(hd_connect())["ok"] as? Bool == true }
+        if !activeTokenPaths.isEmpty { return true }
+        return withTransportLock { dict(hd_connect())["ok"] as? Bool == true }
     }
 
     static func grant(_ path: String) throws {
+        if isUnsandboxed { return }
+        if hasTokenCoverage(for: path) { return }
         try withTransportLock { try check(dict(hd_grant_path(path))) }
     }
 
@@ -147,9 +253,27 @@ enum Hotd0g {
 
     // MARK: - File I/O
 
-    /// Reads a whole file, or nil when it does not exist.
+    /// Reads a whole file, or nil when it does not exist. When a consumed token
+    /// covers the path, reads directly with a syscall instead of going over XPC.
     static func readOptional(_ path: String) throws -> Data? {
-        try withTransportLock {
+        if hasTokenCoverage(for: path) {
+            let fd = open(path, O_RDONLY)
+            if fd < 0 {
+                if errno == ENOENT { return nil }
+                throw Hotd0gError.io(String(cString: strerror(errno)) + " (open)")
+            }
+            defer { close(fd) }
+            var out = Data()
+            var buf = [UInt8](repeating: 0, count: 16384)
+            while true {
+                let n = Darwin.read(fd, &buf, buf.count)
+                if n > 0 { out.append(contentsOf: buf[0..<n]) }
+                else if n == 0 { break }
+                else { throw Hotd0gError.io(String(cString: strerror(errno)) + " (read)") }
+            }
+            return out
+        }
+        return try withTransportLock {
             let result = dict(hd_read_file(path))
             if result["ok"] as? Bool == true { return result["data"] as? Data ?? Data() }
             if (result["errnoValue"] as? NSNumber)?.int32Value == ENOENT { return nil }
@@ -159,8 +283,35 @@ enum Hotd0g {
     }
 
     /// Writes in place. The file must already exist (open without O_CREAT).
+    /// When a consumed token covers the path, writes directly with a syscall.
     static func write(_ path: String, _ data: Data) throws {
+        if hasTokenCoverage(for: path) {
+            let fd = open(path, O_WRONLY | O_TRUNC)
+            guard fd >= 0 else {
+                throw Hotd0gError.io(String(cString: strerror(errno)) + " (open)")
+            }
+            defer { close(fd) }
+            try writeAll(fd, data)
+            return
+        }
         try withTransportLock { try check(dict(hd_write_file(path, data))) }
+    }
+
+    /// Shared syscall write loop used by the token fast paths.
+    private static func writeAll(_ fd: Int32, _ data: Data) throws {
+        var ok = true
+        data.withUnsafeBytes { raw in
+            var remaining = raw.count
+            var base = raw.baseAddress
+            while remaining > 0 {
+                let n = Darwin.write(fd, base, remaining)
+                if n <= 0 { ok = false; break }
+                remaining -= n
+                base = base?.advanced(by: n)
+            }
+        }
+        fsync(fd)
+        if !ok { throw Hotd0gError.io(String(cString: strerror(errno)) + " (write)") }
     }
 
     /// Writes, creating the file if needed: grant the parent directory, then
@@ -184,19 +335,7 @@ enum Hotd0g {
             throw Hotd0gError.io(String(cString: strerror(errno)) + " (open)")
         }
         defer { close(fd) }
-        var ok = true
-        data.withUnsafeBytes { raw in
-            var remaining = raw.count
-            var base = raw.baseAddress
-            while remaining > 0 {
-                let n = Darwin.write(fd, base, remaining)
-                if n <= 0 { ok = false; break }
-                remaining -= n
-                base = base?.advanced(by: n)
-            }
-        }
-        fsync(fd)
-        if !ok { throw Hotd0gError.io(String(cString: strerror(errno)) + " (write)") }
+        try writeAll(fd, data)
     }
 
     /// Removes a file after granting its parent directory.

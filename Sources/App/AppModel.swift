@@ -73,7 +73,7 @@ final class AppModel: ObservableObject {
         }
         if Hotd0g.bundleMismatch() {
             SamaeLog.shared.append("[app] the signature application-identifier belongs to another app; siriactionsd will refuse XPC (4097)")
-            alertMessage = L("This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.huami.facet.")
+            alertMessage = L("This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.hitori.samae.")
         }
         await rescan(showSpinner: cards.isEmpty)
         await runSelfTestIfNeeded()
@@ -185,7 +185,7 @@ final class AppModel: ObservableObject {
                 do {
                     try StatusBarStore.shared.restore { NSLog("[Samae] %@", $0) }
                     let cfg = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-                        .appendingPathComponent("Facet/statusBar-config.json")
+                        .appendingPathComponent("Samae/statusBar-config.json")
                     try? FileManager.default.removeItem(at: cfg)
                     return "restored"
                 } catch {

@@ -187,7 +187,7 @@
 "Carrier, battery and bars (dual-SIM)" = "运营商、电量、格数（双卡）";
 "Hidden preference toggles" = "隐藏偏好开关";
 "did not stick in cfprefsd" = "没有写进 cfprefsd";
-"This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.huami.facet." = "这个包签名里的 application-identifier 属于另一个 App，siriactionsd 会拒绝连接。请用通配描述文件重新签名，或用 application-identifier 以 com.huami.facet 结尾的描述文件。";
+"This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.hitori.samae." = "这个包签名里的 application-identifier 属于另一个 App，siriactionsd 会拒绝连接。请用通配描述文件重新签名，或用 application-identifier 以 com.hitori.samae 结尾的描述文件。";
 "iOS 27 only supports the carrier name and signal bars; battery, clock and Wi-Fi have no equivalent. Set a carrier name first." = "iOS 27 的状态栏只支持运营商名和信号格；电量、时间、Wi-Fi 在这个格式里没有对应字段。请先设置运营商名。";
 "could not build StatusBarOverrides.archive" = "生成 StatusBarOverrides.archive 失败";
 "verification failed: StatusBarOverrides.archive" = "回读校验失败：StatusBarOverrides.archive";
@@ -377,13 +377,11 @@
 
 /* SpringBoard: idle slider, Liquid Glass, Reduce Motion */
 "Minimum Lock Screen idle time" = "锁屏最短空闲时间";
-"Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in minutes below." = "锁屏在变暗/锁定前保持空闲的最短时间。以秒存储；在下方以分钟设置。";
 "Disable the glass dock" = "停用玻璃程序坞";
 "Turns off the Liquid Glass dock background and uses the legacy opaque dock." = "关闭「液态玻璃」程序坞背景，改用旧版不透明程序坞。";
 "Force Liquid Glass fallback" = "强制液态玻璃回退";
 "Forces the Solarium (Liquid Glass) fallback appearance, reverting newer glass surfaces to the legacy look." = "强制启用 Solarium（液态玻璃）回退外观，将较新的玻璃界面还原为旧版外观。";
 "Liquid Glass" = "液态玻璃";
-"min" = "分钟";
 "Open Reduce Motion settings" = "打开「减弱动态效果」设置";
 "If a tweak doesn’t take effect after Apply: apply it, open Reduce Motion, turn it on then off, and reboot your device." = "若某项在「应用」后未生效：先应用它，打开「减弱动态效果」，开启再关闭，然后重启设备。";
 
@@ -655,3 +653,88 @@
 "Check for updates" = "检查更新";
 "You’re up to date." = "已是最新版本。";
 "Current version: %@" = "当前版本：%@";
+
+/* Solarium / explicit-bool tweaks */
+
+/* Glass specular/shadow toggles + notification idle timer */
+"sec" = "秒";
+"Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in seconds below." = "锁定屏幕在变暗/锁定前保持空闲的最短时间。以秒存储；在下方以秒设置。";
+
+/* Internet Sharing + icon visibility + snapshots/auto-dim */
+"Value" = "值";
+"Disable app snapshots" = "禁用应用快照";
+"Stops SpringBoard from taking the App Switcher preview snapshots when you leave an app." = "阻止 SpringBoard 在你离开应用时拍摄应用切换器的预览快照。";
+"Disable auto-dim" = "禁用自动变暗";
+"Stops the screen from automatically dimming before it locks." = "阻止屏幕在锁定前自动变暗。";
+
+/* Internet sharing detail (mirrored) */
+
+/* Internet sharing detail (GlobalPreferences) */
+
+/* Sandbox token (blobswap) */
+"Paste Token from Clipboard" = "从剪贴板粘贴令牌";
+"Clear Imported Tokens" = "清除导入的令牌";
+"Imported tokens cleared." = "已清除导入的令牌。";
+"Activation Helper" = "激活助手";
+"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "粘贴从 blobswap hotd0g 助手复制的沙盒令牌，让 Samae 无需精确的描述文件 App ID 即可在任意 Bundle ID 下运行。";
+"Active Token Paths" = "已激活的令牌路径";
+"Sandbox Token (blobswap)" = "沙盒令牌（blobswap）";
+"Clipboard is empty." = "剪贴板为空。";
+"Token imported and activated." = "令牌已导入并激活。";
+"Invalid or expired sandbox token." = "无效或已过期的沙盒令牌。";
+"Sandbox Token" = "沙盒令牌";
+"Run under any Bundle ID with a blobswap token" = "用 blobswap 令牌在任意 Bundle ID 下运行";
+
+/* SBDisableProximity + System Actions */
+"Disable proximity sensor" = "禁用接近传感器";
+"Writes SBDisableProximity explicitly. On = true (keeps the screen from blanking near your face on calls), Off = false. Default: on." = "显式写入 SBDisableProximity。开 = true（通话时靠近脸部不熄屏），关 = false。默认：开。";
+"Screen Time" = "屏幕使用时间";
+"Neutralize Screen Time Agent" = "停用屏幕使用时间代理";
+"Screen Time Agent neutralized." = "已停用屏幕使用时间代理。";
+"Restore Screen Time Agent" = "还原屏幕使用时间代理";
+"Screen Time Agent restored." = "已还原屏幕使用时间代理。";
+"Replaces ScreenTimeAgent.plist with an empty file. A reboot is required for it to take effect." = "用空文件替换 ScreenTimeAgent.plist。需要重启设备才能生效。";
+"watchOS Compatibility" = "watchOS 兼容性";
+"Enable watchOS Compatibility" = "启用 watchOS 兼容性";
+"watchOS compatibility keys written." = "已写入 watchOS 兼容性键。";
+"Restore NanoRegistry" = "还原 NanoRegistry";
+"NanoRegistry restored." = "已还原 NanoRegistry。";
+"Writes the NanoRegistry pairing keys to com.apple.NanoRegistry.plist, creating the file if it is missing. A reboot is required." = "将 NanoRegistry 配对键写入 com.apple.NanoRegistry.plist，文件不存在时会创建。需要重启设备。";
+"System Actions" = "系统操作";
+"Screen Time & watchOS compatibility" = "屏幕使用时间与 watchOS 兼容性";
+"The file could not be verified after writing." = "写入后无法验证该文件。";
+
+/* Lock Screen footnote */
+"Lock Screen Footnote" = "锁定屏幕脚注";
+"Set the text shown at the bottom of the Lock Screen (LockScreenFootnote)." = "设置显示在锁定屏幕底部的文字（LockScreenFootnote）。";
+"Footnote text" = "脚注文字";
+"Leave empty to remove the footnote. Changes take effect after you reboot." = "留空以移除脚注。更改在重启后生效。";
+
+/* Gestures / Diagnostics / Developer keys */
+"Gestures" = "手势";
+"Enable gestures" = "启用手势";
+"Writes the GesturesEnabled preference." = "写入 GesturesEnabled 偏好。";
+"Wake gesture haptic" = "唤醒手势触感";
+"Plays a haptic tap when the raise-to-wake gesture fires (CoreMotion)." = "抬起唤醒手势触发时播放触感反馈（CoreMotion）。";
+"App Store debug gesture" = "App Store 调试手势";
+"Enables the hidden debug gesture in the App Store app." = "启用 App Store 应用中的隐藏调试手势。";
+"iMessage diagnostics" = "iMessage 诊断";
+"Enables the iMessage diagnostics logging preference." = "启用 iMessage 诊断日志偏好。";
+"IDS diagnostics" = "IDS 诊断";
+"Enables the Identity Services (IDS) diagnostics logging preference." = "启用身份服务（IDS）诊断日志偏好。";
+"VC diagnostics" = "VC 诊断";
+"Enables the FaceTime/VideoConference diagnostics logging preference." = "启用 FaceTime/视频会议诊断日志偏好。";
+"Visualize touches" = "显示触摸点";
+"Shows on-screen touch points system-wide (backboardd)." = "在整个系统显示屏幕触摸点（backboardd）。";
+"Hide Apple logo on launch" = "启动时隐藏苹果标志";
+"Hides the Apple logo shown during boot/launch (backboardd)." = "隐藏开机/启动时显示的苹果标志（backboardd）。";
+
+/* System aperture + RSSI */
+"Always render aperture fill on GPU" = "始终在 GPU 上渲染灵动岛填充";
+"Forces the system aperture (Dynamic Island) fill to always render on the GPU." = "强制系统灵动岛填充始终在 GPU 上渲染。";
+"Never render aperture fill on GPU" = "从不在 GPU 上渲染灵动岛填充";
+"Forces the system aperture (Dynamic Island) fill to never render on the GPU." = "强制系统灵动岛填充从不在 GPU 上渲染。";
+"Show aperture on cloned displays" = "镜像显示时显示灵动岛";
+"Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned." = "在屏幕镜像/克隆时保持系统灵动岛可见。";
+"Show signal RSSI" = "显示信号 RSSI";
+"Replaces the signal bars with the numeric RSSI (dBm) value in the status bar." = "用数字 RSSI（dBm）值替换状态栏中的信号格。";

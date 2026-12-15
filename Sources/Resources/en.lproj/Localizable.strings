@@ -187,7 +187,7 @@
 "Carrier, battery and bars (dual-SIM)" = "Carrier, battery and bars (dual-SIM)";
 "Hidden preference toggles" = "Hidden preference toggles";
 "did not stick in cfprefsd" = "did not stick in cfprefsd";
-"This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.huami.facet." = "This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.huami.facet.";
+"This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.hitori.samae." = "This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.hitori.samae.";
 "iOS 27 only supports the carrier name and signal bars; battery, clock and Wi-Fi have no equivalent. Set a carrier name first." = "iOS 27 only supports the carrier name and signal bars; battery, clock and Wi-Fi have no equivalent. Set a carrier name first.";
 "could not build StatusBarOverrides.archive" = "could not build StatusBarOverrides.archive";
 "verification failed: StatusBarOverrides.archive" = "verification failed: StatusBarOverrides.archive";
@@ -377,13 +377,11 @@
 
 /* SpringBoard: idle slider, Liquid Glass, Reduce Motion */
 "Minimum Lock Screen idle time" = "Minimum Lock Screen idle time";
-"Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in minutes below." = "Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in minutes below.";
 "Disable the glass dock" = "Disable the glass dock";
 "Turns off the Liquid Glass dock background and uses the legacy opaque dock." = "Turns off the Liquid Glass dock background and uses the legacy opaque dock.";
 "Force Liquid Glass fallback" = "Force Liquid Glass fallback";
 "Forces the Solarium (Liquid Glass) fallback appearance, reverting newer glass surfaces to the legacy look." = "Forces the Solarium (Liquid Glass) fallback appearance, reverting newer glass surfaces to the legacy look.";
 "Liquid Glass" = "Liquid Glass";
-"min" = "min";
 "Open Reduce Motion settings" = "Open Reduce Motion settings";
 "If a tweak doesn’t take effect after Apply: apply it, open Reduce Motion, turn it on then off, and reboot your device." = "If a tweak doesn’t take effect after Apply: apply it, open Reduce Motion, turn it on then off, and reboot your device.";
 
@@ -655,3 +653,88 @@
 "Check for updates" = "Check for updates";
 "You’re up to date." = "You’re up to date.";
 "Current version: %@" = "Current version: %@";
+
+/* Solarium / explicit-bool tweaks */
+
+/* Glass specular/shadow toggles + notification idle timer */
+"sec" = "sec";
+"Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in seconds below." = "Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in seconds below.";
+
+/* Internet Sharing + icon visibility + snapshots/auto-dim */
+"Value" = "Value";
+"Disable app snapshots" = "Disable app snapshots";
+"Stops SpringBoard from taking the App Switcher preview snapshots when you leave an app." = "Stops SpringBoard from taking the App Switcher preview snapshots when you leave an app.";
+"Disable auto-dim" = "Disable auto-dim";
+"Stops the screen from automatically dimming before it locks." = "Stops the screen from automatically dimming before it locks.";
+
+/* Internet sharing detail (mirrored) */
+
+/* Internet sharing detail (GlobalPreferences) */
+
+/* Sandbox token (blobswap) */
+"Paste Token from Clipboard" = "Paste Token from Clipboard";
+"Clear Imported Tokens" = "Clear Imported Tokens";
+"Imported tokens cleared." = "Imported tokens cleared.";
+"Activation Helper" = "Activation Helper";
+"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID.";
+"Active Token Paths" = "Active Token Paths";
+"Sandbox Token (blobswap)" = "Sandbox Token (blobswap)";
+"Clipboard is empty." = "Clipboard is empty.";
+"Token imported and activated." = "Token imported and activated.";
+"Invalid or expired sandbox token." = "Invalid or expired sandbox token.";
+"Sandbox Token" = "Sandbox Token";
+"Run under any Bundle ID with a blobswap token" = "Run under any Bundle ID with a blobswap token";
+
+/* SBDisableProximity + System Actions */
+"Disable proximity sensor" = "Disable proximity sensor";
+"Writes SBDisableProximity explicitly. On = true (keeps the screen from blanking near your face on calls), Off = false. Default: on." = "Writes SBDisableProximity explicitly. On = true (keeps the screen from blanking near your face on calls), Off = false. Default: on.";
+"Screen Time" = "Screen Time";
+"Neutralize Screen Time Agent" = "Neutralize Screen Time Agent";
+"Screen Time Agent neutralized." = "Screen Time Agent neutralized.";
+"Restore Screen Time Agent" = "Restore Screen Time Agent";
+"Screen Time Agent restored." = "Screen Time Agent restored.";
+"Replaces ScreenTimeAgent.plist with an empty file. A reboot is required for it to take effect." = "Replaces ScreenTimeAgent.plist with an empty file. A reboot is required for it to take effect.";
+"watchOS Compatibility" = "watchOS Compatibility";
+"Enable watchOS Compatibility" = "Enable watchOS Compatibility";
+"watchOS compatibility keys written." = "watchOS compatibility keys written.";
+"Restore NanoRegistry" = "Restore NanoRegistry";
+"NanoRegistry restored." = "NanoRegistry restored.";
+"Writes the NanoRegistry pairing keys to com.apple.NanoRegistry.plist, creating the file if it is missing. A reboot is required." = "Writes the NanoRegistry pairing keys to com.apple.NanoRegistry.plist, creating the file if it is missing. A reboot is required.";
+"System Actions" = "System Actions";
+"Screen Time & watchOS compatibility" = "Screen Time & watchOS compatibility";
+"The file could not be verified after writing." = "The file could not be verified after writing.";
+
+/* Lock Screen footnote */
+"Lock Screen Footnote" = "Lock Screen Footnote";
+"Set the text shown at the bottom of the Lock Screen (LockScreenFootnote)." = "Set the text shown at the bottom of the Lock Screen (LockScreenFootnote).";
+"Footnote text" = "Footnote text";
+"Leave empty to remove the footnote. Changes take effect after you reboot." = "Leave empty to remove the footnote. Changes take effect after you reboot.";
+
+/* Gestures / Diagnostics / Developer keys */
+"Gestures" = "Gestures";
+"Enable gestures" = "Enable gestures";
+"Writes the GesturesEnabled preference." = "Writes the GesturesEnabled preference.";
+"Wake gesture haptic" = "Wake gesture haptic";
+"Plays a haptic tap when the raise-to-wake gesture fires (CoreMotion)." = "Plays a haptic tap when the raise-to-wake gesture fires (CoreMotion).";
+"App Store debug gesture" = "App Store debug gesture";
+"Enables the hidden debug gesture in the App Store app." = "Enables the hidden debug gesture in the App Store app.";
+"iMessage diagnostics" = "iMessage diagnostics";
+"Enables the iMessage diagnostics logging preference." = "Enables the iMessage diagnostics logging preference.";
+"IDS diagnostics" = "IDS diagnostics";
+"Enables the Identity Services (IDS) diagnostics logging preference." = "Enables the Identity Services (IDS) diagnostics logging preference.";
+"VC diagnostics" = "VC diagnostics";
+"Enables the FaceTime/VideoConference diagnostics logging preference." = "Enables the FaceTime/VideoConference diagnostics logging preference.";
+"Visualize touches" = "Visualize touches";
+"Shows on-screen touch points system-wide (backboardd)." = "Shows on-screen touch points system-wide (backboardd).";
+"Hide Apple logo on launch" = "Hide Apple logo on launch";
+"Hides the Apple logo shown during boot/launch (backboardd)." = "Hides the Apple logo shown during boot/launch (backboardd).";
+
+/* System aperture + RSSI */
+"Always render aperture fill on GPU" = "Always render aperture fill on GPU";
+"Forces the system aperture (Dynamic Island) fill to always render on the GPU." = "Forces the system aperture (Dynamic Island) fill to always render on the GPU.";
+"Never render aperture fill on GPU" = "Never render aperture fill on GPU";
+"Forces the system aperture (Dynamic Island) fill to never render on the GPU." = "Forces the system aperture (Dynamic Island) fill to never render on the GPU.";
+"Show aperture on cloned displays" = "Show aperture on cloned displays";
+"Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned." = "Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned.";
+"Show signal RSSI" = "Show signal RSSI";
+"Replaces the signal bars with the numeric RSSI (dBm) value in the status bar." = "Replaces the signal bars with the numeric RSSI (dBm) value in the status bar.";

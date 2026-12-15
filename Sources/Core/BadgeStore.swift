@@ -39,7 +39,7 @@ final class BadgeStore {
 
     private var backupDir: URL {
         fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Facet/Badges/Backups", isDirectory: true)
+            .appendingPathComponent("Samae/Badges/Backups", isDirectory: true)
     }
 
     private var dbBackupURL: URL {

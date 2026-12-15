@@ -34,6 +34,19 @@ struct SBTweak: Identifiable {
     /// When set, this is a numeric value driven by a slider instead of a plain
     /// boolean. The value written on "on" is `sliderMinutes * spec.secondsMultiplier`.
     var slider: SBSliderSpec? = nil
+    /// When true this tweak is a free-text string value rendered as a text
+    /// field. An empty value removes the key; any other value is written as a
+    /// string to the plist.
+    var textField: Bool = false
+    /// Optional placeholder key shown inside the text field.
+    var placeholderKey: String? = nil
+    /// Extra domains the same key/value is also written to on Apply (mirror),
+    /// in addition to `domain`. Empty for the usual single-domain case.
+    var mirrorDomains: [PlistDomain] = []
+    /// When set, this is a plain boolean that is always written explicitly as
+    /// `true` or `false` (never removed), with this value as the default when
+    /// the key is absent on disk. The toggle shows on = true, off = false.
+    var explicitDefault: Bool? = nil
 
     var id: String { key }
 }
@@ -55,12 +68,21 @@ struct SBSliderSpec {
 enum SBCatalog {
     static let groups: [String] = [
         "Dynamic Island", "Lock Screen", "Power", "Date & Time", "Status Bar",
-        "AirDrop", "Writing Direction", "Liquid Glass", "Animations", "Experimental", "Camera",
+        "AirDrop", "Writing Direction", "Liquid Glass", "Animations", "Experimental", "Gestures", "Diagnostics", "Camera",
         "Display", "Safari", "Clipboard", "Accessibility", "Developer",
     ]
 
     static let tweaks: [SBTweak] = [
         // Dynamic Island
+        SBTweak(key: "SBAlwaysRenderSystemApertureFillOnGPU", domain: .globalPreferences, group: "Dynamic Island",
+                titleKey: "Always render aperture fill on GPU",
+                detailKey: "Forces the system aperture (Dynamic Island) fill to always render on the GPU."),
+        SBTweak(key: "SBNeverRenderSystemApertureFillOnGPU", domain: .globalPreferences, group: "Dynamic Island",
+                titleKey: "Never render aperture fill on GPU",
+                detailKey: "Forces the system aperture (Dynamic Island) fill to never render on the GPU."),
+        SBTweak(key: "SBAlwaysShowSystemApertureOnClonedDisplays", domain: .globalPreferences, group: "Dynamic Island",
+                titleKey: "Show aperture on cloned displays",
+                detailKey: "Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned."),
         SBTweak(key: "SBAlwaysShowSystemApertureInSnapshots", domain: .globalPreferences, group: "Dynamic Island",
                 titleKey: "Show Dynamic Island in screenshots",
                 detailKey: "On a device with a Dynamic Island, screenshots keep showing it even with no Live Activity.",
@@ -85,9 +107,12 @@ enum SBCatalog {
                 detailKey: "Keeps the device unlocked after a SpringBoard crash instead of returning to the Lock Screen."),
         SBTweak(key: "SBMinimumLockscreenIdleTime", domain: .globalPreferences, group: "Lock Screen",
                 titleKey: "Minimum Lock Screen idle time",
-                detailKey: "Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in minutes below.",
-                slider: SBSliderSpec(minValue: 1, maxValue: 5, defaultValue: 5, step: 1, unitKey: "min", secondsMultiplier: 60)),
+                detailKey: "Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in seconds below.",
+                slider: SBSliderSpec(minValue: 0, maxValue: 300, defaultValue: 300, step: 5, unitKey: "sec", secondsMultiplier: 1)),
         // Power
+        SBTweak(key: "SBDisableAutoDim", domain: .globalPreferences, group: "Power",
+                titleKey: "Disable auto-dim",
+                detailKey: "Stops the screen from automatically dimming before it locks."),
         SBTweak(key: "SBHideACPower", domain: .globalPreferences, group: "Power",
                 titleKey: "Hide the charging banner",
                 detailKey: "Hides the on-screen charging notice. Charging itself is unchanged."),
@@ -103,12 +128,35 @@ enum SBCatalog {
                 detailKey: "Sets AppleICUTimeFormatStrings so system time displays seconds. Force-restart after applying.",
                 onValue: ["1": "HH:mm:ss", "2": "HH:mm:ss"]),
         // Status Bar
+        SBTweak(key: "SBShowRSSI", domain: .globalPreferences, group: "Status Bar",
+                titleKey: "Show signal RSSI",
+                detailKey: "Replaces the signal bars with the numeric RSSI (dBm) value in the status bar."),
         SBTweak(key: "UIStatusBarShowBuildVersion", domain: .globalPreferences, group: "Status Bar",
                 titleKey: "Show build number in the status bar",
                 detailKey: "Replaces the status-bar clock area with the system build number."),
         SBTweak(key: "SBDisableClockIconSecondsHand", domain: .globalPreferences, group: "Status Bar",
                 titleKey: "Freeze the Clock icon second hand",
                 detailKey: "Stops the live second hand on the Clock app icon."),
+        // Gestures
+        SBTweak(key: "GesturesEnabled", domain: .globalPreferences, group: "Gestures",
+                titleKey: "Enable gestures",
+                detailKey: "Writes the GesturesEnabled preference."),
+        SBTweak(key: "EnableWakeGestureHaptic", domain: .coreMotion, group: "Gestures",
+                titleKey: "Wake gesture haptic",
+                detailKey: "Plays a haptic tap when the raise-to-wake gesture fires (CoreMotion)."),
+        SBTweak(key: "debugGestureEnabled", domain: .appStore, group: "Gestures",
+                titleKey: "App Store debug gesture",
+                detailKey: "Enables the hidden debug gesture in the App Store app."),
+        // Diagnostics
+        SBTweak(key: "iMessageDiagnosticsEnabled", domain: .globalPreferences, group: "Diagnostics",
+                titleKey: "iMessage diagnostics",
+                detailKey: "Enables the iMessage diagnostics logging preference."),
+        SBTweak(key: "IDSDiagnosticsEnabled", domain: .globalPreferences, group: "Diagnostics",
+                titleKey: "IDS diagnostics",
+                detailKey: "Enables the Identity Services (IDS) diagnostics logging preference."),
+        SBTweak(key: "VCDiagnosticsEnabled", domain: .globalPreferences, group: "Diagnostics",
+                titleKey: "VC diagnostics",
+                detailKey: "Enables the FaceTime/VideoConference diagnostics logging preference."),
         // Camera (verified customer-build preferences in com.apple.camera.plist)
         SBTweak(key: "CAMUserPreferenceEnableHistogram", domain: .camera, group: "Camera",
                 titleKey: "Live histogram",
@@ -129,8 +177,13 @@ enum SBCatalog {
                 detailKey: "Keeps the live white balance visible in the viewfinder."),
         SBTweak(key: "CAMUserPreferenceEnableFrontRearSimultaneousVideo", domain: .camera, group: "Camera",
                 titleKey: "Dual front & rear video",
-                detailKey: "Enables simultaneous front and rear video recording in Camera."),
+                detailKey: "Enables simultaneous front and rear video recording in Camera.",
+                companionKeys: ["CAMUserPreferencePreserveFrontRearSimultaneousVideoEnabled"]),
         // Display (QuartzCore / CoreAnimation)
+        SBTweak(key: "SBDisableProximity", domain: .globalPreferences, group: "Display",
+                titleKey: "Disable proximity sensor",
+                detailKey: "Writes SBDisableProximity explicitly. On = true (keeps the screen from blanking near your face on calls), Off = false. Default: on.",
+                explicitDefault: true),
         SBTweak(key: "CAEnableExternalHighRefreshRateAndVRR", domain: .coreAnimation, group: "Display",
                 titleKey: "External display high refresh rate & VRR",
                 detailKey: "Unlocks high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays."),
@@ -198,6 +251,9 @@ enum SBCatalog {
                 titleKey: "Disallow glass on the Lock Screen",
                 detailKey: "Turns off the Liquid Glass treatment across the Lock Screen."),
         // Animations
+        SBTweak(key: "SBDisableSnapshots", domain: .globalPreferences, group: "Animations",
+                titleKey: "Disable app snapshots",
+                detailKey: "Stops SpringBoard from taking the App Switcher preview snapshots when you leave an app."),
         SBTweak(key: "SBDisableIconFlyInAnimation", domain: .globalPreferences, group: "Animations",
                 titleKey: "Disable icon fly-in animation",
                 detailKey: "Skips the animation of Home Screen icons flying in after unlocking or closing an app."),
@@ -227,6 +283,12 @@ enum SBCatalog {
                 titleKey: "Single-tap status bar opens Control Center",
                 detailKey: "Opens Control Center with a single tap on the status bar instead of a swipe."),
         // Developer
+        SBTweak(key: "BKDigitizerVisualizeTouches", domain: .backboardd, group: "Developer",
+                titleKey: "Visualize touches",
+                detailKey: "Shows on-screen touch points system-wide (backboardd)."),
+        SBTweak(key: "BKHideAppleLogoOnLaunch", domain: .backboardd, group: "Developer",
+                titleKey: "Hide Apple logo on launch",
+                detailKey: "Hides the Apple logo shown during boot/launch (backboardd)."),
         SBTweak(key: "MetalForceHudEnabled", domain: .globalPreferences, group: "Developer",
                 titleKey: "Metal performance HUD",
                 detailKey: "Forces the Metal performance overlay on apps that render with Metal."),
@@ -295,6 +357,12 @@ final class SpringBoardModel: ObservableObject {
 
     private var baseline: [String: Bool] = [:]
     private var baselineSliders: [String: Double] = [:]
+    /// Explicit-default bool keys that are not yet present on disk, so Apply
+    /// writes them even when the toggle still shows the default value.
+    private var explicitAbsent: Set<String> = []
+    /// Free-text values per text-field tweak, seeded from disk.
+    @Published var textValues: [String: String] = [:]
+    private var baselineText: [String: String] = [:]
 
     var accessMethod: String { PlistStore.shared.accessMethod }
     var hasBackup: Bool { PlistDomain.allCases.contains { PlistStore.shared.hasBackup($0) } }
@@ -307,6 +375,12 @@ final class SpringBoardModel: ObservableObject {
 
     func isDirty(for domains: Set<PlistDomain>) -> Bool {
         SBCatalog.availableTweaks(for: domains).contains { tweak in
+            if tweak.textField {
+                return (textValues[tweak.key] ?? "") != (baselineText[tweak.key] ?? "")
+            }
+            if tweak.explicitDefault != nil {
+                return state[tweak.key] != baseline[tweak.key] || explicitAbsent.contains(tweak.key)
+            }
             if state[tweak.key] != baseline[tweak.key] { return true }
             if tweak.slider != nil, state[tweak.key] == true,
                sliderValues[tweak.key] != baselineSliders[tweak.key] { return true }
@@ -318,12 +392,27 @@ final class SpringBoardModel: ObservableObject {
         guard !loaded else { return }
         let store = PlistStore.shared
         let activeDomains = Array(Set(SBCatalog.availableTweaks.map(\.domain)))
-        let (snapshot, sliders): ([String: Bool], [String: Double]) = await Task.detached {
+        let (snapshot, sliders, texts, absent): ([String: Bool], [String: Double], [String: String], Set<String>) = await Task.detached {
             var result: [String: Bool] = [:]
             var sliderResult: [String: Double] = [:]
+            var textResult: [String: String] = [:]
+            var absentResult: Set<String> = []
             for domain in activeDomains {
                 let dict = store.dictionary(for: domain)
                 for tweak in SBCatalog.tweaks(for: domain) {
+                    if tweak.textField {
+                        textResult[tweak.key] = dict[tweak.key] as? String ?? ""
+                        continue
+                    }
+                    if let def = tweak.explicitDefault {
+                        if let v = dict[tweak.key] as? Bool {
+                            result[tweak.key] = v
+                        } else {
+                            result[tweak.key] = def
+                            absentResult.insert(tweak.key)
+                        }
+                        continue
+                    }
                     if let spec = tweak.slider {
                         result[tweak.key] = dict[tweak.key] != nil
                         if let raw = dict[tweak.key] as? NSNumber {
@@ -339,12 +428,15 @@ final class SpringBoardModel: ObservableObject {
                     }
                 }
             }
-            return (result, sliderResult)
+            return (result, sliderResult, textResult, absentResult)
         }.value
         state = snapshot
         baseline = snapshot
+        explicitAbsent = absent
         sliderValues = sliders
         baselineSliders = sliders
+        textValues = texts
+        baselineText = texts
         loaded = true
         SamaeLog.shared.append("[springboard] loaded \(snapshot.count) toggles from system plists")
     }
@@ -359,46 +451,77 @@ final class SpringBoardModel: ObservableObject {
         let base = baseline
         let desiredSliders = sliderValues
         let baseSliders = baselineSliders
+        let desiredText = textValues
+        let baseText = baselineText
+        let absentExplicit = explicitAbsent
         let store = PlistStore.shared
         let targetDomains = PlistDomain.allCases.filter { domains.contains($0) }
 
         let result: Result<Bool, Error> = await Task.detached(priority: .userInitiated) {
             do {
-                var usedFallback = false
+                // Only .GlobalPreferences is cached by cfprefsd across the whole
+                // system and needs a full reboot; every other domain is picked
+                // up by a SpringBoard restart. Track whether a global write
+                // happened so Apply can suggest the lighter respring otherwise.
+                var touchedGlobal = false
+                // Accumulate changes per domain first so a tweak can also mirror
+                // its key into another domain (e.g. .globalPreferences) even when
+                // that domain is iterated earlier.
+                var perDomain: [PlistDomain: [String: Any?]] = [:]
+                func stage(_ value: Any?, forKey key: String, in domain: PlistDomain) {
+                    // updateValue keeps an explicit nil in the dictionary; a plain
+                    // subscript assignment of nil would drop the key.
+                    perDomain[domain, default: [:]].updateValue(value, forKey: key)
+                }
                 for domain in targetDomains {
-                    var changes: [String: Any?] = [:]
                     for tweak in SBCatalog.tweaks(for: domain) {
+                        let targets = [domain] + tweak.mirrorDomains
+                        if tweak.textField {
+                            guard (desiredText[tweak.key] ?? "") != (baseText[tweak.key] ?? "") else { continue }
+                            let v = (desiredText[tweak.key] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                            let value: Any? = v.isEmpty ? Optional<Any>.none : v
+                            for d in targets { stage(value, forKey: tweak.key, in: d) }
+                            continue
+                        }
+                        if tweak.explicitDefault != nil {
+                            let changed = desired[tweak.key] != base[tweak.key]
+                                || absentExplicit.contains(tweak.key)
+                            guard changed else { continue }
+                            let value: Any? = (desired[tweak.key] == true)
+                            for d in targets { stage(value, forKey: tweak.key, in: d) }
+                            continue
+                        }
                         let toggleChanged = desired[tweak.key] != base[tweak.key]
                         let sliderChanged = tweak.slider != nil && desired[tweak.key] == true
                             && desiredSliders[tweak.key] != baseSliders[tweak.key]
                         guard toggleChanged || sliderChanged else { continue }
-                        // updateValue keeps an explicit nil in the dictionary; a
-                        // plain subscript assignment of nil would drop the key.
                         if desired[tweak.key] == true {
+                            let value: Any?
                             if let spec = tweak.slider {
                                 let minutes = (desiredSliders[tweak.key] ?? spec.defaultValue)
                                     .clamped(spec.minValue, spec.maxValue)
-                                changes.updateValue(Int((minutes * spec.secondsMultiplier).rounded()), forKey: tweak.key)
+                                value = Int((minutes * spec.secondsMultiplier).rounded())
                             } else {
-                                changes.updateValue(tweak.onValue ?? true, forKey: tweak.key)
+                                value = tweak.onValue ?? true
                             }
-                            for extra in tweak.companionKeys {
-                                changes.updateValue(true, forKey: extra)
+                            for d in targets {
+                                stage(value, forKey: tweak.key, in: d)
+                                for extra in tweak.companionKeys { stage(true, forKey: extra, in: d) }
                             }
                         } else {
-                            changes.updateValue(Optional<Any>.none, forKey: tweak.key)
-                            for extra in tweak.companionKeys {
-                                changes.updateValue(Optional<Any>.none, forKey: extra)
+                            for d in targets {
+                                stage(Optional<Any>.none, forKey: tweak.key, in: d)
+                                for extra in tweak.companionKeys { stage(Optional<Any>.none, forKey: extra, in: d) }
                             }
-                        }
-                    }
-                    if !changes.isEmpty {
-                        if try store.write(domain, changes: changes, log: { collector.add($0) }) {
-                            usedFallback = true
                         }
                     }
                 }
-                return .success(usedFallback)
+                for domain in PlistDomain.allCases {
+                    guard let changes = perDomain[domain], !changes.isEmpty else { continue }
+                    _ = try store.write(domain, changes: changes, log: { collector.add($0) })
+                    if domain == .globalPreferences { touchedGlobal = true }
+                }
+                return .success(touchedGlobal)
             } catch {
                 collector.add("❌ \(error.localizedDescription)")
                 return .failure(error)
@@ -410,6 +533,11 @@ final class SpringBoardModel: ObservableObject {
         switch result {
         case .success(let requiresReboot):
             for tweak in SBCatalog.availableTweaks(for: domains) {
+                if tweak.textField {
+                    baselineText[tweak.key] = textValues[tweak.key] ?? ""
+                    continue
+                }
+                if tweak.explicitDefault != nil { explicitAbsent.remove(tweak.key) }
                 baseline[tweak.key] = desired[tweak.key]
                 if tweak.slider != nil { baselineSliders[tweak.key] = desiredSliders[tweak.key] }
             }
@@ -435,13 +563,12 @@ final class SpringBoardModel: ObservableObject {
         let targetDomains = PlistDomain.allCases.filter { domains.contains($0) && store.hasBackup($0) }
         let result: Result<Bool, Error> = await Task.detached(priority: .userInitiated) {
             do {
-                var usedFallback = false
+                var touchedGlobal = false
                 for domain in targetDomains {
-                    if try store.restore(domain, log: { collector.add($0) }) {
-                        usedFallback = true
-                    }
+                    _ = try store.restore(domain, log: { collector.add($0) })
+                    if domain == .globalPreferences { touchedGlobal = true }
                 }
-                return .success(usedFallback)
+                return .success(touchedGlobal)
             } catch {
                 collector.add("❌ \(error.localizedDescription)")
                 return .failure(error)

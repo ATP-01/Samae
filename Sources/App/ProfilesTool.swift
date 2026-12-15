@@ -25,6 +25,21 @@ struct ProfilesTool: View {
             } footer: {
                 Text(L("Edit the restriction and supervision switches stored in the device configuration profiles. Originals are backed up before the first change."))
             }
+
+            Section {
+                NavigationLink {
+                    FootnoteEditor()
+                } label: {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(L("Lock Screen Footnote"))
+                        Text(verbatim: "SharedDeviceConfiguration.plist")
+                            .font(.caption.monospaced())
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            } footer: {
+                Text(L("Set the text shown at the bottom of the Lock Screen (LockScreenFootnote)."))
+            }
         }
         .navigationTitle(L("Configuration Profiles"))
         .navigationBarTitleDisplayMode(.inline)
@@ -256,5 +271,116 @@ private struct ProfileEditor: View {
             return word.prefix(1).uppercased() + word.dropFirst()
         }
         return titled.joined(separator: " ")
+    }
+}
+
+private struct FootnoteEditor: View {
+    @State private var text = ""
+    @State private var original = ""
+    @State private var loading = true
+    @State private var busy = false
+    @State private var hasBackup = false
+    @State private var confirmRestore = false
+    @State private var alert: AlertKind?
+
+    private enum AlertKind: Identifiable {
+        case applied, error(String)
+        var id: String { switch self { case .applied: return "a"; case .error(let m): return "e" + m } }
+    }
+
+    var body: some View {
+        List {
+            Section {
+                TextField(L("Footnote text"), text: $text)
+                    .textInputAutocapitalization(.sentences)
+            } header: {
+                Text(L("Lock Screen Footnote"))
+            } footer: {
+                Text(L("Leave empty to remove the footnote. Changes take effect after you reboot."))
+            }
+            if hasBackup {
+                Section {
+                    Button(role: .destructive) { confirmRestore = true } label: {
+                        Label(L("Restore original"), systemImage: "arrow.uturn.backward")
+                    }
+                    .disabled(busy)
+                }
+            }
+        }
+        .navigationTitle(L("Lock Screen Footnote"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(L("Apply")) { apply() }
+                    .fontWeight(.semibold)
+                    .disabled(busy || loading || text == original)
+            }
+        }
+        .overlay { if busy || loading { ProgressView() } }
+        .task { await load() }
+        .alert(L("Restore original profile?"), isPresented: $confirmRestore) {
+            Button(L("Restore"), role: .destructive) { restore() }
+            Button(L("Cancel"), role: .cancel) {}
+        } message: {
+            Text(L("Writes the backed-up copy from before your first edit.") + " " + L("Reboot to apply."))
+        }
+        .alert(item: $alert) { kind in
+            switch kind {
+            case .applied:
+                return Alert(title: Text(Brand.name),
+                             message: Text(L("Saved. Reboot your device to apply the changes.")),
+                             dismissButton: .default(Text(L("OK"))))
+            case .error(let message):
+                return Alert(title: Text(Brand.name), message: Text(message),
+                             dismissButton: .default(Text(L("OK"))))
+            }
+        }
+    }
+
+    private func load() async {
+        loading = true
+        let current = await Task.detached(priority: .userInitiated) { ProfileStore.lockScreenFootnote() }.value
+        hasBackup = ProfileStore.hasFootnoteBackup
+        text = current
+        original = current
+        loading = false
+    }
+
+    private func apply() {
+        guard !busy else { return }
+        let value = text
+        busy = true
+        Task {
+            let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
+                do { try ProfileStore.setLockScreenFootnote(value) { SamaeLog.shared.append("[profile] \($0)") }
+                    return .success(()) }
+                catch { return .failure(error) }
+            }.value
+            busy = false
+            switch result {
+            case .success:
+                original = value
+                hasBackup = ProfileStore.hasFootnoteBackup
+                alert = .applied
+            case .failure(let error):
+                alert = .error(error.localizedDescription)
+            }
+        }
+    }
+
+    private func restore() {
+        guard !busy else { return }
+        busy = true
+        Task {
+            let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
+                do { try ProfileStore.restoreFootnote() { SamaeLog.shared.append("[profile] \($0)") }
+                    return .success(()) }
+                catch { return .failure(error) }
+            }.value
+            busy = false
+            if case .failure(let error) = result { alert = .error(error.localizedDescription); return }
+            await load()
+            alert = .applied
+        }
     }
 }

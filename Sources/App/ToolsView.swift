@@ -52,12 +52,25 @@ struct ToolsView: View {
                             title: model.hasCarrier ? L("Carrier Folder") : L("Set Up Access"),
                             detail: model.carrierDetail)
                 }
+                .sheet(isPresented: $showCarrierPicker) {
+                    CarrierFolderPicker { url in
+                        model.setCarrier(url)
+                    }
+                    .ignoresSafeArea()
+                }
                 Button {
                     model.testAccess()
                 } label: {
                     ToolRow(icon: "stethoscope", tint: .blue,
                             title: L("Test Access"),
                             detail: L("Check the exploit against system folders"))
+                }
+                NavigationLink {
+                    SandboxTokenView()
+                } label: {
+                    ToolRow(icon: "key.horizontal.fill", tint: .teal,
+                            title: L("Sandbox Token"),
+                            detail: L("Run under any Bundle ID with a blobswap token"))
                 }
             } header: {
                 Label(L("Access"), systemImage: "lock.open")
@@ -136,11 +149,18 @@ struct ToolsView: View {
                             detail: L("Hidden camera switches"))
                 }
                 NavigationLink {
-                    SpringBoardTool(domains: [.springboard, .globalPreferences, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility], titleKey: "System Tweaks")
+                    SpringBoardTool(domains: [.springboard, .globalPreferences, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd], titleKey: "System Tweaks")
                 } label: {
                     ToolRow(icon: "switch.2", tint: .indigo,
                             title: L("System Tweaks"),
                             detail: L("Hidden preference toggles"))
+                }
+                NavigationLink {
+                    SystemActionsView()
+                } label: {
+                    ToolRow(icon: "wrench.and.screwdriver.fill", tint: .brown,
+                            title: L("System Actions"),
+                            detail: L("Screen Time & watchOS compatibility"))
                 }
                 NavigationLink {
                     CallToneTool()
@@ -183,12 +203,6 @@ struct ToolsView: View {
             }
         }
         .navigationTitle(Brand.name)
-        .sheet(isPresented: $showCarrierPicker) {
-            CarrierFolderPicker { url in
-                model.setCarrier(url)
-            }
-            .ignoresSafeArea()
-        }
         .alert(L("Access"), isPresented: Binding(
             get: { model.accessTestResult != nil || model.carrierError != nil },
             set: { if !$0 { model.accessTestResult = nil; model.carrierError = nil } }

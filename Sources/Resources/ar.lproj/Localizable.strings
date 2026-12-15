@@ -185,7 +185,7 @@
 "Carrier, battery and bars (dual-SIM)" = "المشغّل والبطارية والأشرطة (شريحتان)";
 "Hidden preference toggles" = "مفاتيح تفضيلات مخفية";
 "did not stick in cfprefsd" = "لم يثبت في cfprefsd";
-"This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.huami.facet." = "وُقّعت هذه النسخة بمعرّف تطبيق يخصّ تطبيقًا آخر، فترفض الخدمة المساعدة الاتصال. أعد التوقيع بملف تعريف عام أو بملف معرّف تطبيقه يطابق com.huami.facet.";
+"This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.hitori.samae." = "وُقّعت هذه النسخة بمعرّف تطبيق يخصّ تطبيقًا آخر، فترفض الخدمة المساعدة الاتصال. أعد التوقيع بملف تعريف عام أو بملف معرّف تطبيقه يطابق com.hitori.samae.";
 "iOS 27 only supports the carrier name and signal bars; battery, clock and Wi-Fi have no equivalent. Set a carrier name first." = "يدعم iOS 27 اسم المشغّل وأشرطة الإشارة فقط؛ لا مكافئ للبطارية والساعة وWi-Fi. عيّن اسم المشغّل أولًا.";
 "could not build StatusBarOverrides.archive" = "تعذّر بناء StatusBarOverrides.archive";
 "verification failed: StatusBarOverrides.archive" = "فشل التحقّق: StatusBarOverrides.archive";
@@ -365,13 +365,11 @@
 "Forces the whole system UI into left-to-right writing direction, regardless of language. Force-restart after applying." = "يفرض اتجاه الكتابة من اليسار لليمين على واجهة النظام كلها، أيًا كانت اللغة. أعد التشغيل بالقوة بعد التطبيق.";
 "iOS 27 may ignore SpringBoard writes from a sandboxed app — test and verify it sticks." = "قد يتجاهل iOS 27 كتابات SpringBoard من تطبيق داخل الساندبوكس — اختبر وتحقّق من ثباتها.";
 "Minimum Lock Screen idle time" = "أدنى زمن خمول لشاشة القفل";
-"Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in minutes below." = "أدنى زمن تبقى فيه شاشة القفل خاملة قبل أن تخفت/تُقفل. يُخزَّن بالثواني؛ اضبطه بالدقائق أدناه.";
 "Disable the glass dock" = "تعطيل الرصيف الزجاجي";
 "Turns off the Liquid Glass dock background and uses the legacy opaque dock." = "يُطفئ خلفية الرصيف الزجاجي (Liquid Glass) ويستخدم الرصيف المعتم القديم.";
 "Force Liquid Glass fallback" = "فرض بديل Liquid Glass";
 "Forces the Solarium (Liquid Glass) fallback appearance, reverting newer glass surfaces to the legacy look." = "يفرض مظهر Solarium (Liquid Glass) البديل، فيُعيد الأسطح الزجاجية الأحدث إلى المظهر القديم.";
 "Liquid Glass" = "Liquid Glass";
-"min" = "دقيقة";
 "Open Reduce Motion settings" = "فتح إعدادات «تقليل الحركة»";
 "If a tweak doesn’t take effect after Apply: apply it, open Reduce Motion, turn it on then off, and reboot your device." = "إذا لم يُطبَّق تعديل بعد «تطبيق»: طبّقه، وافتح «تقليل الحركة»، وشغّله ثم أطفئه، ثم أعد تشغيل جهازك.";
 "Invalid repository URL." = "رابط مستودع غير صالح.";
@@ -603,3 +601,88 @@
 "Check for updates" = "التحقّق من التحديثات";
 "You’re up to date." = "أنت على أحدث إصدار.";
 "Current version: %@" = "الإصدار الحالي: %@";
+
+/* Solarium / explicit-bool tweaks */
+
+/* Glass specular/shadow toggles + notification idle timer */
+"sec" = "ث";
+"Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in seconds below." = "أقل مدة تبقى فيها شاشة القفل خاملة قبل أن تخفت/تُقفل. تُخزَّن بالثواني؛ اضبطها بالثواني بالأسفل.";
+
+/* Internet Sharing + icon visibility + snapshots/auto-dim */
+"Value" = "قيمة";
+"Disable app snapshots" = "تعطيل لقطات التطبيقات";
+"Stops SpringBoard from taking the App Switcher preview snapshots when you leave an app." = "يمنع SpringBoard من التقاط لقطات معاينة مبدّل التطبيقات عند مغادرة أي تطبيق.";
+"Disable auto-dim" = "تعطيل التعتيم التلقائي";
+"Stops the screen from automatically dimming before it locks." = "يمنع الشاشة من التعتيم تلقائيًا قبل القفل.";
+
+/* Internet sharing detail (mirrored) */
+
+/* Internet sharing detail (GlobalPreferences) */
+
+/* Sandbox token (blobswap) */
+"Paste Token from Clipboard" = "لصق التوكِن من الحافظة";
+"Clear Imported Tokens" = "مسح التوكِنات المستوردة";
+"Imported tokens cleared." = "تم مسح التوكِنات المستوردة.";
+"Activation Helper" = "مساعد التفعيل";
+"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "الصق توكِن ساندبوكس منسوخًا من مساعد blobswap hotd0g كي يعمل Samae بأي Bundle ID دون الحاجة إلى App ID المطابق في ملف التعريف.";
+"Active Token Paths" = "مسارات التوكِن المفعّلة";
+"Sandbox Token (blobswap)" = "توكِن الساندبوكس (blobswap)";
+"Clipboard is empty." = "الحافظة فارغة.";
+"Token imported and activated." = "تم استيراد التوكِن وتفعيله.";
+"Invalid or expired sandbox token." = "توكِن ساندبوكس غير صالح أو منتهٍ.";
+"Sandbox Token" = "توكِن الساندبوكس";
+"Run under any Bundle ID with a blobswap token" = "التشغيل بأي Bundle ID عبر توكِن blobswap";
+
+/* SBDisableProximity + System Actions */
+"Disable proximity sensor" = "تعطيل مستشعر القرب";
+"Writes SBDisableProximity explicitly. On = true (keeps the screen from blanking near your face on calls), Off = false. Default: on." = "يكتب SBDisableProximity صراحةً. تشغيل = true (يمنع انطفاء الشاشة قرب وجهك أثناء المكالمات)، إيقاف = false. الافتراضي: تشغيل.";
+"Screen Time" = "وقت الشاشة";
+"Neutralize Screen Time Agent" = "تعطيل وكيل وقت الشاشة";
+"Screen Time Agent neutralized." = "تم تعطيل وكيل وقت الشاشة.";
+"Restore Screen Time Agent" = "استعادة وكيل وقت الشاشة";
+"Screen Time Agent restored." = "تمت استعادة وكيل وقت الشاشة.";
+"Replaces ScreenTimeAgent.plist with an empty file. A reboot is required for it to take effect." = "يستبدل ScreenTimeAgent.plist بملف فارغ. يلزم إعادة التشغيل ليسري المفعول.";
+"watchOS Compatibility" = "توافق watchOS";
+"Enable watchOS Compatibility" = "تفعيل توافق watchOS";
+"watchOS compatibility keys written." = "تمت كتابة مفاتيح توافق watchOS.";
+"Restore NanoRegistry" = "استعادة NanoRegistry";
+"NanoRegistry restored." = "تمت استعادة NanoRegistry.";
+"Writes the NanoRegistry pairing keys to com.apple.NanoRegistry.plist, creating the file if it is missing. A reboot is required." = "يكتب مفاتيح إقران NanoRegistry إلى com.apple.NanoRegistry.plist، وينشئ الملف إن لم يكن موجودًا. يلزم إعادة التشغيل.";
+"System Actions" = "إجراءات النظام";
+"Screen Time & watchOS compatibility" = "وقت الشاشة وتوافق watchOS";
+"The file could not be verified after writing." = "تعذّر التحقق من الملف بعد الكتابة.";
+
+/* Lock Screen footnote */
+"Lock Screen Footnote" = "حاشية شاشة القفل";
+"Set the text shown at the bottom of the Lock Screen (LockScreenFootnote)." = "اضبط النص الظاهر أسفل شاشة القفل (LockScreenFootnote).";
+"Footnote text" = "نص الحاشية";
+"Leave empty to remove the footnote. Changes take effect after you reboot." = "اتركه فارغًا لإزالة الحاشية. تسري التغييرات بعد إعادة التشغيل.";
+
+/* Gestures / Diagnostics / Developer keys */
+"Gestures" = "الإيماءات";
+"Enable gestures" = "تفعيل الإيماءات";
+"Writes the GesturesEnabled preference." = "يكتب تفضيل GesturesEnabled.";
+"Wake gesture haptic" = "اهتزاز إيماءة الإيقاظ";
+"Plays a haptic tap when the raise-to-wake gesture fires (CoreMotion)." = "يشغّل اهتزازًا عند تفعيل إيماءة الرفع للإيقاظ (CoreMotion).";
+"App Store debug gesture" = "إيماءة تصحيح App Store";
+"Enables the hidden debug gesture in the App Store app." = "يُفعّل إيماءة التصحيح المخفية في تطبيق App Store.";
+"iMessage diagnostics" = "تشخيص iMessage";
+"Enables the iMessage diagnostics logging preference." = "يُفعّل تفضيل تسجيل تشخيص iMessage.";
+"IDS diagnostics" = "تشخيص IDS";
+"Enables the Identity Services (IDS) diagnostics logging preference." = "يُفعّل تفضيل تسجيل تشخيص خدمات الهوية (IDS).";
+"VC diagnostics" = "تشخيص VC";
+"Enables the FaceTime/VideoConference diagnostics logging preference." = "يُفعّل تفضيل تسجيل تشخيص FaceTime/مكالمات الفيديو.";
+"Visualize touches" = "إظهار نقاط اللمس";
+"Shows on-screen touch points system-wide (backboardd)." = "يُظهر نقاط اللمس على الشاشة في النظام كله (backboardd).";
+"Hide Apple logo on launch" = "إخفاء شعار Apple عند الإقلاع";
+"Hides the Apple logo shown during boot/launch (backboardd)." = "يخفي شعار Apple الظاهر أثناء الإقلاع/التشغيل (backboardd).";
+
+/* System aperture + RSSI */
+"Always render aperture fill on GPU" = "رسم تعبئة الفتحة دائمًا على GPU";
+"Forces the system aperture (Dynamic Island) fill to always render on the GPU." = "يفرض رسم تعبئة فتحة النظام (الجزيرة الديناميكية) دائمًا على GPU.";
+"Never render aperture fill on GPU" = "عدم رسم تعبئة الفتحة على GPU";
+"Forces the system aperture (Dynamic Island) fill to never render on the GPU." = "يفرض ألا تُرسم تعبئة فتحة النظام (الجزيرة الديناميكية) على GPU أبدًا.";
+"Show aperture on cloned displays" = "إظهار الفتحة على الشاشات المستنسخة";
+"Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned." = "يُبقي فتحة النظام (الجزيرة الديناميكية) ظاهرة عند عكس/استنساخ الشاشة.";
+"Show signal RSSI" = "إظهار RSSI للإشارة";
+"Replaces the signal bars with the numeric RSSI (dBm) value in the status bar." = "يستبدل أعمدة الإشارة بقيمة RSSI الرقمية (dBm) في شريط الحالة.";

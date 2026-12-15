@@ -34,6 +34,7 @@
 		3EB9A3691FE2AFF8E85EAB32 /* PosterTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CFAE92ADD7EE675848ADC1E /* PosterTool.swift */; };
 		43ED512024E1A7D52C81E909 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = C4ECC2D79BC47345CB9CDC18 /* Localizable.strings */; };
 		482216D0ABCD6D7AF581B58F /* Displays.json in Resources */ = {isa = PBXBuildFile; fileRef = 3C228F75E87A40E233CF30A1 /* Displays.json */; };
+		49E49A421AF68F4133836B5E /* StorageMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA4BB701D0C62860A0B32AB3 /* StorageMigration.swift */; };
 		4E557D6D9432B67396813FA5 /* StatusBarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33BFDAD9A6BF8DB143877B0B /* StatusBarStore.swift */; };
 		51EF6811D55D86877B16DFF6 /* AnimatedImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68245A619C7201EFBA7B6CE4 /* AnimatedImageView.swift */; };
 		589E6CB6AA77A782808D63C9 /* KeypadThemeImportSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19ABF345FBE3BC0A32A77082 /* KeypadThemeImportSession.swift */; };
@@ -43,8 +44,10 @@
 		686752BEC30783DAB88809B7 /* SamaeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9007D22C660F0307EA895822 /* SamaeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		6BFB30A0963EF0BEE53E2CFE /* ToolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462F8E921BFE4796F2CCA65A /* ToolsView.swift */; };
 		7E5E68EEAFCEC00CEFBBFD85 /* LockScreenTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79958A1FEF5C44BBBC9960EE /* LockScreenTool.swift */; };
+		7FD07418BFE358724092744F /* SystemActionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFC876EC0DE2F58385BD8E38 /* SystemActionsView.swift */; };
 		8396E4C36F15FA3D90BC4991 /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B263DEC8473507451A3BA10 /* ProfileStore.swift */; };
 		83C779C3C31C227691081327 /* BadgeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0404C39E563FB695C458FA99 /* BadgeStore.swift */; };
+		860AD429F58685E0D9AF0344 /* SystemActionsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3E8CCE41B7173EA43C5B965 /* SystemActionsStore.swift */; };
 		93E6721ED9ACECD7CDC79AB7 /* AirBeepStartSilence.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5C405A64ABBAC30A78A19961 /* AirBeepStartSilence.m4a */; };
 		963C3D0041177A16CAF15817 /* ToneStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96D9ADEA21B6BAC8CBF178DD /* ToneStore.swift */; };
 		9A3BC7FCF04D99116F3907A7 /* BinaryPlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3219ACE8FC4D1D4C230EC87B /* BinaryPlist.swift */; };
@@ -65,6 +68,7 @@
 		CBDF84345CF31E4D576D3A46 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CAC0ACC21437505ACAADC2D /* RootView.swift */; };
 		CCB320919A683F9FBD4026C4 /* Hotd0gShim.m in Sources */ = {isa = PBXBuildFile; fileRef = 8D054E72A8BA23F58B9C88E9 /* Hotd0gShim.m */; };
 		CE9591EC959A3E355887AD03 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2E224F42FBE8611A148E3CEB /* Assets.xcassets */; };
+		D04239A801B364CAFABC6636 /* SandboxTokenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02090DC2FBA20D627DB144F4 /* SandboxTokenView.swift */; };
 		D68D228B7EFACF4EB438BE46 /* IconThemeTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DDDCD028C5A3E58CA695B05 /* IconThemeTool.swift */; };
 		D93898CBDE23F159B54519EC /* SettingsTransfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C26C015B54189A0F3BA3C58 /* SettingsTransfer.swift */; };
 		DA115A9D9EF714364E4E7434 /* CardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D662767CB3C68210DE88D745 /* CardStore.swift */; };
@@ -107,6 +111,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		02090DC2FBA20D627DB144F4 /* SandboxTokenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SandboxTokenView.swift; sourceTree = "<group>"; };
 		0404C39E563FB695C458FA99 /* BadgeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeStore.swift; sourceTree = "<group>"; };
 		06BCAEAE2F4A31389213DF1B /* ResolutionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResolutionStore.swift; sourceTree = "<group>"; };
 		06D1EB056C0B1124839B46C6 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -173,13 +178,16 @@
 		BF1B8CD5838B7E876C876239 /* KeypadThemeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeypadThemeStore.swift; sourceTree = "<group>"; };
 		C2C1C80947C8E32C422C94F1 /* LiquidGlass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlass.swift; sourceTree = "<group>"; };
 		C5B494EA884A93A4B9F73562 /* WalletCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletCard.swift; sourceTree = "<group>"; };
+		CA4BB701D0C62860A0B32AB3 /* StorageMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageMigration.swift; sourceTree = "<group>"; };
 		CD29CE94E8B2923F5CF2239A /* SamaeLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SamaeLog.swift; sourceTree = "<group>"; };
 		D2E244F532513C452E019AC3 /* BackupsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupsView.swift; sourceTree = "<group>"; };
 		D662767CB3C68210DE88D745 /* CardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStore.swift; sourceTree = "<group>"; };
 		DC4478EF74B5193EE3008DA2 /* WalletCardTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletCardTool.swift; sourceTree = "<group>"; };
+		E3E8CCE41B7173EA43C5B965 /* SystemActionsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemActionsStore.swift; sourceTree = "<group>"; };
 		E4B3A6D9EA14ED0F34CF7089 /* CardFaceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardFaceApp.swift; sourceTree = "<group>"; };
 		EB9627677A582ECF07F56399 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		EE4026D698D7EF3A2BB6F1B5 /* ResolutionTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResolutionTool.swift; sourceTree = "<group>"; };
+		EFC876EC0DE2F58385BD8E38 /* SystemActionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemActionsView.swift; sourceTree = "<group>"; };
 		F35C241E0EBA98D52813934D /* SpringBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpringBoard.swift; sourceTree = "<group>"; };
 		F4FD7F1DD28E06C87A9D63AA /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		FA48B5D39D3F2734F34DF29C /* Skins.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Skins.swift; sourceTree = "<group>"; };
@@ -239,7 +247,9 @@
 				F35C241E0EBA98D52813934D /* SpringBoard.swift */,
 				A22250123169289B04E66773 /* StatusBarArchive.swift */,
 				33BFDAD9A6BF8DB143877B0B /* StatusBarStore.swift */,
+				CA4BB701D0C62860A0B32AB3 /* StorageMigration.swift */,
 				2BB1E7131E17A5C7BB9D6E87 /* StoredFile.swift */,
+				E3E8CCE41B7173EA43C5B965 /* SystemActionsStore.swift */,
 				227F9C71365FC80975B23D43 /* TendiesCatalog.swift */,
 				96D9ADEA21B6BAC8CBF178DD /* ToneStore.swift */,
 				AE27273F24EF1AFFE97CE704 /* UpdateChecker.swift */,
@@ -317,11 +327,13 @@
 				EE4026D698D7EF3A2BB6F1B5 /* ResolutionTool.swift */,
 				2CAC0ACC21437505ACAADC2D /* RootView.swift */,
 				CD29CE94E8B2923F5CF2239A /* SamaeLog.swift */,
+				02090DC2FBA20D627DB144F4 /* SandboxTokenView.swift */,
 				5C26C015B54189A0F3BA3C58 /* SettingsTransfer.swift */,
 				AB9E07DF089B3469987E6671 /* SettingsView.swift */,
 				836356980F2053F831612942 /* SpringBoardTool.swift */,
 				71CFB0334C6CEAD928D2D84A /* StatusBarTool.swift */,
 				87AD47719292FB4DAFCCEBD5 /* StatusPresets.swift */,
+				EFC876EC0DE2F58385BD8E38 /* SystemActionsView.swift */,
 				82D74D6D7544F575B360C80F /* TemporaryExport.swift */,
 				462F8E921BFE4796F2CCA65A /* ToolsView.swift */,
 				DC4478EF74B5193EE3008DA2 /* WalletCardTool.swift */,
@@ -518,6 +530,7 @@
 				ED200EC3823D8C13B5B2A3DA /* ResolutionTool.swift in Sources */,
 				CBDF84345CF31E4D576D3A46 /* RootView.swift in Sources */,
 				0EE1BBA6017F7C111F21A7ED /* SamaeLog.swift in Sources */,
+				D04239A801B364CAFABC6636 /* SandboxTokenView.swift in Sources */,
 				D93898CBDE23F159B54519EC /* SettingsTransfer.swift in Sources */,
 				03137EFBF57890D0D3A2E203 /* SettingsView.swift in Sources */,
 				30DB17B4C6A2C7ABCD2C8E19 /* Skins.swift in Sources */,
@@ -528,7 +541,10 @@
 				4E557D6D9432B67396813FA5 /* StatusBarStore.swift in Sources */,
 				38B668875EF8351476E17154 /* StatusBarTool.swift in Sources */,
 				278CB56BC8DC3B61D426E521 /* StatusPresets.swift in Sources */,
+				49E49A421AF68F4133836B5E /* StorageMigration.swift in Sources */,
 				2BE6542402A352A49660E1D2 /* StoredFile.swift in Sources */,
+				860AD429F58685E0D9AF0344 /* SystemActionsStore.swift in Sources */,
+				7FD07418BFE358724092744F /* SystemActionsView.swift in Sources */,
 				19DE88489FDA125DA5CFA766 /* TemporaryExport.swift in Sources */,
 				301ACD2D97E2C2FAA8556A7E /* TendiesCatalog.swift in Sources */,
 				963C3D0041177A16CAF15817 /* ToneStore.swift in Sources */,
@@ -633,7 +649,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.5;
+				MARKETING_VERSION = 1.6;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -662,7 +678,7 @@
 					"@executable_path/Frameworks",
 				);
 				OTHER_LDFLAGS = "-Wl,-no_compact_unwind";
-				PRODUCT_BUNDLE_IDENTIFIER = com.huami.facet;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hitori.samae;
 				PRODUCT_NAME = Samae;
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Sources/Access/CardFace-Bridging-Header.h";
@@ -720,7 +736,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.5;
+				MARKETING_VERSION = 1.6;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -748,7 +764,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				OTHER_LDFLAGS = "-Wl,-no_compact_unwind";
-				PRODUCT_BUNDLE_IDENTIFIER = com.huami.facet.Widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hitori.samae.Widgets;
 				PRODUCT_NAME = SamaeWidgets;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -774,7 +790,7 @@
 					"@executable_path/Frameworks",
 				);
 				OTHER_LDFLAGS = "-Wl,-no_compact_unwind";
-				PRODUCT_BUNDLE_IDENTIFIER = com.huami.facet;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hitori.samae;
 				PRODUCT_NAME = Samae;
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Sources/Access/CardFace-Bridging-Header.h";
@@ -798,7 +814,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				OTHER_LDFLAGS = "-Wl,-no_compact_unwind";
-				PRODUCT_BUNDLE_IDENTIFIER = com.huami.facet.Widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = com.hitori.samae.Widgets;
 				PRODUCT_NAME = SamaeWidgets;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;

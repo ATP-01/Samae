@@ -678,6 +678,21 @@ static int64_t ConsumeScope(NSData *scope) {
     return sandbox_extension_consume((const char *)token.bytes);
 }
 
+/// Public: consume a sandbox-extension token string copied from the blobswap
+/// hotd0g helper. Returns the extension handle (>= 0) or a negative value.
+int64_t hd_consume_token(NSString *token) {
+    if (!token.length) return -1;
+    const char *utf8 = token.UTF8String;
+    if (!utf8 || utf8[0] == '\0') return -1;
+    int64_t handle = sandbox_extension_consume(utf8);
+    if (handle >= 0) {
+        L(@"consume_token: ok (handle %lld)", handle);
+    } else {
+        L(@"consume_token: failed (errno=%d)", errno);
+    }
+    return handle;
+}
+
 #pragma mark - blobswap grant
 
 /// Translates an absolute target into the relative item the Photos file
@@ -951,7 +966,12 @@ static NSDictionary *GrantFid(unsigned long long inode) {
 
 static NSString *PathForInode(unsigned long long inode, fsid_t fsid) {
     char buffer[PATH_MAX];
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+    // SYS_fsgetpath has no supported replacement in the iOS SDK; the public
+    // fsgetpath() wrapper is unavailable here, so the raw syscall stays.
     long length = syscall(SYS_fsgetpath, buffer, sizeof(buffer), &fsid, inode);
+#pragma clang diagnostic pop
     if (length <= 0 || length >= (long)sizeof(buffer)) return nil;
     buffer[length] = 0;
     return [NSString stringWithUTF8String:buffer];
@@ -1344,8 +1364,8 @@ NSDictionary *hd_set_file_locked(NSString *path, BOOL locked) {
     }
 
     // Only the user-immutable flag is touched; every other flag keeps its value.
-    u_long wanted = locked ? (info.st_flags | UF_IMMUTABLE)
-                           : (info.st_flags & ~(u_long)UF_IMMUTABLE);
+    __uint32_t wanted = locked ? (info.st_flags | UF_IMMUTABLE)
+                               : (info.st_flags & ~(__uint32_t)UF_IMMUTABLE);
     if (wanted == info.st_flags) {
         return @{ @"ok": @YES, @"stage": @"done", @"locked": @(locked),
                   @"detail": locked ? @"already locked" : @"already unlocked" };

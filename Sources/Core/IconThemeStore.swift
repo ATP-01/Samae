@@ -51,7 +51,7 @@ final class IconThemeStore {
 
     private var baseDir: URL {
         fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Facet/IconTheme", isDirectory: true)
+            .appendingPathComponent("Samae/IconTheme", isDirectory: true)
     }
 
     private var backupsDir: URL {
@@ -618,8 +618,30 @@ final class IconThemeStore {
             if let dot = name.range(of: " · ") { return String(name[..<dot.lowerBound]) }
             return name
         }
+        // Ask the system for the real app name instead of guessing from the
+        // bundle id's last component (which gives wrong, lowercased labels).
+        if let real = systemDisplayName(for: bundleID), !real.isEmpty { return real }
+        // Last resort: prettify the final bundle-id component.
         let last = bundleID.split(separator: ".").last.map(String.init) ?? bundleID
-        return last
+        return last.isEmpty ? bundleID : last.prefix(1).uppercased() + last.dropFirst()
+    }
+
+    /// The app's real display name via LSApplicationProxy, when available.
+    /// Returns nil on builds where the private API yields nothing.
+    private static func systemDisplayName(for bundleID: String) -> String? {
+        guard let cls = objc_getClass("LSApplicationProxy") as? NSObject.Type else { return nil }
+        let sel = Selector(("applicationProxyForIdentifier:"))
+        guard cls.responds(to: sel),
+              let proxy = cls.perform(sel, with: bundleID)?.takeUnretainedValue() as? NSObject
+        else { return nil }
+        for nameSel in ["localizedName", "localizedShortName", "itemName"] {
+            let s = Selector((nameSel))
+            if proxy.responds(to: s),
+               let name = proxy.perform(s)?.takeUnretainedValue() as? String, !name.isEmpty {
+                return name
+            }
+        }
+        return nil
     }
 
     /// A URL that relaunches the real app if the WebClip ever falls back to its
@@ -643,33 +665,13 @@ final class IconThemeStore {
     }
 
     static func launchURL(for bundleID: String) -> String {
-        let schemes: [String: String] = [
-            "com.apple.Passbook": "shoebox://",
-            "com.apple.Preferences": "prefs:",
-            "com.apple.mobilephone": "tel:",
-            "com.apple.MobileSMS": "sms:",
-            "com.apple.mobilesafari": "x-web-search://",
-            "com.apple.mobilemail": "message://",
-            "com.apple.mobilecal": "calshow://",
-            "com.apple.mobilenotes": "mobilenotes://",
-            "com.apple.Maps": "maps://",
-            "com.apple.Music": "music://",
-            "com.apple.AppStore": "itms-apps://",
-            "com.apple.camera": "camera://",
-            "com.apple.mobileslideshow": "photos-redirect://",
-            "com.apple.weather": "weather://",
-            "com.apple.mobiletimer": "clock-alarm://",
-            "com.apple.calculator": "calc://",
-            "com.apple.Health": "x-apple-health://",
-            "com.apple.facetime": "facetime://",
-            "com.apple.shortcuts": "shortcuts://",
-            "com.apple.DocumentsApp": "shareddocuments://",
-            "com.apple.reminders": "x-apple-reminderkit://",
-            "com.apple.stocks": "stocks://",
-            "com.apple.news": "applenews://",
-            "com.apple.podcasts": "podcasts://",
-        ]
-        return schemes[bundleID] ?? "itms-apps://"
+        // The WebClip launches the real app via `ApplicationBundleIdentifier`;
+        // the URL is just a placeholder. A real app scheme (itms-apps://,
+        // x-web-search://…) makes the themed icon open a new link/action, so
+        // use a harmless local placeholder instead. Wallet misbehaves unless
+        // the URL is empty, so keep it empty there.
+        if bundleID == "com.apple.Passbook" { return "" }
+        return "samae.local"
     }
 }
 

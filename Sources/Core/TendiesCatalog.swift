@@ -154,7 +154,7 @@ private extension Array where Element == Tendies {
 enum PosterPaths {
     static var importsDir: URL {
         let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Facet/PosterImports", isDirectory: true)
+            .appendingPathComponent("Samae/PosterImports", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }

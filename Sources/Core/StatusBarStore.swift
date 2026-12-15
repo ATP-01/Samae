@@ -159,12 +159,12 @@ final class StatusBarStore {
 
     private var backupURL: URL {
         fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Facet/StatusBarBackup/statusBarOverrides")
+            .appendingPathComponent("Samae/StatusBarBackup/statusBarOverrides")
     }
 
     private var archiveBackupURL: URL {
         fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Facet/StatusBarBackup/StatusBarOverrides.archive")
+            .appendingPathComponent("Samae/StatusBarBackup/StatusBarOverrides.archive")
     }
 
     var hasBackup: Bool {
@@ -328,7 +328,7 @@ final class StatusBarModel: ObservableObject {
     /// come back off even though the override had applied.
     private var configURL: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Facet/statusBar-config.json")
+            .appendingPathComponent("Samae/statusBar-config.json")
     }
 
     private func loadConfig() -> StatusBarConfig? {

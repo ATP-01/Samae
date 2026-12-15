@@ -116,6 +116,14 @@ NSDictionary<NSString *, id> *hd_set_file_locked(NSString *path, BOOL locked);
 HD_SWIFT_NONISOLATED
 NSDictionary<NSString *, id> *hd_signing_info(void);
 
+/// Consumes a sandbox-extension token string (e.g. copied from the blobswap
+/// hotd0g helper) and returns the extension handle, or a negative value on
+/// failure. A consumed token grants this process direct file access to the
+/// paths it covers, so Facet can run under any Bundle ID without the exact
+/// profile App ID.
+HD_SWIFT_NONISOLATED
+int64_t hd_consume_token(NSString *token);
+
 NS_ASSUME_NONNULL_END
 
 #endif /* Hotd0gShim_h */

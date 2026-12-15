@@ -18,6 +18,8 @@ struct SamaeApp: App {
     @StateObject private var updates = UpdateModel()
 
     init() {
+        StorageMigration.run()
+        Hotd0g.consumeSavedTokens()
         UIDocumentPickerViewController.samaeInstallFolderPickerFix()
     }
 

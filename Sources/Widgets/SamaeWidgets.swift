@@ -42,7 +42,7 @@ struct ClearBadgesControlProvider: AppIntentControlValueProvider {
 
 @available(iOS 18.0, *)
 struct ClearBadgesAndRespringControl: ControlWidget {
-    static let kind = "com.huami.facet.ClearBadgesAndRespringControl"
+    static let kind = "com.hitori.samae.ClearBadgesAndRespringControl"
 
     var body: some ControlWidgetConfiguration {
         AppIntentControlConfiguration(
@@ -64,7 +64,7 @@ struct ClearBadgesAndRespringControl: ControlWidget {
 
 @available(iOS 18.0, *)
 struct ClearBadgesControl: ControlWidget {
-    static let kind = "com.huami.facet.ClearBadgesControl"
+    static let kind = "com.hitori.samae.ClearBadgesControl"
 
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: Self.kind) {
@@ -79,7 +79,7 @@ struct ClearBadgesControl: ControlWidget {
 
 @available(iOS 18.0, *)
 struct RefreshSpringBoardControl: ControlWidget {
-    static let kind = "com.huami.facet.RefreshSpringBoardControl"
+    static let kind = "com.hitori.samae.RefreshSpringBoardControl"
 
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: Self.kind) {

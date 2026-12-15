@@ -15,6 +15,9 @@ enum PlistDomain: String, CaseIterable {
     case pasteboard = "com.apple.Pasteboard"
     case accessibility = "com.apple.Accessibility"
     case safari = "com.apple.mobilesafari"
+    case coreMotion = "com.apple.CoreMotion"
+    case appStore = "com.apple.AppStore"
+    case backboardd = "com.apple.backboardd"
 
     var fileName: String { rawValue + ".plist" }
 }
@@ -43,7 +46,7 @@ final class PlistStore {
 
     private func snapshotURL(_ domain: PlistDomain) -> URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Facet/PreferenceBackups")
+            .appendingPathComponent("Samae/PreferenceBackups")
             .appendingPathComponent(domain.fileName)
     }
 

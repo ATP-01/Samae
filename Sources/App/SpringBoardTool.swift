@@ -11,46 +11,61 @@ struct SpringBoardTool: View {
     @EnvironmentObject private var app: AppModel
     var domains: Set<PlistDomain> = [.springboard, .globalPreferences]
     var titleKey: String = "System Tweaks"
+    @State private var expanded: Set<String> = []
 
     var body: some View {
         List {
             ForEach(SBCatalog.availableGroups(for: domains), id: \.self) { group in
                 Section {
-                    ForEach(SBCatalog.tweaks(in: group, domains: domains)) { tweak in
-                        VStack(alignment: .leading, spacing: 8) {
-                            Toggle(isOn: binding(for: tweak.key)) {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(L(tweak.titleKey))
-                                    Text(L(tweak.detailKey))
-                                        .font(.caption).foregroundStyle(.secondary)
-                                    if tweak.internalOnly {
-                                        Text(L("iOS 27 gates this key to internal builds; customer builds may ignore it."))
-                                            .font(.caption2).foregroundStyle(.orange)
+                    DisclosureGroup(isExpanded: expandedBinding(for: group)) {
+                        ForEach(SBCatalog.tweaks(in: group, domains: domains)) { tweak in
+                            VStack(alignment: .leading, spacing: 8) {
+                                if tweak.textField {
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        Text(L(tweak.titleKey))
+                                        Text(L(tweak.detailKey))
+                                            .font(.caption).foregroundStyle(.secondary)
+                                        TextField(L(tweak.placeholderKey ?? "Value"), text: textBinding(for: tweak.key))
+                                            .textFieldStyle(.roundedBorder)
+                                            .autocorrectionDisabled(true)
+                                            .textInputAutocapitalization(.words)
                                     }
-                                    if tweak.domain == .springboard && !SBCatalog.springboardDomainWritable {
-                                        Text(L("iOS 27 may ignore SpringBoard writes from a sandboxed app — test and verify it sticks."))
-                                            .font(.caption2).foregroundStyle(.orange)
+                                } else {
+                                Toggle(isOn: binding(for: tweak.key)) {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(L(tweak.titleKey))
+                                        Text(L(tweak.detailKey))
+                                            .font(.caption).foregroundStyle(.secondary)
+                                        if tweak.internalOnly {
+                                            Text(L("iOS 27 gates this key to internal builds; customer builds may ignore it."))
+                                                .font(.caption2).foregroundStyle(.orange)
+                                        }
+                                        if tweak.domain == .springboard && !SBCatalog.springboardDomainWritable {
+                                            Text(L("iOS 27 may ignore SpringBoard writes from a sandboxed app — test and verify it sticks."))
+                                                .font(.caption2).foregroundStyle(.orange)
+                                        }
                                     }
                                 }
-                            }
-                            if let spec = tweak.slider, model.state[tweak.key] == true {
-                                HStack {
-                                    Slider(value: sliderBinding(for: tweak.key, spec: spec),
-                                           in: spec.minValue...spec.maxValue, step: spec.step)
-                                    Text("\(Int((model.sliderValues[tweak.key] ?? spec.defaultValue).rounded())) \(L(spec.unitKey))")
-                                        .font(.caption.monospacedDigit())
-                                        .foregroundStyle(.secondary)
-                                        .frame(width: 54, alignment: .trailing)
+                                }
+                                if let spec = tweak.slider, model.state[tweak.key] == true {
+                                    HStack {
+                                        Slider(value: sliderBinding(for: tweak.key, spec: spec),
+                                               in: spec.minValue...spec.maxValue, step: spec.step)
+                                        Text("\(Int((model.sliderValues[tweak.key] ?? spec.defaultValue).rounded())) \(L(spec.unitKey))")
+                                            .font(.caption.monospacedDigit())
+                                            .foregroundStyle(.secondary)
+                                            .frame(width: 54, alignment: .trailing)
+                                    }
                                 }
                             }
                         }
-                    }
-                } header: {
-                    Text(L(group))
-                } footer: {
-                    if group == "Experimental" {
-                        Text(L("These keys are from iOS 27.3. They are unlocked here for every user to try, but may have no effect on earlier versions."))
-                            .foregroundStyle(.orange)
+                        if group == "Experimental" {
+                            Text(L("These keys are from iOS 27.3. They are unlocked here for every user to try, but may have no effect on earlier versions."))
+                                .font(.caption).foregroundStyle(.orange)
+                        }
+                    } label: {
+                        Label(L(group), systemImage: icon(for: group))
+                            .font(.headline)
                     }
                 }
             }
@@ -100,6 +115,44 @@ struct SpringBoardTool: View {
             }
         } message: {
             Text(model.alertMessage ?? "")
+        }
+    }
+
+    private func textBinding(for key: String) -> Binding<String> {
+        Binding(
+            get: { model.textValues[key] ?? "" },
+            set: { model.textValues[key] = $0 }
+        )
+    }
+
+    private func expandedBinding(for group: String) -> Binding<Bool> {
+        Binding(
+            get: { expanded.contains(group) },
+            set: { if $0 { expanded.insert(group) } else { expanded.remove(group) } }
+        )
+    }
+
+    private func icon(for group: String) -> String {
+        switch group {
+        case "Dynamic Island": return "capsule.portrait"
+        case "Lock Screen": return "lock"
+        case "Power": return "bolt"
+        case "Date & Time": return "clock"
+        case "Status Bar": return "rectangle.topthird.inset.filled"
+        case "AirDrop": return "dot.radiowaves.left.and.right"
+        case "Writing Direction": return "text.alignright"
+        case "Liquid Glass": return "drop"
+        case "Animations": return "wand.and.stars"
+        case "Experimental": return "flask"
+        case "Gestures": return "hand.tap"
+        case "Diagnostics": return "waveform.path.ecg"
+        case "Camera": return "camera"
+        case "Display": return "display"
+        case "Safari": return "safari"
+        case "Clipboard": return "doc.on.clipboard"
+        case "Accessibility": return "accessibility"
+        case "Developer": return "hammer"
+        default: return "gearshape"
         }
     }
 
