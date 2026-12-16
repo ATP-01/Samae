@@ -10,11 +10,11 @@ import UIKit
 
 @MainActor
 final class SamaeLog: ObservableObject {
-    nonisolated(unsafe) static let shared = SamaeLog()
+    nonisolated static let shared = SamaeLog()
 
     @Published private(set) var lines: [String] = []
     private let capacity = 1200
-    private var observer: NSObjectProtocol?
+    nonisolated(unsafe) private var observer: NSObjectProtocol?
 
     nonisolated private init() {
         // The hotd0g access layer forwards every step over this notification
@@ -30,7 +30,7 @@ final class SamaeLog: ObservableObject {
         }
     }
 
-    nonisolated(unsafe) private static let formatter: DateFormatter = {
+    nonisolated private static let formatter: DateFormatter = {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "HH:mm:ss"

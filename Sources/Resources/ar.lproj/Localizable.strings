@@ -820,3 +820,6 @@
 "Added Wi-Fi UI options and more status bar, display and developer toggles." = "أُضيفت خيارات واجهة Wi-Fi والمزيد من مفاتيح شريط الحالة والعرض والمطوّر.";
 "Glass icons by default" = "أيقونات زجاجية افتراضيًا";
 "Tool icons now use Liquid Glass out of the box." = "تستخدم أيقونات الأدوات الآن Liquid Glass افتراضيًا.";
+
+/* Cleaner — scan progress */
+"Scanning… %d of %d" = "جارٍ الفحص… %d من %d";

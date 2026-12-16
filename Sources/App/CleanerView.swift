@@ -52,7 +52,21 @@ struct CleanerView: View {
         }
         .navigationTitle(L("Cleaner"))
         .navigationBarTitleDisplayMode(.inline)
-        .overlay { if model.busy { ProgressView(model.busyText).padding(20).background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12)) } }
+        .overlay {
+            if model.busy {
+                Group {
+                    if model.hasProgress {
+                        VStack(spacing: 10) {
+                            ProgressView(value: model.progress).progressViewStyle(.linear).frame(width: 200)
+                            Text(model.busyText).font(.footnote).monospacedDigit()
+                        }
+                    } else {
+                        ProgressView(model.busyText)
+                    }
+                }
+                .padding(20).background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
+            }
+        }
         .task { if model.logsSize < 0 { model.scanLogs() } }
         .alert(Brand.name, isPresented: Binding(
             get: { model.message != nil }, set: { if !$0 { model.message = nil } }
@@ -115,7 +129,21 @@ private struct AppCachesView: View {
                 Button(L("Scan")) { model.scanCaches() }.disabled(model.busy)
             }
         }
-        .overlay { if model.busy { ProgressView(model.busyText).padding(20).background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12)) } }
+        .overlay {
+            if model.busy {
+                Group {
+                    if model.hasProgress {
+                        VStack(spacing: 10) {
+                            ProgressView(value: model.progress).progressViewStyle(.linear).frame(width: 200)
+                            Text(model.busyText).font(.footnote).monospacedDigit()
+                        }
+                    } else {
+                        ProgressView(model.busyText)
+                    }
+                }
+                .padding(20).background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
+            }
+        }
         .task { if model.caches.isEmpty { model.scanCaches() } }
     }
 }
@@ -126,6 +154,8 @@ final class CleanerModel: ObservableObject {
     @Published var logsSize: Int64 = -1
     @Published var busy = false
     @Published var busyText = ""
+    @Published var progress: Double = 0
+    @Published var hasProgress = false
     @Published var message: String?
 
     var totalCacheBytes: Int64 { caches.reduce(0) { $0 + $1.bytes } }
@@ -135,10 +165,21 @@ final class CleanerModel: ObservableObject {
 
     func scanCaches() {
         guard !busy else { return }
-        busy = true; busyText = L("Scanning…")
+        busy = true; busyText = L("Scanning…"); progress = 0; hasProgress = true
         Task {
-            let items = await Task.detached(priority: .userInitiated) { CleanerStore.scanAppCaches() }.value
-            caches = items; busy = false
+            let items = await Task.detached(priority: .userInitiated) { [weak self] in
+                CleanerStore.scanAppCaches(progress: { done, total in
+                    guard total > 0 else { return }
+                    let step = max(1, total / 100)
+                    guard done == total || done % step == 0 else { return }
+                    let frac = Double(done) / Double(total)
+                    Task { @MainActor in
+                        self?.progress = frac
+                        self?.busyText = String(format: L("Scanning… %d of %d"), done, total)
+                    }
+                })
+            }.value
+            caches = items; busy = false; hasProgress = false
         }
     }
 

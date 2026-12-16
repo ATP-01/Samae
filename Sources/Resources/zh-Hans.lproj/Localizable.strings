@@ -872,3 +872,6 @@
 "Added Wi-Fi UI options and more status bar, display and developer toggles." = "新增了 Wi-Fi 界面选项以及更多状态栏、显示和开发者开关。";
 "Glass icons by default" = "默认玻璃图标";
 "Tool icons now use Liquid Glass out of the box." = "工具图标现在默认使用 Liquid Glass。";
+
+/* Cleaner — scan progress */
+"Scanning… %d of %d" = "正在扫描… %d / %d";

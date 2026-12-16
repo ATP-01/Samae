@@ -93,28 +93,41 @@ enum CleanerStore {
     // MARK: - Scanning
 
     /// Every container with a non-trivial cache, grouped by kind, largest first.
-    static func scanAppCaches(log: (String) -> Void = { SamaeLog.shared.append("[cleaner] " + $0) }) -> [AppCacheItem] {
+    static func scanAppCaches(progress: (Int, Int) -> Void = { _, _ in },
+                              log: (String) -> Void = { SamaeLog.shared.append("[cleaner] " + $0) }) -> [AppCacheItem] {
         let lsByUUID = AppCatalog.bundleIDByContainerUUID()
         let known = Set(IconThemeStore.displayNameMap().keys).union(AppCatalog.nameByBundleID().keys)
         log("LaunchServices mapped \(lsByUUID.count) container(s)")
-        var items: [AppCacheItem] = []
+
+        // Pre-list every container first so the total is known up front and the
+        // caller can show a determinate progress bar.
+        var plan: [(kind: CacheKind, uuid: String)] = []
         for kind in CacheKind.allCases {
             try? Hotd0g.grant(kind.root)
             guard let uuids = try? fm.contentsOfDirectory(atPath: kind.root) else {
                 log("\(kind.rawValue): could not list \(kind.root)"); continue
             }
             log("\(kind.rawValue): \(uuids.count) containers")
-            for uuid in uuids {
-                let container = kind.root + "/" + uuid
-                try? Hotd0g.grant(container)   // one grant covers the subtree
-                let bytes = kind.targets(container).reduce(0) { $0 + directorySize($1) }
-                guard bytes >= minReported else { continue }
-                let bid = lsByUUID[uuid] ?? bundleID(forContainer: container, known: known)
-                let fallback = (kind == .appGroups ? "Group " : "App ") + uuid.prefix(8)
-                let name = bid.map { IconThemeStore.friendlyName(for: $0) } ?? fallback
-                items.append(AppCacheItem(kind: kind, bundleID: bid ?? uuid,
-                                          displayName: name, container: container, bytes: bytes))
-            }
+            for uuid in uuids { plan.append((kind, uuid)) }
+        }
+        let total = plan.count
+        var done = 0
+        progress(done, total)
+
+        var items: [AppCacheItem] = []
+        for entry in plan {
+            let kind = entry.kind
+            let container = kind.root + "/" + entry.uuid
+            try? Hotd0g.grant(container)   // one grant covers the subtree
+            let bytes = kind.targets(container).reduce(0) { $0 + directorySize($1) }
+            done += 1
+            progress(done, total)
+            guard bytes >= minReported else { continue }
+            let bid = lsByUUID[entry.uuid] ?? bundleID(forContainer: container, known: known)
+            let fallback = (kind == .appGroups ? "Group " : "App ") + entry.uuid.prefix(8)
+            let name = bid.map { IconThemeStore.friendlyName(for: $0) } ?? fallback
+            items.append(AppCacheItem(kind: kind, bundleID: bid ?? entry.uuid,
+                                      displayName: name, container: container, bytes: bytes))
         }
         log("found \(items.count) item(s) with cache ≥ 64 KB")
         return items.sorted { $0.bytes > $1.bytes }

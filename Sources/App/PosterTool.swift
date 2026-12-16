@@ -241,7 +241,7 @@ struct PosterTool: View {
                 return
             }
             let result: Result<String, Error> = await Task.detached(priority: .userInitiated) {
-                do { return .success(try VideoWallpaperStore.importVideo(from: movie.url, autoReverses: reverses) { SamaeLog.shared.append("[video] \($0)") }) }
+                do { return .success(try await VideoWallpaperStore.importVideo(from: movie.url, autoReverses: reverses) { SamaeLog.shared.append("[video] \($0)") }) }
                 catch { return .failure(error) }
             }.value
             busy = false

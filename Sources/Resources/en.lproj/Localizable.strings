@@ -872,3 +872,6 @@
 "Added Wi-Fi UI options and more status bar, display and developer toggles." = "Added Wi-Fi UI options and more status bar, display and developer toggles.";
 "Glass icons by default" = "Glass icons by default";
 "Tool icons now use Liquid Glass out of the box." = "Tool icons now use Liquid Glass out of the box.";
+
+/* Cleaner — scan progress */
+"Scanning… %d of %d" = "Scanning… %d of %d";

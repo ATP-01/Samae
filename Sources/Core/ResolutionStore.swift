@@ -71,7 +71,9 @@ enum ResolutionStore {
     /// The device's native resolution in pixels.
     @MainActor
     static var nativePreset: DisplayPreset {
-        let b = UIScreen.main.nativeBounds
+        let b = (UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first?.screen.nativeBounds) ?? .zero
         let w = Int(min(b.width, b.height)), h = Int(max(b.width, b.height))
         if let known = DisplayPreset.catalog.first(where: { $0.width == w && $0.height == h }) { return known }
         return DisplayPreset(width: w, height: h, models: [])

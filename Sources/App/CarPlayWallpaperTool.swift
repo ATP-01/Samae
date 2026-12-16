@@ -163,7 +163,7 @@ struct CarPlayWallpaperTool: View {
         case .success(let list):
             items = list
             for item in list {
-                let img = await Task.detached(priority: .utility) { CarPlayWallpaperStore.preview(of: item) }.value
+                let img = await Task.detached(priority: .utility, operation: { CarPlayWallpaperStore.preview(of: item) }).value
                 if let img { previews[item.fileName] = img }
             }
         case .failure(let error):
@@ -182,7 +182,7 @@ struct CarPlayWallpaperTool: View {
         busy = false
         switch result {
         case .success:
-            if let img = await Task.detached(priority: .utility) { CarPlayWallpaperStore.preview(of: item) }.value {
+            if let img = await Task.detached(priority: .utility, operation: { CarPlayWallpaperStore.preview(of: item) }).value {
                 previews[item.fileName] = img
             }
             alert = .done(L("Applied. Reconnect CarPlay to see the new wallpaper."))
@@ -200,7 +200,7 @@ struct CarPlayWallpaperTool: View {
         }.value
         busy = false
         if case .failure(let error) = result { alert = .error(error.localizedDescription); return }
-        if let img = await Task.detached(priority: .utility) { CarPlayWallpaperStore.preview(of: item) }.value {
+        if let img = await Task.detached(priority: .utility, operation: { CarPlayWallpaperStore.preview(of: item) }).value {
             previews[item.fileName] = img
         }
         alert = .done(L("Restored. Reconnect CarPlay to see the original."))

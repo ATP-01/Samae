@@ -63,8 +63,9 @@ enum VideoWallpaperStore {
         fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
     }
 
-    static func isVideoTooLong(at url: URL) -> Bool {
-        CMTimeGetSeconds(AVURLAsset(url: url).duration) > maxDurationSecs
+    static func isVideoTooLong(at url: URL) async -> Bool {
+        guard let d = try? await AVURLAsset(url: url).load(.duration) else { return false }
+        return CMTimeGetSeconds(d) > maxDurationSecs
     }
 
     /// Imports the video at `url`, builds the Core Animation wallpaper and
@@ -72,9 +73,9 @@ enum VideoWallpaperStore {
     @discardableResult
     static func importVideo(from url: URL, autoReverses: Bool,
                             label: String = "Video wallpaper",
-                            log: (String) -> Void = { _ in }) throws -> String {
-        if isVideoTooLong(at: url) { throw VideoWallpaperError.tooLong(maxDurationSecs) }
-        let descriptor = try createCaml(from: url, autoReverses: autoReverses, log: log)
+                            log: (String) -> Void = { _ in }) async throws -> String {
+        if await isVideoTooLong(at: url) { throw VideoWallpaperError.tooLong(maxDurationSecs) }
+        let descriptor = try await createCaml(from: url, autoReverses: autoReverses, log: log)
         let temp = descriptor.deletingLastPathComponent()
         defer { try? fm.removeItem(at: temp) }
         return try PosterStore.installLocalDescriptor(at: descriptor,
@@ -85,7 +86,7 @@ enum VideoWallpaperStore {
     /// Builds the video wallpaper descriptor on disk and returns the descriptor
     /// folder (the copied `videoCAML` template, now filled with frames + CAML).
     static func createCaml(from url: URL, autoReverses: Bool,
-                           log: (String) -> Void = { _ in }) throws -> URL {
+                           log: (String) -> Void = { _ in }) async throws -> URL {
         let base = documents().appendingPathComponent(UUID().uuidString, conformingTo: .directory)
         try fm.createDirectory(at: base, withIntermediateDirectories: false)
 
@@ -102,15 +103,16 @@ enum VideoWallpaperStore {
         }
 
         let asset = AVURLAsset(url: url)
-        guard let track = asset.tracks(withMediaType: .video).first else {
+        guard let track = try await asset.loadTracks(withMediaType: .video).first else {
             throw VideoWallpaperError.noTrack
         }
-        let preferredTransform = track.preferredTransform
-        let size = track.naturalSize.applying(preferredTransform)
+        let (preferredTransform, naturalSize, nominalFrameRate) =
+            try await track.load(.preferredTransform, .naturalSize, .nominalFrameRate)
+        let size = naturalSize.applying(preferredTransform)
         let width = Int(abs(size.width))
         let height = Int(abs(size.height))
-        let fps = track.nominalFrameRate
-        let duration = CMTimeGetSeconds(asset.duration)
+        let fps = nominalFrameRate
+        let duration = CMTimeGetSeconds(try await asset.load(.duration))
         let totalFrames = Int(fps * Float(duration))
         let animDur = totalFrames > 0 ? Double(totalFrames) / Double(fps) : duration
 
