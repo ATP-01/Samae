@@ -16,6 +16,7 @@ struct PosterTool: View {
     @State private var showImporter = false
     @State private var showBrowser = false
     @State private var confirmClear = false
+    @State private var confirmResetInstalled = false
     @State private var feedback: Feedback?
 
     private struct Feedback: Identifiable {
@@ -100,6 +101,16 @@ struct PosterTool: View {
                 Text(L("Writes the imported wallpaper packs into PosterBoard. Open PosterBoard afterwards and close it from the App Switcher to apply."))
                     .padding(.top, 6)
             }
+
+            // 4 · Installed on device
+            Section {
+                Button(role: .destructive) { confirmResetInstalled = true } label: {
+                    Label(L("Remove installed wallpapers"), systemImage: "trash")
+                }
+                .disabled(busy)
+            } footer: {
+                Text(L("Deletes every wallpaper descriptor this app wrote to PosterBoard. Use this to clear duplicates from applying a pack more than once."))
+            }
         }
         .navigationTitle(Text(verbatim: "PosterBoard"))
         .navigationBarTitleDisplayMode(.inline)
@@ -122,6 +133,14 @@ struct PosterTool: View {
                 Button(L("Cancel"), role: .cancel) {}
             }
         )
+        .background(
+            Color.clear.alert(L("Remove installed wallpapers?"), isPresented: $confirmResetInstalled) {
+                Button(L("Remove"), role: .destructive) { resetInstalled() }
+                Button(L("Cancel"), role: .cancel) {}
+            } message: {
+                Text(L("This clears the wallpaper descriptors on the device. Open PosterBoard afterwards and close it from the App Switcher to finish."))
+            }
+        )
         .alert(Brand.name, isPresented: Binding(
             get: { feedback != nil },
             set: { if !$0 { feedback = nil } }
@@ -140,6 +159,26 @@ struct PosterTool: View {
             Color.black.opacity(0.25).ignoresSafeArea()
             ProgressView(L("Applying…")).padding(20)
                 .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
+        }
+    }
+
+    private func resetInstalled() {
+        guard !busy else { return }
+        busy = true
+        Task.detached(priority: .userInitiated) {
+            let result: Result<Void, Error> = {
+                do { try PosterStore.reset { SamaeLog.shared.append("[poster] \($0)") }; return .success(()) }
+                catch { return .failure(error) }
+            }()
+            await MainActor.run {
+                busy = false
+                switch result {
+                case .success:
+                    feedback = Feedback(message: L("Removed installed wallpapers. Open PosterBoard, then close it from the App Switcher to finish."), offersOpen: true)
+                case .failure(let error):
+                    feedback = Feedback(message: error.localizedDescription, offersOpen: false)
+                }
+            }
         }
     }
 

@@ -11,6 +11,7 @@
 
 import Foundation
 import ZIPFoundation
+import CryptoKit
 
 // MARK: - Errors
 
@@ -110,10 +111,14 @@ enum PosterStore {
 
             for (ext, folders) in descriptors {
                 for folder in folders where !isJunk(folder) && isDirectory(folder) {
+                    // Stable, content-derived folder name so applying the SAME
+                    // pack again overwrites its descriptor instead of adding a
+                    // duplicate wallpaper. Computed before the id is randomized.
+                    let name = ext == mercuryExt ? folder.lastPathComponent : stableName(for: folder)
                     if ext != mercuryExt { randomizeID(in: folder) }
-                    try writeDescriptor(at: folder, container: container, ext: ext)
+                    try writeDescriptor(at: folder, container: container, ext: ext, name: name)
                     written += 1
-                    log("wrote descriptor from \(folder.lastPathComponent) → \(ext)")
+                    log("wrote descriptor from \(folder.lastPathComponent) → \(ext) [\(name)]")
                 }
             }
         }
@@ -293,15 +298,35 @@ enum PosterStore {
 
     /// Copies one descriptor folder into the container, writing every file via
     /// Hotd0g.writeCreating so the protected store accepts it.
-    private static func writeDescriptor(at src: URL, container: URL, ext: String) throws {
+    private static func writeDescriptor(at src: URL, container: URL, ext: String, name: String) throws {
         let destDir = descriptorsURL(container: container, ext: ext)
-        let name = ext == mercuryExt ? src.lastPathComponent : UUID().uuidString
         let dest = destDir.appendingPathComponent(name)
 
-        // Replace any existing descriptor of the same name.
+        // Replace any existing descriptor of the same name (the dedupe step).
         try? Hotd0g.grant(dest.path)
         if fm.fileExists(atPath: dest.path) { try removeTree(at: dest) }
         try copyTree(from: src, to: dest)
+    }
+
+    /// A stable id for a descriptor folder, hashed from its file tree so the
+    /// same wallpaper pack always maps to the same installed folder name.
+    private static func stableName(for folder: URL) -> String {
+        var hasher = SHA256()
+        let base = folder.path
+        var files: [(rel: String, url: URL)] = []
+        if let en = fm.enumerator(at: folder, includingPropertiesForKeys: [.isRegularFileKey],
+                                  options: [.skipsHiddenFiles, .skipsPackageDescendants]) {
+            for case let f as URL in en where (try? f.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true {
+                let rel = f.path.hasPrefix(base) ? String(f.path.dropFirst(base.count)) : f.lastPathComponent
+                files.append((rel, f))
+            }
+        }
+        for entry in files.sorted(by: { $0.rel < $1.rel }) {
+            hasher.update(data: Data(entry.rel.utf8))
+            if let data = try? Data(contentsOf: entry.url) { hasher.update(data: data) }
+        }
+        let hex = hasher.finalize().map { String(format: "%02x", $0) }.joined()
+        return "samae-" + String(hex.prefix(24))
     }
 
     /// Recursively writes a directory tree into a protected location.

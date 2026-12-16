@@ -421,3 +421,28 @@
 "App Data" = "App データ";
 "App Groups" = "App グループ";
 "Extensions" = "拡張機能";
+
+/* CarPlay Wallpaper */
+"CarPlay Wallpaper" = "CarPlay 壁紙";
+"Replace the CarPlay wallpapers" = "CarPlay の壁紙を置き換える";
+"Quick Start" = "クイックスタート";
+"Pick a photo for a wallpaper slot, then Apply. Your image is rendered into the slot's exact size. Reconnect CarPlay to see it." = "壁紙スロットに写真を選んで適用します。画像はスロットの正確なサイズに描画されます。CarPlay を再接続して確認してください。";
+"No CarPlay wallpaper cache was found yet. Connect to CarPlay once so it generates the wallpapers." = "CarPlay 壁紙キャッシュがまだ見つかりません。一度 CarPlay に接続して壁紙を生成してください。";
+"Wallpaper slots" = "壁紙スロット";
+"Dark and Light are the two CarPlay appearances. Each slot keeps a backup you can restore." = "ダークとライトは CarPlay の2つの外観です。各スロットは復元可能なバックアップを保持します。";
+"Channel order" = "チャンネル順";
+"If the applied wallpaper's colors look swapped (red/blue), switch the channel order and apply again." = "適用した壁紙の色が入れ替わって見える（赤/青）場合は、チャンネル順を切り替えて再適用してください。";
+"Pick" = "選択";
+"Applied. Reconnect CarPlay to see the new wallpaper." = "適用しました。CarPlay を再接続して新しい壁紙を確認してください。";
+"Restored. Reconnect CarPlay to see the original." = "復元しました。CarPlay を再接続して元の壁紙を確認してください。";
+"Connect to CarPlay once" = "一度 CarPlay に接続";
+"Plug into your car (or wireless CarPlay) so iOS generates the wallpaper cache. Then come back here." = "車（またはワイヤレス CarPlay）に接続して iOS に壁紙キャッシュを生成させ、ここに戻ります。";
+"Pick your images" = "画像を選ぶ";
+"Tap Pick next to the Dark and/or Light slot and choose a photo. It's cropped to fill the slot's exact size." = "ダークまたはライトのスロット横の「選択」をタップして写真を選びます。スロットの正確なサイズに合わせて切り抜かれます。";
+"Your photo overwrites that wallpaper's cache file. The original is backed up so you can restore it any time." = "あなたの写真がその壁紙のキャッシュファイルを上書きします。元ファイルはバックアップされ、いつでも復元できます。";
+"Reconnect CarPlay" = "CarPlay を再接続";
+"Disconnect and reconnect CarPlay (or restart the head unit) to see the new wallpaper." = "CarPlay を切断して再接続（またはヘッドユニットを再起動）すると新しい壁紙が表示されます。";
+
+/* Appearance labels */
+"Dark" = "ダーク";
+"Light" = "ライト";

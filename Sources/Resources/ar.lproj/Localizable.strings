@@ -727,3 +727,37 @@
 "App Data" = "بيانات التطبيقات";
 "App Groups" = "مجموعات التطبيقات";
 "Extensions" = "الإضافات";
+
+/* CarPlay Wallpaper */
+"CarPlay Wallpaper" = "خلفية CarPlay";
+"Replace the CarPlay wallpapers" = "استبدال خلفيات CarPlay";
+"Quick Start" = "البدء السريع";
+"Pick a photo for a wallpaper slot, then Apply. Your image is rendered into the slot's exact size. Reconnect CarPlay to see it." = "اختر صورة لخانة خلفية ثم طبّق. تُرسم صورتك بالمقاس الدقيق للخانة. أعد توصيل CarPlay لرؤيتها.";
+"No CarPlay wallpaper cache was found yet. Connect to CarPlay once so it generates the wallpapers." = "لم يُعثر على ذاكرة خلفيات CarPlay بعد. اتصل بـ CarPlay مرة واحدة ليُنشئ الخلفيات.";
+"Wallpaper slots" = "خانات الخلفية";
+"Dark and Light are the two CarPlay appearances. Each slot keeps a backup you can restore." = "داكن وفاتح هما مظهرا CarPlay. تحتفظ كل خانة بنسخة احتياطية يمكنك استعادتها.";
+"Channel order" = "ترتيب القنوات";
+"If the applied wallpaper's colors look swapped (red/blue), switch the channel order and apply again." = "إذا بدت ألوان الخلفية المطبّقة معكوسة (أحمر/أزرق)، بدّل ترتيب القنوات وطبّق مجددًا.";
+"Pick" = "اختيار";
+"Applied. Reconnect CarPlay to see the new wallpaper." = "تم التطبيق. أعد توصيل CarPlay لرؤية الخلفية الجديدة.";
+"Restored. Reconnect CarPlay to see the original." = "تمت الاستعادة. أعد توصيل CarPlay لرؤية الأصل.";
+"Connect to CarPlay once" = "اتصل بـ CarPlay مرة واحدة";
+"Plug into your car (or wireless CarPlay) so iOS generates the wallpaper cache. Then come back here." = "اتصل بسيارتك (أو CarPlay اللاسلكي) ليُنشئ iOS ذاكرة الخلفيات، ثم عد إلى هنا.";
+"Pick your images" = "اختر صورك";
+"Tap Pick next to the Dark and/or Light slot and choose a photo. It's cropped to fill the slot's exact size." = "اضغط اختيار بجانب خانة داكن و/أو فاتح واختر صورة. ستُقتص لملء مقاس الخانة الدقيق.";
+"Your photo overwrites that wallpaper's cache file. The original is backed up so you can restore it any time." = "تستبدل صورتك ملف ذاكرة تلك الخلفية. النسخة الأصلية محفوظة لتستعيدها متى شئت.";
+"Reconnect CarPlay" = "أعد توصيل CarPlay";
+"Disconnect and reconnect CarPlay (or restart the head unit) to see the new wallpaper." = "افصل CarPlay وأعد توصيله (أو أعد تشغيل شاشة السيارة) لرؤية الخلفية الجديدة.";
+
+/* Appearance labels */
+"Dark" = "داكن";
+"Light" = "فاتح";
+
+
+/* PosterBoard — remove installed wallpapers */
+"Remove installed wallpapers" = "إزالة الخلفيات المثبّتة";
+"Remove installed wallpapers?" = "إزالة الخلفيات المثبّتة؟";
+"Remove" = "إزالة";
+"This clears the wallpaper descriptors on the device. Open PosterBoard afterwards and close it from the App Switcher to finish." = "يحذف هذا واصفات الخلفيات من الجهاز. افتح PosterBoard بعدها ثم أغلقه من مبدّل التطبيقات للإنهاء.";
+"Removed installed wallpapers. Open PosterBoard, then close it from the App Switcher to finish." = "تمت إزالة الخلفيات المثبّتة. افتح PosterBoard ثم أغلقه من مبدّل التطبيقات للإنهاء.";
+"Deletes every wallpaper descriptor this app wrote to PosterBoard. Use this to clear duplicates from applying a pack more than once." = "يحذف كل واصفات الخلفيات التي كتبها هذا التطبيق في PosterBoard. استخدمه لإزالة التكرارات الناتجة عن تطبيق الحزمة أكثر من مرة.";

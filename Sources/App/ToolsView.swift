@@ -170,6 +170,13 @@ struct ToolsView: View {
                             detail: L("Free app caches and logs"))
                 }
                 NavigationLink {
+                    CarPlayWallpaperTool()
+                } label: {
+                    ToolRow(icon: "car.fill", tint: .blue,
+                            title: L("CarPlay Wallpaper"),
+                            detail: L("Replace the CarPlay wallpapers"))
+                }
+                NavigationLink {
                     CallToneTool()
                 } label: {
                     ToolRow(icon: "phone.badge.waveform", tint: .orange,

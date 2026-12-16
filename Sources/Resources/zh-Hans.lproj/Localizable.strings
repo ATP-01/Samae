@@ -779,3 +779,37 @@
 "App Data" = "应用数据";
 "App Groups" = "应用组";
 "Extensions" = "扩展";
+
+/* CarPlay Wallpaper */
+"CarPlay Wallpaper" = "CarPlay 壁纸";
+"Replace the CarPlay wallpapers" = "替换 CarPlay 壁纸";
+"Quick Start" = "快速开始";
+"Pick a photo for a wallpaper slot, then Apply. Your image is rendered into the slot's exact size. Reconnect CarPlay to see it." = "为某个壁纸位选择照片，然后应用。你的图片会按该位的精确尺寸渲染。重新连接 CarPlay 以查看。";
+"No CarPlay wallpaper cache was found yet. Connect to CarPlay once so it generates the wallpapers." = "尚未找到 CarPlay 壁纸缓存。请先连接一次 CarPlay，让它生成壁纸。";
+"Wallpaper slots" = "壁纸位";
+"Dark and Light are the two CarPlay appearances. Each slot keeps a backup you can restore." = "深色和浅色是 CarPlay 的两种外观。每个位都会保留可恢复的备份。";
+"Channel order" = "通道顺序";
+"If the applied wallpaper's colors look swapped (red/blue), switch the channel order and apply again." = "如果应用后的壁纸颜色看起来红蓝互换，请切换通道顺序后再次应用。";
+"Pick" = "选择";
+"Applied. Reconnect CarPlay to see the new wallpaper." = "已应用。重新连接 CarPlay 以查看新壁纸。";
+"Restored. Reconnect CarPlay to see the original." = "已恢复。重新连接 CarPlay 以查看原始壁纸。";
+"Connect to CarPlay once" = "先连接一次 CarPlay";
+"Plug into your car (or wireless CarPlay) so iOS generates the wallpaper cache. Then come back here." = "连接到你的车（或无线 CarPlay），让 iOS 生成壁纸缓存，然后回到这里。";
+"Pick your images" = "选择你的图片";
+"Tap Pick next to the Dark and/or Light slot and choose a photo. It's cropped to fill the slot's exact size." = "点按深色和/或浅色位旁的“选择”并选一张照片。它会被裁剪以填充该位的精确尺寸。";
+"Your photo overwrites that wallpaper's cache file. The original is backed up so you can restore it any time." = "你的照片会覆盖该壁纸的缓存文件。原始文件已备份，可随时恢复。";
+"Reconnect CarPlay" = "重新连接 CarPlay";
+"Disconnect and reconnect CarPlay (or restart the head unit) to see the new wallpaper." = "断开并重新连接 CarPlay（或重启车机）以查看新壁纸。";
+
+/* Appearance labels */
+"Dark" = "深色";
+"Light" = "浅色";
+
+
+/* PosterBoard — remove installed wallpapers */
+"Remove installed wallpapers" = "移除已安装的墙纸";
+"Remove installed wallpapers?" = "移除已安装的墙纸？";
+"Remove" = "移除";
+"This clears the wallpaper descriptors on the device. Open PosterBoard afterwards and close it from the App Switcher to finish." = "这将清除设备上的墙纸描述符。之后请打开 PosterBoard，然后从应用切换器关闭它以完成。";
+"Removed installed wallpapers. Open PosterBoard, then close it from the App Switcher to finish." = "已移除已安装的墙纸。请打开 PosterBoard，然后从应用切换器关闭它以完成。";
+"Deletes every wallpaper descriptor this app wrote to PosterBoard. Use this to clear duplicates from applying a pack more than once." = "删除此应用写入 PosterBoard 的所有墙纸描述符。用于清除多次应用同一墙纸包产生的重复项。";
