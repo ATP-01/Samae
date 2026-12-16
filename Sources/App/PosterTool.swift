@@ -17,6 +17,7 @@ struct PosterTool: View {
     @State private var showBrowser = false
     @State private var confirmClear = false
     @State private var confirmResetInstalled = false
+    @State private var installed: [PosterStore.InstalledWallpaper] = []
     @State private var feedback: Feedback?
 
     private struct Feedback: Identifiable {
@@ -103,20 +104,35 @@ struct PosterTool: View {
             }
 
             // 4 · Installed on device
-            Section {
-                Button(role: .destructive) { confirmResetInstalled = true } label: {
-                    Label(L("Remove installed wallpapers"), systemImage: "trash")
+            if !installed.isEmpty {
+                Section {
+                    ForEach(installed) { item in
+                        HStack {
+                            Image(systemName: "photo.on.rectangle.angled").foregroundStyle(.secondary)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.name).lineLimit(1)
+                                Text(item.date, style: .date).font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    .onDelete { removeInstalled(at: $0) }
+
+                    Button(role: .destructive) { confirmResetInstalled = true } label: {
+                        Label(L("Remove all wallpapers"), systemImage: "trash")
+                    }
+                    .disabled(busy)
+                } header: {
+                    Text(L("Installed wallpapers"))
+                } footer: {
+                    Text(L("Swipe a wallpaper to delete just that one, or remove all at once. Open PosterBoard and close it from the App Switcher afterwards."))
                 }
-                .disabled(busy)
-            } footer: {
-                Text(L("Deletes every wallpaper descriptor this app wrote to PosterBoard. Use this to clear duplicates from applying a pack more than once."))
             }
         }
         .navigationTitle(Text(verbatim: "PosterBoard"))
         .navigationBarTitleDisplayMode(.inline)
         .disabled(busy)
         .overlay { if busy { busyOverlay } }
-        .onAppear { imports.reload() }
+        .onAppear { imports.reload(); installed = PosterStore.installedWallpapers() }
         .sheet(isPresented: $showBrowser, onDismiss: { imports.reload() }) {
             TendiesBrowser(imports: imports)
         }
@@ -174,11 +190,25 @@ struct PosterTool: View {
                 busy = false
                 switch result {
                 case .success:
+                    installed = PosterStore.installedWallpapers()
                     feedback = Feedback(message: L("Removed installed wallpapers. Open PosterBoard, then close it from the App Switcher to finish."), offersOpen: true)
                 case .failure(let error):
                     feedback = Feedback(message: error.localizedDescription, offersOpen: false)
                 }
             }
+        }
+    }
+
+    /// Deletes one installed wallpaper (swipe-to-delete in the list).
+    private func removeInstalled(at offsets: IndexSet) {
+        let items = offsets.map { installed[$0] }
+        installed.remove(atOffsets: offsets)   // optimistic UI update
+        Task.detached(priority: .userInitiated) {
+            for item in items {
+                try? PosterStore.remove(item) { SamaeLog.shared.append("[poster] \($0)") }
+            }
+            let fresh = PosterStore.installedWallpapers()
+            await MainActor.run { installed = fresh }
         }
     }
 
@@ -195,6 +225,7 @@ struct PosterTool: View {
                 busy = false
                 switch result {
                 case .success(let report):
+                    installed = PosterStore.installedWallpapers()
                     feedback = Feedback(
                         message: String(format: L("Applied %d descriptor(s). Open PosterBoard, then close it from the App Switcher to finish."), report.written),
                         offersOpen: true)

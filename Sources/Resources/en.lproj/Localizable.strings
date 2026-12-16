@@ -813,3 +813,32 @@
 "This clears the wallpaper descriptors on the device. Open PosterBoard afterwards and close it from the App Switcher to finish." = "This clears the wallpaper descriptors on the device. Open PosterBoard afterwards and close it from the App Switcher to finish.";
 "Removed installed wallpapers. Open PosterBoard, then close it from the App Switcher to finish." = "Removed installed wallpapers. Open PosterBoard, then close it from the App Switcher to finish.";
 "Deletes every wallpaper descriptor this app wrote to PosterBoard. Use this to clear duplicates from applying a pack more than once." = "Deletes every wallpaper descriptor this app wrote to PosterBoard. Use this to clear duplicates from applying a pack more than once.";
+
+/* PosterBoard — per-item delete */
+"Remove all wallpapers" = "Remove all wallpapers";
+"Installed wallpapers" = "Installed wallpapers";
+"Swipe a wallpaper to delete just that one, or remove all at once. Open PosterBoard and close it from the App Switcher afterwards." = "Swipe a wallpaper to delete just that one, or remove all at once. Open PosterBoard and close it from the App Switcher afterwards.";
+
+/* Resolution — Mac/QuickTime recovery warning */
+"Before applying, connect your device to your Mac and tap Trust. If the screen ever goes black, open QuickTime Player on the Mac (File ▸ New Movie Recording, then pick your device) to see the screen so you can restore the resolution — or at least back up your files." = "Before applying, connect your device to your Mac and tap Trust. If the screen ever goes black, open QuickTime Player on the Mac (File ▸ New Movie Recording, then pick your device) to see the screen so you can restore the resolution — or at least back up your files.";
+
+/* SpringBoard — status bar / display / developer keys */
+"Show recording status bar override" = "Show recording status bar override";
+"Shows the status bar override indicator while the screen is being recorded." = "Shows the status bar override indicator while the screen is being recorded.";
+"Hide screen-sharing status bar override" = "Hide screen-sharing status bar override";
+"Suppresses the status bar override that appears on this device during screen sharing." = "Suppresses the status bar override that appears on this device during screen sharing.";
+"Force landscape override" = "Force landscape override";
+"Forces SpringBoard to allow landscape orientation on devices that normally stay portrait." = "Forces SpringBoard to allow landscape orientation on devices that normally stay portrait.";
+"Visualize hit-test regions" = "Visualize hit-test regions";
+"Outlines touch hit-test regions on screen system-wide (backboardd)." = "Outlines touch hit-test regions on screen system-wide (backboardd).";
+"Visualize mouse pointer" = "Visualize mouse pointer";
+"Shows a debug overlay for the mouse/trackpad pointer (backboardd)." = "Shows a debug overlay for the mouse/trackpad pointer (backboardd).";
+"Show build number" = "Show build number";
+"Shows the iOS build number overlaid on screen (backboardd)." = "Shows the iOS build number overlaid on screen (backboardd).";
+
+/* SpringBoard — Wi-Fi UI keys */
+"Wi-Fi" = "Wi-Fi";
+"Show Wi-Fi Aware UI" = "Show Wi-Fi Aware UI";
+"Reveals the hidden Wi-Fi Aware interface in Settings." = "Reveals the hidden Wi-Fi Aware interface in Settings.";
+"Show Wi-Fi UI" = "Show Wi-Fi UI";
+"Reveals additional hidden Wi-Fi interface options in Settings." = "Reveals additional hidden Wi-Fi interface options in Settings.";

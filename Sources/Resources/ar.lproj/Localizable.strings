@@ -761,3 +761,32 @@
 "This clears the wallpaper descriptors on the device. Open PosterBoard afterwards and close it from the App Switcher to finish." = "يحذف هذا واصفات الخلفيات من الجهاز. افتح PosterBoard بعدها ثم أغلقه من مبدّل التطبيقات للإنهاء.";
 "Removed installed wallpapers. Open PosterBoard, then close it from the App Switcher to finish." = "تمت إزالة الخلفيات المثبّتة. افتح PosterBoard ثم أغلقه من مبدّل التطبيقات للإنهاء.";
 "Deletes every wallpaper descriptor this app wrote to PosterBoard. Use this to clear duplicates from applying a pack more than once." = "يحذف كل واصفات الخلفيات التي كتبها هذا التطبيق في PosterBoard. استخدمه لإزالة التكرارات الناتجة عن تطبيق الحزمة أكثر من مرة.";
+
+/* PosterBoard — per-item delete */
+"Remove all wallpapers" = "إزالة كل الخلفيات";
+"Installed wallpapers" = "الخلفيات المثبّتة";
+"Swipe a wallpaper to delete just that one, or remove all at once. Open PosterBoard and close it from the App Switcher afterwards." = "اسحب خلفية لحذفها وحدها، أو أزل الكل دفعة واحدة. افتح PosterBoard ثم أغلقه من مبدّل التطبيقات بعدها.";
+
+/* Resolution — Mac/QuickTime recovery warning */
+"Before applying, connect your device to your Mac and tap Trust. If the screen ever goes black, open QuickTime Player on the Mac (File ▸ New Movie Recording, then pick your device) to see the screen so you can restore the resolution — or at least back up your files." = "قبل التطبيق، وصّل جهازك بالماك واضغط «الوثوق» (Trust). إذا أصبحت الشاشة سوداء في أي وقت، افتح QuickTime Player على الماك (File ▸ New Movie Recording ثم اختر جهازك) لرؤية الشاشة حتى تستعيد الدقة — أو على الأقل لحفظ ملفاتك نسخة احتياطية.";
+
+/* SpringBoard — status bar / display / developer keys */
+"Show recording status bar override" = "إظهار شريط الحالة أثناء التسجيل";
+"Shows the status bar override indicator while the screen is being recorded." = "يُظهر مؤشّر شريط الحالة أثناء تسجيل الشاشة.";
+"Hide screen-sharing status bar override" = "إخفاء شريط الحالة أثناء مشاركة الشاشة";
+"Suppresses the status bar override that appears on this device during screen sharing." = "يمنع ظهور شريط الحالة على هذا الجهاز أثناء مشاركة الشاشة.";
+"Force landscape override" = "فرض الوضع الأفقي";
+"Forces SpringBoard to allow landscape orientation on devices that normally stay portrait." = "يجبر سبرينغ‌بورد على السماح بالوضع الأفقي على الأجهزة التي تبقى عادةً عموديّة.";
+"Visualize hit-test regions" = "إظهار مناطق اختبار اللمس";
+"Outlines touch hit-test regions on screen system-wide (backboardd)." = "يرسم حدود مناطق اختبار اللمس على الشاشة على مستوى النظام (backboardd).";
+"Visualize mouse pointer" = "إظهار مؤشّر الفأرة";
+"Shows a debug overlay for the mouse/trackpad pointer (backboardd)." = "يعرض طبقة تصحيح لمؤشّر الفأرة/لوحة التتبّع (backboardd).";
+"Show build number" = "إظهار رقم البناء";
+"Shows the iOS build number overlaid on screen (backboardd)." = "يعرض رقم بناء iOS فوق الشاشة (backboardd).";
+
+/* SpringBoard — Wi-Fi UI keys */
+"Wi-Fi" = "واي فاي";
+"Show Wi-Fi Aware UI" = "إظهار واجهة Wi-Fi Aware";
+"Reveals the hidden Wi-Fi Aware interface in Settings." = "يُظهر واجهة Wi-Fi Aware المخفية في الإعدادات.";
+"Show Wi-Fi UI" = "إظهار واجهة Wi-Fi";
+"Reveals additional hidden Wi-Fi interface options in Settings." = "يُظهر خيارات واجهة Wi-Fi مخفية إضافية في الإعدادات.";

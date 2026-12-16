@@ -175,6 +175,7 @@ struct SpringBoardTool: View {
         case "Clipboard": return "doc.on.clipboard"
         case "Accessibility": return "accessibility"
         case "Developer": return "hammer"
+        case "Wi-Fi": return "wifi"
         default: return "gearshape"
         }
     }

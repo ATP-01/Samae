@@ -12,6 +12,7 @@
 import Foundation
 import ZIPFoundation
 import CryptoKit
+import Darwin
 
 // MARK: - Errors
 
@@ -41,6 +42,45 @@ enum PosterError: LocalizedError {
 /// store. One shared instance; all protected I/O is funneled through Hotd0g.
 enum PosterStore {
     struct Report { let written: Int }
+
+    /// One wallpaper descriptor this app installed, tracked in a JSON manifest
+    /// in the app's own Documents so the user can delete them individually.
+    struct InstalledWallpaper: Identifiable, Codable, Equatable {
+        let id: String      // descriptor folder name (a UUID)
+        let ext: String     // PosterBoard provider extension bundle id
+        var name: String    // friendly label (from the .tendies file name)
+        var date: Date
+    }
+
+    private static var manifestURL: URL {
+        let docs = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        return docs.appendingPathComponent("Samae", isDirectory: true)
+                   .appendingPathComponent("poster-installed.json")
+    }
+
+    /// The wallpapers recorded as installed, newest first.
+    static func installedWallpapers() -> [InstalledWallpaper] {
+        guard let data = try? Data(contentsOf: manifestURL),
+              let list = try? JSONDecoder().decode([InstalledWallpaper].self, from: data)
+        else { return [] }
+        return list.sorted { $0.date > $1.date }
+    }
+
+    private static func saveManifest(_ list: [InstalledWallpaper]) {
+        let dir = manifestURL.deletingLastPathComponent()
+        try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        if let data = try? JSONEncoder().encode(list) { try? data.write(to: manifestURL) }
+    }
+
+    private static func recordInstalled(_ entries: [InstalledWallpaper]) {
+        guard !entries.isEmpty else { return }
+        var list = installedWallpapers()
+        for e in entries {
+            list.removeAll { $0.id == e.id }   // re-applied pack: keep one entry
+            list.append(e)
+        }
+        saveManifest(list)
+    }
 
     private static let fm = FileManager.default
 
@@ -101,8 +141,10 @@ enum PosterStore {
     static func apply(at urls: [URL], log: (String) -> Void = { _ in }) throws -> Report {
         let container = try findContainer(log: log)
         var written = 0
+        var records: [InstalledWallpaper] = []
 
         for url in urls {
+            let packName = url.deletingPathExtension().lastPathComponent
             let unzipDir = try unzip(url, log: log)
             defer { try? fm.removeItem(at: unzipDir) }
 
@@ -118,11 +160,28 @@ enum PosterStore {
                     if ext != mercuryExt { randomizeID(in: folder) }
                     try writeDescriptor(at: folder, container: container, ext: ext, name: name)
                     written += 1
+                    let used = records.filter { $0.name.hasPrefix(packName) }.count
+                    let label = used == 0 ? packName : "\(packName) (\(used + 1))"
+                    records.append(InstalledWallpaper(id: name, ext: ext, name: label, date: Date()))
                     log("wrote descriptor from \(folder.lastPathComponent) → \(ext) [\(name)]")
                 }
             }
         }
+        recordInstalled(records)
         return Report(written: written)
+    }
+
+    /// Deletes one installed wallpaper: its descriptor folder and its manifest
+    /// entry. Removing a folder PosterBoard no longer lists is harmless.
+    static func remove(_ item: InstalledWallpaper, log: (String) -> Void = { _ in }) throws {
+        let container = try findContainer(log: log)
+        let dir = descriptorsURL(container: container, ext: item.ext).appendingPathComponent(item.id)
+        try? Hotd0g.grant(dir.path)
+        if fm.fileExists(atPath: dir.path) { try removeTree(at: dir) }
+        var list = installedWallpapers()
+        list.removeAll { $0.id == item.id }
+        saveManifest(list)
+        log("removed wallpaper \(item.name) [\(item.id)]")
     }
 
     /// Clears every installed descriptor. Each removal is granted by Hotd0g.
@@ -137,10 +196,11 @@ enum PosterStore {
             try? Hotd0g.grant(desc.path)
             guard fm.fileExists(atPath: desc.path) else { continue }
             for item in (try? fm.contentsOfDirectory(atPath: desc.path)) ?? [] {
-                try? Hotd0g.remove(desc.appendingPathComponent(item).path)
+                try? removeTree(at: desc.appendingPathComponent(item))
                 log("removed descriptor \(item)")
             }
         }
+        saveManifest([])
     }
 
     // MARK: - Archive handling (app-sandbox temp dir — no Hotd0g needed)
@@ -325,8 +385,15 @@ enum PosterStore {
             hasher.update(data: Data(entry.rel.utf8))
             if let data = try? Data(contentsOf: entry.url) { hasher.update(data: data) }
         }
-        let hex = hasher.finalize().map { String(format: "%02x", $0) }.joined()
-        return "samae-" + String(hex.prefix(24))
+        // PosterBoard keys each descriptor by its folder name, which must be a
+        // UUID string. Format the first 16 hash bytes as an uppercase UUID so
+        // the name is both a valid UUID *and* stable per pack content (dedupe).
+        let bytes = Array(hasher.finalize().prefix(16))
+        let h = bytes.map { String(format: "%02X", $0) }.joined()
+        func seg(_ a: Int, _ b: Int) -> Substring {
+            h[h.index(h.startIndex, offsetBy: a)..<h.index(h.startIndex, offsetBy: b)]
+        }
+        return "\(seg(0, 8))-\(seg(8, 12))-\(seg(12, 16))-\(seg(16, 20))-\(seg(20, 32))"
     }
 
     /// Recursively writes a directory tree into a protected location.
@@ -345,16 +412,20 @@ enum PosterStore {
     }
 
     private static func removeTree(at url: URL) throws {
-        if let children = try? fm.contentsOfDirectory(at: url, includingPropertiesForKeys: [.isDirectoryKey], options: []) {
-            for child in children {
-                if (try? child.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true {
-                    try removeTree(at: child)
-                } else {
-                    try? Hotd0g.remove(child.path)
-                }
+        try? Hotd0g.grant(url.path)
+        let path = url.path
+        var isDir: ObjCBool = false
+        guard fm.fileExists(atPath: path, isDirectory: &isDir) else { return }
+        if isDir.boolValue {
+            for child in (try? fm.contentsOfDirectory(at: url, includingPropertiesForKeys: nil, options: [])) ?? [] {
+                try removeTree(at: child)
             }
+            // A directory needs rmdir once empty; Hotd0g.remove/FileManager
+            // can't drop it. Fall back to Hotd0g only if the syscall is denied.
+            if rmdir(path) != 0 { try? Hotd0g.remove(path) }
+        } else {
+            if unlink(path) != 0 { try? Hotd0g.remove(path) }
         }
-        try? Hotd0g.remove(url.path)
     }
 
     /// Creates a directory inside a protected location by granting its parent.

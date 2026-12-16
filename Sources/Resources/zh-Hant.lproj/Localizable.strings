@@ -813,3 +813,32 @@
 "This clears the wallpaper descriptors on the device. Open PosterBoard afterwards and close it from the App Switcher to finish." = "這會清除裝置上的桌布描述符。之後請開啟 PosterBoard，再從 App 切換器關閉它以完成。";
 "Removed installed wallpapers. Open PosterBoard, then close it from the App Switcher to finish." = "已移除已安裝的桌布。請開啟 PosterBoard，再從 App 切換器關閉它以完成。";
 "Deletes every wallpaper descriptor this app wrote to PosterBoard. Use this to clear duplicates from applying a pack more than once." = "刪除此 App 寫入 PosterBoard 的所有桌布描述符。用於清除多次套用同一桌布包所產生的重複項。";
+
+/* PosterBoard — per-item delete */
+"Remove all wallpapers" = "移除全部桌布";
+"Installed wallpapers" = "已安裝的桌布";
+"Swipe a wallpaper to delete just that one, or remove all at once. Open PosterBoard and close it from the App Switcher afterwards." = "滑動某個桌布可單獨刪除，或一次移除全部。之後請開啟 PosterBoard，再從 App 切換器關閉它。";
+
+/* Resolution — Mac/QuickTime recovery warning */
+"Before applying, connect your device to your Mac and tap Trust. If the screen ever goes black, open QuickTime Player on the Mac (File ▸ New Movie Recording, then pick your device) to see the screen so you can restore the resolution — or at least back up your files." = "套用前，請將裝置連接到 Mac 並點一下「信任」。若螢幕變黑，可在 Mac 上開啟 QuickTime Player（File ▸ New Movie Recording，再選擇你的裝置）查看螢幕以便還原解析度——或至少先備份你的檔案。";
+
+/* SpringBoard — status bar / display / developer keys */
+"Show recording status bar override" = "顯示錄製狀態列覆蓋";
+"Shows the status bar override indicator while the screen is being recorded." = "在錄製螢幕時顯示狀態列覆蓋指示。";
+"Hide screen-sharing status bar override" = "隱藏分享螢幕狀態列覆蓋";
+"Suppresses the status bar override that appears on this device during screen sharing." = "在分享螢幕時隱藏本裝置上出現的狀態列覆蓋。";
+"Force landscape override" = "強制橫向覆蓋";
+"Forces SpringBoard to allow landscape orientation on devices that normally stay portrait." = "強制 SpringBoard 在通常只保持直向的裝置上允許橫向。";
+"Visualize hit-test regions" = "視覺化命中測試區域";
+"Outlines touch hit-test regions on screen system-wide (backboardd)." = "在全系統範圍內勾勒螢幕上的觸控命中測試區域（backboardd）。";
+"Visualize mouse pointer" = "視覺化滑鼠指標";
+"Shows a debug overlay for the mouse/trackpad pointer (backboardd)." = "顯示滑鼠/觸控板指標的除錯覆蓋層（backboardd）。";
+"Show build number" = "顯示版本編譯號";
+"Shows the iOS build number overlaid on screen (backboardd)." = "在螢幕上疊加顯示 iOS 版本編譯號（backboardd）。";
+
+/* SpringBoard — Wi-Fi UI keys */
+"Wi-Fi" = "Wi‑Fi";
+"Show Wi-Fi Aware UI" = "顯示 Wi-Fi Aware 介面";
+"Reveals the hidden Wi-Fi Aware interface in Settings." = "在「設定」中顯示隱藏的 Wi-Fi Aware 介面。";
+"Show Wi-Fi UI" = "顯示 Wi-Fi 介面";
+"Reveals additional hidden Wi-Fi interface options in Settings." = "在「設定」中顯示額外的隱藏 Wi-Fi 介面選項。";

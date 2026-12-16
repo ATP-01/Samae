@@ -42,6 +42,9 @@ struct ResolutionTool: View {
                 Label(L("Changing the resolution can make the UI blurry or unusable. Respring or reboot to apply, and use Restore if anything looks wrong."),
                       systemImage: "exclamationmark.triangle.fill")
                     .font(.footnote).foregroundStyle(.orange)
+                Label(L("Before applying, connect your device to your Mac and tap Trust. If the screen ever goes black, open QuickTime Player on the Mac (File ▸ New Movie Recording, then pick your device) to see the screen so you can restore the resolution — or at least back up your files."),
+                      systemImage: "desktopcomputer")
+                    .font(.footnote).foregroundStyle(.orange)
             }
 
             Section {
