@@ -76,7 +76,7 @@ struct ToolsView: View {
                 Label(L("Access"), systemImage: "lock.open")
             } footer: {
                 if !model.hasCarrier {
-                    Text(L("Pick any folder under On My iPhone. Facet only uses its FileProvider identifier; its contents are never read."))
+                    Text(L("Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read."))
                         .font(.footnote)
                 }
             }
@@ -247,7 +247,7 @@ struct ToolRow: View {
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(tint)
                 .frame(width: 30, height: 30)
-                .facetGlassSurface(cornerRadius: 8, tint: tint.opacity(0.35))
+                .samaeGlassSurface(cornerRadius: 8, tint: tint.opacity(0.35))
         } else {
             Image(systemName: icon)
                 .font(.system(size: 16, weight: .semibold))

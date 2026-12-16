@@ -121,6 +121,37 @@ enum DialerThemeStore {
         return d["MCMMetadataIdentifier"] as? String
     }
 
+    /// Deletes the whole TelephonyUI-10 cache folder so iOS regenerates the
+    /// stock dialer keys on the next render. Returns the removed path.
+    @discardableResult
+    static func resetCache(log: (String) -> Void = { _ in }) throws -> String {
+        try? Hotd0g.grant(appContainers)
+        let root = URL(fileURLWithPath: appContainers, isDirectory: true)
+        let children = (try? fm.contentsOfDirectory(
+            at: root, includingPropertiesForKeys: [.isDirectoryKey], options: [.skipsHiddenFiles])) ?? []
+        guard let phone = phoneContainer(in: children) else { throw DialerThemeError.containerNotFound }
+        let cache = phone.appendingPathComponent("Library/Caches").appendingPathComponent("TelephonyUI-10")
+        guard fm.fileExists(atPath: cache.path) else { return cache.path }
+        try? Hotd0g.grant(cache.path)
+        removeTree(cache.path)
+        log("removed \(phone.lastPathComponent)/TelephonyUI-10")
+        return cache.path
+    }
+
+    /// Recursively removes a file or directory via direct unlink/rmdir (the
+    /// consumed sandbox extension is process-wide).
+    private static func removeTree(_ path: String) {
+        var st = stat()
+        guard lstat(path, &st) == 0 else { return }
+        if (st.st_mode & S_IFMT) == S_IFDIR {
+            try? Hotd0g.grant(path)
+            for k in (try? fm.contentsOfDirectory(atPath: path)) ?? [] { removeTree(path + "/" + k) }
+            if rmdir(path) != 0 { try? fm.removeItem(atPath: path) }
+        } else {
+            if unlink(path) != 0 { try? Hotd0g.remove(path) }
+        }
+    }
+
     /// Creates `path` and any missing ancestors via mkdir, granting each parent
     /// through hotd0g first (the sandbox extension is process-wide).
     private static func ensureDirectory(_ path: String) {

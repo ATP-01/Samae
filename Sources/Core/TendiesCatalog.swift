@@ -5,7 +5,7 @@
 //
 //  Catalogue data comes from the community Nugget-Wallpapers repo (or any
 //  custom feed in the same format). Downloads and imports live in the app
-//  sandbox (Documents/Facet/PosterImports), so no Hotd0g access is needed
+//  sandbox (Documents/Samae/PosterImports), so no Hotd0g access is needed
 //  until the user taps Apply (see PosterStore).
 //
 

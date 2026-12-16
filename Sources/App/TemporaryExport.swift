@@ -6,7 +6,7 @@ struct TemporaryExport: Identifiable, Sendable {
     let url: URL
     private let directory: URL
 
-    init(data: Data, name: String, root: URL = FileManager.default.temporaryDirectory.appendingPathComponent("FacetExports", isDirectory: true)) throws {
+    init(data: Data, name: String, root: URL = FileManager.default.temporaryDirectory.appendingPathComponent("SamaeExports", isDirectory: true)) throws {
         id = UUID()
         directory = root.appendingPathComponent(id.uuidString, isDirectory: true)
         url = directory.appendingPathComponent(name)

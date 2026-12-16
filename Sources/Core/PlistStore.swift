@@ -35,9 +35,9 @@ final class PlistStore {
     static let shared = PlistStore()
 
     let accessMethod = "hotd0g · Library/Preferences"
-    private let recordKey = "Facet.prefs.written.v1"
+    private let recordKey = "Samae.prefs.written.v1"
 
-    // MARK: - Keys Facet has written (for restore)
+    // MARK: - Keys Samae has written (for restore)
 
     private func recordedKeys(_ domain: PlistDomain) -> [String] {
         let map = UserDefaults.standard.dictionary(forKey: recordKey) as? [String: [String]] ?? [:]

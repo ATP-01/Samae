@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
-//  FacetWidgets.swift
+//  SamaeWidgets.swift
 //  Control Center Widgets (iOS 18+) for clearing Home Screen app badges
 //  (all apps or a configured single app) and refreshing SpringBoard.
 //

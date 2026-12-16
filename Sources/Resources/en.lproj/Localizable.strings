@@ -1,4 +1,4 @@
-// Facet localization
+// Samae localization
 "%d files" = "%d files";
 "A toolbox for your iPhone" = "A toolbox for your iPhone";
 "About" = "About";
@@ -96,7 +96,7 @@
 "Wallet" = "Wallet";
 "Wallet Card Face" = "Wallet Card Face";
 "Welcome" = "Welcome";
-"Welcome to Facet" = "Welcome to Facet";
+"Welcome to Samae" = "Welcome to Samae";
 "What it does" = "What it does";
 "Write" = "Write";
 "Writing" = "Writing";
@@ -129,7 +129,6 @@
 "Show build number in the status bar" = "Show build number in the status bar";
 "Replaces the status-bar clock area with the system build number." = "Replaces the status-bar clock area with the system build number.";
 "Freeze the Clock icon second hand" = "Freeze the Clock icon second hand";
-"Stops the live second hand on the Clock app icon." = "Stops the live second hand on the Clock app icon.";
 "Metal performance HUD" = "Metal performance HUD";
 "Forces the Metal performance overlay on apps that render with Metal." = "Forces the Metal performance overlay on apps that render with Metal.";
 "Accessory developer mode" = "Accessory developer mode";
@@ -155,7 +154,7 @@
 "Filter by level" = "Filter by level";
 "No entries match this filter." = "No entries match this filter.";
 "Share Log" = "Share Log";
-"Facet is released under the GNU GPL v3. Source is available in the repository above." = "Facet is released under the GNU GPL v3. Source is available in the repository above.";
+"Samae is released under the GNU GPL v3. Source is available in the repository above." = "Samae is released under the GNU GPL v3. Source is available in the repository above.";
 "NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries.";
 "Silence recording tones" = "Silence recording tones";
 "Original tones backed up" = "Original tones backed up";
@@ -201,9 +200,7 @@
 "Status bar overrides written. Refresh SpringBoard to apply. When restoring later, reboot immediately without respringing." = "Status bar overrides written. Refresh SpringBoard to apply. When restoring later, reboot immediately without respringing.";
 "Original status bar restored. Restart your device without refreshing SpringBoard." = "Original status bar restored. Restart your device without refreshing SpringBoard.";
 "Status bar archive removed. Reboot your device immediately without respringing — respringing causes SpringBoard to write the old override back from systemstatusd." = "Status bar archive removed. Reboot your device immediately without respringing — respringing causes SpringBoard to write the old override back from systemstatusd.";
-"Changes written directly to disk. Reboot your device immediately without respringing — cfprefsd ignores disk writes on respring and may overwrite them." = "Changes saved. Force-restart your device now (Volume Up → Volume Down → hold Side button). Do not shut down normally or refresh SpringBoard.";
 "Changes written. Refresh SpringBoard to apply them." = "Changes written. Refresh SpringBoard to apply them.";
-"Original preferences restored on disk. Reboot your device immediately without respringing so cfprefsd loads the restored file." = "Original preferences restored. Force-restart your device now (Volume Up → Volume Down → hold Side button). Do not shut down normally or refresh SpringBoard.";
 "Original preferences restored. Refresh SpringBoard to apply." = "Original preferences restored. Refresh SpringBoard to apply.";
 "iOS 27 gates this key to internal builds; customer builds may ignore it." = "iOS 27 gates this key to internal builds; customer builds may ignore it.";
 "Change Card Face" = "Change Card Face";
@@ -224,7 +221,7 @@
 "Themed Icons" = "Themed Icons";
 "Restore All & Original Layout" = "Restore All & Original Layout";
 "Restore all custom icons?" = "Restore all custom icons?";
-"This removes all Facet WebClips and restores your original Home Screen layout." = "This removes all Facet WebClips and restores your original Home Screen layout.";
+"This removes all Samae WebClips and restores your original Home Screen layout." = "This removes all Samae WebClips and restores your original Home Screen layout.";
 "Target App" = "Target App";
 "Choose from Home Screen" = "Choose from Home Screen";
 "Bundle ID (e.g. com.tencent.xin)" = "Bundle ID (e.g. com.tencent.xin)";
@@ -332,7 +329,7 @@
 "Test Access" = "Test Access";
 "Pick any folder under On My iPhone" = "Pick any folder under On My iPhone";
 "Check the exploit against system folders" = "Check the exploit against system folders";
-"Pick any folder under On My iPhone. Facet only uses its FileProvider identifier; its contents are never read." = "Pick any folder under On My iPhone. Facet only uses its FileProvider identifier; its contents are never read.";
+"Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read." = "Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read.";
 "That folder is not a Files provider folder. Pick a folder under On My iPhone." = "That folder is not a Files provider folder. Pick a folder under On My iPhone.";
 "Set up a carrier folder under On My iPhone in Tools → Access." = "Set up a carrier folder under On My iPhone in Tools → Access.";
 "The carrier folder could not be saved: " = "The carrier folder could not be saved: ";
@@ -762,3 +759,23 @@
 "Scanning…" = "Scanning…";
 "Cleaning…" = "Cleaning…";
 "Freed %@." = "Freed %@.";
+
+/* Dialer reset */
+"Reset keys (delete cache)" = "Reset keys (delete cache)";
+"Reset dialer keys?" = "Reset dialer keys?";
+"Reset" = "Reset";
+"Deletes the TelephonyUI-10 cache folder and restarts SpringBoard. iOS rebuilds the stock keys the next time you open the dialer." = "Deletes the TelephonyUI-10 cache folder and restarts SpringBoard. iOS rebuilds the stock keys the next time you open the dialer.";
+
+/* GlobalPreferences wait message + clock icon */
+"Stops the live second hand on the Home Screen Clock app icon." = "Stops the live second hand on the Home Screen Clock app icon.";
+"Saved to GlobalPreferences and verified on disk. Wait 1–2 minutes for the change to settle, then force-restart your device (don’t respring) to apply it." = "Saved to GlobalPreferences and verified on disk. Wait 1–2 minutes for the change to settle, then force-restart your device (don’t respring) to apply it.";
+"Original GlobalPreferences restored and verified on disk. Wait 1–2 minutes, then force-restart your device (don’t respring) to apply it." = "Original GlobalPreferences restored and verified on disk. Wait 1–2 minutes, then force-restart your device (don’t respring) to apply it.";
+
+/* Hide themed icon labels */
+"Hide labels on themed apps" = "Hide labels on themed apps";
+"Removes the name under each themed icon. Applies to icons you theme from now on; re-apply a theme to update existing ones." = "Removes the name under each themed icon. Applies to icons you theme from now on; re-apply a theme to update existing ones.";
+
+/* Cleaner cache kinds */
+"App Data" = "App Data";
+"App Groups" = "App Groups";
+"Extensions" = "Extensions";

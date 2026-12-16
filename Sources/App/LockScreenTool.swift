@@ -87,7 +87,7 @@ struct LockScreenTool: View {
                         Text(verbatim: "Cancel")
                     }
                 } message: {
-                    Text(verbatim: "Facet will save the existing key artwork, replace it with the imported images, and read the files back to verify the write.")
+                    Text(verbatim: "Samae will save the existing key artwork, replace it with the imported images, and read the files back to verify the write.")
                 }
             }
         }
@@ -310,7 +310,7 @@ struct LockScreenTool: View {
         } header: {
             Text(verbatim: "Backup")
         } footer: {
-            Text(verbatim: "The saved artwork is the state before the first Facet apply. It may include a theme applied by EnsWilde or another app. Later changes keep that saved copy.")
+            Text(verbatim: "The saved artwork is the state before the first Samae apply. It may include a theme applied by EnsWilde or another app. Later changes keep that saved copy.")
         }
     }
 
@@ -336,7 +336,7 @@ struct LockScreenTool: View {
                     Text(verbatim: "Cancel")
                 }
             } message: {
-                Text(verbatim: "This restores the artwork saved before the first Facet apply. It may include a theme applied by EnsWilde or another app.")
+                Text(verbatim: "This restores the artwork saved before the first Samae apply. It may include a theme applied by EnsWilde or another app.")
             }
         }
     }

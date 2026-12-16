@@ -9,7 +9,7 @@ import AppIntents
 import Foundation
 
 extension Notification.Name {
-    static let facetTriggerRespring = Notification.Name("Facet.triggerRespring")
+    static let samaeTriggerRespring = Notification.Name("Samae.triggerRespring")
 }
 
 enum RespringBridge {
@@ -21,7 +21,7 @@ enum RespringBridge {
         pending = true
         lock.unlock()
         DispatchQueue.main.async {
-            NotificationCenter.default.post(name: .facetTriggerRespring, object: nil)
+            NotificationCenter.default.post(name: .samaeTriggerRespring, object: nil)
         }
     }
 

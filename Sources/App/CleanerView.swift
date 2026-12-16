@@ -78,28 +78,33 @@ private struct AppCachesView: View {
                     }
                     .disabled(model.busy)
                 }
-                Section {
-                    ForEach(model.caches) { item in
-                        HStack {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(item.displayName)
-                                Text(verbatim: item.bundleID)
-                                    .font(.caption2.monospaced()).foregroundStyle(.secondary)
+                ForEach(CacheKind.allCases, id: \.self) { kind in
+                    let kindItems = model.caches.filter { $0.kind == kind }
+                    if !kindItems.isEmpty {
+                        Section {
+                            ForEach(kindItems) { item in
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(item.displayName)
+                                        Text(verbatim: item.bundleID)
+                                            .font(.caption2.monospaced()).foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    Text(formatBytes(item.bytes))
+                                        .foregroundStyle(.secondary).monospacedDigit()
+                                    Button {
+                                        model.cleanCache(item)
+                                    } label: {
+                                        Image(systemName: "trash")
+                                    }
+                                    .buttonStyle(.borderless).tint(.red)
+                                    .disabled(model.busy)
+                                }
                             }
-                            Spacer()
-                            Text(formatBytes(item.bytes))
-                                .foregroundStyle(.secondary).monospacedDigit()
-                            Button {
-                                model.cleanCache(item)
-                            } label: {
-                                Image(systemName: "trash")
-                            }
-                            .buttonStyle(.borderless).tint(.red)
-                            .disabled(model.busy)
+                        } header: {
+                            Text("\(kind.title) · \(kindItems.count)")
                         }
                     }
-                } header: {
-                    Text(String(format: L("%d apps"), model.caches.count))
                 }
             }
         }

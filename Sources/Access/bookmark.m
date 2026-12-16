@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  bookmark.m
-//  Facet
+//  Samae
 //
 //  Ported from blobswap (https://github.com/rooootdev/blobswap),
 //  Copyright (C) 2026 ruter, licensed under GPL-3.0.

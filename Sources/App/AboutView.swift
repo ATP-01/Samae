@@ -101,8 +101,8 @@ struct CreditsView: View {
     }
 
     private let credits: [Credit] = [
-        .init(name: "Facet", author: "huami1314", license: "GPL-3.0",
-              url: "https://github.com/huami1314/Facet"),
+        .init(name: "Samae", author: "huami1314", license: "GPL-3.0",
+              url: "https://github.com/huami1314/Samae"),
         .init(name: "hotd0g", author: "Simon Münch (lostfnm)", license: "GPL-3.0",
               url: "https://github.com/lostfnm/hotd0g"),
         .init(name: "blobswap", author: "roooot (ruter)", license: "GPL-3.0",
@@ -129,7 +129,7 @@ struct CreditsView: View {
         List {
             Section(L("License")) {
                 Text("GNU GPL v3")
-                Text(L("Facet is released under the GNU GPL v3. Source is available in the repository above."))
+                Text(L("Samae is released under the GNU GPL v3. Source is available in the repository above."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

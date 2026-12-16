@@ -401,3 +401,23 @@
 "Scanning…" = "スキャン中…";
 "Cleaning…" = "消去中…";
 "Freed %@." = "%@ を解放しました。";
+
+/* Dialer reset */
+"Reset keys (delete cache)" = "キーをリセット（キャッシュ削除）";
+"Reset dialer keys?" = "ダイヤルキーをリセットしますか？";
+"Reset" = "リセット";
+"Deletes the TelephonyUI-10 cache folder and restarts SpringBoard. iOS rebuilds the stock keys the next time you open the dialer." = "TelephonyUI-10 キャッシュフォルダを削除し SpringBoard を再起動します。次にダイヤルを開くと iOS が標準キーを再生成します。";
+
+/* GlobalPreferences wait message + clock icon */
+"Stops the live second hand on the Home Screen Clock app icon." = "ホーム画面の時計 App アイコンの秒針の動きを止めます。";
+"Saved to GlobalPreferences and verified on disk. Wait 1–2 minutes for the change to settle, then force-restart your device (don’t respring) to apply it." = "GlobalPreferences に保存し、ディスク上で確認しました。1–2 分待って変更が安定してから、デバイスを強制再起動してください（リスプリングは不可）。";
+"Original GlobalPreferences restored and verified on disk. Wait 1–2 minutes, then force-restart your device (don’t respring) to apply it." = "元の GlobalPreferences を復元し、ディスク上で確認しました。1–2 分待ってから、デバイスを強制再起動してください（リスプリングは不可）。";
+
+/* Hide themed icon labels */
+"Hide labels on themed apps" = "テーマ適用アプリの名前を隠す";
+"Removes the name under each themed icon. Applies to icons you theme from now on; re-apply a theme to update existing ones." = "各テーマアイコンの下の名前を消します。以降にテーマ適用するアイコンに有効。既存のものはテーマを再適用してください。";
+
+/* Cleaner cache kinds */
+"App Data" = "App データ";
+"App Groups" = "App グループ";
+"Extensions" = "拡張機能";

@@ -4,7 +4,7 @@
 //  PosterBoard (.tendies) wallpaper engine.
 //
 //  Ported from ruter's "mond" PosterBoard helper, but every write to a
-//  protected location goes through Facet's Hotd0g access transport instead of
+//  protected location goes through Samae's Hotd0g access transport instead of
 //  a raw FileManager write, so it works through the same carrier/blobswap
 //  grant the rest of the app uses. Unzipping relies on ZIPFoundation.
 //

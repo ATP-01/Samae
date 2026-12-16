@@ -4,7 +4,7 @@
 // NeoSpring project: https://github.com/rooootdev/neospring
 // GestaltX changes (2026): corrected raw-string HTML escaping and random-data
 // request size; added cancellation, timeout and Simulator exclusion.
-// Facet: imported unchanged from GestaltX (same GPL-3.0 authors).
+// Samae: imported unchanged from GestaltX (same GPL-3.0 authors).
 import SwiftUI
 import WebKit
 import QuartzCore

@@ -12,7 +12,7 @@ final class LineCollector: @unchecked Sendable {
     private var lines: [String] = []
     private let tag: String
 
-    init(tag: String = "facet") { self.tag = tag }
+    init(tag: String = "samae") { self.tag = tag }
 
     func add(_ line: String) {
         lock.lock(); lines.append(line); lock.unlock()
@@ -61,7 +61,7 @@ final class AppModel: ObservableObject {
     func bootstrap() async {
         guard cards.isEmpty else { return }
         Hotd0g.installLogger()
-        SamaeLog.shared.append("[app] Facet \(Brand.version) (\(Brand.build)) · iOS \(UIDevice.current.systemVersion) · \(UIDevice.current.model)")
+        SamaeLog.shared.append("[app] Samae \(Brand.version) (\(Brand.build)) · iOS \(UIDevice.current.systemVersion) · \(UIDevice.current.model)")
         SamaeLog.shared.append("[app] signing: " + Hotd0g.signingSummary())
         carrierPath = Hotd0g.restoreCarrier()
         needsCarrier = carrierPath == nil
@@ -77,7 +77,7 @@ final class AppModel: ObservableObject {
         }
         await rescan(showSpinner: cards.isEmpty)
         await runSelfTestIfNeeded()
-        await runFacetSelfTestIfNeeded()
+        await runSamaeSelfTestIfNeeded()
         if ProcessInfo.processInfo.environment["FACET_RESPRING"] != nil {
             try? await Task.sleep(nanoseconds: 1_500_000_000)
             respring()
@@ -128,7 +128,7 @@ final class AppModel: ObservableObject {
 
     /// 命令行自检：-e '{"FACET_SELFTEST":"statusbar"}'。
     /// statusbar / tone / all 打印对应通道诊断。
-    private func runFacetSelfTestIfNeeded() async {
+    private func runSamaeSelfTestIfNeeded() async {
         let env = ProcessInfo.processInfo.environment
         guard let mode = env["FACET_SELFTEST"], !mode.isEmpty else { return }
         NSLog("[Samae] selftest mode=%@", mode)
@@ -160,7 +160,7 @@ final class AppModel: ObservableObject {
                 let classic = "/private/var/mobile/Library/SpringBoard/statusBarOverrides"
                 var parts: [String] = []
                 if let data = (try? Hotd0g.readOptional(classic)) ?? nil {
-                    parts.append("classic=\(FacetStatusBarDescribe(data))")
+                    parts.append("classic=\(SamaeStatusBarDescribe(data))")
                 } else {
                     parts.append("classic=absent")
                 }
@@ -171,7 +171,7 @@ final class AppModel: ObservableObject {
                     let utf16le = archive.range(of: Data([0x46,0x00,0x41,0x00,0x43,0x00,0x45,0x00,0x54,0x00])) != nil
                     let utf16be = archive.range(of: Data([0x00,0x46,0x00,0x41,0x00,0x43,0x00,0x45,0x00,0x54])) != nil
                     let head = archive.prefix(8).map { String(format: "%02x", $0) }.joined()
-                    parts.append("archive=\(archive.count)B carrier=\(names?.primary ?? "-")/\(names?.secondary ?? "-") facet=\(utf8 || utf16le || utf16be) head=\(head)")
+                    parts.append("archive=\(archive.count)B carrier=\(names?.primary ?? "-")/\(names?.secondary ?? "-") samae=\(utf8 || utf16le || utf16be) head=\(head)")
                 } else {
                     parts.append("archive=absent")
                 }

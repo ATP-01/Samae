@@ -153,8 +153,11 @@ final class IconThemeStore {
 
     // MARK: - Apply Custom Icon
 
+    /// UserDefaults key for the "hide themed icon labels" option.
+    static let hideLabelsDefaultsKey = "Samae.icon.hideLabels"
+
     func apply(bundleID: String, title: String, iconPNG: Data, hideOriginal: Bool,
-               log: (String) -> Void) throws -> ThemedIconRecord {
+               hideLabel: Bool = false, log: (String) -> Void) throws -> ThemedIconRecord {
         let cleanID = bundleID.trimmingCharacters(in: .whitespacesAndNewlines)
         let cleanTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cleanID.isEmpty, cleanID.contains(".") else {
@@ -224,16 +227,18 @@ final class IconThemeStore {
         try writeRawFile(iconPath, data: iconPNG)
         log("wrote \(webclipID).webclip/icon.png (\(iconPNG.count)B)")
 
-        // 3. Write Info.plist with ApplicationBundleIdentifier (direct app launch, no Safari)
+        // 3. Write Info.plist the CowabungaLite way: ApplicationBundleIdentifier
+        //    launches the app directly, and omitting the URL key entirely (not an
+        //    empty string) is what stops iOS from opening a web link/redirect.
+        //    A blank Title hides the icon label.
         let info: [String: Any] = [
             "ApplicationBundleIdentifier": cleanID,
-            "Title": cleanTitle,
+            "IsAppClip": false,
             "FullScreen": true,
-            "ClassicMode": false,
+            "ContentMode": "UIWebClipContentModeRecommended",
+            "Title": hideLabel ? "" : cleanTitle,
             "IconIsPrecomposed": true,
-            "IconIsScreenShotBased": false,
             "RemovalDisallowed": false,
-            "URL": IconThemeStore.launchURL(for: cleanID),
         ]
         guard let infoData = try? PropertyListSerialization.data(fromPropertyList: info, format: .binary, options: 0) else {
             throw IconThemeError.io("could not encode WebClip Info.plist")
@@ -632,16 +637,20 @@ final class IconThemeStore {
             "com.apple.MobileAddressBook": "Contacts",
             "com.google.Tachyon": "Google Meet",
         ]
-        // 1) The real display name read straight from the app's bundle Info.plist
-        //    (CFBundleDisplayName / CFBundleName), same idea as kolbicz/WQApps.
+        // 0) Corrections for apps whose system/bundle name is wrong or ugly.
+        let overrides: [String: String] = [
+            "com.apple.MobileStore": "iTunes Store",
+        ]
+        if let fixed = overrides[bundleID] { return fixed }
+        // 1) LaunchServices display name (LSApplicationWorkspace), when available.
+        if let ls = AppCatalog.name(for: bundleID), !ls.isEmpty { return ls }
+        // 2) The real name read from the app's bundle Info.plist as a fallback.
         if let real = displayNameMap()[bundleID], !real.isEmpty { return real }
-        // 2) Small curated list, for the few apps whose raw bundle name is ugly.
+        // 3) Small curated list, for the few apps whose raw bundle name is ugly.
         if let name = known[bundleID] {
             if let dot = name.range(of: " · ") { return String(name[..<dot.lowerBound]) }
             return name
         }
-        // 3) LSApplicationProxy, where the private API is available.
-        if let real = systemDisplayName(for: bundleID), !real.isEmpty { return real }
         // 4) Last resort: prettify the final bundle-id component.
         let last = bundleID.split(separator: ".").last.map(String.init) ?? bundleID
         return last.isEmpty ? bundleID : last.prefix(1).uppercased() + last.dropFirst()
@@ -688,24 +697,6 @@ final class IconThemeStore {
         return map
     }
 
-    /// The app's real display name via LSApplicationProxy, when available.
-    /// Returns nil on builds where the private API yields nothing.
-    private static func systemDisplayName(for bundleID: String) -> String? {
-        guard let cls = objc_getClass("LSApplicationProxy") as? NSObject.Type else { return nil }
-        let sel = Selector(("applicationProxyForIdentifier:"))
-        guard cls.responds(to: sel),
-              let proxy = cls.perform(sel, with: bundleID)?.takeUnretainedValue() as? NSObject
-        else { return nil }
-        for nameSel in ["localizedName", "localizedShortName", "itemName"] {
-            let s = Selector((nameSel))
-            if proxy.responds(to: s),
-               let name = proxy.perform(s)?.takeUnretainedValue() as? String, !name.isEmpty {
-                return name
-            }
-        }
-        return nil
-    }
-
     /// A URL that relaunches the real app if the WebClip ever falls back to its
     /// URL instead of its ApplicationBundleIdentifier (some system apps do).
     /// Known app schemes keep the icon opening the app, never a web page.
@@ -726,15 +717,6 @@ final class IconThemeStore {
         return set
     }
 
-    static func launchURL(for bundleID: String) -> String {
-        // The WebClip launches the real app via `ApplicationBundleIdentifier`;
-        // the URL is just a placeholder. A real app scheme (itms-apps://,
-        // x-web-search://…) makes the themed icon open a new link/action, so
-        // use a harmless local placeholder instead. Wallet misbehaves unless
-        // the URL is empty, so keep it empty there.
-        if bundleID == "com.apple.Passbook" { return "" }
-        return "https://samae.local"
-    }
 }
 
 @MainActor
@@ -856,10 +838,11 @@ final class IconThemeModel: ObservableObject {
         for icon in targets {
             busyTitle = L("Applying custom icon…") + " \(completed + 1)/\(targets.count)"
             do {
+                let hideLabel = UserDefaults.standard.bool(forKey: IconThemeStore.hideLabelsDefaultsKey)
                 _ = try await Task.detached(priority: .userInitiated) {
                     try IconThemeStore.shared.apply(
                         bundleID: icon.id, title: icon.title, iconPNG: icon.png,
-                        hideOriginal: hideOriginal, log: { collector.add($0) }
+                        hideOriginal: hideOriginal, hideLabel: hideLabel, log: { collector.add($0) }
                     )
                 }.value
                 completed += 1

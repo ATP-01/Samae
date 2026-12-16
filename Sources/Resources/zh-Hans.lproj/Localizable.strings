@@ -1,4 +1,4 @@
-// Facet localization
+// Samae localization
 "%d files" = "%d 个文件";
 "A toolbox for your iPhone" = "iPhone 多功能工具";
 "About" = "关于";
@@ -96,7 +96,7 @@
 "Wallet" = "钱包";
 "Wallet Card Face" = "钱包卡面";
 "Welcome" = "欢迎";
-"Welcome to Facet" = "欢迎使用 Facet";
+"Welcome to Samae" = "欢迎使用 Samae";
 "What it does" = "能做什么";
 "Write" = "写入";
 "Writing" = "写入";
@@ -129,7 +129,6 @@
 "Show build number in the status bar" = "状态栏显示构建号";
 "Replaces the status-bar clock area with the system build number." = "把状态栏时钟位置换成系统构建号。";
 "Freeze the Clock icon second hand" = "停住时钟图标秒针";
-"Stops the live second hand on the Clock app icon." = "让时钟 App 图标上的秒针停止走动。";
 "Metal performance HUD" = "Metal 性能 HUD";
 "Forces the Metal performance overlay on apps that render with Metal." = "在用 Metal 渲染的 App 上强制显示性能浮层。";
 "Accessory developer mode" = "配件开发者模式";
@@ -155,7 +154,7 @@
 "Filter by level" = "按级别筛选";
 "No entries match this filter." = "没有符合筛选的日志。";
 "Share Log" = "分享日志";
-"Facet is released under the GNU GPL v3. Source is available in the repository above." = "Facet 以 GNU GPL v3 发布，源码见上方仓库。";
+"Samae is released under the GNU GPL v3. Source is available in the repository above." = "Samae 以 GNU GPL v3 发布，源码见上方仓库。";
 "NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "NeoSpring 刷新是基于 WebKit 的技巧，不是越狱，也不会改动系统二进制。";
 "Silence recording tones" = "静音录音提示音";
 "Original tones backed up" = "已备份原始提示音";
@@ -201,9 +200,7 @@
 "Status bar overrides written. Refresh SpringBoard to apply. When restoring later, reboot immediately without respringing." = "状态栏覆盖已写入，刷新 SpringBoard 生效。以后还原时请立刻重启手机，不要刷新 SpringBoard。";
 "Original status bar restored. Restart your device without refreshing SpringBoard." = "已还原原始状态栏。请直接重启设备，不要刷新 SpringBoard。";
 "Status bar archive removed. Reboot your device immediately without respringing — respringing causes SpringBoard to write the old override back from systemstatusd." = "已删除状态栏覆盖归档。请立刻重启手机，切勿刷新 SpringBoard——刷新会让 SpringBoard 把 systemstatusd 内存里的旧覆盖重新写回磁盘。";
-"Changes written directly to disk. Reboot your device immediately without respringing — cfprefsd ignores disk writes on respring and may overwrite them." = "修改已写入。请立刻强制重启手机（音量+ → 音量- → 长按电源键），切勿普通关机或刷新 SpringBoard。";
 "Changes written. Refresh SpringBoard to apply them." = "修改已写入，刷新 SpringBoard 生效。";
-"Original preferences restored on disk. Reboot your device immediately without respringing so cfprefsd loads the restored file." = "原始偏好已恢复。请立刻强制重启手机（音量+ → 音量- → 长按电源键），切勿普通关机或刷新 SpringBoard。";
 "Original preferences restored. Refresh SpringBoard to apply." = "已还原原始偏好，刷新 SpringBoard 生效。";
 "iOS 27 gates this key to internal builds; customer builds may ignore it." = "iOS 27 将该开关限制为内部版本，正式版系统可能会忽略。";
 "Change Card Face" = "更换卡面";
@@ -224,7 +221,7 @@
 "Themed Icons" = "已自定义图标";
 "Restore All & Original Layout" = "还原全部图标与原始布局";
 "Restore all custom icons?" = "还原全部自定义图标？";
-"This removes all Facet WebClips and restores your original Home Screen layout." = "将移除所有 Facet 生成的 WebClip 并恢复原始桌面布局。";
+"This removes all Samae WebClips and restores your original Home Screen layout." = "将移除所有 Samae 生成的 WebClip 并恢复原始桌面布局。";
 "Target App" = "目标应用";
 "Choose from Home Screen" = "从桌面应用中选择";
 "Bundle ID (e.g. com.tencent.xin)" = "Bundle ID（如 com.tencent.xin）";
@@ -332,7 +329,7 @@
 "Test Access" = "测试访问";
 "Pick any folder under On My iPhone" = "在「我的 iPhone」下任选一个文件夹";
 "Check the exploit against system folders" = "检查能否访问系统文件夹";
-"Pick any folder under On My iPhone. Facet only uses its FileProvider identifier; its contents are never read." = "在「我的 iPhone」下任选一个文件夹。Facet 只使用它的 FileProvider 标识，不会读取里面的内容。";
+"Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read." = "在「我的 iPhone」下任选一个文件夹。Samae 只使用它的 FileProvider 标识，不会读取里面的内容。";
 "That folder is not a Files provider folder. Pick a folder under On My iPhone." = "这个文件夹不是「文件」提供程序的文件夹，请在「我的 iPhone」下选择。";
 "Set up a carrier folder under On My iPhone in Tools → Access." = "请在「工具 → 通道」中于「我的 iPhone」下选择一个载体文件夹。";
 "The carrier folder could not be saved: " = "载体文件夹保存失败：";
@@ -762,3 +759,23 @@
 "Scanning…" = "正在扫描…";
 "Cleaning…" = "正在清理…";
 "Freed %@." = "已释放 %@。";
+
+/* Dialer reset */
+"Reset keys (delete cache)" = "重置按键（删除缓存）";
+"Reset dialer keys?" = "重置拨号键？";
+"Reset" = "重置";
+"Deletes the TelephonyUI-10 cache folder and restarts SpringBoard. iOS rebuilds the stock keys the next time you open the dialer." = "删除 TelephonyUI-10 缓存文件夹并重启 SpringBoard。下次打开拨号盘时 iOS 会重建原始按键。";
+
+/* GlobalPreferences wait message + clock icon */
+"Stops the live second hand on the Home Screen Clock app icon." = "停止主屏幕时钟 App 图标上的实时秒针。";
+"Saved to GlobalPreferences and verified on disk. Wait 1–2 minutes for the change to settle, then force-restart your device (don’t respring) to apply it." = "已写入 GlobalPreferences 并在磁盘上校验。请等待 1–2 分钟让更改稳定，然后强制重启设备（不要注销重启 SpringBoard）以生效。";
+"Original GlobalPreferences restored and verified on disk. Wait 1–2 minutes, then force-restart your device (don’t respring) to apply it." = "已在磁盘上恢复并校验原始 GlobalPreferences。请等待 1–2 分钟，然后强制重启设备（不要注销重启 SpringBoard）以生效。";
+
+/* Hide themed icon labels */
+"Hide labels on themed apps" = "隐藏主题应用的名称";
+"Removes the name under each themed icon. Applies to icons you theme from now on; re-apply a theme to update existing ones." = "移除每个主题图标下方的名称。对此后主题化的图标生效；重新应用主题以更新已有图标。";
+
+/* Cleaner cache kinds */
+"App Data" = "应用数据";
+"App Groups" = "应用组";
+"Extensions" = "扩展";

@@ -9,7 +9,7 @@ import SwiftUI
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var updates: UpdateModel
-    @AppStorage("Facet.acceptedWelcome.v2") private var acceptedWelcome = false
+    @AppStorage("Samae.acceptedWelcome.v2") private var acceptedWelcome = false
     @State private var tab = 0
 
     var body: some View {
@@ -38,7 +38,7 @@ struct RootView: View {
                 model.respring()
             }
         }
-        .onReceive(NotificationCenter.default.publisher(for: .facetTriggerRespring)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .samaeTriggerRespring)) { _ in
             _ = RespringBridge.consumePending()
             model.respring()
         }

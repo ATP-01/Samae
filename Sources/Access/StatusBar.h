@@ -24,17 +24,17 @@ typedef struct {
     int overrideSecondaryGSMBars; int secondaryGsmBars;       // 0–4 secondary signal bars
     int overrideWiFiBars;         int wifiBars;               // 0–3 Wi-Fi bars
     int overrideBreadcrumb;       char breadcrumb[256];       // the "← app" crumb title
-} FacetStatusBarConfig;
+} SamaeStatusBarConfig;
 
 /// Serialized `StatusBarOverrideData` for the given config, ready to write to
 /// the statusBarOverrides file. An all-zero config yields a blob that overrides
-/// nothing (i.e. clears Facet's changes).
-NSData *FacetStatusBarOverrideData(FacetStatusBarConfig config);
+/// nothing (i.e. clears Samae's changes).
+NSData *SamaeStatusBarOverrideData(SamaeStatusBarConfig config);
 
 /// Size of the native struct, for sanity checks / diagnostics.
-size_t FacetStatusBarOverrideDataSize(void);
+size_t SamaeStatusBarOverrideDataSize(void);
 
 /// Debug helper: decode a statusBarOverrides blob into readable fields.
-NSDictionary *FacetStatusBarDescribe(NSData *data);
+NSDictionary *SamaeStatusBarDescribe(NSData *data);
 
 NS_ASSUME_NONNULL_END

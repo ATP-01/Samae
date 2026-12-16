@@ -16,7 +16,7 @@ struct WelcomeView: View {
                     HStack(spacing: 14) {
                         BrandMark(size: 52)
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(L("Welcome to Facet")).font(.title3.bold())
+                            Text(L("Welcome to Samae")).font(.title3.bold())
                             Text(L("A toolbox for your iPhone")).font(.subheadline).foregroundStyle(.secondary)
                         }
                     }

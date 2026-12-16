@@ -109,7 +109,7 @@ struct StatusBarOverrideData {
     struct StatusBarRawData values;
 };
 
-NSData *FacetStatusBarOverrideData(FacetStatusBarConfig config) {
+NSData *SamaeStatusBarOverrideData(SamaeStatusBarConfig config) {
     struct StatusBarOverrideData data;
     memset(&data, 0, sizeof(data));
 
@@ -160,11 +160,11 @@ NSData *FacetStatusBarOverrideData(FacetStatusBarConfig config) {
     return [NSData dataWithBytes:&data length:sizeof(data)];
 }
 
-size_t FacetStatusBarOverrideDataSize(void) {
+size_t SamaeStatusBarOverrideDataSize(void) {
     return sizeof(struct StatusBarOverrideData);
 }
 
-NSDictionary *FacetStatusBarDescribe(NSData *data) {
+NSDictionary *SamaeStatusBarDescribe(NSData *data) {
     if (data.length != sizeof(struct StatusBarOverrideData)) {
         return @{ @"valid": @NO, @"size": @(data.length),
                   @"expected": @(sizeof(struct StatusBarOverrideData)) };

@@ -96,7 +96,7 @@
 "Wallet" = "المحفظة";
 "Wallet Card Face" = "وجه بطاقة المحفظة";
 "Welcome" = "مرحبًا";
-"Welcome to Facet" = "مرحبًا بك في Facet";
+"Welcome to Samae" = "مرحبًا بك في Samae";
 "What it does" = "ماذا يفعل";
 "Write" = "كتابة";
 "Writing" = "جارٍ الكتابة";
@@ -129,7 +129,6 @@
 "Show build number in the status bar" = "إظهار رقم البناء في شريط الحالة";
 "Replaces the status-bar clock area with the system build number." = "يستبدل منطقة الساعة في شريط الحالة برقم بناء النظام.";
 "Freeze the Clock icon second hand" = "تجميد عقرب الثواني في أيقونة الساعة";
-"Stops the live second hand on the Clock app icon." = "يوقف عقرب الثواني الحيّ على أيقونة تطبيق الساعة.";
 "Metal performance HUD" = "عارض أداء Metal";
 "Forces the Metal performance overlay on apps that render with Metal." = "يفرض عارض أداء Metal على التطبيقات التي تَرسم بـ Metal.";
 "Accessory developer mode" = "وضع مطوّر الملحقات";
@@ -153,7 +152,7 @@
 "Filter by level" = "تصفية حسب المستوى";
 "No entries match this filter." = "لا إدخالات تطابق هذه التصفية.";
 "Share Log" = "مشاركة السجلّ";
-"Facet is released under the GNU GPL v3. Source is available in the repository above." = "يصدر Facet بموجب رخصة GNU GPL v3. المصدر متاح في المستودع أعلاه.";
+"Samae is released under the GNU GPL v3. Source is available in the repository above." = "يصدر Samae بموجب رخصة GNU GPL v3. المصدر متاح في المستودع أعلاه.";
 "NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "respring عبر NeoSpring تقنية تعتمد على WebKit. ليست جيلبريك ولا تعدّل ملفات النظام الثنائية.";
 "Silence recording tones" = "إسكات نغمات التسجيل";
 "Original tones backed up" = "نُسخت النغمات الأصلية احتياطيًا";
@@ -199,9 +198,7 @@
 "Status bar overrides written. Refresh SpringBoard to apply. When restoring later, reboot immediately without respringing." = "كُتبت تجاوزات شريط الحالة. حدّث SpringBoard للتطبيق. عند الاستعادة لاحقًا، أعد التشغيل فورًا دون respring.";
 "Original status bar restored. Restart your device without refreshing SpringBoard." = "استُعيد شريط الحالة الأصلي. أعد تشغيل جهازك دون تحديث SpringBoard.";
 "Status bar archive removed. Reboot your device immediately without respringing — respringing causes SpringBoard to write the old override back from systemstatusd." = "أُزيل أرشيف شريط الحالة. أعد تشغيل جهازك فورًا دون respring — فالـ respring يجعل SpringBoard يُعيد كتابة التجاوز القديم من systemstatusd.";
-"Changes written directly to disk. Reboot your device immediately without respringing — cfprefsd ignores disk writes on respring and may overwrite them." = "كُتبت التغييرات إلى القرص مباشرةً. أعد تشغيل جهازك فورًا دون respring — فـ cfprefsd يتجاهل كتابات القرص عند respring وقد يستبدلها.";
 "Changes written. Refresh SpringBoard to apply them." = "كُتبت التغييرات. حدّث SpringBoard لتطبيقها.";
-"Original preferences restored on disk. Reboot your device immediately without respringing so cfprefsd loads the restored file." = "استُعيدت التفضيلات الأصلية على القرص. أعد تشغيل جهازك فورًا دون respring ليحمّل cfprefsd الملف المُستعاد.";
 "Original preferences restored. Refresh SpringBoard to apply." = "استُعيدت التفضيلات الأصلية. حدّث SpringBoard للتطبيق.";
 "iOS 27 gates this key to internal builds; customer builds may ignore it." = "يقصر iOS 27 هذا المفتاح على النسخ الداخلية؛ وقد تتجاهله نسخ العملاء.";
 "Change Card Face" = "تغيير وجه البطاقة";
@@ -222,7 +219,7 @@
 "Themed Icons" = "الأيقونات المُنمّقة";
 "Restore All & Original Layout" = "استعادة الكل والتخطيط الأصلي";
 "Restore all custom icons?" = "استعادة كل الأيقونات المخصّصة؟";
-"This removes all Facet WebClips and restores your original Home Screen layout." = "يزيل هذا كل WebClips الخاصة بـ Facet ويستعيد تخطيط شاشتك الرئيسية الأصلي.";
+"This removes all Samae WebClips and restores your original Home Screen layout." = "يزيل هذا كل WebClips الخاصة بـ Samae ويستعيد تخطيط شاشتك الرئيسية الأصلي.";
 "Target App" = "التطبيق الهدف";
 "Choose from Home Screen" = "اختر من الشاشة الرئيسية";
 "Bundle ID (e.g. com.tencent.xin)" = "معرّف الحزمة (مثال: com.tencent.xin)";
@@ -329,7 +326,7 @@
 "Test Access" = "اختبار الوصول";
 "Pick any folder under On My iPhone" = "اختر أي مجلد ضمن «على الآيفون»";
 "Check the exploit against system folders" = "افحص الثغرة على مجلدات النظام";
-"Pick any folder under On My iPhone. Facet only uses its FileProvider identifier; its contents are never read." = "اختر أي مجلد ضمن «على الآيفون». يستخدم Facet معرّف FileProvider الخاص به فقط؛ ولا يُقرأ محتواه أبدًا.";
+"Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read." = "اختر أي مجلد ضمن «على الآيفون». يستخدم Samae معرّف FileProvider الخاص به فقط؛ ولا يُقرأ محتواه أبدًا.";
 "That folder is not a Files provider folder. Pick a folder under On My iPhone." = "هذا المجلد ليس مجلد موفّر «الملفات». اختر مجلدًا ضمن «على الآيفون».";
 "Set up a carrier folder under On My iPhone in Tools → Access." = "أعدّ مجلد مشغّل ضمن «على الآيفون» من الأدوات ← الوصول.";
 "The carrier folder could not be saved: " = "تعذّر حفظ مجلد المشغّل: ";
@@ -710,3 +707,23 @@
 "Scanning…" = "جارٍ الفحص…";
 "Cleaning…" = "جارٍ التنظيف…";
 "Freed %@." = "تم تحرير %@.";
+
+/* Dialer reset */
+"Reset keys (delete cache)" = "إعادة ضبط المفاتيح (حذف الذاكرة المؤقتة)";
+"Reset dialer keys?" = "إعادة ضبط مفاتيح الطلب؟";
+"Reset" = "إعادة ضبط";
+"Deletes the TelephonyUI-10 cache folder and restarts SpringBoard. iOS rebuilds the stock keys the next time you open the dialer." = "يحذف مجلد ذاكرة TelephonyUI-10 ويعيد تشغيل SpringBoard. يعيد iOS بناء المفاتيح الأصلية عند فتح لوحة الطلب في المرة التالية.";
+
+/* GlobalPreferences wait message + clock icon */
+"Stops the live second hand on the Home Screen Clock app icon." = "يوقف عقرب الثواني الحيّ على أيقونة تطبيق الساعة في الشاشة الرئيسية.";
+"Saved to GlobalPreferences and verified on disk. Wait 1–2 minutes for the change to settle, then force-restart your device (don’t respring) to apply it." = "تم الحفظ في GlobalPreferences والتحقق منه على القرص. انتظر 1–2 دقيقة حتى يستقر التغيير، ثم أعد تشغيل الجهاز بالقوة (لا تعمل respring) لتطبيقه.";
+"Original GlobalPreferences restored and verified on disk. Wait 1–2 minutes, then force-restart your device (don’t respring) to apply it." = "تمت استعادة GlobalPreferences الأصلية والتحقق منها على القرص. انتظر 1–2 دقيقة، ثم أعد تشغيل الجهاز بالقوة (لا تعمل respring) لتطبيقه.";
+
+/* Hide themed icon labels */
+"Hide labels on themed apps" = "إخفاء أسماء التطبيقات المُنسّقة";
+"Removes the name under each themed icon. Applies to icons you theme from now on; re-apply a theme to update existing ones." = "يزيل الاسم أسفل كل أيقونة مُنسّقة. يسري على الأيقونات التي تنسّقها من الآن؛ أعد تطبيق النسق لتحديث الموجودة.";
+
+/* Cleaner cache kinds */
+"App Data" = "بيانات التطبيقات";
+"App Groups" = "مجموعات التطبيقات";
+"Extensions" = "الإضافات";

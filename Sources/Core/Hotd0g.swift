@@ -6,7 +6,7 @@
 //  The shim reconnects after an interrupted/invalidated XPC connection and
 //  writes files in place with open(O_WRONLY|O_TRUNC) instead of Foundation's
 //  atomic temp-file + rename, which the granted sandbox extension does not
-//  always cover. Facet's status-bar and call-tone tools go through it.
+//  always cover. Samae's status-bar and call-tone tools go through it.
 //
 
 import Foundation
@@ -187,7 +187,7 @@ enum Hotd0g {
     // MARK: - Carrier (blobswap route)
 
     /// UserDefaults key for the carrier folder's security-scoped bookmark.
-    static let carrierDefaultsKey = "Facet.carrier.v1"
+    static let carrierDefaultsKey = "Samae.carrier.v1"
 
     /// Stores a carrier bookmark. The shim forges its FileProvider identifier
     /// for every grant, so this is the blobswap route's entry point.

@@ -9,7 +9,34 @@
 import Foundation
 import Darwin
 
+/// Which container family a cache belongs to.
+enum CacheKind: String, CaseIterable {
+    case appData, appGroups, extensions
+
+    var title: String {
+        switch self {
+        case .appData: return L("App Data")
+        case .appGroups: return L("App Groups")
+        case .extensions: return L("Extensions")
+        }
+    }
+    var root: String {
+        switch self {
+        case .appData: return "/private/var/mobile/Containers/Data/Application"
+        case .appGroups: return "/private/var/mobile/Containers/Shared/AppGroup"
+        case .extensions: return "/private/var/mobile/Containers/Data/PluginKitPlugin"
+        }
+    }
+    func targets(_ container: String) -> [String] {
+        switch self {
+        case .appData, .extensions: return [container + "/Library/Caches", container + "/tmp"]
+        case .appGroups: return [container + "/Library/Caches"]
+        }
+    }
+}
+
 struct AppCacheItem: Identifiable {
+    let kind: CacheKind
     let bundleID: String
     let displayName: String
     let container: String
@@ -18,16 +45,15 @@ struct AppCacheItem: Identifiable {
 }
 
 enum CleanerStore {
-    private static let appContainers = "/private/var/mobile/Containers/Data/Application"
     static let logsPath = "/private/var/mobile/Library/Logs"
     private static let fm = FileManager.default
     private static let minReported: Int64 = 64 * 1024   // skip tiny caches, like WQCache
 
     // MARK: - Sizing
 
-    /// Total size of the regular files under `path` (recursive).
+    /// Total size of the regular files under `path` (recursive). The caller is
+    /// responsible for granting access first (one grant covers the subtree).
     static func directorySize(_ path: String) -> Int64 {
-        try? Hotd0g.grant(path)
         guard let en = fm.enumerator(atPath: path) else { return 0 }
         var total: Int64 = 0
         for case let sub as String in en {
@@ -40,57 +66,81 @@ enum CleanerStore {
         return total
     }
 
-    private static func cacheTargets(_ container: String) -> [String] {
-        [container + "/Library/Caches", container + "/tmp"]
-    }
-
-    /// The app bundle id a data container belongs to, from its container
-    /// metadata plist (`MCMMetadataIdentifier`).
-    static func bundleID(forContainer path: String) -> String? {
+    /// The app bundle id a data container belongs to. The container metadata
+    /// plist (`.com.apple.mobile_container_manager.metadata.plist`) is protected
+    /// and not readable here, so instead we look at the app's own
+    /// `Library/Preferences`, which holds a `<bundleid>.plist`, and match it
+    /// against the set of installed bundle ids. Falls back to the longest
+    /// non-Apple reverse-DNS name, then to the metadata plist if it ever reads.
+    static func bundleID(forContainer path: String, known: Set<String>) -> String? {
+        let prefs = path + "/Library/Preferences"
+        if let names = try? fm.contentsOfDirectory(atPath: prefs) {
+            let stems = names.filter { $0.hasSuffix(".plist") }.map { String($0.dropLast(6)) }
+            if let hit = stems.first(where: { known.contains($0) }) { return hit }
+            if let guess = stems.filter({ $0.contains(".") && !$0.hasPrefix("com.apple.") })
+                                .max(by: { $0.count < $1.count }) { return guess }
+        }
+        // Last chance: the metadata plist, in case it is readable on some setups.
         let meta = path + "/.com.apple.mobile_container_manager.metadata.plist"
-        try? Hotd0g.grant(path)
-        let data = ((try? Hotd0g.readOptional(meta)) ?? nil)
-            ?? (try? Data(contentsOf: URL(fileURLWithPath: meta)))
-        guard let data,
-              let d = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any]
-        else { return nil }
-        return d["MCMMetadataIdentifier"] as? String
+        if let data = ((try? Hotd0g.readOptional(meta)) ?? nil),
+           let d = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
+           let bid = d["MCMMetadataIdentifier"] as? String {
+            return bid
+        }
+        return nil
     }
 
     // MARK: - Scanning
 
-    /// Every app data container with a non-trivial cache, largest first.
-    static func scanAppCaches() -> [AppCacheItem] {
-        try? Hotd0g.grant(appContainers)
-        guard let uuids = try? fm.contentsOfDirectory(atPath: appContainers) else { return [] }
+    /// Every container with a non-trivial cache, grouped by kind, largest first.
+    static func scanAppCaches(log: (String) -> Void = { SamaeLog.shared.append("[cleaner] " + $0) }) -> [AppCacheItem] {
+        let lsByUUID = AppCatalog.bundleIDByContainerUUID()
+        let known = Set(IconThemeStore.displayNameMap().keys).union(AppCatalog.nameByBundleID().keys)
+        log("LaunchServices mapped \(lsByUUID.count) container(s)")
         var items: [AppCacheItem] = []
-        for uuid in uuids {
-            let container = appContainers + "/" + uuid
-            try? Hotd0g.grant(container)
-            let bytes = cacheTargets(container).reduce(0) { $0 + directorySize($1) }
-            guard bytes >= minReported, let bid = bundleID(forContainer: container) else { continue }
-            items.append(AppCacheItem(bundleID: bid,
-                                      displayName: IconThemeStore.friendlyName(for: bid),
-                                      container: container, bytes: bytes))
+        for kind in CacheKind.allCases {
+            try? Hotd0g.grant(kind.root)
+            guard let uuids = try? fm.contentsOfDirectory(atPath: kind.root) else {
+                log("\(kind.rawValue): could not list \(kind.root)"); continue
+            }
+            log("\(kind.rawValue): \(uuids.count) containers")
+            for uuid in uuids {
+                let container = kind.root + "/" + uuid
+                try? Hotd0g.grant(container)   // one grant covers the subtree
+                let bytes = kind.targets(container).reduce(0) { $0 + directorySize($1) }
+                guard bytes >= minReported else { continue }
+                let bid = lsByUUID[uuid] ?? bundleID(forContainer: container, known: known)
+                let fallback = (kind == .appGroups ? "Group " : "App ") + uuid.prefix(8)
+                let name = bid.map { IconThemeStore.friendlyName(for: $0) } ?? fallback
+                items.append(AppCacheItem(kind: kind, bundleID: bid ?? uuid,
+                                          displayName: name, container: container, bytes: bytes))
+            }
         }
+        log("found \(items.count) item(s) with cache ≥ 64 KB")
         return items.sorted { $0.bytes > $1.bytes }
     }
 
-    static func logsSize() -> Int64 { directorySize(logsPath) }
+    static func logsSize() -> Int64 {
+        try? Hotd0g.grant(logsPath)
+        return directorySize(logsPath)
+    }
 
     // MARK: - Cleaning
 
     /// Empties one app's cache/tmp. Returns bytes freed (its measured size).
     @discardableResult
     static func cleanAppCache(_ item: AppCacheItem) -> Int64 {
-        let before = cacheTargets(item.container).reduce(0) { $0 + directorySize($1) }
-        for target in cacheTargets(item.container) { purgeContents(target) }
+        try? Hotd0g.grant(item.container)
+        let targets = item.kind.targets(item.container)
+        let before = targets.reduce(0) { $0 + directorySize($1) }
+        for target in targets { purgeContents(target) }
         return before
     }
 
     /// Empties the system Logs folder. Returns bytes freed.
     @discardableResult
     static func cleanLogs() -> Int64 {
+        try? Hotd0g.grant(logsPath)
         let before = directorySize(logsPath)
         purgeContents(logsPath)
         return before

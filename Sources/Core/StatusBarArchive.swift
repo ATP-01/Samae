@@ -342,7 +342,7 @@ enum StatusBarArchive {
     }
 
     /// Read-only projections keep unrelated entries out of carrier diagnostics.
-    @objc(FacetStatusBarRecord)
+    @objc(SamaeStatusBarRecord)
     private final class Record: NSObject, NSSecureCoding {
         static var supportsSecureCoding: Bool { true }
 
@@ -357,7 +357,7 @@ enum StatusBarArchive {
         }
     }
 
-    @objc(FacetStatusBarData)
+    @objc(SamaeStatusBarData)
     private final class BarData: NSObject, NSSecureCoding {
         static var supportsSecureCoding: Bool { true }
 
@@ -374,7 +374,7 @@ enum StatusBarArchive {
         }
     }
 
-    @objc(FacetStatusBarCellular)
+    @objc(SamaeStatusBarCellular)
     private final class Cellular: NSObject, NSSecureCoding {
         static var supportsSecureCoding: Bool { true }
 

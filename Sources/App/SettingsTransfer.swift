@@ -91,7 +91,7 @@ struct SettingsTransfer: View {
             await springboard.load()
         }
         .fileExporter(isPresented: $exporting, document: document, contentType: .json,
-                      defaultFilename: "Facet-settings") { result in
+                      defaultFilename: "Samae-settings") { result in
             if case .failure(let error) = result {
                 message = error.localizedDescription
             }

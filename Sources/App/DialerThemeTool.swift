@@ -8,6 +8,7 @@ import SwiftUI
 import PhotosUI
 
 struct DialerThemeTool: View {
+    @EnvironmentObject private var app: AppModel
     @State private var snapshot: DialerThemeStore.Snapshot?
     @State private var current: [String: Data] = [:]   // current/applied preview per key
     @State private var pending: [String: Data] = [:]    // user-picked, not yet applied
@@ -19,6 +20,7 @@ struct DialerThemeTool: View {
     @State private var pickerItem: PhotosPickerItem?
     @State private var showPicker = false
     @State private var confirmRestore = false
+    @State private var confirmReset = false
     @State private var alert: AlertKind?
     @State private var showPasscodeThemes = false
 
@@ -81,6 +83,9 @@ struct DialerThemeTool: View {
                             Label(L("Discard changes"), systemImage: "xmark")
                         }
                     }
+                    Button(role: .destructive) { confirmReset = true } label: {
+                        Label(L("Reset keys (delete cache)"), systemImage: "trash")
+                    }
                 } label: { Image(systemName: "ellipsis.circle") }
             }
             ToolbarItem(placement: .topBarTrailing) {
@@ -121,6 +126,12 @@ struct DialerThemeTool: View {
             Button(L("Cancel"), role: .cancel) {}
         } message: {
             Text(L("Writes the backed-up original key images. Open the Phone app and switch appearance afterwards."))
+        }
+        .alert(L("Reset dialer keys?"), isPresented: $confirmReset) {
+            Button(L("Reset"), role: .destructive) { resetKeys() }
+            Button(L("Cancel"), role: .cancel) {}
+        } message: {
+            Text(L("Deletes the TelephonyUI-10 cache folder and restarts SpringBoard. iOS rebuilds the stock keys the next time you open the dialer."))
         }
         .alert(item: $alert) { kind in
             switch kind {
@@ -227,6 +238,21 @@ struct DialerThemeTool: View {
             pending = [:]
             await load()
             alert = .applied
+        }
+    }
+
+    private func resetKeys() {
+        guard !busy else { return }
+        busy = true
+        Task {
+            let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
+                do { try DialerThemeStore.resetCache { SamaeLog.shared.append("[dialer] \($0)") }; return .success(()) }
+                catch { return .failure(error) }
+            }.value
+            busy = false
+            if case .failure(let error) = result { alert = .error(error.localizedDescription); return }
+            pending = [:]
+            app.respring()
         }
     }
 }

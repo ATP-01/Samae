@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-struct FacetGlassContainer<Content: View>: View {
+struct SamaeGlassContainer<Content: View>: View {
     var spacing: CGFloat = 12
     @ViewBuilder var content: () -> Content
 
@@ -25,7 +25,7 @@ struct FacetGlassContainer<Content: View>: View {
 
 extension View {
     @ViewBuilder
-    func facetGlassMorphID<ID: Hashable & Sendable>(
+    func samaeGlassMorphID<ID: Hashable & Sendable>(
         _ id: ID,
         in namespace: Namespace.ID
     ) -> some View {
@@ -39,7 +39,7 @@ extension View {
     }
 
     @ViewBuilder
-    func facetGlassUnionID<ID: Hashable & Sendable>(
+    func samaeGlassUnionID<ID: Hashable & Sendable>(
         _ id: ID?,
         in namespace: Namespace.ID
     ) -> some View {
@@ -51,7 +51,7 @@ extension View {
     }
 
     @ViewBuilder
-    func facetGlassSurface(
+    func samaeGlassSurface(
         cornerRadius: CGFloat = 18,
         interactive: Bool = false,
         clear: Bool = false,
@@ -80,7 +80,7 @@ extension View {
     }
 
     @ViewBuilder
-    func facetGlassCapsule(
+    func samaeGlassCapsule(
         interactive: Bool = true,
         clear: Bool = false,
         tint: Color? = nil
@@ -100,7 +100,7 @@ extension View {
     }
 
     @ViewBuilder
-    func facetGlassCircle(
+    func samaeGlassCircle(
         interactive: Bool = true,
         clear: Bool = false,
         tint: Color? = nil
@@ -117,7 +117,7 @@ extension View {
     }
 
     @ViewBuilder
-    func facetGlassButton(prominent: Bool = false) -> some View {
+    func samaeGlassButton(prominent: Bool = false) -> some View {
         if #available(iOS 26.0, *) {
             if prominent {
                 self.buttonStyle(.glassProminent)

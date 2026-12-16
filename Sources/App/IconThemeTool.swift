@@ -22,6 +22,7 @@ struct IconThemeTool: View {
     @State private var importError: String?
     @AppStorage("Samae.skipClockTheme") private var skipClock = true
     @AppStorage("Samae.skipCalendarTheme") private var skipCalendar = true
+    @AppStorage("Samae.icon.hideLabels") private var hideLabels = false
 
     var body: some View {
         List {
@@ -62,6 +63,12 @@ struct IconThemeTool: View {
                 Label(L("Icon Themes"), systemImage: "paintpalette")
             } footer: {
                 Text(L("Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first."))
+            }
+
+            Section {
+                Toggle(L("Hide labels on themed apps"), isOn: $hideLabels)
+            } footer: {
+                Text(L("Removes the name under each themed icon. Applies to icons you theme from now on; re-apply a theme to update existing ones."))
             }
 
             Section {

@@ -108,8 +108,8 @@ struct StatusBarConfig: Equatable, Codable {
             && !carrierOn && !secondaryCarrierOn && !timeOn && !breadcrumbOn
     }
 
-    func toNative() -> FacetStatusBarConfig {
-        var c = FacetStatusBarConfig()
+    func toNative() -> SamaeStatusBarConfig {
+        var c = SamaeStatusBarConfig()
         c.overrideCarrier = carrierOn ? 1 : 0
         c.overrideSecondaryCarrier = secondaryCarrierOn ? 1 : 0
         c.overrideTime = timeOn ? 1 : 0
@@ -214,7 +214,7 @@ final class StatusBarStore {
             return
         }
 
-        let data = FacetStatusBarOverrideData(config.toNative())
+        let data = SamaeStatusBarOverrideData(config.toNative())
         try Hotd0g.writeCreating(file, data)
         // Read back to confirm SpringBoard will see our bytes.
         if let readback = try Hotd0g.readOptional(file), readback == data {
@@ -260,7 +260,7 @@ final class StatusBarStore {
         lines.append("route: \(usesArchive ? "StatusBarOverrides.archive (iOS 27+)" : "classic struct")")
         do {
             let current = try Hotd0g.readOptional(file)
-            lines.append("statusBarOverrides: \(current.map { "\($0.count)B" } ?? "absent") (struct \(FacetStatusBarOverrideDataSize())B)")
+            lines.append("statusBarOverrides: \(current.map { "\($0.count)B" } ?? "absent") (struct \(SamaeStatusBarOverrideDataSize())B)")
         } catch {
             lines.append("statusBarOverrides: read failed (\(error.localizedDescription))")
         }

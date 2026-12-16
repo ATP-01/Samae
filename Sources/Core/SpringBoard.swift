@@ -6,7 +6,7 @@
 //
 //  Key names and target domains are taken from leminlimez/Nugget's tweak_loader
 //  (GPL-3.0). Nugget delivers them through the Managed Preferences domain via a
-//  backup restore; Facet writes the matching user-domain preference file through
+//  backup restore; Samae writes the matching user-domain preference file through
 //  hotd0g instead. These are private keys: a project using one does not mean it
 //  is honored on every iOS version or device.
 //
@@ -134,9 +134,9 @@ enum SBCatalog {
         SBTweak(key: "UIStatusBarShowBuildVersion", domain: .globalPreferences, group: "Status Bar",
                 titleKey: "Show build number in the status bar",
                 detailKey: "Replaces the status-bar clock area with the system build number."),
-        SBTweak(key: "SBDisableClockIconSecondsHand", domain: .globalPreferences, group: "Status Bar",
+        SBTweak(key: "SBDisableClockIconSecondsHand", domain: .globalPreferences, group: "Animations",
                 titleKey: "Freeze the Clock icon second hand",
-                detailKey: "Stops the live second hand on the Clock app icon."),
+                detailKey: "Stops the live second hand on the Home Screen Clock app icon."),
         // Gestures
         SBTweak(key: "GesturesEnabled", domain: .globalPreferences, group: "Gestures",
                 titleKey: "Enable gestures",
@@ -550,7 +550,7 @@ final class SpringBoardModel: ObservableObject {
             }
             suggestRespring = !requiresReboot
             if requiresReboot {
-                alertMessage = L("Changes written directly to disk. Reboot your device immediately without respringing — cfprefsd ignores disk writes on respring and may overwrite them.")
+                alertMessage = L("Saved to GlobalPreferences and verified on disk. Wait 1–2 minutes for the change to settle, then force-restart your device (don\u{2019}t respring) to apply it.")
             } else {
                 alertMessage = L("Changes written. Refresh SpringBoard to apply them.")
             }
@@ -589,7 +589,7 @@ final class SpringBoardModel: ObservableObject {
             await load()
             suggestRespring = !requiresReboot
             if requiresReboot {
-                alertMessage = L("Original preferences restored on disk. Reboot your device immediately without respringing so cfprefsd loads the restored file.")
+                alertMessage = L("Original GlobalPreferences restored and verified on disk. Wait 1–2 minutes, then force-restart your device (don\u{2019}t respring) to apply it.")
             } else {
                 alertMessage = L("Original preferences restored. Refresh SpringBoard to apply.")
             }
