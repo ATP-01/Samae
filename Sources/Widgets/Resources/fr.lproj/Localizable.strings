@@ -1,0 +1,17 @@
+/* SamaeWidgets — fr (generated) */
+
+"Clear All App Badges" = "Effacer toutes les pastilles d’app";
+"Clears all Home Screen red notification badges." = "Efface toutes les pastilles rouges de notification de l’écran d’accueil.";
+"All badges cleared. Refresh SpringBoard to apply (or force-restart if they don't clear)." = "Toutes les pastilles effacées. Actualisez SpringBoard pour appliquer (ou forcez le redémarrage si elles ne s’effacent pas).";
+"Could not reach the helper service: " = "Impossible de joindre le service d’assistance : ";
+"Could not obtain access: " = "Impossible d’obtenir l’accès : ";
+"Read/write failed: " = "Échec de lecture/écriture : ";
+"applicationState.db not found." = "Base de données des pastilles d’app introuvable.";
+"Refresh SpringBoard" = "Actualiser SpringBoard";
+"Reload the home screen to apply system changes" = "Recharger l’écran d’accueil pour appliquer les modifications système";
+"Clear Badges & Respring" = "Effacer les pastilles et respring";
+"Clears all Home Screen red badges and refreshes SpringBoard." = "Efface toutes les pastilles rouges de l’écran d’accueil et actualise SpringBoard.";
+"Clears all badges or a single app's badge, then refreshes SpringBoard." = "Efface toutes les pastilles ou celle d’une seule app, puis actualise SpringBoard.";
+"Leave empty to clear all apps." = "Laissez vide pour effacer toutes les apps.";
+"Clear badge for ${app} and respring" = "Effacer la pastille pour ${app} et respring";
+"App" = "App";

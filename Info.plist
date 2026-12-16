@@ -19,6 +19,11 @@
 		<string>zh-Hans</string>
 		<string>zh-Hant</string>
 		<string>ja</string>
+		<string>ru</string>
+		<string>fr</string>
+		<string>de</string>
+		<string>es</string>
+		<string>hi</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>Samae</string>

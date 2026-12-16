@@ -1,0 +1,17 @@
+/* SamaeWidgets — es (generated) */
+
+"Clear All App Badges" = "Borrar todos los globos de apps";
+"Clears all Home Screen red notification badges." = "Borra todos los globos rojos de notificación de la pantalla de inicio.";
+"All badges cleared. Refresh SpringBoard to apply (or force-restart if they don't clear)." = "Todos los globos borrados. Actualiza SpringBoard para aplicar (o fuerza el reinicio si no se borran).";
+"Could not reach the helper service: " = "No se pudo contactar con el servicio auxiliar: ";
+"Could not obtain access: " = "No se pudo obtener acceso: ";
+"Read/write failed: " = "Error de lectura/escritura: ";
+"applicationState.db not found." = "No se encontró la base de datos de globos de apps.";
+"Refresh SpringBoard" = "Actualizar SpringBoard";
+"Reload the home screen to apply system changes" = "Recargar la pantalla de inicio para aplicar los cambios del sistema";
+"Clear Badges & Respring" = "Borrar globos y respring";
+"Clears all Home Screen red badges and refreshes SpringBoard." = "Borra todos los globos rojos de la pantalla de inicio y actualiza SpringBoard.";
+"Clears all badges or a single app's badge, then refreshes SpringBoard." = "Borra todos los globos o el de una sola app, luego actualiza SpringBoard.";
+"Leave empty to clear all apps." = "Déjalo vacío para borrar todas las apps.";
+"Clear badge for ${app} and respring" = "Borrar globo de ${app} y respring";
+"App" = "App";

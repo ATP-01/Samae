@@ -1,0 +1,17 @@
+/* SamaeWidgets — de (generated) */
+
+"Clear All App Badges" = "Alle App-Kennzeichen löschen";
+"Clears all Home Screen red notification badges." = "Löscht alle roten Mitteilungs-Kennzeichen des Home-Bildschirms.";
+"All badges cleared. Refresh SpringBoard to apply (or force-restart if they don't clear)." = "Alle Kennzeichen gelöscht. Aktualisieren Sie SpringBoard, um es anzuwenden (oder erzwingen Sie einen Neustart, wenn sie sich nicht löschen).";
+"Could not reach the helper service: " = "Hilfsdienst konnte nicht erreicht werden: ";
+"Could not obtain access: " = "Zugriff konnte nicht erhalten werden: ";
+"Read/write failed: " = "Lesen/Schreiben fehlgeschlagen: ";
+"applicationState.db not found." = "App-Kennzeichen-Datenbank nicht gefunden.";
+"Refresh SpringBoard" = "SpringBoard aktualisieren";
+"Reload the home screen to apply system changes" = "Home-Bildschirm neu laden, um Systemänderungen anzuwenden";
+"Clear Badges & Respring" = "Kennzeichen löschen & Respring";
+"Clears all Home Screen red badges and refreshes SpringBoard." = "Löscht alle roten Kennzeichen des Home-Bildschirms und aktualisiert SpringBoard.";
+"Clears all badges or a single app's badge, then refreshes SpringBoard." = "Löscht alle Kennzeichen oder das einer einzelnen App und aktualisiert dann SpringBoard.";
+"Leave empty to clear all apps." = "Leer lassen, um alle Apps zu löschen.";
+"Clear badge for ${app} and respring" = "Kennzeichen für ${app} löschen und Respring";
+"App" = "App";

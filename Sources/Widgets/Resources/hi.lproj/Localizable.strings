@@ -1,0 +1,17 @@
+/* SamaeWidgets — hi (generated) */
+
+"Clear All App Badges" = "सभी ऐप बैज साफ़ करें";
+"Clears all Home Screen red notification badges." = "होम स्क्रीन के सभी लाल सूचना बैज साफ़ करता है।";
+"All badges cleared. Refresh SpringBoard to apply (or force-restart if they don't clear)." = "सभी बैज साफ़ हुए। लागू करने के लिए SpringBoard रिफ़्रेश करें (या साफ़ न होने पर फ़ोर्स-रीस्टार्ट करें)।";
+"Could not reach the helper service: " = "हेल्पर सेवा तक नहीं पहुँचा जा सका: ";
+"Could not obtain access: " = "एक्सेस प्राप्त नहीं हो सका: ";
+"Read/write failed: " = "पढ़ना/लिखना विफल: ";
+"applicationState.db not found." = "ऐप बैज डेटाबेस नहीं मिला।";
+"Refresh SpringBoard" = "SpringBoard रिफ़्रेश करें";
+"Reload the home screen to apply system changes" = "सिस्टम बदलाव लागू करने के लिए होम स्क्रीन पुनः लोड करें";
+"Clear Badges & Respring" = "बैज साफ़ करें और respring";
+"Clears all Home Screen red badges and refreshes SpringBoard." = "होम स्क्रीन के सभी लाल बैज साफ़ करता है और SpringBoard रिफ़्रेश करता है।";
+"Clears all badges or a single app's badge, then refreshes SpringBoard." = "सभी बैज या किसी एक ऐप का बैज साफ़ करता है, फिर SpringBoard रिफ़्रेश करता है।";
+"Leave empty to clear all apps." = "सभी ऐप्स साफ़ करने के लिए खाली छोड़ें।";
+"Clear badge for ${app} and respring" = "${app} का बैज साफ़ करें और respring";
+"App" = "ऐप";

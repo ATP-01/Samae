@@ -1,0 +1,17 @@
+/* SamaeWidgets — ru (generated) */
+
+"Clear All App Badges" = "Очистить все значки приложений";
+"Clears all Home Screen red notification badges." = "Очищает все красные значки уведомлений на домашнем экране.";
+"All badges cleared. Refresh SpringBoard to apply (or force-restart if they don't clear)." = "Все значки очищены. Обновите SpringBoard, чтобы применить (или принудительно перезагрузите, если не очищаются).";
+"Could not reach the helper service: " = "Не удалось связаться со службой-помощником: ";
+"Could not obtain access: " = "Не удалось получить доступ: ";
+"Read/write failed: " = "Ошибка чтения/записи: ";
+"applicationState.db not found." = "База данных значков приложений не найдена.";
+"Refresh SpringBoard" = "Обновить SpringBoard";
+"Reload the home screen to apply system changes" = "Перезагрузить домашний экран, чтобы применить системные изменения";
+"Clear Badges & Respring" = "Очистить значки и сделать respring";
+"Clears all Home Screen red badges and refreshes SpringBoard." = "Очищает все красные значки на домашнем экране и обновляет SpringBoard.";
+"Clears all badges or a single app's badge, then refreshes SpringBoard." = "Очищает все значки или значок одного приложения, затем обновляет SpringBoard.";
+"Leave empty to clear all apps." = "Оставьте пустым, чтобы очистить все приложения.";
+"Clear badge for ${app} and respring" = "Очистить значок для ${app} и сделать respring";
+"App" = "Приложение";
