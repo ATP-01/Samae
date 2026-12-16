@@ -875,3 +875,11 @@
 
 /* Cleaner — scan progress */
 "Scanning… %d of %d" = "Scanning… %d of %d";
+
+/* Resolution — reset (delete plist) */
+"Reset resolution" = "Reset resolution";
+"Reset resolution?" = "Reset resolution?";
+"Reset fully deletes the resolution plist so iOS falls back to the device's native resolution." = "Reset fully deletes the resolution plist so iOS falls back to the device's native resolution.";
+"Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply.";
+"Resolution plist deleted. Respring or reboot to apply." = "Resolution plist deleted. Respring or reboot to apply.";
+"could not delete the resolution plist" = "could not delete the resolution plist";

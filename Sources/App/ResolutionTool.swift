@@ -17,6 +17,7 @@ struct ResolutionTool: View {
     @State private var showPresets = false
     @State private var confirmApply = false
     @State private var confirmRestore = false
+    @State private var confirmReset = false
     @State private var alert: AlertKind?
 
     private enum AlertKind: Identifiable {
@@ -93,6 +94,15 @@ struct ResolutionTool: View {
                     .disabled(busy)
                 }
             }
+
+            Section {
+                Button(role: .destructive) { confirmReset = true } label: {
+                    Label(L("Reset resolution"), systemImage: "trash")
+                }
+                .disabled(busy)
+            } footer: {
+                Text(L("Reset fully deletes the resolution plist so iOS falls back to the device's native resolution."))
+            }
         }
         .navigationTitle(L("Change Resolution"))
         .navigationBarTitleDisplayMode(.inline)
@@ -116,6 +126,12 @@ struct ResolutionTool: View {
             Button(L("Cancel"), role: .cancel) {}
         } message: {
             Text(L("The original plist is backed up first. Respring or reboot to see the change."))
+        }
+        .alert(L("Reset resolution?"), isPresented: $confirmReset) {
+            Button(L("Reset"), role: .destructive) { reset() }
+            Button(L("Cancel"), role: .cancel) {}
+        } message: {
+            Text(L("Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply."))
         }
         .alert(L("Restore original resolution?"), isPresented: $confirmRestore) {
             Button(L("Restore"), role: .destructive) { restore() }
@@ -164,6 +180,21 @@ struct ResolutionTool: View {
             case .failure(let error):
                 alert = .error(error.localizedDescription)
             }
+        }
+    }
+
+    private func reset() {
+        guard !busy else { return }
+        busy = true
+        Task {
+            let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
+                do { try ResolutionStore.resetResolution { SamaeLog.shared.append("[res] \($0)") }; return .success(()) }
+                catch { return .failure(error) }
+            }.value
+            busy = false
+            await refresh()
+            if case .failure(let error) = result { alert = .error(error.localizedDescription); return }
+            alert = .message(L("Resolution plist deleted. Respring or reboot to apply."), respring: true)
         }
     }
 

@@ -1,0 +1,17 @@
+/* SamaeWidgets — ja (generated) */
+
+"Clear All App Badges" = "すべてのアプリバッジを消去";
+"Clears all Home Screen red notification badges." = "ホーム画面の赤い通知バッジをすべて消去します。";
+"All badges cleared. Refresh SpringBoard to apply (or force-restart if they don't clear)." = "すべてのバッジを消去しました。適用するには SpringBoard を更新してください（消えない場合は強制再起動）。";
+"Could not reach the helper service: " = "ヘルパーサービスに接続できませんでした: ";
+"Could not obtain access: " = "アクセスを取得できませんでした: ";
+"Read/write failed: " = "読み書きに失敗しました: ";
+"applicationState.db not found." = "アプリバッジのデータベースが見つかりません。";
+"Refresh SpringBoard" = "SpringBoardを更新";
+"Reload the home screen to apply system changes" = "ホーム画面を再読み込みして変更を適用";
+"Clear Badges & Respring" = "バッジを消去してリスプリング";
+"Clears all Home Screen red badges and refreshes SpringBoard." = "ホーム画面の赤いバッジをすべて消去し、SpringBoard を更新します。";
+"Clears all badges or a single app's badge, then refreshes SpringBoard." = "すべてのバッジまたは1つのアプリのバッジを消去し、SpringBoard を更新します。";
+"Leave empty to clear all apps." = "すべてのアプリを消去するには空のままにします。";
+"Clear badge for ${app} and respring" = "${app} のバッジを消去してリスプリング";
+"App" = "アプリ";

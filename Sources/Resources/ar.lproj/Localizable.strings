@@ -823,3 +823,11 @@
 
 /* Cleaner — scan progress */
 "Scanning… %d of %d" = "جارٍ الفحص… %d من %d";
+
+/* Resolution — reset (delete plist) */
+"Reset resolution" = "إعادة تعيين الدقة";
+"Reset resolution?" = "إعادة تعيين الدقة؟";
+"Reset fully deletes the resolution plist so iOS falls back to the device's native resolution." = "تحذف إعادة التعيين ملف plist الخاص بالدقة بالكامل ليعود iOS إلى الدقة الأصلية للجهاز.";
+"Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "يحذف ملف plist الخاص بالدقة بالكامل ويمسح نسخته الاحتياطية. أجرِ ريسبرينغ أو أعد التشغيل للتطبيق.";
+"Resolution plist deleted. Respring or reboot to apply." = "تم حذف ملف plist الخاص بالدقة. أجرِ ريسبرينغ أو أعد التشغيل للتطبيق.";
+"could not delete the resolution plist" = "تعذّر حذف ملف plist الخاص بالدقة";

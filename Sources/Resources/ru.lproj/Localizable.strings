@@ -761,3 +761,11 @@
 "Glass icons by default" = "Стеклянные иконки по умолчанию";
 "Tool icons now use Liquid Glass out of the box." = "Иконки инструментов теперь по умолчанию используют Liquid Glass.";
 "Scanning… %d of %d" = "Сканирование… %d из %d";
+
+/* Resolution — reset (delete plist) */
+"Reset resolution" = "Сбросить разрешение";
+"Reset resolution?" = "Сбросить разрешение?";
+"Reset fully deletes the resolution plist so iOS falls back to the device's native resolution." = "Сброс полностью удаляет plist разрешения, чтобы iOS вернулся к родному разрешению устройства.";
+"Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "Полностью удаляет plist разрешения и очищает его резервную копию. Сделайте respring или перезагрузите, чтобы применить.";
+"Resolution plist deleted. Respring or reboot to apply." = "plist разрешения удалён. Сделайте respring или перезагрузите, чтобы применить.";
+"could not delete the resolution plist" = "не удалось удалить plist разрешения";

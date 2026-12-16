@@ -1,75 +1,420 @@
-/* Japanese (core UI; untranslated keys fall back to English) */
-"Tools" = "ツール";
-"Backups" = "バックアップ";
-"Settings" = "設定";
-"About" = "情報";
-"Wallet" = "ウォレット";
-"System" = "システム";
-"Access" = "アクセス";
+/* Samae — ja (completed) */
 
-"Custom App Icons" = "カスタムアプリアイコン";
-"Replace icons & auto-hide originals" = "アイコンを置き換え、元のアイコンを自動的に隠す";
-"App Badges" = "アプリバッジ";
-"Customize or clear Home Screen red badges" = "ホーム画面の赤いバッジを変更・消去";
-"Status Bar" = "ステータスバー";
-"Carrier, battery and bars (dual-SIM)" = "キャリア・バッテリー・電波（デュアルSIM）";
-"Camera" = "カメラ";
-"Hidden camera switches" = "隠しカメラ設定";
-"System Tweaks" = "システム調整";
-"Hidden preference toggles" = "隠し設定スイッチ";
+"%d files" = "%d 件のファイル";
+"A toolbox for your iPhone" = "iPhoneのためのツールボックス";
+"About" = "情報";
+"Access" = "アクセス";
+"Access uses the hotd0g sandbox escape: it forges a FileProvider bookmark that siriactionsd resolves, which issues a sandbox extension for the Wallet, preference and tone files. No App Group, no pairing file, no jailbreak." = "アクセスは hotd0g サンドボックス脱出を使用します。siriactionsd が解決する FileProvider ブックマークを偽造し、Wallet・環境設定・トーンファイル用のサンドボックス拡張を発行します。App Group も、ペアリングファイルも、脱獄も不要です。";
+"After writing, swipe up to force-quit Wallet and reopen it, or the cached artwork will not refresh. The original is backed up automatically." = "書き込み後は上にスワイプして Wallet を強制終了し再度開いてください。そうしないとキャッシュされた画像が更新されません。オリジナルは自動的にバックアップされます。";
+"Apple Card and Apple Cash render in real time with Metal and have no static artwork, so a replacement will not show." = "Apple Card と Apple Cash は Metal でリアルタイムに描画され静的な画像を持たないため、差し替えは表示されません。";
+"Apply" = "適用";
+"Applying changes…" = "変更を適用中…";
+"Backup" = "バックアップ";
+"Backups" = "バックアップ";
+"Before you start" = "始める前に";
 "Call Recording Tones" = "通話録音トーン";
-"Silence the disclosure beeps" = "通知音を消す";
-"Wallet Card Face" = "ウォレットカードの外観";
+"Cancel" = "キャンセル";
+"Cards" = "カード";
+"Changes written. Restart the device (or respring) to apply." = "変更を書き込みました。適用するにはデバイスを再起動（またはリスプリング）してください。";
+"Channel" = "チャンネル";
+"Compatibility" = "互換性";
+"Continue" = "続ける";
+"Copied" = "コピーしました";
+"Copy" = "コピー";
+"Could not list cards: " = "カードを一覧表示できませんでした: ";
+"Could not obtain a lease: " = "リースを取得できませんでした: ";
+"Could not obtain access: " = "アクセスを取得できませんでした: ";
+"Credits & Licenses" = "クレジットとライセンス";
+"Delete" = "削除";
+"Diagnostics" = "診断";
+"Every change backs up the original file first, and can be restored from the Backups tab." = "各変更はまず元のファイルをバックアップし、「バックアップ」タブから復元できます。";
+"Every change backs up the original file here first." = "各変更はまずここに元のファイルをバックアップします。";
+"Experimental" = "実験的";
+"Failed: " = "失敗: ";
+"Flip hidden SpringBoard preferences, such as always showing the Dynamic Island in screenshots." = "スクリーンショットで常に Dynamic Island を表示するなど、隠された SpringBoard 設定を切り替えます。";
+"For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk." = "学習および研究用です。システムファイルの書き換えは非公式であり、Wallet・SpringBoard・通話録音が予期しない動作をする可能性があります。オリジナルは先にバックアップされますが、自己責任でご利用ください。";
+"GitHub Repository" = "GitHub リポジトリ";
+"Hidden SpringBoard preferences" = "隠された SpringBoard 設定";
+"Lock tone files" = "トーンファイルをロック";
+"Locking files…" = "ファイルをロック中…";
+"Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "ファイルを変更不可にして、システムが現在のトーンを保持するようにします。ロック中は消音と復元がブロックされます。";
+"No .pkpass found in the Passes directory" = "Passes ディレクトリに .pkpass が見つかりません";
+"No backups yet" = "まだバックアップがありません";
+"No original tone backup is available." = "元のトーンのバックアップがありません。";
+"No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "ペアリングファイルも、コンピュータも、脱獄も不要です。Siri エンタイトルメント付きの自己署名証明書があれば十分です。利用できる機能は iOS のバージョン・デバイス・署名によって異なります。";
+"None" = "なし";
+"Not connected" = "未接続";
+"OK" = "OK";
+"Original" = "オリジナル";
+"Original preferences restored. Restart the device to apply." = "元の設定を復元しました。適用するにはデバイスを再起動してください。";
+"Output" = "出力";
+"Preview" = "プレビュー";
+"Puts the original pre-write artwork files back." = "書き込み前の元の画像ファイルを戻します。";
+"Read/write failed: " = "読み書きに失敗しました: ";
+"Ready" = "準備完了";
+"Replace" = "置き換え";
 "Replace pass artwork" = "パスの画像を置き換え";
+"Replace the artwork on your Wallet passes with your own image." = "Wallet のパスの画像を自分の画像に置き換えます。";
+"Replaces the three call-recording disclosure tones with silence. The originals are backed up before the first change and can be restored any time." = "通話録音の3つの告知トーンを無音に置き換えます。オリジナルは最初の変更前にバックアップされ、いつでも復元できます。";
+"Restore" = "復元";
+"Restore failed: " = "復元に失敗しました: ";
+"Restore original preferences" = "元の設定を復元";
+"Restore original tones" = "元のトーンを復元";
+"Restore this card?" = "このカードを復元しますか？";
+"Restored %d files. Force-quit Wallet and reopen it to apply." = "%d 件のファイルを復元しました。適用するには Wallet を強制終了して再度開いてください。";
+"Restoring" = "復元中";
+"Restoring tones…" = "トーンを復元中…";
+"Restoring…" = "復元中…";
+"Retry" = "再試行";
+"Run diagnostics" = "診断を実行";
+"Running diagnostics…" = "診断を実行中…";
+"Scanning Wallet…" = "Wallet をスキャン中…";
+"Silence the call-recording disclosure tones, with a one-tap restore." = "通話録音の告知トーンを消音します。ワンタップで復元できます。";
+"Silence the disclosure beeps" = "通知音を消す";
+"Silence tones" = "トーンを消音";
+"Silenced" = "消音しました";
+"Silencing tones…" = "トーンを消音中…";
+"Some changes only take effect after you force-quit the affected app or restart the device." = "一部の変更は、対象のアプリを強制終了するかデバイスを再起動した後にのみ有効になります。";
+"SpringBoard Tweaks" = "SpringBoard 調整";
+"Status" = "状態";
+"Supported" = "対応";
+"Supported OS" = "対応 OS";
+"System" = "システム";
+"Target" = "ターゲット";
+"The bundled silent tones are missing." = "同梱の無音トーンが見つかりません。";
+"The original recording tones were restored." = "元の録音トーンを復元しました。";
+"The recording tones are now silent." = "録音トーンは現在無音です。";
+"The tone files are locked. Unlock them first." = "トーンファイルはロックされています。先にロックを解除してください。";
+"These are unofficial changes to system files. Use only a device you own, and accept the risk yourself." = "これらはシステムファイルへの非公式な変更です。ご自身が所有するデバイスでのみ使用し、リスクはご自身で負ってください。";
+"These write to the user preference domain under Library/Preferences. A reboot is usually needed before SpringBoard picks them up, and whether a key is honored depends on the iOS version. The original plist is backed up before the first change." = "これらは Library/Preferences 配下のユーザー設定ドメインに書き込まれます。SpringBoard が反映するには通常再起動が必要で、キーが有効かどうかは iOS のバージョンによります。元の plist は最初の変更前にバックアップされます。";
+"This software is provided without warranty, under the GNU GPL v3." = "このソフトウェアは GNU GPL v3 のもと、無保証で提供されます。";
+"Tone files locked." = "トーンファイルをロックしました。";
+"Tone files unlocked." = "トーンファイルのロックを解除しました。";
+"Tools" = "ツール";
+"Unknown" = "不明";
+"Unlocking files…" = "ファイルのロックを解除中…";
+"Version" = "バージョン";
+"Wallet" = "ウォレット";
+"Wallet Card Face" = "ウォレットカードの外観";
+"Welcome" = "ようこそ";
+"Welcome to Samae" = "Samae へようこそ";
+"What it does" = "できること";
+"Write" = "書き込み";
+"Writing" = "書き込み中";
+"Wrote %d files (sha256 %@…). Force-quit Wallet and reopen it to refresh the artwork." = "%d 件のファイルを書き込みました（sha256 %@…）。画像を更新するには Wallet を強制終了して再度開いてください。";
+"is missing" = "が見つかりません";
+"verification failed: " = "検証に失敗しました: ";
+"Dynamic Island" = "Dynamic Island";
+"Lock Screen" = "ロック画面";
+"Power" = "電源";
+"Status Bar" = "ステータスバー";
+"Developer" = "開発者";
+"Show Dynamic Island in screenshots" = "スクリーンショットに Dynamic Island を表示";
+"On a device with a Dynamic Island, screenshots keep showing it even with no Live Activity." = "Dynamic Island を搭載したデバイスでは、Live Activity がなくてもスクリーンショットに表示され続けます。";
+"Hide the Dynamic Island UI" = "Dynamic Island の UI を非表示";
+"Suppresses the software Dynamic Island while using the device. The physical cutout stays." = "デバイス使用中のソフトウェア Dynamic Island を抑制します。物理的な切り欠きは残ります。";
+"Show authentication debug lines" = "認証デバッグ行を表示";
+"Draws the red/green engineering indicators during Lock Screen authentication." = "ロック画面の認証中に赤／緑のエンジニアリングインジケータを描画します。";
+"Hide the back-to-app breadcrumb" = "アプリに戻るパンくずを非表示";
+"Removes the top-left “back to …” chip after following a link into another app." = "別のアプリへリンクをたどった後に表示される左上の「…に戻る」チップを削除します。";
+"Show supervision text on Lock Screen" = "ロック画面に監視テキストを表示";
+"Shows the device-supervision line on the Lock Screen." = "ロック画面にデバイス監視の行を表示します。";
+"Don’t lock after a crash" = "クラッシュ後にロックしない";
+"Keeps the device unlocked after a SpringBoard crash instead of returning to the Lock Screen." = "SpringBoard のクラッシュ後にロック画面へ戻らず、デバイスのロックを解除したままにします。";
+"Hide the charging banner" = "充電バナーを非表示";
+"Hides the on-screen charging notice. Charging itself is unchanged." = "画面上の充電通知を非表示にします。充電自体は変わりません。";
+"Stay awake while charging" = "充電中は画面を点灯したまま";
+"Keeps the screen from auto-dimming and locking while connected to power." = "電源に接続中、画面の自動減光とロックを防ぎます。";
+"Hide low power alerts" = "低電力の警告を非表示";
+"Hides the low-battery prompts. It does not turn on Low Power Mode." = "バッテリー残量低下のプロンプトを非表示にします。低電力モードはオンになりません。";
+"Show build number in the status bar" = "ステータスバーにビルド番号を表示";
+"Replaces the status-bar clock area with the system build number." = "ステータスバーの時計領域をシステムのビルド番号に置き換えます。";
+"Freeze the Clock icon second hand" = "時計アイコンの秒針を止める";
+"Metal performance HUD" = "Metal パフォーマンス HUD";
+"Forces the Metal performance overlay on apps that render with Metal." = "Metal で描画するアプリに Metal パフォーマンスオーバーレイを強制表示します。";
+"Accessory developer mode" = "アクセサリ開発者モード";
+"Enables the accessory developer options." = "アクセサリ開発者オプションを有効にします。";
+"No activity yet." = "まだアクティビティがありません。";
+"Session Log" = "セッションログ";
+"Clear" = "消去";
+"What each operation did" = "各操作の内容";
 "Refresh SpringBoard" = "SpringBoardを更新";
 "Reload the home screen to apply system changes" = "ホーム画面を再読み込みして変更を適用";
-"Session Log" = "セッションログ";
-"What each operation did" = "各操作の内容";
+"Respring now" = "今すぐリスプリング";
+"Changes written. Respring or restart the device to apply them." = "変更を書き込みました。適用するにはリスプリングまたはデバイスを再起動してください。";
+"Original preferences restored. Respring or restart the device to apply them." = "元の設定を復元しました。適用するにはリスプリングまたはデバイスを再起動してください。";
+"These are written through cfprefsd, the same domain SpringBoard reads. SpringBoard usually picks them up after a respring; whether a key is honored depends on the iOS version. The original plist is backed up before the first change." = "これらは SpringBoard が読み取るのと同じドメインである cfprefsd を通じて書き込まれます。SpringBoard は通常リスプリング後に反映します。キーが有効かどうかは iOS のバージョンによります。元の plist は最初の変更前にバックアップされます。";
+"Info" = "情報";
+"Success" = "成功";
+"Warning" = "警告";
+"Error" = "エラー";
+"All Levels" = "すべてのレベル";
+"Search log" = "ログを検索";
+"Filter by level" = "レベルで絞り込み";
+"No entries match this filter." = "このフィルターに一致する項目はありません。";
+"Share Log" = "ログを共有";
+"Samae is released under the GNU GPL v3. Source is available in the repository above." = "Samae は GNU GPL v3 のもとで公開されています。ソースは上記のリポジトリで入手できます。";
+"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "NeoSpring リスプリングは WebKit ベースの手法です。脱獄ではなく、システムバイナリを変更しません。";
+"Silence recording tones" = "録音トーンを消音";
+"Original tones backed up" = "元のトーンをバックアップしました";
+"Tones silenced" = "トーンを消音しました";
+"Original tones" = "元のトーン";
+"Checking…" = "確認中…";
+"Recording beeps are off" = "録音ビープはオフです";
+"Default disclosure beeps play" = "標準の告知ビープが再生されます";
+"Reading current state…" = "現在の状態を読み取り中…";
+"Override carrier, time, battery and bars" = "通信事業者・時刻・バッテリー・バーを上書き";
+"Carrier name" = "通信事業者名";
+"Carrier text" = "通信事業者テキスト";
+"The primary cellular name shown in the status bar." = "ステータスバーに表示される主回線の名前です。";
+"Clock text" = "時計テキスト";
+"Battery percentage" = "バッテリー残量（％）";
+"Shown value" = "表示値";
+"Cellular bars" = "セルラーのバー";
+"Bars" = "バー";
+"Wi-Fi bars" = "Wi-Fi のバー";
+"Restore original status bar" = "元のステータスバーを復元";
+"Writes /var/mobile/Library/SpringBoard/statusBarOverrides, which SpringBoard reads directly. Refresh SpringBoard after applying. The original is backed up before the first change." = "SpringBoard が直接読み取る /var/mobile/Library/SpringBoard/statusBarOverrides に書き込みます。適用後に SpringBoard を更新してください。元のファイルは最初の変更前にバックアップされます。";
+"Later" = "後で";
+"Status bar overrides written. Refresh SpringBoard to apply." = "ステータスバーの上書きを書き込みました。適用するには SpringBoard を更新してください。";
+"Status bar restored. Refresh SpringBoard to apply." = "ステータスバーを復元しました。適用するには SpringBoard を更新してください。";
+"Carrier" = "通信事業者";
+"Second SIM name" = "2枚目の SIM の名前";
+"Second SIM bars" = "2枚目の SIM のバー";
+"Override the cellular name shown in the status bar. The second SIM only appears on a dual-SIM device." = "ステータスバーに表示されるセルラー名を上書きします。2枚目の SIM はデュアル SIM デバイスでのみ表示されます。";
+"Carrier, battery and bars (dual-SIM)" = "キャリア・バッテリー・電波（デュアルSIM）";
+"Hidden preference toggles" = "隠し設定スイッチ";
+"did not stick in cfprefsd" = "cfprefsd に定着しませんでした";
+"This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.hitori.samae." = "このビルドは別のアプリに属する application-identifier で署名されているため、ヘルパーサービスが接続を拒否します。ワイルドカードプロファイル、または app id が com.hitori.samae と一致するプロファイルで再署名してください。";
+"iOS 27 only supports the carrier name and signal bars; battery, clock and Wi-Fi have no equivalent. Set a carrier name first." = "iOS 27 は通信事業者名と信号バーのみ対応します。バッテリー・時計・Wi-Fi に相当するものはありません。先に通信事業者名を設定してください。";
+"could not build StatusBarOverrides.archive" = "StatusBarOverrides.archive を作成できませんでした";
+"verification failed: StatusBarOverrides.archive" = "検証に失敗しました: StatusBarOverrides.archive";
+"iOS 27 reads StatusBarOverrides.archive: only the carrier name and signal bars have an equivalent. Battery, clock and Wi-Fi are hidden here. Refresh SpringBoard after applying." = "iOS 27 は StatusBarOverrides.archive を読み取ります。相当するのは通信事業者名と信号バーのみです。バッテリー・時計・Wi-Fi はここでは非表示です。適用後に SpringBoard を更新してください。";
+"Carrier override written to StatusBarOverrides.archive. iOS 27 replaces the whole cellular entry, so the signal bars may read 0 until a reboot restores the stock entry. Refresh SpringBoard to apply." = "通信事業者の上書きを StatusBarOverrides.archive に書き込みました。iOS 27 はセルラーのエントリ全体を置き換えるため、再起動で標準エントリが復元されるまで信号バーが0と表示される場合があります。適用するには SpringBoard を更新してください。";
+"iOS 27 reads StatusBarOverrides.archive: only the carrier name and signal bars have an equivalent. Battery, clock and Wi-Fi are hidden here. Applying replaces the whole cellular entry, so signal bars can read 0; a reboot restores the stock entry." = "iOS 27 は StatusBarOverrides.archive を読み取ります。相当するのは通信事業者名と信号バーのみです。バッテリー・時計・Wi-Fi はここでは非表示です。適用するとセルラーのエントリ全体が置き換わるため信号バーが0と表示されることがあり、再起動で標準エントリが復元されます。";
+"iOS 27 can only override the carrier name: turn on “Carrier name”, type a name, then apply." = "iOS 27 では通信事業者名のみ上書きできます。「通信事業者名」をオンにし、名前を入力してから適用してください。";
+"Carrier name written. Refresh SpringBoard to apply. After restoring, reboot immediately or SpringBoard may write the old name back." = "通信事業者名を書き込みました。適用するには SpringBoard を更新してください。復元後はすぐに再起動しないと、SpringBoard が古い名前を書き戻す場合があります。";
+"Status bar restored. Refreshing SpringBoard now." = "ステータスバーを復元しました。今すぐ SpringBoard を更新します。";
+"Enable at least one status bar override before applying." = "適用する前に、少なくとも1つのステータスバー上書きを有効にしてください。";
+"Status bar overrides written. Refresh SpringBoard to apply. When restoring later, reboot immediately without respringing." = "ステータスバーの上書きを書き込みました。適用するには SpringBoard を更新してください。後で復元する際は、リスプリングせずすぐに再起動してください。";
+"Original status bar restored. Restart your device without refreshing SpringBoard." = "元のステータスバーを復元しました。SpringBoard を更新せずにデバイスを再起動してください。";
+"Status bar archive removed. Reboot your device immediately without respringing — respringing causes SpringBoard to write the old override back from systemstatusd." = "ステータスバーのアーカイブを削除しました。リスプリングせずに今すぐデバイスを再起動してください。リスプリングすると SpringBoard が systemstatusd から古い上書きを書き戻します。";
+"Changes written. Refresh SpringBoard to apply them." = "変更を書き込みました。適用するには SpringBoard を更新してください。";
+"Original preferences restored. Refresh SpringBoard to apply." = "元の設定を復元しました。適用するには SpringBoard を更新してください。";
+"iOS 27 gates this key to internal builds; customer builds may ignore it." = "iOS 27 はこのキーを内部ビルドに限定しています。製品版ビルドでは無視される場合があります。";
+"Change Card Face" = "カードの絵柄を変更";
+"Restore Original Card Face" = "元のカードの絵柄を復元";
+"Card Info" = "カード情報";
+"Name" = "名前";
+"Subtitle" = "サブタイトル";
+"Type" = "種類";
+"Backup History" = "バックアップ履歴";
+"Card" = "カード";
+"Crop & Preview" = "切り抜きとプレビュー";
+"Drag to reposition and pinch to zoom." = "ドラッグで位置を調整、ピンチで拡大縮小します。";
+"Zoom" = "ズーム";
+"Reset Crop" = "切り抜きをリセット";
+"Custom App Icons" = "カスタムアプリアイコン";
+"Replace icons & auto-hide originals" = "アイコンを置き換え、元のアイコンを自動的に隠す";
+"Add Custom Icon" = "カスタムアイコンを追加";
+"Themed Icons" = "テーマアイコン";
+"Restore All & Original Layout" = "すべてと元のレイアウトを復元";
+"Restore all custom icons?" = "すべてのカスタムアイコンを復元しますか？";
+"This removes all Samae WebClips and restores your original Home Screen layout." = "すべての Samae WebClip を削除し、元のホーム画面レイアウトを復元します。";
+"Target App" = "対象アプリ";
+"Choose from Home Screen" = "ホーム画面から選択";
+"Bundle ID (e.g. com.tencent.xin)" = "Bundle ID（例 com.tencent.xin）";
+"Display Name" = "表示名";
+"Icon Image" = "アイコン画像";
+"Choose Icon Image" = "アイコン画像を選択";
+"Change Icon Image" = "アイコン画像を変更";
+"Auto-hide original app & replace in place" = "元のアプリを自動的に隠してその場で置き換え";
+"Moves the original app icon into the App Library and places the custom icon in its exact Home Screen spot after a SpringBoard refresh." = "SpringBoard の更新後、元のアプリアイコンを App ライブラリに移動し、カスタムアイコンをホーム画面の元の位置に配置します。";
+"New Custom Icon" = "新しいカスタムアイコン";
+"Home Screen Apps" = "ホーム画面のアプリ";
+"Search apps or Bundle ID" = "アプリまたは Bundle ID を検索";
+"Enter a valid Bundle ID (for example com.tencent.xin)." = "有効な Bundle ID を入力してください（例 com.tencent.xin）。";
+"Enter a display name for the icon." = "アイコンの表示名を入力してください。";
+"Applying custom icon…" = "カスタムアイコンを適用中…";
+"Custom icon applied. Refresh SpringBoard to see it on your Home Screen." = "カスタムアイコンを適用しました。ホーム画面で表示するには SpringBoard を更新してください。";
+"Original app icon restored. Refresh SpringBoard to apply." = "元のアプリアイコンを復元しました。適用するには SpringBoard を更新してください。";
+"All custom icons removed and original layout restored. Refresh SpringBoard to apply." = "すべてのカスタムアイコンを削除し、元のレイアウトを復元しました。適用するには SpringBoard を更新してください。";
+"Hide Icons" = "アイコンを非表示";
+"Hide VPN" = "VPN を非表示";
+"Hide Location" = "位置情報を非表示";
+"Hide Rotation Lock" = "回転ロックを非表示";
+"Hide Alarm" = "アラームを非表示";
+"Hide Silent Bell" = "消音ベルを非表示";
+"Hide Focus" = "集中モードを非表示";
+"Cannot read PNG" = "PNG を読み取れません";
+"Custom icons removed. Refresh SpringBoard to apply." = "カスタムアイコンを削除しました。適用するには SpringBoard を更新してください。";
+"Done" = "完了";
+"Drafts loaded. Review Status Bar and SpringBoard Tweaks, then tap Apply in each tool." = "下書きを読み込みました。「ステータスバー」と「SpringBoard 調整」を確認し、各ツールで「適用」をタップしてください。";
+"Export settings" = "設定を書き出し";
+"Import icon theme" = "アイコンテーマを読み込む";
+"Import or export settings and presets" = "設定とプリセットを読み込み／書き出し";
+"Import settings" = "設定を読み込み";
+"Invalid or duplicate Bundle ID" = "無効または重複した Bundle ID";
+"JSON includes status bar settings, presets and supported preference switches. It excludes images, certificates and system backups." = "JSON にはステータスバー設定、プリセット、対応する設定スイッチが含まれます。画像・証明書・システムバックアップは含まれません。";
+"Load settings" = "設定を読み込み";
+"Preset name" = "プリセット名";
+"Preview unavailable" = "プレビューを利用できません";
+"Remove custom icons and keep current layout" = "カスタムアイコンを削除し現在のレイアウトを維持";
+"Remove only custom icons and keep your current Home Screen layout?" = "カスタムアイコンのみ削除し、現在のホーム画面レイアウトを維持しますか？";
+"Reset one item" = "1項目をリセット";
+"Restore the first layout backup? Later Home Screen changes will be lost." = "最初のレイアウトバックアップを復元しますか？以降のホーム画面の変更は失われます。";
+"Save" = "保存";
+"Save current preset" = "現在のプリセットを保存";
+"Select PNG files" = "PNG ファイルを選択";
+"Select PNGs named by Bundle ID, for example com.apple.Maps.png. Review titles before applying." = "Bundle ID で名付けられた PNG を選択してください（例 com.apple.Maps.png）。適用前にタイトルを確認してください。";
+"Select a preset or reset an item, then tap Apply." = "プリセットを選択するか項目をリセットし、「適用」をタップしてください。";
+"Status bar presets" = "ステータスバーのプリセット";
+"This replaces drafts and saved presets. Review each tool and tap Apply before leaving the app." = "下書きと保存済みプリセットを置き換えます。アプリを離れる前に各ツールを確認して「適用」をタップしてください。";
+"Title" = "タイトル";
+"Transfer settings" = "設定を転送";
+"Use a unique name of up to 48 characters." = "48文字以内の一意の名前を使用してください。";
+"Back up your device before making changes. Modifying system files carries a risk of SpringBoard crashes, Recovery Mode, or data loss." = "変更する前にデバイスをバックアップしてください。システムファイルの変更には、SpringBoard のクラッシュ、リカバリモード、データ損失のリスクがあります。";
+"These are unofficial changes to system files. Use only on a device you own, and you assume all risk. The developer is not responsible for bootloops or data loss." = "これらはシステムファイルへの非公式な変更です。ご自身が所有するデバイスでのみ使用し、すべてのリスクはご自身で負ってください。開発者はブートループやデータ損失の責任を負いません。";
+"This software is provided as-is without warranty, under the GNU GPL v3." = "このソフトウェアは GNU GPL v3 のもと、現状のまま無保証で提供されます。";
+"Network type" = "ネットワークの種類";
+"Satellite" = "衛星";
+"Hide Bluetooth" = "Bluetooth を非表示";
+"Show seconds in system time (HH:mm:ss)" = "システム時刻に秒を表示（HH:mm:ss）";
+"Sets AppleICUTimeFormatStrings so system time displays seconds. Force-restart after applying." = "システムとアプリのタイムスタンプに秒を表示します（ステータスバーには影響しません）。";
+"Date & Time" = "日付と時刻";
+"Camera" = "カメラ";
+"Live histogram" = "ライブヒストグラム";
+"Shows a real-time luminance/color histogram in the Camera viewfinder." = "カメラのファインダーに輝度／色のヒストグラムをリアルタイム表示します。";
+"Telephoto zoom PIP" = "望遠ズーム PIP";
+"Shows a corner framing preview window when zoomed in." = "ズーム時に隅へフレーミングのプレビュー窓を表示します。";
+"Lock button as shutter" = "ロックボタンをシャッターに";
+"Press the Side button to take a photo in Camera." = "カメラでサイドボタンを押して写真を撮影します。";
+"Viewfinder pro indicators" = "ファインダーのプロ用インジケータ";
+"Enables top-bar capture indicators in the Camera viewfinder." = "カメラのファインダー上部バーに撮影インジケータを有効にします。";
+"Always show shutter speed" = "シャッタースピードを常に表示";
+"Keeps the live exposure duration visible in the viewfinder." = "ファインダーに現在の露光時間を表示し続けます。";
+"Always show white balance" = "ホワイトバランスを常に表示";
+"Keeps the live white balance visible in the viewfinder." = "ファインダーに現在のホワイトバランスを表示し続けます。";
+"Dual front & rear video" = "前面・背面の同時ビデオ";
+"Enables simultaneous front and rear video recording in Camera." = "カメラで前面と背面の同時ビデオ録画を有効にします。";
+"System Tweaks" = "システム調整";
+"Hidden camera switches" = "隠しカメラ設定";
+"App Badges" = "アプリバッジ";
+"Customize or clear Home Screen red badges" = "ホーム画面の赤いバッジを変更・消去";
+"Clear All App Badges" = "すべてのアプリバッジを消去";
+"Clear all app badges?" = "すべてのアプリバッジを消去しますか？";
+"Clear All" = "すべて消去";
+"Apps" = "アプリ";
+"Number or text (empty to clear)" = "数字またはテキスト（空で消去）";
+"Loading app badges…" = "アプリバッジを読み込み中…";
+"Updating badge…" = "バッジを更新中…";
+"Clearing all badges…" = "すべてのバッジを消去中…";
+"applicationState.db not found." = "アプリバッジのデータベースが見つかりません。";
+"Badge updated. Refresh SpringBoard to apply (or force-restart if it doesn't update)." = "バッジを更新しました。適用するには SpringBoard を更新してください（更新されない場合は強制再起動）。";
+"All badges cleared. Refresh SpringBoard to apply (or force-restart if they don't clear)." = "すべてのバッジを消去しました。適用するには SpringBoard を更新してください（消えない場合は強制再起動）。";
+"Clears all Home Screen red notification badges." = "ホーム画面の赤い通知バッジをすべて消去します。";
+"Clear App Badge" = "アプリバッジを消去";
+"Clears the Home Screen red notification badge for a single app." = "1つのアプリのホーム画面の赤い通知バッジを消去します。";
+"App" = "アプリ";
+"Clear badge for ${app}" = "${app} のバッジを消去";
+"Clear Badges & Respring" = "バッジを消去してリスプリング";
+"Clears all Home Screen red badges and refreshes SpringBoard." = "ホーム画面の赤いバッジをすべて消去し、SpringBoard を更新します。";
+"Clears all badges or a single app's badge, then refreshes SpringBoard." = "すべてのバッジまたは1つのアプリのバッジを消去し、SpringBoard を更新します。";
+"Leave empty to clear all apps." = "すべてのアプリを消去するには空のままにします。";
+"Clear badge for ${app} and respring" = "${app} のバッジを消去してリスプリング";
+"Set Up Access" = "アクセスを設定";
+"Carrier Folder" = "通信事業者フォルダ";
+"Test Access" = "アクセスをテスト";
+"Pick any folder under On My iPhone" = "「この iPhone 内」の任意のフォルダを選択";
+"Check the exploit against system folders" = "システムフォルダに対してエクスプロイトを確認";
+"Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read." = "「この iPhone 内」の任意のフォルダを選択してください。Samae はその FileProvider 識別子のみを使用し、中身を読み取ることはありません。";
+"That folder is not a Files provider folder. Pick a folder under On My iPhone." = "そのフォルダは「ファイル」プロバイダのフォルダではありません。「この iPhone 内」のフォルダを選択してください。";
+"Set up a carrier folder under On My iPhone in Tools → Access." = "「ツール → アクセス」で「この iPhone 内」に通信事業者フォルダを設定してください。";
+"The carrier folder could not be saved: " = "通信事業者フォルダを保存できませんでした: ";
+"Could not find the PosterBoard container. Set up access first." = "PosterBoard コンテナが見つかりませんでした。先にアクセスを設定してください。";
+"%@ is not a valid .tendies archive." = "%@ は有効な .tendies アーカイブではありません。";
+"%@ is an invalid .tendies archive: %@" = "%@ は無効な .tendies アーカイブです: %@";
+"No wallpaper descriptors were found in %@." = "%@ に壁紙ディスクリプタが見つかりませんでした。";
+"Apply Wallpapers" = "壁紙を適用";
+"Writes the imported wallpaper packs into PosterBoard. Open PosterBoard afterwards and close it from the App Switcher to apply." = "読み込んだ壁紙パックを PosterBoard に書き込みます。その後 PosterBoard を開き、App スイッチャーから閉じると適用されます。";
+"Import .tendies" = ".tendies を読み込む";
+"Browse Wallpapers" = "壁紙を見る";
+"Import up to about 5 wallpaper packs at a time. Importing many at once is not recommended." = "一度に読み込むのは 5 個程度までにしてください。大量の読み込みは非推奨です。";
+"Imported" = "読み込み済み";
+"Applying…" = "適用中…";
+"Open PosterBoard" = "PosterBoard を開く";
+"Applied %d descriptor(s). Open PosterBoard, then close it from the App Switcher to finish." = "%d 個の記述子を適用しました。PosterBoard を開き、App スイッチャーから閉じて完了です。";
+"Loading wallpapers…" = "壁紙を読み込み中…";
+"Couldn't load wallpapers" = "壁紙を読み込めませんでした";
+"Search wallpapers" = "壁紙を検索";
+"Import Failed" = "読み込みに失敗";
+"Add to Imported" = "読み込み済みに追加";
 "Wallpapers" = "壁紙";
 "Apply PosterBoard .tendies packs" = "PosterBoardの.tendiesパックを適用";
-
-"Apply" = "適用";
-"OK" = "OK";
-"Cancel" = "キャンセル";
-"Done" = "完了";
-"Restore" = "復元";
-"Later" = "後で";
-"Load" = "読み込む";
 "Try Again" = "再試行";
-"Failed: " = "失敗: ";
-
-"Appearance" = "外観";
+"No results" = "結果なし";
+"AirDrop" = "AirDrop";
+"Writing Direction" = "書字方向";
+"Keep AirDrop on Everyone" = "AirDrop を「すべての人」に維持";
+"Overrides the 10-minute limit so AirDrop stays on “Everyone” instead of reverting to Contacts Only." = "10分の制限を上書きし、AirDrop が「連絡先のみ」に戻らず「すべての人」のままになるようにします。";
+"Force right-to-left layout" = "右から左のレイアウトを強制";
+"Forces the whole system UI into right-to-left writing direction, regardless of language. Force-restart after applying." = "言語に関係なく、システム UI 全体を右から左の書字方向に強制します。適用後に強制再起動してください。";
+"Force left-to-right layout" = "左から右のレイアウトを強制";
+"Forces the whole system UI into left-to-right writing direction, regardless of language. Force-restart after applying." = "言語に関係なく、システム UI 全体を左から右の書字方向に強制します。適用後に強制再起動してください。";
+"iOS 27 may ignore SpringBoard writes from a sandboxed app — test and verify it sticks." = "iOS 27 はサンドボックス化されたアプリからの SpringBoard への書き込みを無視する場合があります。定着するかテストして確認してください。";
+"Minimum Lock Screen idle time" = "ロック画面の最小アイドル時間";
+"Disable the glass dock" = "ガラスの Dock を無効化";
+"Turns off the Liquid Glass dock background and uses the legacy opaque dock." = "Liquid Glass の Dock 背景をオフにし、従来の不透明な Dock を使用します。";
+"Force Liquid Glass fallback" = "Liquid Glass フォールバックを強制";
+"Forces the Solarium (Liquid Glass) fallback appearance, reverting newer glass surfaces to the legacy look." = "Solarium（Liquid Glass）のフォールバック外観を強制し、新しいガラス表面を従来の見た目に戻します。";
+"Liquid Glass" = "Liquid Glass";
+"Open Reduce Motion settings" = "「視差効果を減らす」設定を開く";
+"If a tweak doesn’t take effect after Apply: apply it, open Reduce Motion, turn it on then off, and reboot your device." = "適用しても調整が反映されない場合: 適用し、「視差効果を減らす」を開いてオンにしてからオフにし、デバイスを再起動してください。";
+"Invalid repository URL." = "無効なリポジトリ URL です。";
+"Could not load the repository." = "リポジトリを読み込めませんでした。";
+"Could not download the theme." = "テーマをダウンロードできませんでした。";
+"The theme archive could not be opened." = "テーマアーカイブを開けませんでした。";
+"No icons named by Bundle ID were found." = "Bundle ID で名付けられたアイコンが見つかりませんでした。";
+"The folder could not be read." = "フォルダを読み取れませんでした。";
+"Repository JSON URL" = "リポジトリ JSON URL";
+"Load" = "読み込む";
+"Use default repo" = "既定リポジトリを使用";
+"Paste any Cowabunga-format icon-themes.json URL, or use the built-in repo." = "Cowabunga 形式の icon-themes.json の URL を貼り付けるか、内蔵リポジトリを使用してください。";
+"Loading themes…" = "テーマを読み込み中…";
+"Downloading" = "ダウンロード中";
+"This theme has no valid download URL." = "このテーマには有効なダウンロード URL がありません。";
+"Browse Theme Repo" = "テーマリポジトリを見る";
+"Import Theme Folder" = "テーマフォルダを読み込む";
+"Pick an online theme, a theme folder (files named by Bundle ID such as com.apple.Maps-large.png), or individual PNGs. Review titles before applying." = "オンラインテーマ、テーマフォルダ（com.apple.Maps-large.png のように Bundle ID で名付けられたファイル）、または個別の PNG を選択してください。適用前にタイトルを確認してください。";
+"Disable glass specular highlights" = "ガラスの鏡面ハイライトを無効化";
+"Removes the Liquid Glass specular/shine highlights across system surfaces." = "システム全体の表面から Liquid Glass の鏡面／光沢ハイライトを除去します。";
+"Disallow glass Lock Screen clock" = "ロック画面のガラス時計を無効化";
+"Stops the Lock Screen time from using the Liquid Glass treatment." = "ロック画面の時刻が Liquid Glass 処理を使用しないようにします。";
+"Icon visibility override" = "アイコン表示の上書き";
+"Toggles the SBIconVisibility override. Test the effect on your build." = "SBIconVisibility の上書きを切り替えます。ご使用のビルドで効果を確認してください。";
+"None of the theme's icons match apps installed on this device." = "テーマのアイコンのうち、このデバイスにインストールされたアプリと一致するものはありません。";
+"Applied %d icon(s); skipped %d not installed. " = "%d 個のアイコンを適用し、未インストールの %d 個をスキップしました。 ";
 "Glass tool icons" = "ガラス風ツールアイコン";
 "Use Liquid Glass icon badges instead of the colored ones." = "カラーの代わりにLiquid Glassのアイコンバッジを使用します。";
+"Appearance" = "外観";
+"Glass badges use native Liquid Glass on iOS 26+, with a translucent fallback on earlier versions." = "ガラスバッジは iOS 26 以降でネイティブの Liquid Glass を使用し、それ以前のバージョンでは半透明のフォールバックを使用します。";
+"Settings" = "設定";
+"No IconState backup to restore." = "復元できる IconState のバックアップがありません。";
+"Icon layout restored from backup. Refresh SpringBoard or reboot to apply." = "アイコンのレイアウトをバックアップから復元しました。適用するには SpringBoard を更新するか再起動してください。";
+"Restore icon layout from backup" = "バックアップからアイコンのレイアウトを復元";
 "Language" = "言語";
 "System Default" = "システムのデフォルト";
 "Choose the app language. Restart the app to apply." = "アプリの言語を選択します。適用するにはアプリを再起動してください。";
 "Restart required" = "再起動が必要です";
 "Change the language, then quit and reopen the app." = "言語を変更したら、アプリを終了して再度開いてください。";
-
-"Import icon theme" = "アイコンテーマを読み込む";
-"Add Custom Icon" = "カスタムアイコンを追加";
-"Browse Theme Repo" = "テーマリポジトリを見る";
-"Import Theme Folder" = "テーマフォルダを読み込む";
-"Imported" = "読み込み済み";
-"Credits & Licenses" = "クレジットとライセンス";
-"A toolbox for your iPhone" = "iPhoneのためのツールボックス";
-
-
-/* Theme browser */
 "Saved" = "保存済み";
 "Online" = "オンライン";
 "Paste any Cowabunga-format themes JSON URL, or use the built-in repo." = "Cowabunga 形式のテーマ JSON の URL を貼り付けるか、内蔵リポジトリを使用します。";
 "Browse Passcode Themes" = "パスコードテーマを見る";
-
-
-/* Home Screen presets + theme browser */
 "Save current Home Screen" = "現在のホーム画面を保存";
 "Home Screen Presets" = "ホーム画面プリセット";
 "Save the whole Home Screen — including the current theme — then switch back anytime." = "現在のテーマを含むホーム画面全体を保存し、いつでも切り替えられます。";
 "Save Home Screen" = "ホーム画面を保存";
-"Name" = "名前";
-"Save" = "保存";
 "Save the current Home Screen layout and applied theme under a name." = "現在のホーム画面の配置と適用中のテーマを名前を付けて保存します。";
 "Home Screen" = "ホーム画面";
 "Saving Home Screen…" = "ホーム画面を保存中…";
@@ -82,21 +427,10 @@
 "Could not read the current Home Screen state." = "現在のホーム画面の状態を読み取れませんでした。";
 "That Home Screen backup is missing." = "そのホーム画面バックアップが見つかりません。";
 "That Home Screen backup is empty." = "そのホーム画面バックアップは空です。";
-"Could not download the theme." = "テーマをダウンロードできませんでした。";
 "Loading" = "読み込み中";
-"Downloading" = "ダウンロード中";
-"This theme has no valid download URL." = "このテーマには有効なダウンロード URL がありません。";
-"Repository JSON URL" = "リポジトリ JSON URL";
-"Use default repo" = "既定リポジトリを使用";
-"Loading themes…" = "テーマを読み込み中…";
-"The theme archive could not be opened." = "テーマアーカイブを開けませんでした。";
-
-/* view toggle */
 "View" = "表示";
 "Grid" = "グリッド";
 "List" = "リスト";
-
-/* System tweaks: Display/Safari/Clipboard/Accessibility + tone */
 "Display" = "ディスプレイ";
 "Safari" = "Safari";
 "Clipboard" = "クリップボード";
@@ -122,15 +456,11 @@
 "Boosts vocal tactile feedback in Music Haptics." = "ミュージック触覚でボーカルの触覚フィードバックを強化します。";
 "Enables the floating bubble interaction style for AssistiveTouch." = "AssistiveTouch にフローティングバブルの操作スタイルを有効にします。";
 "No modifiable disclosure tone files were found." = "変更可能な通知トーンファイルが見つかりませんでした。";
-
-/* Support links */
 "Support" = "サポート";
 "Donate via PayPal" = "PayPal で寄付";
 "Report an issue on GitHub" = "GitHub で問題を報告";
 "Join the Discord" = "Discord に参加";
 "Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates." = "寄付は任意で、いつでも感謝します。不具合の報告は GitHub、ヘルプや更新情報は Discord をご利用ください。";
-
-/* Icon Themes redesign */
 "Icon Themes" = "アイコンテーマ";
 "Browse icon themes" = "アイコンテーマを見る";
 "Online themes and your saved ones, in one place" = "オンラインテーマと保存済みを一か所に";
@@ -138,42 +468,27 @@
 "Set one app’s icon" = "1つのアプリのアイコンを設定";
 "Advanced: pick PNG files" = "詳細：PNG ファイルを選択";
 "Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first." = "テーマをタップで適用。インストール済みのアプリのみ変更し、先に配置をバックアップします。";
-"Import Failed" = "読み込みに失敗";
-
-/* Wallpapers redesign */
-"Browse Wallpapers" = "壁紙を見る";
 "Animated previews, sorted by category and awards" = "動くプレビュー、カテゴリと受賞順で整理";
-"Import .tendies" = ".tendies を読み込む";
 "Get Wallpapers" = "壁紙を入手";
 "Nothing added yet. Browse or import a wallpaper to get started." = "まだ追加されていません。壁紙を見るか読み込んで始めましょう。";
 "Remove All" = "すべて削除";
 "Ready to Apply" = "適用待ち";
 "More than 5 packs at once is not recommended — apply in smaller batches." = "一度に 5 個を超えるのは非推奨です。少しずつ適用してください。";
-"Import up to about 5 wallpaper packs at a time. Importing many at once is not recommended." = "一度に読み込むのは 5 個程度までにしてください。大量の読み込みは非推奨です。";
-"Apply Wallpapers" = "壁紙を適用";
-"Writes the imported wallpaper packs into PosterBoard. Open PosterBoard afterwards and close it from the App Switcher to apply." = "読み込んだ壁紙パックを PosterBoard に書き込みます。その後 PosterBoard を開き、App スイッチャーから閉じると適用されます。";
 "Remove all added wallpapers?" = "追加した壁紙をすべて削除しますか？";
-"Open PosterBoard" = "PosterBoard を開く";
-"Applying…" = "適用中…";
-"Applied %d descriptor(s). Open PosterBoard, then close it from the App Switcher to finish." = "%d 個の記述子を適用しました。PosterBoard を開き、App スイッチャーから閉じて完了です。";
-"Search wallpapers" = "壁紙を検索";
 "Animate previews" = "プレビューを再生";
 "Reload" = "再読み込み";
 "Wallpaper Source…" = "壁紙のソース…";
 "Wallpaper Source" = "壁紙のソース";
 "Paste a JSON feed in the Nugget-Wallpapers format, or use the built-in repo." = "Nugget-Wallpapers 形式の JSON を貼り付けるか、内蔵リポジトリを使用します。";
-"Loading wallpapers…" = "壁紙を読み込み中…";
 "Category" = "カテゴリ";
 "%d wallpapers" = "%d 件の壁紙";
 "Sort" = "並べ替え";
-"No results" = "結果なし";
 "Remove from Ready to Apply" = "適用待ちから削除";
 "Add to Ready to Apply" = "適用待ちに追加";
 "Apple" = "Apple";
 "Community" = "コミュニティ";
 "%d ready to apply" = "%d 件が適用待ち";
 "More than 5 at once is not recommended" = "一度に 5 個超は非推奨";
-"Couldn't load wallpapers" = "壁紙を読み込めませんでした";
 "All" = "すべて";
 "Featured" = "おすすめ";
 "Name (A–Z)" = "名前（A–Z）";
@@ -181,8 +496,6 @@
 "Contest winners first" = "受賞作品を先に";
 "Contest winners" = "受賞作品";
 "Everything else" = "その他";
-
-/* Glass + animation tweaks */
 "Animations" = "アニメーション";
 "Disallow glass buttons" = "ガラスボタンを無効化";
 "Stops SpringBoard buttons from using the Liquid Glass material." = "SpringBoard のボタンで Liquid Glass 素材を使わないようにします。";
@@ -190,8 +503,6 @@
 "Turns off the Liquid Glass treatment across the Lock Screen." = "ロック画面全体の Liquid Glass 効果をオフにします。";
 "Disable icon fly-in animation" = "アイコンのフライイン動作を無効化";
 "Skips the animation of Home Screen icons flying in after unlocking or closing an app." = "ロック解除やアプリを閉じた後のホーム画面アイコンのフライイン動作を省略します。";
-
-/* Skip apps + Configuration Profiles */
 "Skip Clock" = "時計をスキップ";
 "Skip Calendar" = "カレンダーをスキップ";
 "Leave These Apps Alone" = "これらのアプリはそのまま";
@@ -214,9 +525,6 @@
 "Saved. Reboot your device to apply the changes." = "保存しました。デバイスを再起動して変更を反映してください。";
 "%@ was not found on this device." = "このデバイスに %@ が見つかりませんでした。";
 "%@ could not be read." = "%@ を読み取れませんでした。";
-
-/* Experimental iOS 27.3 tweaks */
-"Experimental" = "実験的";
 "These keys are from iOS 27.3. They are unlocked here for every user to try, but may have no effect on earlier versions." = "これらのキーは iOS 27.3 のものです。すべてのユーザーが試せるよう開放していますが、以前のバージョンでは効果がない場合があります。";
 "Force all apps to support limited resizing" = "すべてのアプリで制限付きリサイズを強制";
 "Lets every app be resized into the new limited window sizes, even apps that do not opt in." = "対応を宣言していないアプリも含め、すべてのアプリを新しい制限付きウィンドウサイズに変更できます。";
@@ -234,8 +542,6 @@
 "Shows a developer overlay with the device hinge angle (foldable hardware)." = "デバイスのヒンジ角度を示す開発者オーバーレイを表示します（折りたたみ端末）。";
 "Single-tap status bar opens Control Center" = "ステータスバーのシングルタップでコントロールセンター";
 "Opens Control Center with a single tap on the status bar instead of a swipe." = "スワイプではなくステータスバーのシングルタップでコントロールセンターを開きます。";
-
-/* Dialer Theme */
 "Dialer Theme" = "ダイヤラーテーマ";
 "Replace the Phone dialpad key artwork" = "電話のダイヤルキーの画像を置き換え";
 "Could not find the Phone app's dialer cache. Open the Phone app once, then try again." = "電話アプリのダイヤラーキャッシュが見つかりません。電話アプリを一度開いてから再試行してください。";
@@ -248,8 +554,6 @@
 "Writes the backed-up original key images. Open the Phone app and switch appearance afterwards." = "バックアップした元のキー画像を書き戻します。その後、電話アプリを開いて外観を切り替えてください。";
 "Tap a key to pick an image, then Apply. Images are resized to the original key size." = "キーをタップして画像を選び、適用します。画像は元のキーサイズに調整されます。";
 "Done. Open the Phone app and switch its appearance (or restart) until the new keys appear. Do not force-quit the Phone app." = "完了。新しいキーが表示されるまで電話アプリを開いて外観を切り替える（または再起動）してください。電話アプリを強制終了しないでください。";
-
-/* Change Resolution + passcode-to-dialer */
 "Change Resolution" = "解像度を変更";
 "Set a custom render resolution" = "カスタムのレンダリング解像度を設定";
 "Resolution" = "解像度";
@@ -282,8 +586,6 @@
 "Use a passcode theme" = "パスコードテーマを使う";
 "Passcode Themes" = "パスコードテーマ";
 "No saved passcode themes. Create one in Passcode Theme first." = "保存済みのパスコードテーマがありません。先にパスコードテーマで作成してください。";
-
-/* Update notification */
 "Update available: %@" = "アップデートがあります：%@";
 "You have %@. Tap to view the release." = "現在のバージョンは %@ です。タップしてリリースを表示。";
 "Get update" = "アップデートを入手";
@@ -291,25 +593,13 @@
 "Check for updates" = "アップデートを確認";
 "You’re up to date." = "最新の状態です。";
 "Current version: %@" = "現在のバージョン：%@";
-
-/* Solarium / explicit-bool tweaks */
-
-/* Glass specular/shadow toggles + notification idle timer */
 "sec" = "秒";
 "Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in seconds below." = "ロック画面が暗転/ロックするまでアイドル状態を保つ最短時間。秒単位で保存。下で秒単位で設定します。";
-
-/* Internet Sharing + icon visibility + snapshots/auto-dim */
 "Value" = "値";
 "Disable app snapshots" = "Appスナップショットを無効化";
 "Stops SpringBoard from taking the App Switcher preview snapshots when you leave an app." = "アプリを離れるときに App スイッチャー用のプレビュースナップショットを撮らないようにします。";
 "Disable auto-dim" = "自動減光を無効化";
 "Stops the screen from automatically dimming before it locks." = "ロック前に画面が自動的に暗くなるのを止めます。";
-
-/* Internet sharing detail (mirrored) */
-
-/* Internet sharing detail (GlobalPreferences) */
-
-/* Sandbox token (blobswap) */
 "Paste Token from Clipboard" = "クリップボードからトークンを貼り付け";
 "Clear Imported Tokens" = "インポートしたトークンを消去";
 "Imported tokens cleared." = "インポートしたトークンを消去しました。";
@@ -322,8 +612,6 @@
 "Invalid or expired sandbox token." = "無効または期限切れのサンドボックストークンです。";
 "Sandbox Token" = "サンドボックストークン";
 "Run under any Bundle ID with a blobswap token" = "blobswap トークンで任意の Bundle ID で実行";
-
-/* SBDisableProximity + System Actions */
 "Disable proximity sensor" = "近接センサーを無効化";
 "Screen Time" = "スクリーンタイム";
 "Neutralize Screen Time Agent" = "スクリーンタイムエージェントを無効化";
@@ -340,16 +628,11 @@
 "System Actions" = "システム操作";
 "Screen Time & watchOS compatibility" = "スクリーンタイムと watchOS 互換性";
 "The file could not be verified after writing." = "書き込み後にファイルを検証できませんでした。";
-
-/* Lock Screen footnote */
 "Lock Screen Footnote" = "ロック画面のフットノート";
 "Set the text shown at the bottom of the Lock Screen (LockScreenFootnote)." = "ロック画面の下部に表示されるテキスト（LockScreenFootnote）を設定します。";
 "Footnote text" = "フットノートのテキスト";
 "Leave empty to remove the footnote. Changes take effect after you reboot." = "空にするとフットノートを削除します。変更は再起動後に反映されます。";
-
-/* Gestures / Diagnostics / Developer keys */
 "Gestures" = "ジェスチャ";
-"Diagnostics" = "診断";
 "Enable gestures" = "ジェスチャを有効化";
 "Writes the GesturesEnabled preference." = "GesturesEnabled 設定を書き込みます。";
 "Wake gesture haptic" = "ウェイクジェスチャの触覚";
@@ -366,8 +649,6 @@
 "Shows on-screen touch points system-wide (backboardd)." = "システム全体で画面上のタッチ点を表示します（backboardd）。";
 "Hide Apple logo on launch" = "起動時に Apple ロゴを非表示";
 "Hides the Apple logo shown during boot/launch (backboardd)." = "起動時に表示される Apple ロゴを非表示にします（backboardd）。";
-
-/* System aperture + RSSI */
 "Always render aperture fill on GPU" = "アパーチャの塗りを常に GPU で描画";
 "Forces the system aperture (Dynamic Island) fill to always render on the GPU." = "システムアパーチャ（動態島）の塗りを常に GPU で描画させます。";
 "Never render aperture fill on GPU" = "アパーチャの塗りを GPU で描画しない";
@@ -376,16 +657,8 @@
 "Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned." = "画面をミラーリング/クローンしているときもシステムアパーチャ（動態島）を表示し続けます。";
 "Show signal RSSI" = "信号 RSSI を表示";
 "Replaces the signal bars with the numeric RSSI (dBm) value in the status bar." = "ステータスバーの信号バーを数値の RSSI（dBm）に置き換えます。";
-
-/* SBDisableProximity detail */
-
-/* WebClip removal */
 "Couldn't remove the WebClip. Reboot the device and try the restore again." = "WebClip を削除できませんでした。デバイスを再起動してから復元をやり直してください。";
-
-/* SBDisableProximity tri-state */
 "Controls SBDisableProximity. Starts unset (nothing written) — tap the button to pick true or false, or back to unset to remove it." = "SBDisableProximity を制御します。初期は未設定（書き込まない）——ボタンをタップして true か false を選ぶか、未設定に戻すと削除します。";
-
-/* Cleaner */
 "App Caches" = "App キャッシュ";
 "Free cached data per app" = "アプリごとにキャッシュを解放";
 "Logs" = "ログ";
@@ -401,28 +674,18 @@
 "Scanning…" = "スキャン中…";
 "Cleaning…" = "消去中…";
 "Freed %@." = "%@ を解放しました。";
-
-/* Dialer reset */
 "Reset keys (delete cache)" = "キーをリセット（キャッシュ削除）";
 "Reset dialer keys?" = "ダイヤルキーをリセットしますか？";
 "Reset" = "リセット";
 "Deletes the TelephonyUI-10 cache folder and restarts SpringBoard. iOS rebuilds the stock keys the next time you open the dialer." = "TelephonyUI-10 キャッシュフォルダを削除し SpringBoard を再起動します。次にダイヤルを開くと iOS が標準キーを再生成します。";
-
-/* GlobalPreferences wait message + clock icon */
 "Stops the live second hand on the Home Screen Clock app icon." = "ホーム画面の時計 App アイコンの秒針の動きを止めます。";
 "Saved to GlobalPreferences and verified on disk. Wait 1–2 minutes for the change to settle, then force-restart your device (don’t respring) to apply it." = "GlobalPreferences に保存し、ディスク上で確認しました。1–2 分待って変更が安定してから、デバイスを強制再起動してください（リスプリングは不可）。";
 "Original GlobalPreferences restored and verified on disk. Wait 1–2 minutes, then force-restart your device (don’t respring) to apply it." = "元の GlobalPreferences を復元し、ディスク上で確認しました。1–2 分待ってから、デバイスを強制再起動してください（リスプリングは不可）。";
-
-/* Hide themed icon labels */
 "Hide labels on themed apps" = "テーマ適用アプリの名前を隠す";
 "Removes the name under each themed icon. Applies to icons you theme from now on; re-apply a theme to update existing ones." = "各テーマアイコンの下の名前を消します。以降にテーマ適用するアイコンに有効。既存のものはテーマを再適用してください。";
-
-/* Cleaner cache kinds */
 "App Data" = "App データ";
 "App Groups" = "App グループ";
 "Extensions" = "拡張機能";
-
-/* CarPlay Wallpaper */
 "CarPlay Wallpaper" = "CarPlay 壁紙";
 "Replace the CarPlay wallpapers" = "CarPlay の壁紙を置き換える";
 "Quick Start" = "クイックスタート";
@@ -442,7 +705,67 @@
 "Your photo overwrites that wallpaper's cache file. The original is backed up so you can restore it any time." = "あなたの写真がその壁紙のキャッシュファイルを上書きします。元ファイルはバックアップされ、いつでも復元できます。";
 "Reconnect CarPlay" = "CarPlay を再接続";
 "Disconnect and reconnect CarPlay (or restart the head unit) to see the new wallpaper." = "CarPlay を切断して再接続（またはヘッドユニットを再起動）すると新しい壁紙が表示されます。";
-
-/* Appearance labels */
 "Dark" = "ダーク";
 "Light" = "ライト";
+"Remove installed wallpapers" = "インストール済みの壁紙を削除";
+"Remove installed wallpapers?" = "インストール済みの壁紙を削除しますか？";
+"Remove" = "削除";
+"This clears the wallpaper descriptors on the device. Open PosterBoard afterwards and close it from the App Switcher to finish." = "デバイス上の壁紙ディスクリプタを消去します。その後 PosterBoard を開き、App スイッチャーから閉じて完了してください。";
+"Removed installed wallpapers. Open PosterBoard, then close it from the App Switcher to finish." = "インストール済みの壁紙を削除しました。PosterBoard を開き、App スイッチャーから閉じて完了してください。";
+"Deletes every wallpaper descriptor this app wrote to PosterBoard. Use this to clear duplicates from applying a pack more than once." = "このアプリが PosterBoard に書き込んだ壁紙ディスクリプタをすべて削除します。パックを複数回適用して生じた重複を消去するのに使用します。";
+"Remove all wallpapers" = "すべての壁紙を削除";
+"Installed wallpapers" = "インストール済みの壁紙";
+"Swipe a wallpaper to delete just that one, or remove all at once. Open PosterBoard and close it from the App Switcher afterwards." = "壁紙をスワイプするとその1つだけを削除でき、まとめてすべて削除することもできます。その後 PosterBoard を開き、App スイッチャーから閉じてください。";
+"Before applying, connect your device to your Mac and tap Trust. If the screen ever goes black, open QuickTime Player on the Mac (File ▸ New Movie Recording, then pick your device) to see the screen so you can restore the resolution — or at least back up your files." = "適用する前に、デバイスを Mac に接続して「信頼」をタップしてください。万一画面が真っ暗になった場合は、Mac で QuickTime Player を開き（ファイル ▸ 新規ムービー収録を選び、デバイスを選択）、画面を表示して解像度を復元してください。少なくともファイルのバックアップは取れます。";
+"Show recording status bar override" = "録画中のステータスバー上書きを表示";
+"Shows the status bar override indicator while the screen is being recorded." = "画面を録画している間、ステータスバーの上書きインジケータを表示します。";
+"Hide screen-sharing status bar override" = "画面共有時のステータスバー上書きを非表示";
+"Suppresses the status bar override that appears on this device during screen sharing." = "画面共有中にこのデバイスに表示されるステータスバーの上書きを抑制します。";
+"Force landscape override" = "横向きの上書きを強制";
+"Forces SpringBoard to allow landscape orientation on devices that normally stay portrait." = "通常は縦向きのままのデバイスで、SpringBoard に横向きを許可させます。";
+"Visualize hit-test regions" = "ヒットテスト領域を可視化";
+"Outlines touch hit-test regions on screen system-wide (backboardd)." = "システム全体で画面上のタッチのヒットテスト領域を輪郭表示します（backboardd）。";
+"Visualize mouse pointer" = "マウスポインタを可視化";
+"Shows a debug overlay for the mouse/trackpad pointer (backboardd)." = "マウス／トラックパッドのポインタ用のデバッグオーバーレイを表示します（backboardd）。";
+"Show build number" = "ビルド番号を表示";
+"Shows the iOS build number overlaid on screen (backboardd)." = "iOS のビルド番号を画面に重ねて表示します（backboardd）。";
+"Wi-Fi" = "Wi-Fi";
+"Show Wi-Fi Aware UI" = "Wi-Fi Aware の UI を表示";
+"Reveals the hidden Wi-Fi Aware interface in Settings." = "「設定」内の隠された Wi-Fi Aware インターフェースを表示します。";
+"Show Wi-Fi UI" = "Wi-Fi の UI を表示";
+"Reveals additional hidden Wi-Fi interface options in Settings." = "「設定」内の追加の隠された Wi-Fi インターフェースオプションを表示します。";
+"The video is too long. Use a clip up to %d seconds." = "動画が長すぎます。%d 秒までのクリップを使用してください。";
+"Could not read a video track from that file." = "そのファイルから動画トラックを読み取れませんでした。";
+"The video wallpaper template is missing from the app bundle." = "動画壁紙のテンプレートがアプリバンドルにありません。";
+"Loop back and forth" = "往復でループ";
+"Import a video" = "動画を読み込み";
+"Video wallpaper" = "動画壁紙";
+"Turns a short video (up to 12 seconds) into a PosterBoard wallpaper. The template is iPad-oriented (810 × 1080); it still installs on iPhone but may be cropped." = "短い動画（最大12秒）を PosterBoard の壁紙に変換します。テンプレートは iPad 向け（810 × 1080）で、iPhone にもインストールできますが切り取られる場合があります。";
+"Could not load that video." = "その動画を読み込めませんでした。";
+"Video wallpaper added. Open PosterBoard, then close it from the App Switcher to finish." = "動画壁紙を追加しました。PosterBoard を開き、App スイッチャーから閉じて完了してください。";
+"could not delete " = "削除できませんでした: ";
+"Resetting…" = "リセット中…";
+"Status bar override deleted. Reboot your device without respringing to apply." = "ステータスバーの上書きを削除しました。適用するにはリスプリングせずデバイスを再起動してください。";
+"Status bar override deleted. Refresh SpringBoard to apply." = "ステータスバーの上書きを削除しました。適用するには SpringBoard を更新してください。";
+"Reset status bar" = "ステータスバーをリセット";
+"Reset fully deletes the status bar override file so iOS falls back to the real status bar." = "リセットはステータスバーの上書きファイルを完全に削除し、iOS が本来のステータスバーに戻るようにします。";
+"What’s New" = "新機能";
+"Version %@" = "バージョン %@";
+"Video wallpapers" = "動画壁紙";
+"Import a short video and turn it into a PosterBoard wallpaper." = "短い動画を読み込み、PosterBoard の壁紙に変換します。";
+"Manage installed wallpapers" = "インストール済みの壁紙を管理";
+"Delete wallpapers one at a time or clear them all, with duplicates prevented." = "壁紙を1つずつ削除したり、まとめて消去したりできます。重複は防止されます。";
+"Fully delete the status bar override in one tap." = "ワンタップでステータスバーの上書きを完全に削除します。";
+"New Wi-Fi & SpringBoard keys" = "新しい Wi-Fi と SpringBoard のキー";
+"Added Wi-Fi UI options and more status bar, display and developer toggles." = "Wi-Fi の UI オプションと、ステータスバー・ディスプレイ・開発者向けのトグルを追加しました。";
+"Glass icons by default" = "デフォルトでガラスアイコン";
+"Tool icons now use Liquid Glass out of the box." = "ツールアイコンが標準で Liquid Glass を使用するようになりました。";
+"Scanning… %d of %d" = "スキャン中… %d / %d";
+
+/* Resolution — reset (delete plist) */
+"Reset resolution" = "解像度をリセット";
+"Reset resolution?" = "解像度をリセットしますか？";
+"Reset fully deletes the resolution plist so iOS falls back to the device's native resolution." = "リセットは解像度の plist を完全に削除し、iOS がデバイス本来の解像度に戻るようにします。";
+"Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "解像度の plist を完全に削除し、そのバックアップも消去します。適用するにはリスプリングまたは再起動してください。";
+"Resolution plist deleted. Respring or reboot to apply." = "解像度の plist を削除しました。適用するにはリスプリングまたは再起動してください。";
+"could not delete the resolution plist" = "解像度の plist を削除できませんでした";

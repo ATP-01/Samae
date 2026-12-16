@@ -20,21 +20,33 @@ enum WhatsNew {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
     }
 
-    /// Highlights for the latest release. Update alongside the GitHub changelog.
-    static var items: [WhatsNewItem] {
-        [
-            WhatsNewItem(icon: "film", title: L("Video wallpapers"),
-                         detail: L("Import a short video and turn it into a PosterBoard wallpaper.")),
-            WhatsNewItem(icon: "square.on.square", title: L("Manage installed wallpapers"),
-                         detail: L("Delete wallpapers one at a time or clear them all, with duplicates prevented.")),
-            WhatsNewItem(icon: "rectangle.topthird.inset.filled", title: L("Reset status bar"),
-                         detail: L("Fully delete the status bar override in one tap.")),
-            WhatsNewItem(icon: "wifi", title: L("New Wi-Fi & SpringBoard keys"),
-                         detail: L("Added Wi-Fi UI options and more status bar, display and developer toggles.")),
-            WhatsNewItem(icon: "sparkles", title: L("Glass icons by default"),
-                         detail: L("Tool icons now use Liquid Glass out of the box.")),
-        ]
+    // Decoded shape of changelog.json in the app bundle.
+    private struct FileItem: Decodable { let icon: String; let title: String; let detail: String }
+    private struct VersionEntry: Decodable { let version: String; let items: [FileItem] }
+    private struct Changelog: Decodable { let versions: [VersionEntry] }
+
+    /// Loads and decodes changelog.json once.
+    private static let changelog: Changelog? = {
+        guard let url = Bundle.main.url(forResource: "changelog", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let decoded = try? JSONDecoder().decode(Changelog.self, from: data)
+        else { return nil }
+        return decoded
+    }()
+
+    /// The highlights to show for a version (defaults to the current one),
+    /// read from changelog.json and localized at display time. Falls back to
+    /// the newest entry if the exact version is not listed.
+    static func items(for version: String = currentVersion) -> [WhatsNewItem] {
+        guard let file = changelog, !file.versions.isEmpty else { return [] }
+        let entry = file.versions.first { $0.version == version } ?? file.versions.first
+        return (entry?.items ?? []).map {
+            WhatsNewItem(icon: $0.icon, title: L($0.title), detail: L($0.detail))
+        }
     }
+
+    /// Highlights for the current version.
+    static var items: [WhatsNewItem] { items(for: currentVersion) }
 }
 
 struct WhatsNewView: View {

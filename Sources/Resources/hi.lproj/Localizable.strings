@@ -761,3 +761,11 @@
 "Glass icons by default" = "डिफ़ॉल्ट रूप से ग्लास आइकन";
 "Tool icons now use Liquid Glass out of the box." = "टूल आइकन अब बिना किसी सेटिंग के Liquid Glass उपयोग करते हैं।";
 "Scanning… %d of %d" = "स्कैन हो रहा है… %d में से %d";
+
+/* Resolution — reset (delete plist) */
+"Reset resolution" = "रिज़ॉल्यूशन रीसेट करें";
+"Reset resolution?" = "रिज़ॉल्यूशन रीसेट करें?";
+"Reset fully deletes the resolution plist so iOS falls back to the device's native resolution." = "रीसेट रिज़ॉल्यूशन plist को पूरी तरह हटा देता है ताकि iOS डिवाइस के मूल रिज़ॉल्यूशन पर लौट आए।";
+"Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "रिज़ॉल्यूशन plist को पूरी तरह हटाता है और उसका बैकअप साफ़ करता है। लागू करने के लिए respring या रीबूट करें।";
+"Resolution plist deleted. Respring or reboot to apply." = "रिज़ॉल्यूशन plist हटाया गया। लागू करने के लिए respring या रीबूट करें।";
+"could not delete the resolution plist" = "रिज़ॉल्यूशन plist हटाया नहीं जा सका";

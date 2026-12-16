@@ -1,0 +1,36 @@
+{
+  "versions": [
+    {
+      "version": "2.0",
+      "date": "2026-12-16",
+      "notes": "# Samae 2.0\n\n## New: Video wallpapers\n- Import a short video (up to 12s) and turn it into a PosterBoard wallpaper, with an optional back-and-forth loop. (Ported from Pocket Poster.)\n\n## PosterBoard wallpapers — fixes & management\n- Fixed: imported wallpapers silently not appearing — descriptor folders now use valid UUID names so PosterBoard registers them.\n- Applying the same pack two or three times no longer creates duplicates (descriptors keyed by content).\n- New Installed wallpapers list: swipe to delete a single wallpaper, or Remove all at once.\n- Fixed: \"Remove all\" previously didn't delete anything — removal now uses real file-system deletion.\n\n## Status bar\n- New Reset status bar — fully deletes the override file so iOS falls back to the real status bar.\n- New keys: Show recording status bar override, Hide screen-sharing status bar override, Show build number.\n\n## Change Resolution\n- New Reset resolution — deletes the resolution plist entirely (separate from Restore, which puts your backup back).\n- Added a warning to connect & trust your Mac first, so you can recover via QuickTime if the screen goes black.\n\n## System Tweaks — new keys\n- Wi-Fi: Show Wi-Fi Aware UI, Show Wi-Fi UI.\n- Display: Force landscape override.\n- Developer: Visualize hit-test regions, Visualize mouse pointer, Show build number.\n\n## Cleaner\n- App Caches scanning now shows a determinate progress bar with a live count.\n\n## What's New screen\n- After updating, a What's New screen shows the release highlights on first launch — now driven by a bundled changelog.json.\n\n## Appearance & Settings\n- Glass tool icons are now on by default.\n- About merged into Settings — app info, Supported OS, Diagnostics and Credits & Licenses now live directly in Settings.\n\n## Languages\n- Added full translations for Russian, French, German, Spanish, and Hindi.\n- Completed the Japanese translation (now 100%).\n\n## Under the hood\n- Cleaned up Swift 6 concurrency and deprecation warnings (AVFoundation async loading, actor isolation, UIScreen).\n",
+      "items": [
+        {
+          "icon": "film",
+          "title": "Video wallpapers",
+          "detail": "Import a short video and turn it into a PosterBoard wallpaper."
+        },
+        {
+          "icon": "square.on.square",
+          "title": "Manage installed wallpapers",
+          "detail": "Delete wallpapers one at a time or clear them all, with duplicates prevented."
+        },
+        {
+          "icon": "rectangle.topthird.inset.filled",
+          "title": "Reset status bar",
+          "detail": "Fully delete the status bar override in one tap."
+        },
+        {
+          "icon": "wifi",
+          "title": "New Wi-Fi & SpringBoard keys",
+          "detail": "Added Wi-Fi UI options and more status bar, display and developer toggles."
+        },
+        {
+          "icon": "sparkles",
+          "title": "Glass icons by default",
+          "detail": "Tool icons now use Liquid Glass out of the box."
+        }
+      ]
+    }
+  ]
+}

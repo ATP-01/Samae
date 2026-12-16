@@ -875,3 +875,11 @@
 
 /* Cleaner — scan progress */
 "Scanning… %d of %d" = "正在掃描… %d / %d";
+
+/* Resolution — reset (delete plist) */
+"Reset resolution" = "重設解析度";
+"Reset resolution?" = "重設解析度？";
+"Reset fully deletes the resolution plist so iOS falls back to the device's native resolution." = "重設會完全刪除解析度 plist，讓 iOS 回到裝置的原生解析度。";
+"Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "完全刪除解析度 plist 並清除其備份。進行 respring 或重新開機以套用。";
+"Resolution plist deleted. Respring or reboot to apply." = "已刪除解析度 plist。進行 respring 或重新開機以套用。";
+"could not delete the resolution plist" = "無法刪除解析度 plist";

@@ -146,4 +146,20 @@ enum ResolutionStore {
             throw ResolutionError.io(L("No resolution backup is available."))
         }
     }
+
+    /// Deletes the resolution plist entirely so iOS falls back to the device's
+    /// native resolution. Unlike `restore`, this ignores backups — the explicit
+    /// "reset" action. Backups are cleared too.
+    static func resetResolution(log: (String) -> Void = { _ in }) throws {
+        try Hotd0g.grant(libraryRoot)
+        if fm.fileExists(atPath: plistPath) {
+            if (try? fm.removeItem(atPath: plistPath)) == nil { try Hotd0g.remove(plistPath) }
+        }
+        log("deleted resolution plist")
+        if fm.fileExists(atPath: plistPath) {
+            throw ResolutionError.io(L("could not delete the resolution plist"))
+        }
+        try? fm.removeItem(at: backupFile)
+        try? fm.removeItem(at: absentMarker)
+    }
 }

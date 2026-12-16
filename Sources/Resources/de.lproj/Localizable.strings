@@ -761,3 +761,11 @@
 "Glass icons by default" = "Glas-Symbole standardmäßig";
 "Tool icons now use Liquid Glass out of the box." = "Werkzeugsymbole verwenden jetzt standardmäßig Liquid Glass.";
 "Scanning… %d of %d" = "Wird gescannt… %d von %d";
+
+/* Resolution — reset (delete plist) */
+"Reset resolution" = "Auflösung zurücksetzen";
+"Reset resolution?" = "Auflösung zurücksetzen?";
+"Reset fully deletes the resolution plist so iOS falls back to the device's native resolution." = "Das Zurücksetzen löscht die Auflösungs-plist vollständig, sodass iOS zur nativen Auflösung des Geräts zurückkehrt.";
+"Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "Löscht die Auflösungs-plist vollständig und entfernt ihre Sicherung. Respring oder Neustart zum Anwenden.";
+"Resolution plist deleted. Respring or reboot to apply." = "Auflösungs-plist gelöscht. Respring oder Neustart zum Anwenden.";
+"could not delete the resolution plist" = "Auflösungs-plist konnte nicht gelöscht werden";

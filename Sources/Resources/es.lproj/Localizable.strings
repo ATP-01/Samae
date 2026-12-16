@@ -761,3 +761,11 @@
 "Glass icons by default" = "Iconos de cristal por defecto";
 "Tool icons now use Liquid Glass out of the box." = "Los iconos de herramientas ahora usan Liquid Glass de forma predeterminada.";
 "Scanning… %d of %d" = "Escaneando… %d de %d";
+
+/* Resolution — reset (delete plist) */
+"Reset resolution" = "Restablecer resolución";
+"Reset resolution?" = "¿Restablecer la resolución?";
+"Reset fully deletes the resolution plist so iOS falls back to the device's native resolution." = "El restablecimiento elimina por completo el plist de resolución para que iOS vuelva a la resolución nativa del dispositivo.";
+"Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "Elimina por completo el plist de resolución y borra su copia de seguridad. Haz respring o reinicia para aplicar.";
+"Resolution plist deleted. Respring or reboot to apply." = "plist de resolución eliminado. Haz respring o reinicia para aplicar.";
+"could not delete the resolution plist" = "no se pudo eliminar el plist de resolución";
