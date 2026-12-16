@@ -8,7 +8,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.8"
+    MARKETING_VERSION: "2.0"
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1"
     CODE_SIGN_STYLE: Automatic
@@ -32,6 +32,10 @@ targets:
       - path: Sources
         excludes:
           - Widgets/**
+          - Resources/VideoCAML
+          - Resources/VideoCAML/**
+      - path: Sources/Resources/VideoCAML
+        type: folder
     settings:
       base:
         PRODUCT_NAME: Samae

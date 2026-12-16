@@ -184,6 +184,22 @@ enum PosterStore {
         log("removed wallpaper \(item.name) [\(item.id)]")
     }
 
+    /// Installs a descriptor folder that was built locally (e.g. a generated
+    /// video wallpaper) into PosterBoard, reusing the same dedupe, id
+    /// randomization, write path and manifest tracking as pack imports.
+    /// Returns the installed descriptor id (UUID folder name).
+    @discardableResult
+    static func installLocalDescriptor(at folder: URL, ext: String, label: String,
+                                       log: (String) -> Void = { _ in }) throws -> String {
+        let container = try findContainer(log: log)
+        let name = stableName(for: folder)
+        randomizeID(in: folder)
+        try writeDescriptor(at: folder, container: container, ext: ext, name: name)
+        recordInstalled([InstalledWallpaper(id: name, ext: ext, name: label, date: Date())])
+        log("installed local descriptor \(label) → \(ext) [\(name)]")
+        return name
+    }
+
     /// Clears every installed descriptor. Each removal is granted by Hotd0g.
     static func reset(log: (String) -> Void = { _ in }) throws {
         let container = try findContainer(log: log)

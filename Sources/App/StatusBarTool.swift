@@ -105,6 +105,14 @@ struct StatusBarTool: View {
                     Label(L("Restore original status bar"), systemImage: "arrow.uturn.backward")
                 }
                 .disabled(model.busy)
+                Button(role: .destructive) {
+                    Task { await model.resetArchive() }
+                } label: {
+                    Label(L("Reset status bar"), systemImage: "trash")
+                }
+                .disabled(model.busy)
+            } footer: {
+                Text(L("Reset fully deletes the status bar override file so iOS falls back to the real status bar."))
             }
         }
         .navigationTitle(L("Status Bar"))

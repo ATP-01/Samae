@@ -842,3 +842,33 @@
 "Reveals the hidden Wi-Fi Aware interface in Settings." = "在「設定」中顯示隱藏的 Wi-Fi Aware 介面。";
 "Show Wi-Fi UI" = "顯示 Wi-Fi 介面";
 "Reveals additional hidden Wi-Fi interface options in Settings." = "在「設定」中顯示額外的隱藏 Wi-Fi 介面選項。";
+
+/* PosterBoard — video wallpaper import */
+"The video is too long. Use a clip up to %d seconds." = "影片太長。請使用不超過 %d 秒的片段。";
+"Could not read a video track from that file." = "無法從該檔案讀取影片軌道。";
+"The video wallpaper template is missing from the app bundle." = "App 套件中缺少影片桌布範本。";
+"Loop back and forth" = "來回循環";
+"Import a video" = "匯入影片";
+"Video wallpaper" = "影片桌布";
+"Turns a short video (up to 12 seconds) into a PosterBoard wallpaper. The template is iPad-oriented (810 × 1080); it still installs on iPhone but may be cropped." = "將一段短影片（最長 12 秒）轉換為 PosterBoard 桌布。範本以 iPad 為主（810 × 1080）；在 iPhone 上也可安裝，但可能被裁切。";
+"Could not load that video." = "無法載入該影片。";
+"Video wallpaper added. Open PosterBoard, then close it from the App Switcher to finish." = "已新增影片桌布。請開啟 PosterBoard，再從 App 切換器關閉它以完成。";
+
+/* Status bar reset + What's New */
+"could not delete " = "無法刪除 ";
+"Resetting…" = "正在重設…";
+"Status bar override deleted. Reboot your device without respringing to apply." = "已刪除狀態列覆蓋。請重新開機（不要重啟 SpringBoard）以套用。";
+"Status bar override deleted. Refresh SpringBoard to apply." = "已刪除狀態列覆蓋。請重新整理 SpringBoard 以套用。";
+"Reset status bar" = "重設狀態列";
+"Reset fully deletes the status bar override file so iOS falls back to the real status bar." = "重設會完全刪除狀態列覆蓋檔案，讓 iOS 回到真實的狀態列。";
+"What’s New" = "新功能";
+"Version %@" = "版本 %@";
+"Video wallpapers" = "影片桌布";
+"Import a short video and turn it into a PosterBoard wallpaper." = "匯入一段短影片並將其轉換為 PosterBoard 桌布。";
+"Manage installed wallpapers" = "管理已安裝的桌布";
+"Delete wallpapers one at a time or clear them all, with duplicates prevented." = "逐一刪除桌布或全部清除，並防止重複。";
+"Fully delete the status bar override in one tap." = "一鍵完全刪除狀態列覆蓋。";
+"New Wi-Fi & SpringBoard keys" = "新增 Wi-Fi 與 SpringBoard 鍵";
+"Added Wi-Fi UI options and more status bar, display and developer toggles." = "新增了 Wi-Fi 介面選項以及更多狀態列、顯示與開發者開關。";
+"Glass icons by default" = "預設玻璃圖示";
+"Tool icons now use Liquid Glass out of the box." = "工具圖示現在預設使用 Liquid Glass。";

@@ -8,6 +8,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
 import UIKit
+import PhotosUI
 
 @MainActor
 struct PosterTool: View {
@@ -18,6 +19,8 @@ struct PosterTool: View {
     @State private var confirmClear = false
     @State private var confirmResetInstalled = false
     @State private var installed: [PosterStore.InstalledWallpaper] = []
+    @State private var videoItem: PhotosPickerItem?
+    @State private var videoReverses = false
     @State private var feedback: Feedback?
 
     private struct Feedback: Identifiable {
@@ -83,6 +86,19 @@ struct PosterTool: View {
                 }
             }
 
+            // 2b · Import video
+            Section {
+                Toggle(L("Loop back and forth"), isOn: $videoReverses)
+                PhotosPicker(selection: $videoItem, matching: .videos, photoLibrary: .shared()) {
+                    Label(L("Import a video"), systemImage: "film")
+                }
+                .disabled(busy)
+            } header: {
+                Text(L("Video wallpaper"))
+            } footer: {
+                Text(L("Turns a short video (up to 12 seconds) into a PosterBoard wallpaper. The template is iPad-oriented (810 × 1080); it still installs on iPhone but may be cropped."))
+            }
+
             // 3 · Apply
             Section {
                 Button { apply() } label: {
@@ -133,6 +149,7 @@ struct PosterTool: View {
         .disabled(busy)
         .overlay { if busy { busyOverlay } }
         .onAppear { imports.reload(); installed = PosterStore.installedWallpapers() }
+        .onChange(of: videoItem) { _, item in handleVideo(item) }
         .sheet(isPresented: $showBrowser, onDismiss: { imports.reload() }) {
             TendiesBrowser(imports: imports)
         }
@@ -209,6 +226,33 @@ struct PosterTool: View {
             }
             let fresh = PosterStore.installedWallpapers()
             await MainActor.run { installed = fresh }
+        }
+    }
+
+    private func handleVideo(_ item: PhotosPickerItem?) {
+        guard let item, !busy else { return }
+        busy = true
+        let reverses = videoReverses
+        Task {
+            let movie: Movie? = try? await item.loadTransferable(type: Movie.self)
+            guard let movie else {
+                busy = false; videoItem = nil
+                feedback = Feedback(message: L("Could not load that video."), offersOpen: false)
+                return
+            }
+            let result: Result<String, Error> = await Task.detached(priority: .userInitiated) {
+                do { return .success(try VideoWallpaperStore.importVideo(from: movie.url, autoReverses: reverses) { SamaeLog.shared.append("[video] \($0)") }) }
+                catch { return .failure(error) }
+            }.value
+            busy = false
+            videoItem = nil
+            switch result {
+            case .success:
+                installed = PosterStore.installedWallpapers()
+                feedback = Feedback(message: L("Video wallpaper added. Open PosterBoard, then close it from the App Switcher to finish."), offersOpen: true)
+            case .failure(let error):
+                feedback = Feedback(message: error.localizedDescription, offersOpen: false)
+            }
         }
     }
 

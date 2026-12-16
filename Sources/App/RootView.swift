@@ -10,6 +10,7 @@ struct RootView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var updates: UpdateModel
     @AppStorage("Samae.acceptedWelcome.v2") private var acceptedWelcome = false
+    @AppStorage("Samae.lastSeenVersion") private var lastSeenVersion = ""
     @State private var tab = 0
 
     var body: some View {
@@ -28,7 +29,10 @@ struct RootView: View {
         .task { await model.bootstrap() }
         .task { await updates.checkIfDue() }
         .sheet(isPresented: Binding(get: { !acceptedWelcome }, set: { _ in })) {
-            WelcomeView { acceptedWelcome = true }
+            WelcomeView { acceptedWelcome = true; lastSeenVersion = WhatsNew.currentVersion }
+        }
+        .sheet(isPresented: Binding(get: { acceptedWelcome && lastSeenVersion != WhatsNew.currentVersion }, set: { _ in })) {
+            WhatsNewView(version: WhatsNew.currentVersion) { lastSeenVersion = WhatsNew.currentVersion }
         }
         .fullScreenCover(isPresented: $model.isRespringing) {
             NeoSpringView()

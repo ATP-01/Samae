@@ -1,93 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  AboutView.swift
+//  Credits & Diagnostics pages (the About screen was merged into Settings).
 //
 
 import SwiftUI
-
-struct AboutView: View {
-    var body: some View {
-        List {
-            Section {
-                VStack(spacing: 10) {
-                    BrandMark(size: 96)
-                        .shadow(color: .black.opacity(0.15), radius: 10, y: 5)
-                    Text(Brand.name)
-                        .font(.largeTitle.weight(.bold))
-                    Text(L("A toolbox for your iPhone"))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                .frame(maxWidth: .infinity)
-                .multilineTextAlignment(.center)
-                .padding(.vertical, 14)
-                Link(destination: Brand.paypal) {
-                    Label(L("Donate via PayPal"), systemImage: "heart.fill")
-                }
-                Link(destination: Brand.github) {
-                    Label {
-                        Text(L("GitHub Repository"))
-                    } icon: {
-                        Image("GitHubMark")
-                            .renderingMode(.template)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .foregroundStyle(Color(uiColor: .label))
-                    }
-                }
-                Link(destination: Brand.issues) {
-                    Label(L("Report an issue on GitHub"), systemImage: "exclamationmark.bubble")
-                }
-                Link(destination: Brand.discord) {
-                    Label(L("Join the Discord"), systemImage: "bubble.left.and.bubble.right")
-                }
-            }
-
-            Section {
-                LabeledContent(L("Supported OS"), value: Brand.osRange)
-                LabeledContent("iOS", value: UIDevice.current.systemVersion)
-            }
-
-            Section {
-                NavigationLink {
-                    DiagnosticsView()
-                } label: {
-                    Label(L("Diagnostics"), systemImage: "stethoscope")
-                }
-                NavigationLink {
-                    CreditsView()
-                } label: {
-                    Label(L("Credits & Licenses"), systemImage: "text.book.closed")
-                }
-            }
-
-            Section {
-                Text(L("For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk."))
-                    .font(.footnote).foregroundStyle(.secondary)
-            } footer: {
-                footer
-            }
-        }
-        .navigationTitle(L("About"))
-    }
-
-    private var footer: some View {
-        let year = Calendar.current.component(.year, from: .now)
-        return VStack(spacing: 8) {
-            Text("Version: \(Brand.version) (\(Brand.build))")
-                .foregroundStyle(.secondary)
-            Text("Samae is developed and modified by Mikasa-san")
-                .foregroundStyle(.secondary.opacity(0.7))
-            Text("© \(String(year)) \(Brand.developer). All rights reserved.")
-                .foregroundStyle(.secondary.opacity(0.5))
-        }
-        .font(.caption)
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
-    }
-}
 
 // MARK: - Credits (separate page, like GestaltX)
 

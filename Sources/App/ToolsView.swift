@@ -233,7 +233,7 @@ struct ToolRow: View {
     let tint: Color
     let title: String
     let detail: String
-    @AppStorage(IconStyleSetting.key) private var useGlassIcons = false
+    @AppStorage(IconStyleSetting.key) private var useGlassIcons = true
 
     var body: some View {
         HStack(spacing: 12) {

@@ -8,7 +8,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var updates: UpdateModel
-    @AppStorage(IconStyleSetting.key) private var useGlassIcons = false
+    @AppStorage(IconStyleSetting.key) private var useGlassIcons = true
     @AppStorage("Samae.language") private var language = ""   // "" = follow system
     @State private var showRestart = false
     @State private var checkingUpdate = false
@@ -26,6 +26,21 @@ struct SettingsView: View {
 
     var body: some View {
         List {
+            Section {
+                VStack(spacing: 10) {
+                    BrandMark(size: 96)
+                        .shadow(color: .black.opacity(0.15), radius: 10, y: 5)
+                    Text(Brand.name)
+                        .font(.largeTitle.weight(.bold))
+                    Text(L("A toolbox for your iPhone"))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+                .padding(.vertical, 14)
+            }
+
             Section {
                 Toggle(isOn: $useGlassIcons) {
                     VStack(alignment: .leading, spacing: 2) {
@@ -63,6 +78,18 @@ struct SettingsView: View {
             Section {
                 Link(destination: Brand.paypal) {
                     Label(L("Donate via PayPal"), systemImage: "heart.fill")
+                }
+                Link(destination: Brand.github) {
+                    Label {
+                        Text(L("GitHub Repository"))
+                    } icon: {
+                        Image("GitHubMark")
+                            .renderingMode(.template)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 20, height: 20)
+                            .foregroundStyle(Color(uiColor: .label))
+                    }
                 }
                 Link(destination: Brand.issues) {
                     Label(L("Report an issue on GitHub"), systemImage: "exclamationmark.bubble")
@@ -103,11 +130,28 @@ struct SettingsView: View {
             }
 
             Section {
+                LabeledContent(L("Supported OS"), value: Brand.osRange)
+                LabeledContent("iOS", value: UIDevice.current.systemVersion)
+            }
+
+            Section {
                 NavigationLink {
-                    AboutView()
+                    DiagnosticsView()
                 } label: {
-                    Label(L("About"), systemImage: "info.circle")
+                    Label(L("Diagnostics"), systemImage: "stethoscope")
                 }
+                NavigationLink {
+                    CreditsView()
+                } label: {
+                    Label(L("Credits & Licenses"), systemImage: "text.book.closed")
+                }
+            }
+
+            Section {
+                Text(L("For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk."))
+                    .font(.footnote).foregroundStyle(.secondary)
+            } footer: {
+                aboutFooter
             }
         }
         .navigationTitle(L("Settings"))
@@ -119,6 +163,22 @@ struct SettingsView: View {
         } message: {
             Text(L("Change the language, then quit and reopen the app."))
         }
+    }
+
+    private var aboutFooter: some View {
+        let year = Calendar.current.component(.year, from: .now)
+        return VStack(spacing: 8) {
+            Text("Version: \(Brand.version) (\(Brand.build))")
+                .foregroundStyle(.secondary)
+            Text("Samae is developed and modified by Mikasa-san")
+                .foregroundStyle(.secondary.opacity(0.7))
+            Text("\u{00A9} \(String(year)) \(Brand.developer). All rights reserved.")
+                .foregroundStyle(.secondary.opacity(0.5))
+        }
+        .font(.caption)
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
     }
 
     /// Overrides the app's localization by writing AppleLanguages. Takes effect

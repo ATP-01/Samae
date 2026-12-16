@@ -242,6 +242,20 @@ final class StatusBarStore {
         try? fm.removeItem(at: archiveBackupURL)
     }
 
+    /// Force-deletes the status bar override files (both formats) so
+    /// SpringBoard falls back to the real status bar. Unlike `restore`, this
+    /// ignores any saved backup — it is the explicit "reset" action.
+    func resetOverrides(log: (String) -> Void) throws {
+        try? Hotd0g.remove(file)
+        try? Hotd0g.remove(archiveFile)
+        log("deleted status bar override files")
+        let activePath = usesArchive ? archiveFile : file
+        if try Hotd0g.readOptional(activePath) != nil {
+            let name = (activePath as NSString).lastPathComponent
+            throw StatusBarStoreError.io(L("could not delete ") + name)
+        }
+    }
+
     /// Match full restore without touching the inactive format or replaying stale backups.
     func restoreActiveOverride(log: (String) -> Void) throws {
         let destination = usesArchive ? archiveFile : file
@@ -435,6 +449,33 @@ final class StatusBarModel: ObservableObject {
             } else {
                 offerRespring = true
                 alertMessage = L("Status bar restored. Refresh SpringBoard to apply.")
+            }
+        case .failure(let error):
+            offerRespring = false
+            alertMessage = L("Failed: ") + error.localizedDescription
+        }
+    }
+
+    func resetArchive() async {
+        guard !busy else { return }
+        busy = true; busyTitle = L("Resetting\u{2026}"); log = []
+        let collector = LineCollector()
+        let result: Result<Void, Error> = await Task.detached(priority: .userInitiated) {
+            do { try StatusBarStore.shared.resetOverrides(log: { collector.add($0) }); return .success(()) }
+            catch { collector.add("\u{274C} \(error.localizedDescription)"); return .failure(error) }
+        }.value
+        busy = false
+        log = collector.snapshot
+        switch result {
+        case .success:
+            config = StatusBarConfig()
+            applied = config
+            if StatusBarStore.shared.usesArchive {
+                offerRespring = false
+                alertMessage = L("Status bar override deleted. Reboot your device without respringing to apply.")
+            } else {
+                offerRespring = true
+                alertMessage = L("Status bar override deleted. Refresh SpringBoard to apply.")
             }
         case .failure(let error):
             offerRespring = false

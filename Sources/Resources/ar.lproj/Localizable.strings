@@ -790,3 +790,33 @@
 "Reveals the hidden Wi-Fi Aware interface in Settings." = "يُظهر واجهة Wi-Fi Aware المخفية في الإعدادات.";
 "Show Wi-Fi UI" = "إظهار واجهة Wi-Fi";
 "Reveals additional hidden Wi-Fi interface options in Settings." = "يُظهر خيارات واجهة Wi-Fi مخفية إضافية في الإعدادات.";
+
+/* PosterBoard — video wallpaper import */
+"The video is too long. Use a clip up to %d seconds." = "الفيديو طويل جدًا. استخدم مقطعًا حتى %d ثانية.";
+"Could not read a video track from that file." = "تعذّرت قراءة مسار فيديو من هذا الملف.";
+"The video wallpaper template is missing from the app bundle." = "قالب خلفية الفيديو مفقود من حزمة التطبيق.";
+"Loop back and forth" = "تكرار ذهابًا وإيابًا";
+"Import a video" = "استيراد فيديو";
+"Video wallpaper" = "خلفية فيديو";
+"Turns a short video (up to 12 seconds) into a PosterBoard wallpaper. The template is iPad-oriented (810 × 1080); it still installs on iPhone but may be cropped." = "يحوّل مقطع فيديو قصير (حتى 12 ثانية) إلى خلفية PosterBoard. القالب مخصّص للآيباد (810 × 1080)؛ يُثبَّت على الآيفون أيضًا لكنه قد يُقتطع.";
+"Could not load that video." = "تعذّر تحميل هذا الفيديو.";
+"Video wallpaper added. Open PosterBoard, then close it from the App Switcher to finish." = "تمت إضافة خلفية الفيديو. افتح PosterBoard ثم أغلقه من مبدّل التطبيقات للإنهاء.";
+
+/* Status bar reset + What's New */
+"could not delete " = "تعذّر حذف ";
+"Resetting…" = "إعادة التعيين…";
+"Status bar override deleted. Reboot your device without respringing to apply." = "تم حذف تجاوز شريط الحالة. أعد تشغيل جهازك دون إعادة تشغيل SpringBoard للتطبيق.";
+"Status bar override deleted. Refresh SpringBoard to apply." = "تم حذف تجاوز شريط الحالة. أعد تحديث SpringBoard للتطبيق.";
+"Reset status bar" = "إعادة تعيين شريط الحالة";
+"Reset fully deletes the status bar override file so iOS falls back to the real status bar." = "تحذف إعادة التعيين ملف تجاوز شريط الحالة بالكامل ليعود iOS إلى شريط الحالة الحقيقي.";
+"What’s New" = "ما الجديد";
+"Version %@" = "الإصدار %@";
+"Video wallpapers" = "خلفيات الفيديو";
+"Import a short video and turn it into a PosterBoard wallpaper." = "استورد مقطع فيديو قصيرًا وحوّله إلى خلفية PosterBoard.";
+"Manage installed wallpapers" = "إدارة الخلفيات المثبّتة";
+"Delete wallpapers one at a time or clear them all, with duplicates prevented." = "احذف الخلفيات واحدة تلو الأخرى أو أزلها كلها، مع منع التكرارات.";
+"Fully delete the status bar override in one tap." = "احذف تجاوز شريط الحالة بالكامل بنقرة واحدة.";
+"New Wi-Fi & SpringBoard keys" = "مفاتيح Wi-Fi وSpringBoard جديدة";
+"Added Wi-Fi UI options and more status bar, display and developer toggles." = "أُضيفت خيارات واجهة Wi-Fi والمزيد من مفاتيح شريط الحالة والعرض والمطوّر.";
+"Glass icons by default" = "أيقونات زجاجية افتراضيًا";
+"Tool icons now use Liquid Glass out of the box." = "تستخدم أيقونات الأدوات الآن Liquid Glass افتراضيًا.";
