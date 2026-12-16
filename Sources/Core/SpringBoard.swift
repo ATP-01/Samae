@@ -69,7 +69,7 @@ enum SBCatalog {
     static let groups: [String] = [
         "Dynamic Island", "Lock Screen", "Power", "Date & Time", "Status Bar",
         "AirDrop", "Writing Direction", "Liquid Glass", "Animations", "Experimental", "Gestures", "Diagnostics", "Camera",
-        "Display", "Safari", "Clipboard", "Accessibility", "Developer",
+        "Display", "Safari", "Clipboard", "Accessibility", "Wi-Fi", "Developer",
     ]
 
     static let tweaks: [SBTweak] = [
