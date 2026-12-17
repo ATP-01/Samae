@@ -926,3 +926,14 @@
 "Connected via sandbox token" = "Connected via sandbox token";
 "Connected automatically" = "Connected automatically";
 "Access Connected" = "Access Connected";
+
+// Icon Themes
+"Theme your app icons & auto-hide originals" = "Theme your app icons & auto-hide originals";
+"Paste" = "Paste";
+"Default" = "Default";
+"Theme source" = "Theme source";
+
+// Liquid Glass (system)
+"System glass" = "System glass";
+"Native iOS Liquid Glass switches. Tap Apply, then force-restart your device." = "Native iOS Liquid Glass switches. Tap Apply, then force-restart your device.";
+"Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first.";

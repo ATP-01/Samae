@@ -1,71 +1,38 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  LiquidGlassTool.swift
-//  Turns on the X (Twitter) Liquid Glass redesign by editing the app's local
-//  config. Data-layer only — no injection, no re-signing. Quit X fully first,
-//  then force-restart the device.
+//  Liquid Glass: the native iOS glass switches (moved here from System Tweaks)
+//  plus the X (Twitter) in-app glass redesign. Data-layer only — no injection,
+//  no re-signing.
 //
 
 import SwiftUI
 
 struct LiquidGlassTool: View {
     @StateObject private var store = GlassStore()
+    @EnvironmentObject private var sb: SpringBoardModel
+    @EnvironmentObject private var app: AppModel
+
+    private let glassGroup = "Liquid Glass"
 
     var body: some View {
         List {
-            switch store.phase {
-            case .idle, .checking:
-                Section {
-                    HStack(spacing: 10) {
-                        ProgressView()
-                        Text(L("Checking installed apps…")).foregroundStyle(.secondary)
-                    }
-                }
-            case .needsAccess:
-                Section {
-                    Label(L("File access isn't set up yet."), systemImage: "lock.trianglebadge.exclamationmark")
-                        .foregroundStyle(.orange)
-                    Text(L("Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first."))
-                        .font(.footnote).foregroundStyle(.secondary)
-                } header: {
-                    Label(L("Liquid Glass"), systemImage: "circle.hexagongrid.fill")
-                }
-            case .ready:
-                Section {
-                    Text(L("Fully quit X before toggling, then force-restart your device so the system doesn't write the old values back."))
-                        .font(.footnote).foregroundStyle(.secondary)
-                } header: {
-                    Label(L("Liquid Glass"), systemImage: "circle.hexagongrid.fill")
-                }
-                Section(store.name) {
-                    if store.available {
-                        Toggle(isOn: Binding(
-                            get: { store.enabled },
-                            set: { v in Task { await store.setEnabled(v) } })) {
-                            HStack(spacing: 12) {
-                                Image(systemName: "xmark")
-                                    .font(.system(size: 15, weight: .semibold))
-                                    .foregroundStyle(.primary)
-                                    .frame(width: 28, height: 28)
-                                    .samaeGlassSurface(cornerRadius: 7, tint: .primary.opacity(0.25))
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(store.name).foregroundStyle(.primary)
-                                    if !store.detail.isEmpty {
-                                        Text(store.detail).font(.caption).foregroundStyle(.secondary)
-                                    }
-                                }
-                            }
-                        }
-                        .disabled(store.busy)
-                    } else {
-                        Text(L("X not found, or never signed in.")).foregroundStyle(.secondary)
-                    }
-                }
-            }
+            systemGlassSection
+            xSection
         }
         .navigationTitle(L("Liquid Glass"))
+        .navigationBarTitleDisplayMode(.inline)
         .task { if store.phase == .idle { await store.bootstrap() } }
+        .task { await sb.load() }
         .refreshable { await store.bootstrap() }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(L("Apply")) { Task { await sb.apply(domains: [.globalPreferences]) } }
+                    .fontWeight(.semibold)
+                    .disabled(sb.busy || !sb.isDirty(for: [.globalPreferences]))
+            }
+        }
+        .overlay { if sb.busy { BusyOverlay(title: sb.busyTitle, log: sb.log) } }
         .alert(L("Liquid Glass"), isPresented: Binding(
             get: { store.message != nil || store.errorText != nil },
             set: { if !$0 { store.message = nil; store.errorText = nil } }
@@ -74,5 +41,103 @@ struct LiquidGlassTool: View {
         } message: {
             Text(store.errorText ?? store.message ?? "")
         }
+        .alert(Brand.name, isPresented: Binding(
+            get: { sb.alertMessage != nil },
+            set: { if !$0 { sb.alertMessage = nil; sb.suggestRespring = false } }
+        )) {
+            if sb.suggestRespring {
+                Button(L("Refresh SpringBoard")) { sb.alertMessage = nil; sb.suggestRespring = false; app.respring() }
+                Button(L("Later"), role: .cancel) { sb.alertMessage = nil; sb.suggestRespring = false }
+            } else {
+                Button(L("OK")) { sb.alertMessage = nil }
+            }
+        } message: {
+            Text(sb.alertMessage ?? "")
+        }
+    }
+
+    /// Native iOS Liquid Glass switches (moved here from System Tweaks).
+    @ViewBuilder
+    private var systemGlassSection: some View {
+        Section {
+            ForEach(SBCatalog.tweaks(in: glassGroup)) { tweak in
+                Toggle(isOn: Binding(
+                    get: { sb.state[tweak.key] ?? false },
+                    set: { sb.state[tweak.key] = $0 })) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L(tweak.titleKey))
+                        Text(L(tweak.detailKey)).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
+        } header: {
+            Label(L("System glass"), systemImage: "drop")
+        } footer: {
+            Text(L("Native iOS Liquid Glass switches. Tap Apply, then force-restart your device."))
+                .font(.footnote)
+        }
+    }
+
+    /// X (Twitter) in-app Liquid Glass redesign.
+    @ViewBuilder
+    private var xSection: some View {
+        switch store.phase {
+        case .idle, .checking:
+            Section("X") {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text(L("Checking installed apps…")).foregroundStyle(.secondary)
+                }
+            }
+        case .needsAccess:
+            Section("X") {
+                Label(L("File access isn't set up yet."), systemImage: "lock.trianglebadge.exclamationmark")
+                    .foregroundStyle(.orange)
+                Text(L("Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first."))
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+        case .failed:
+            Section("X") {
+                Label(L("The helper service is unavailable right now."), systemImage: "xmark.octagon")
+                    .foregroundStyle(.red)
+                Button(L("Try again")) { Task { await store.bootstrap() } }
+            }
+        case .ready:
+            Section {
+                if store.available {
+                    Toggle(isOn: Binding(
+                        get: { store.enabled },
+                        set: { v in Task { await store.setEnabled(v) } })) {
+                        glassRow("xmark", .primary, store.name, store.detail)
+                    }
+                    .disabled(store.busy)
+                } else {
+                    Text(L("X not found, or never signed in.")).foregroundStyle(.secondary)
+                }
+            } header: {
+                Text(store.name)
+            } footer: {
+                if store.available {
+                    Text(L("Fully quit X before toggling, then force-restart your device so the system doesn't write the old values back."))
+                        .font(.footnote)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func glassRow(_ icon: String, _ tint: Color, _ title: String, _ detail: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(tint)
+                .frame(width: 28, height: 28)
+                .samaeGlassSurface(cornerRadius: 7, tint: tint.opacity(0.25))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).foregroundStyle(.primary)
+                if !detail.isEmpty { Text(detail).font(.caption).foregroundStyle(.secondary) }
+            }
+        }
+        .padding(.vertical, 2)
     }
 }

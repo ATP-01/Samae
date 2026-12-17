@@ -165,7 +165,7 @@ struct IconThemeTool: View {
                 Text(L("Save the whole Home Screen \u{2014} including the current theme \u{2014} then switch back anytime."))
             }
         }
-        .navigationTitle(L("Custom App Icons"))
+        .navigationTitle(L("Icon Themes"))
         .navigationBarTitleDisplayMode(.inline)
         .task { await model.refreshApps() }
         .sheet(isPresented: $showBatch) {

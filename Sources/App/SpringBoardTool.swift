@@ -11,11 +11,12 @@ struct SpringBoardTool: View {
     @EnvironmentObject private var app: AppModel
     var domains: Set<PlistDomain> = [.springboard, .globalPreferences]
     var titleKey: String = "System Tweaks"
+    var hiddenGroups: Set<String> = []
     @State private var expanded: Set<String> = []
 
     var body: some View {
         List {
-            ForEach(SBCatalog.availableGroups(for: domains), id: \.self) { group in
+            ForEach(SBCatalog.availableGroups(for: domains).filter { !hiddenGroups.contains($0) }, id: \.self) { group in
                 Section {
                     DisclosureGroup(isExpanded: expandedBinding(for: group)) {
                         ForEach(SBCatalog.tweaks(in: group, domains: domains)) { tweak in

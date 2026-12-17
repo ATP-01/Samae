@@ -85,8 +85,8 @@ struct ToolsView: View {
                     IconThemeTool()
                 } label: {
                     ToolRow(icon: "app.badge.checkmark", tint: .pink,
-                            title: L("Custom App Icons"),
-                            detail: L("Replace icons & auto-hide originals"))
+                            title: L("Icon Themes"),
+                            detail: L("Theme your app icons & auto-hide originals"))
                 }
                 NavigationLink {
                     BadgeTool()
@@ -110,7 +110,7 @@ struct ToolsView: View {
                             detail: L("Hidden camera switches"))
                 }
                 NavigationLink {
-                    SpringBoardTool(domains: [.springboard, .globalPreferences, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd, .wifiUI], titleKey: "System Tweaks")
+                    SpringBoardTool(domains: [.springboard, .globalPreferences, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd, .wifiUI], titleKey: "System Tweaks", hiddenGroups: ["Liquid Glass"])
                 } label: {
                     ToolRow(icon: "switch.2", tint: .indigo,
                             title: L("System Tweaks"),

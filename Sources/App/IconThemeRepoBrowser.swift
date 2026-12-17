@@ -24,7 +24,27 @@ struct IconTheme: Codable, Identifiable, Hashable {
     let contact: Contact?
 
     var id: String { name }
-    var author: String? { contact?.Twitter ?? contact?.GitHub }
+
+    /// Developer handle to credit (Twitter preferred, then GitHub).
+    var authorHandle: String? {
+        if let t = contact?.Twitter, !t.trimmingCharacters(in: .whitespaces).isEmpty { return t }
+        if let g = contact?.GitHub, !g.trimmingCharacters(in: .whitespaces).isEmpty { return g }
+        return nil
+    }
+    var authorIsTwitter: Bool { !(contact?.Twitter ?? "").trimmingCharacters(in: .whitespaces).isEmpty }
+    /// Tappable profile URL built from the handle (bare handle, @handle, or URL).
+    var authorURL: URL? {
+        func normalize(_ raw: String, host: String) -> URL? {
+            let v = raw.trimmingCharacters(in: .whitespaces)
+            if v.isEmpty { return nil }
+            if v.hasPrefix("http://") || v.hasPrefix("https://") { return URL(string: v) }
+            let handle = v.hasPrefix("@") ? String(v.dropFirst()) : v
+            return URL(string: "https://\(host)/\(handle)")
+        }
+        if let t = contact?.Twitter, let u = normalize(t, host: "x.com") { return u }
+        if let g = contact?.GitHub, let u = normalize(g, host: "github.com") { return u }
+        return nil
+    }
 }
 
 // MARK: - Theme kind
@@ -203,24 +223,43 @@ struct ThemeRepoBrowser: View {
         NavigationStack {
             List {
                 Section {
-                    TextField(L("Repository JSON URL"), text: $repoURL)
-                        .textInputAutocapitalization(.never).autocorrectionDisabled()
-                        .font(.caption.monospaced())
-                    HStack {
-                        Button(L("Load")) { Task { await load() } }
-                            .disabled(loading || repoURL.trimmingCharacters(in: .whitespaces).isEmpty)
+                    HStack(spacing: 8) {
+                        Image(systemName: "link").foregroundStyle(.secondary)
+                        TextField(L("Repository JSON URL"), text: $repoURL)
+                            .textInputAutocapitalization(.never).autocorrectionDisabled()
+                            .font(.caption.monospaced())
+                        if !repoURL.isEmpty {
+                            Button { repoURL = "" } label: { Image(systemName: "xmark.circle.fill") }
+                                .buttonStyle(.plain).foregroundStyle(.tertiary)
+                        }
+                    }
+                    HStack(spacing: 10) {
+                        Button { Task { await load() } } label: {
+                            Label(L("Load"), systemImage: "arrow.clockwise")
+                        }
+                        .buttonStyle(.borderedProminent).controlSize(.small)
+                        .disabled(loading || repoURL.trimmingCharacters(in: .whitespaces).isEmpty)
+                        Button {
+                            if let s = UIPasteboard.general.string {
+                                repoURL = s.trimmingCharacters(in: .whitespacesAndNewlines)
+                            }
+                        } label: { Label(L("Paste"), systemImage: "doc.on.clipboard") }
+                        .buttonStyle(.bordered).controlSize(.small)
                         Spacer()
-                        Button(L("Use default repo")) {
+                        Button {
                             repoURL = kind.defaultRepoURL
                             IconThemeRepo.setCustomURL("", kind)
                             Task { await load() }
-                        }.foregroundStyle(.secondary)
+                        } label: { Label(L("Default"), systemImage: "arrow.uturn.backward") }
+                        .buttonStyle(.bordered).controlSize(.small).foregroundStyle(.secondary)
                     }
                     Picker(L("View"), selection: $gridMode) {
                         Label(L("Grid"), systemImage: "square.grid.2x2").tag(true)
                         Label(L("List"), systemImage: "list.bullet").tag(false)
                     }
                     .pickerStyle(.segmented)
+                } header: {
+                    Label(L("Theme source"), systemImage: "shippingbox")
                 } footer: {
                     Text(L("Paste any Cowabunga-format themes JSON URL, or use the built-in repo."))
                 }
@@ -285,14 +324,16 @@ struct ThemeRepoBrowser: View {
     private var gridContent: some View {
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
             ForEach(themes) { theme in
-                Button { Task { await pick(theme) } } label: {
-                    VStack(alignment: .leading, spacing: 6) {
-                        preview(theme).frame(height: 150).clipShape(RoundedRectangle(cornerRadius: 12))
-                        Text(theme.name).font(.subheadline).lineLimit(1).foregroundStyle(.primary)
+                VStack(alignment: .leading, spacing: 6) {
+                    Button { Task { await pick(theme) } } label: {
+                        preview(theme).frame(height: 150).frame(maxWidth: .infinity)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
+                    .buttonStyle(.plain)
+                    .disabled(working != nil)
+                    Text(theme.name).font(.subheadline).lineLimit(1).foregroundStyle(.primary)
+                    authorCredit(theme)
                 }
-                .buttonStyle(.plain)
-                .disabled(working != nil)
             }
         }
         .padding(.vertical, 4)
@@ -301,7 +342,7 @@ struct ThemeRepoBrowser: View {
     // Vertical list rows.
     private var listContent: some View {
         ForEach(themes) { theme in
-            Button { Task { await pick(theme) } } label: {
+            VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 12) {
                     preview(theme).frame(width: 52, height: 52).clipShape(RoundedRectangle(cornerRadius: 10))
                     VStack(alignment: .leading, spacing: 2) {
@@ -309,16 +350,29 @@ struct ThemeRepoBrowser: View {
                         if let d = theme.description, !d.isEmpty {
                             Text(d).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                         }
-                        if let a = theme.author, !a.isEmpty {
-                            Text(a).font(.caption2).foregroundStyle(.tertiary)
-                        }
                     }
                     Spacer(minLength: 0)
-                    Image(systemName: "arrow.down.circle").foregroundStyle(.secondary)
+                    Image(systemName: "arrow.down.circle.fill").foregroundStyle(.tint).imageScale(.large)
                 }
+                .contentShape(Rectangle())
+                .onTapGesture { if working == nil { Task { await pick(theme) } } }
+                authorCredit(theme)
+            }
+        }
+    }
+
+    /// Tappable developer credit — opens the theme author's X or GitHub profile.
+    @ViewBuilder
+    private func authorCredit(_ theme: IconTheme) -> some View {
+        if let handle = theme.authorHandle, let url = theme.authorURL {
+            let shown = theme.authorIsTwitter
+                ? (handle.hasPrefix("@") ? handle : "@\(handle)")
+                : handle
+            Link(destination: url) {
+                Label(shown, systemImage: theme.authorIsTwitter ? "at" : "chevron.left.forwardslash.chevron.right")
+                    .font(.caption2).foregroundStyle(.tint).lineLimit(1)
             }
             .buttonStyle(.plain)
-            .disabled(working != nil)
         }
     }
 

@@ -874,3 +874,14 @@
 "Connected via sandbox token" = "متصل عبر رمز صندوق العزل";
 "Connected automatically" = "متصل تلقائيًا";
 "Access Connected" = "الوصول متصل";
+
+// Icon Themes
+"Theme your app icons & auto-hide originals" = "نسّق أيقونات تطبيقاتك وأخفِ الأصلية تلقائيًا";
+"Paste" = "لصق";
+"Default" = "الافتراضي";
+"Theme source" = "مصدر الثيمات";
+
+// Liquid Glass (system)
+"System glass" = "زجاج النظام";
+"Native iOS Liquid Glass switches. Tap Apply, then force-restart your device." = "مفاتيح الزجاج السائل الأصلية في iOS. اضغط «تطبيق»، ثم أعد تشغيل جهازك إجباريًا.";
+"Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "افتح الإعدادات ثم «إعداد الوصول» واختر أي مجلد ضمن «على الآيفون»، أو استورد رمز صندوق العزل. يحاول Samae العثور على واحد تلقائيًا أولاً.";
