@@ -270,10 +270,6 @@ enum TwitterGlass {
         // One subtree grant on the parent reaches the app-data root even when
         // the deeper inode walk misses it.
         try? Hotd0g.grant("/private/var/mobile/Containers")
-        if let uuid = AppCatalog.bundleIDByContainerUUID().first(where: { $0.value == bundleID })?.key {
-            let p = root + "/" + uuid
-            if (try? Hotd0g.grant(p)) != nil { return [p] }
-        }
         guard (try? Hotd0g.grant(root)) != nil,
               let names = try? FileManager.default.contentsOfDirectory(atPath: root) else { return [] }
         var out: [String] = []

@@ -49,6 +49,7 @@ struct BadgeTool: View {
                         badgeDraft = item.badge
                     } label: {
                         HStack {
+                            AppIconView(bundleID: item.bundleID, name: item.displayName)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(item.displayName).foregroundStyle(.primary)
                                 Text(item.bundleID).font(.caption).foregroundStyle(.secondary)

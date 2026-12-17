@@ -169,6 +169,12 @@ final class BadgeStore {
                 knownIDs.insert(app.bundleID)
             }
         }
+        // Fill any still-unnamed entries from the LaunchServices store (CSStore)
+        // without adding store-only apps that aren't in the badge database.
+        let csNames = AppCatalog.nameByBundleID()
+        for bid in knownIDs where names[bid] == nil {
+            if let nm = csNames[bid] { names[bid] = nm }
+        }
         #endif
 
         let items = knownIDs.map { bid -> AppBadgeItem in

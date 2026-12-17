@@ -121,7 +121,7 @@ struct ToolsView: View {
                 } label: {
                     ToolRow(icon: "circle.hexagongrid.fill", tint: .pink,
                             title: L("Liquid Glass"),
-                            detail: L("Enable the X (Twitter) glass redesign"))
+                            detail: L("Glass switches for the system and X"))
                 }
                 NavigationLink {
                     SystemActionsView()

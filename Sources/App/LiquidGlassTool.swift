@@ -96,12 +96,6 @@ struct LiquidGlassTool: View {
                 Text(L("Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first."))
                     .font(.footnote).foregroundStyle(.secondary)
             }
-        case .failed:
-            Section("X") {
-                Label(L("The helper service is unavailable right now."), systemImage: "xmark.octagon")
-                    .foregroundStyle(.red)
-                Button(L("Try again")) { Task { await store.bootstrap() } }
-            }
         case .ready:
             Section {
                 if store.available {

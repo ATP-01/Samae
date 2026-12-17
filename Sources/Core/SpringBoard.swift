@@ -241,7 +241,7 @@ enum SBCatalog {
         SBTweak(key: "SBDisallowGlassTime", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disallow glass Lock Screen clock",
                 detailKey: "Stops the Lock Screen time from using the Liquid Glass treatment."),
-        SBTweak(key: "SBIconVisibility", domain: .globalPreferences, group: "Liquid Glass",
+        SBTweak(key: "SBIconVisibility", domain: .globalPreferences, group: "Experimental",
                 titleKey: "Icon visibility override",
                 detailKey: "Toggles the SBIconVisibility override. Test the effect on your build."),
         SBTweak(key: "SBDisallowGlassButtons", domain: .globalPreferences, group: "Liquid Glass",

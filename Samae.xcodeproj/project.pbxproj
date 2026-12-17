@@ -29,6 +29,7 @@
 		31975FF8666FF49563315F0C /* WhatsNewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF0217723C7D7B849B4E8F39 /* WhatsNewView.swift */; };
 		3423109BB8636A071D2575D1 /* PasscodeThemeErrorText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 377E6AB222E88234EC3CD00A /* PasscodeThemeErrorText.swift */; };
 		35E045CF042A158D278D7653 /* PosterStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC86B84CF142D47855427A03 /* PosterStore.swift */; };
+		36479AF082A41874D5F3A409 /* AccessBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35A2213EB4D66228AA7ACA30 /* AccessBridge.swift */; };
 		3735FBB2001BBFB53F605500 /* WalletCardTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC4478EF74B5193EE3008DA2 /* WalletCardTool.swift */; };
 		38B668875EF8351476E17154 /* StatusBarTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71CFB0334C6CEAD928D2D84A /* StatusBarTool.swift */; };
 		38F76DAD7D0468C050E3C61B /* LiquidGlass.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2C1C80947C8E32C422C94F1 /* LiquidGlass.swift */; };
@@ -66,6 +67,7 @@
 		AB33E7AFE906F9FB15AE654B /* IconThemeRepoBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A315CBF7040387F34726A75 /* IconThemeRepoBrowser.swift */; };
 		AE0A57EE1E552E56AEA1ABD1 /* IconLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BD9140B24A45B08BC949381 /* IconLayout.swift */; };
 		B881C3069CE5C1FC3504A404 /* StatusBar.m in Sources */ = {isa = PBXBuildFile; fileRef = FC8CAFD2CFD2BFE4F69188AF /* StatusBar.m */; };
+		B9968A647F5C212AB8996B21 /* AppIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72D48BC2FD57E35866649474 /* AppIconView.swift */; };
 		BDA38F324BAE2D732E6F6FC1 /* ProfilesTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A2DBCB5C088CD9C1CF101C5 /* ProfilesTool.swift */; };
 		BDF8607B8344A0C0F60714CD /* PlistStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2D088A56E88A7F72380AB7F /* PlistStore.swift */; };
 		BF549FF592C6D240093389DA /* StatusBarArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22250123169289B04E66773 /* StatusBarArchive.swift */; };
@@ -86,8 +88,10 @@
 		DA115A9D9EF714364E4E7434 /* CardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D662767CB3C68210DE88D745 /* CardStore.swift */; };
 		DAA9B6D401EF008CD434E5E3 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C159041E4C8AB69A6D7FF38 /* AppModel.swift */; };
 		DCAE054E75B29EA4A748A59D /* LockScreenDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADDEB108DB584DB0674ACAF8 /* LockScreenDesign.swift */; };
+		DFF939D26BB08934974D1976 /* CSStore.m in Sources */ = {isa = PBXBuildFile; fileRef = D77E700B160E4544F8E7820C /* CSStore.m */; };
 		E43EEB7B52268E890F960367 /* BackupsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E244F532513C452E019AC3 /* BackupsView.swift */; };
 		E5E682C5A57D29D0D5D3FDE8 /* BadgeIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74770ED0539BE1DB4833C190 /* BadgeIntents.swift */; };
+		E71F4141B9DAC14E4F865569 /* CSSandbox.m in Sources */ = {isa = PBXBuildFile; fileRef = 691B490806BE2EE71111B831 /* CSSandbox.m */; };
 		E72A17B3E8D6360F84E9378A /* KeypadThemeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF1B8CD5838B7E876C876239 /* KeypadThemeStore.swift */; };
 		E7A0BF11F004AF15E129ACCE /* CleanerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CB4B7EDD992E2D7BEB9515 /* CleanerStore.swift */; };
 		ED17BF31F305B4CAF3D51757 /* CarPlayWallpaperTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A94A297AECF9EB9FA851649 /* CarPlayWallpaperTool.swift */; };
@@ -150,6 +154,7 @@
 		31FD7E3BF90FCA4FBB6860C3 /* AirBeepStopSilence.caf */ = {isa = PBXFileReference; path = AirBeepStopSilence.caf; sourceTree = "<group>"; };
 		3219ACE8FC4D1D4C230EC87B /* BinaryPlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinaryPlist.swift; sourceTree = "<group>"; };
 		33BFDAD9A6BF8DB143877B0B /* StatusBarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarStore.swift; sourceTree = "<group>"; };
+		35A2213EB4D66228AA7ACA30 /* AccessBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessBridge.swift; sourceTree = "<group>"; };
 		36871EC5ABBA44E546FB62FD /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
 		36D637B71B63D2722BD83800 /* CCBitmapWriter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CCBitmapWriter.h; sourceTree = "<group>"; };
 		377E6AB222E88234EC3CD00A /* PasscodeThemeErrorText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasscodeThemeErrorText.swift; sourceTree = "<group>"; };
@@ -160,6 +165,7 @@
 		462F8E921BFE4796F2CCA65A /* ToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsView.swift; sourceTree = "<group>"; };
 		475AE430F1522D8286BCD2AF /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
 		4EB48019A23007D64BEA31E9 /* StatusBar.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StatusBar.h; sourceTree = "<group>"; };
+		54935968C0DF6E2B447ABB11 /* CSStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CSStore.h; sourceTree = "<group>"; };
 		5856BDA219A86F80FAE8FADF /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		59A1197B9DDFCE11AEC8498E /* CallToneTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallToneTool.swift; sourceTree = "<group>"; };
 		5AEF5094682895CF9732693F /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -174,9 +180,11 @@
 		61971BA946158FB06D33E83A /* SamaeWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SamaeWidgets.swift; sourceTree = "<group>"; };
 		67A006D12156C8915A19A5A5 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
 		68245A619C7201EFBA7B6CE4 /* AnimatedImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedImageView.swift; sourceTree = "<group>"; };
+		691B490806BE2EE71111B831 /* CSSandbox.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CSSandbox.m; sourceTree = "<group>"; };
 		6A94A297AECF9EB9FA851649 /* CarPlayWallpaperTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlayWallpaperTool.swift; sourceTree = "<group>"; };
 		6BD9140B24A45B08BC949381 /* IconLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconLayout.swift; sourceTree = "<group>"; };
 		71CFB0334C6CEAD928D2D84A /* StatusBarTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarTool.swift; sourceTree = "<group>"; };
+		72D48BC2FD57E35866649474 /* AppIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconView.swift; sourceTree = "<group>"; };
 		74770ED0539BE1DB4833C190 /* BadgeIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeIntents.swift; sourceTree = "<group>"; };
 		74C729F4D9356BD2AE856E52 /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/Localizable.strings; sourceTree = "<group>"; };
 		74CAAF419DF40AA0B88DAF8D /* IconBatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconBatchView.swift; sourceTree = "<group>"; };
@@ -213,14 +221,17 @@
 		BBE0CDD99625E909D4F3E035 /* CardFace-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "CardFace-Bridging-Header.h"; sourceTree = "<group>"; };
 		BC86B84CF142D47855427A03 /* PosterStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PosterStore.swift; sourceTree = "<group>"; };
 		BF1B8CD5838B7E876C876239 /* KeypadThemeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeypadThemeStore.swift; sourceTree = "<group>"; };
+		BF9D2D0B8061E9334869F01D /* CSLog.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CSLog.h; sourceTree = "<group>"; };
 		C2C1C80947C8E32C422C94F1 /* LiquidGlass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlass.swift; sourceTree = "<group>"; };
 		C5B494EA884A93A4B9F73562 /* WalletCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletCard.swift; sourceTree = "<group>"; };
+		C9EA74EF8800064AB002BC8B /* CSSandbox.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CSSandbox.h; sourceTree = "<group>"; };
 		CA2CD27FD49B21204D6038CD /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		CA4BB701D0C62860A0B32AB3 /* StorageMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageMigration.swift; sourceTree = "<group>"; };
 		CD29CE94E8B2923F5CF2239A /* SamaeLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SamaeLog.swift; sourceTree = "<group>"; };
 		CF0217723C7D7B849B4E8F39 /* WhatsNewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewView.swift; sourceTree = "<group>"; };
 		D2E244F532513C452E019AC3 /* BackupsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupsView.swift; sourceTree = "<group>"; };
 		D662767CB3C68210DE88D745 /* CardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStore.swift; sourceTree = "<group>"; };
+		D77E700B160E4544F8E7820C /* CSStore.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CSStore.m; sourceTree = "<group>"; };
 		DC4478EF74B5193EE3008DA2 /* WalletCardTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletCardTool.swift; sourceTree = "<group>"; };
 		DCF2E695C61A5F2F42480FB6 /* AppCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCatalog.swift; sourceTree = "<group>"; };
 		E3E8CCE41B7173EA43C5B965 /* SystemActionsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemActionsStore.swift; sourceTree = "<group>"; };
@@ -267,6 +278,7 @@
 		587BE383D253E960F92E1CFC /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				35A2213EB4D66228AA7ACA30 /* AccessBridge.swift */,
 				DCF2E695C61A5F2F42480FB6 /* AppCatalog.swift */,
 				0404C39E563FB695C458FA99 /* BadgeStore.swift */,
 				3219ACE8FC4D1D4C230EC87B /* BinaryPlist.swift */,
@@ -274,6 +286,11 @@
 				2C76A17F717D98AA1E5B70F4 /* CarPlayWallpaperStore.swift */,
 				18CB4B7EDD992E2D7BEB9515 /* CleanerStore.swift */,
 				5F67E46D0E218C0A167719DE /* CPBitmapTemplate.swift */,
+				BF9D2D0B8061E9334869F01D /* CSLog.h */,
+				C9EA74EF8800064AB002BC8B /* CSSandbox.h */,
+				691B490806BE2EE71111B831 /* CSSandbox.m */,
+				54935968C0DF6E2B447ABB11 /* CSStore.h */,
+				D77E700B160E4544F8E7820C /* CSStore.m */,
 				7E02903EF16C055F14D4E0B9 /* DialerThemeStore.swift */,
 				0950739FA58BB73A4E4FAAE3 /* GlassStore.swift */,
 				5C3DCAD5EFFBA7C264D1F73F /* Hotd0g.swift */,
@@ -365,6 +382,7 @@
 			children = (
 				195B1B6E1B8FB5D444A18487 /* AboutView.swift */,
 				68245A619C7201EFBA7B6CE4 /* AnimatedImageView.swift */,
+				72D48BC2FD57E35866649474 /* AppIconView.swift */,
 				3C159041E4C8AB69A6D7FF38 /* AppModel.swift */,
 				D2E244F532513C452E019AC3 /* BackupsView.swift */,
 				74770ED0539BE1DB4833C190 /* BadgeIntents.swift */,
@@ -563,8 +581,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				FFD8D134DA0B9E0C058015D5 /* AboutView.swift in Sources */,
+				36479AF082A41874D5F3A409 /* AccessBridge.swift in Sources */,
 				51EF6811D55D86877B16DFF6 /* AnimatedImageView.swift in Sources */,
 				C3A45715A98432C1900F13BD /* AppCatalog.swift in Sources */,
+				B9968A647F5C212AB8996B21 /* AppIconView.swift in Sources */,
 				DAA9B6D401EF008CD434E5E3 /* AppModel.swift in Sources */,
 				E43EEB7B52268E890F960367 /* BackupsView.swift in Sources */,
 				9F6E3CCE6DB9FF0CE16A4179 /* BadgeIntents.swift in Sources */,
@@ -574,6 +594,8 @@
 				EE9024542CC0AB808B51A828 /* Brand.swift in Sources */,
 				903BEB484A36E36E98F22141 /* CCBitmapWriter.m in Sources */,
 				3BCDE0906906F0BD17480E1C /* CPBitmapTemplate.swift in Sources */,
+				E71F4141B9DAC14E4F865569 /* CSSandbox.m in Sources */,
+				DFF939D26BB08934974D1976 /* CSStore.m in Sources */,
 				19E96BEB395170A8760447A5 /* CallToneTool.swift in Sources */,
 				A099D1FC5E3EACC61C00F347 /* CarPlayWallpaperStore.swift in Sources */,
 				ED17BF31F305B4CAF3D51757 /* CarPlayWallpaperTool.swift in Sources */,

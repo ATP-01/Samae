@@ -98,6 +98,7 @@ private struct AppCachesView: View {
                         Section {
                             ForEach(kindItems) { item in
                                 HStack {
+                                    AppIconView(bundleID: item.bundleID, name: item.displayName)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(item.displayName)
                                         Text(verbatim: item.bundleID)

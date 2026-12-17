@@ -131,23 +131,6 @@ enum CleanerStore {
     /// Every container with a non-trivial cache, grouped by kind, largest first.
     // MARK: - Friendly naming
 
-    /// Big-name apps whose preference/group domains don't match (or aren't) their
-    /// installed bundle id, where vendor-matching against installed apps can miss.
-    private static let curatedVendor: [String: String] = [
-        "com.instagram": "Instagram", "com.burbn": "Instagram",
-        "com.facebook": "Facebook", "com.atebits": "X",
-        "com.google": "Google", "com.github": "GitHub",
-        "com.ihoment": "Govee", "com.teslamotors": "Tesla",
-        "com.outsystems": "OutSystems", "net.whatsapp": "WhatsApp",
-        "com.toyopagroup": "Snapchat", "com.zhiliaoapp": "TikTok",
-        "ph.telegra": "Telegram",
-    ]
-
-    private static func vendorPrefix(_ bid: String) -> String {
-        let p = bid.split(separator: ".")
-        return p.count >= 2 ? p.prefix(2).joined(separator: ".") : bid
-    }
-
     /// Pulls the first reverse-DNS run out of a messy preference/group domain and
     /// strips wrapper prefixes (group., FBPreferencesKit_). Returns nil if there
     /// is no reverse-DNS token (e.g. a bare UUID-named plist).
@@ -163,46 +146,29 @@ enum CleanerStore {
         return String(t[rr])
     }
 
-    /// Best human name for a container, given its raw id and the installed-app
-    /// indexes: exact/sub-domain match against installed apps (longest prefix
-    /// first), then a single-app vendor match, then a curated map, then a
-    /// prettified fallback.
+    /// Display name for a container from its recorded bundle id: the exact id
+    /// (then longer→vendor prefixes) against the LaunchServices store names,
+    /// else a prettified fallback.
     static func resolveName(rawID: String?, uuid: String, kind: CacheKind,
-                            lsNames: [String: String], vendorIndex: [String: String]) -> String {
+                            lsNames: [String: String]) -> String {
         guard let raw = rawID, let norm = normalizedBundleID(raw) else {
             return (kind == .appGroups ? "Group " : "App ") + uuid.prefix(8)
         }
         let labels = norm.split(separator: ".").map(String.init)
-        var depth = min(labels.count, 4)
+        var depth = labels.count
         while depth >= 2 {
             let prefix = labels.prefix(depth).joined(separator: ".")
             if let n = lsNames[prefix] { return n }
-            if let n = lsNames.first(where: { $0.key == prefix || $0.key.hasPrefix(prefix + ".") })?.value { return n }
             depth -= 1
         }
-        let vendor = vendorPrefix(norm)
-        if let n = vendorIndex[vendor] { return n }
-        if let n = curatedVendor[vendor] ?? curatedVendor[norm] { return n }
         return IconThemeStore.friendlyName(for: norm)
     }
 
     static func scanAppCaches(progress: (Int, Int) -> Void = { _, _ in },
                               log: (String) -> Void = { SamaeLog.shared.append("[cleaner] " + $0) }) -> [AppCacheItem] {
-        let lsByUUID = AppCatalog.bundleIDByContainerUUID()
         let lsNames = AppCatalog.nameByBundleID()
         let known = Set(IconThemeStore.displayNameMap().keys).union(lsNames.keys)
-        // Vendor (first two labels) → app name, only for vendors with a single
-        // installed app, so a generic vendor can't mislabel an unknown container.
-        var vCount: [String: Int] = [:]
-        var vName: [String: String] = [:]
-        for (bid, nm) in lsNames {
-            let v = vendorPrefix(bid)
-            vCount[v, default: 0] += 1
-            if vName[v] == nil { vName[v] = nm }
-        }
-        var vendorIndex: [String: String] = [:]
-        for (v, c) in vCount where c == 1 { vendorIndex[v] = vName[v] }
-        log("LaunchServices mapped \(lsByUUID.count) container(s)")
+        log("LaunchServices store: \(lsNames.count) app name(s)")
 
         // Grant the Containers parent once: a single subtree grant covers
         // Data/Application, Shared/AppGroup and Data/PluginKitPlugin, which the
@@ -233,9 +199,8 @@ enum CleanerStore {
             done += 1
             progress(done, total)
             guard bytes >= minReported else { continue }
-            let rawID = lsByUUID[entry.uuid] ?? bundleID(forContainer: container, known: known)
-            let name = resolveName(rawID: rawID, uuid: entry.uuid, kind: kind,
-                                   lsNames: lsNames, vendorIndex: vendorIndex)
+            let rawID = bundleID(forContainer: container, known: known)
+            let name = resolveName(rawID: rawID, uuid: entry.uuid, kind: kind, lsNames: lsNames)
             items.append(AppCacheItem(kind: kind, bundleID: rawID ?? entry.uuid,
                                       displayName: name, container: container, bytes: bytes))
         }

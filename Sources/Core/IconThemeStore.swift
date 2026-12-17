@@ -556,9 +556,9 @@ final class IconThemeStore {
 
     // MARK: - Friendly App Name Lookup
 
-    /// Bundle IDs of apps actually installed on this device, via the private
-    /// LSApplicationWorkspace API. Returns an empty set if the API is unavailable
-    /// (callers then skip filtering rather than block every icon).
+    /// Bundle IDs of apps installed on this device: the home-screen scan plus the
+    /// LaunchServices store (CSStore). Empty-tolerant — callers skip filtering
+    /// rather than block every icon when nothing is found.
     static func installedBundleIDs() -> Set<String> {
         var ids = Set<String>()
 
@@ -572,25 +572,9 @@ final class IconThemeStore {
             }
         }
 
-        // Best-effort union with LSApplicationWorkspace. On a self-signed build
-        // without the private entitlement this returns nothing on iOS 26/27, so
-        // it only ever *adds* apps (e.g. App Library entries not in IconState).
-        if let cls = objc_getClass("LSApplicationWorkspace") as? NSObject.Type,
-           let ws = cls.perform(Selector(("defaultWorkspace")))?.takeUnretainedValue() as? NSObject {
-            for listSel in ["allInstalledApplications", "allApplications"] {
-                guard let apps = ws.perform(Selector((listSel)))?
-                    .takeUnretainedValue() as? [NSObject] else { continue }
-                for app in apps {
-                    for idSel in ["bundleIdentifier", "applicationIdentifier"] {
-                        if let bid = app.perform(Selector((idSel)))?
-                            .takeUnretainedValue() as? String, bid.contains(".") {
-                            ids.insert(bid)
-                            break
-                        }
-                    }
-                }
-            }
-        }
+        // Union with the LaunchServices store (CSStore): adds installed apps that
+        // aren't currently on a home screen. Empty when the store can't be read.
+        for bid in AppCatalog.nameByBundleID().keys where bid.contains(".") { ids.insert(bid) }
         return ids
     }
 
