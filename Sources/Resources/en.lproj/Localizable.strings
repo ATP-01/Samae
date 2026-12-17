@@ -937,3 +937,65 @@
 "System glass" = "System glass";
 "Native iOS Liquid Glass switches. Tap Apply, then force-restart your device." = "Native iOS Liquid Glass switches. Tap Apply, then force-restart your device.";
 "Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first.";
+
+/* Session additions: themes, Control Center, floating tab bar */
+"Theme" = "Theme";
+"Automatic" = "Automatic";
+"Glass switches for the system and X" = "Glass switches for the system and X";
+"Accent color for Samae, with presets drawn from the app icon. Light/Dark applies to Samae only." = "Accent color for Samae, with presets drawn from the app icon. Light/Dark applies to Samae only.";
+"Default Blue" = "Default Blue";
+"Glass Blue" = "Glass Blue";
+"Glass Lavender" = "Glass Lavender";
+"Glass Pink" = "Glass Pink";
+"Glass Peach" = "Glass Peach";
+"Glass Mint" = "Glass Mint";
+"Control Center" = "Control Center";
+"Icon font size" = "Icon font size";
+"Point size of the Control Center icon glyphs." = "Point size of the Control Center icon glyphs.";
+"Icon font weight" = "Icon font weight";
+"Glyph weight, 0 (light) to 1 (bold)." = "Glyph weight, 0 (light) to 1 (bold).";
+"Icon vertical offset" = "Icon vertical offset";
+"Moves the glyph up (negative) or down (positive)." = "Moves the glyph up (negative) or down (positive).";
+"Icon image scale" = "Icon image scale";
+"Scale factor for the glyph image." = "Scale factor for the glyph image.";
+"Text line alignment" = "Text line alignment";
+"Baseline alignment" = "Baseline alignment";
+"left, center or right." = "left, center or right.";
+"pt" = "pt";
+"x" = "×";
+"Floating tab bar" = "Floating tab bar";
+"Uses the floating Liquid Glass tab bar in apps that support it. Force-restart after applying." = "Uses the floating Liquid Glass tab bar in apps that support it. Force-restart after applying.";
+"Experimental — these Control Center icon-layout values may have no effect on some builds. Enable a key, adjust it, then Apply and force-restart." = "Experimental — these Control Center icon-layout values may have no effect on some builds. Enable a key, adjust it, then Apply and force-restart.";
+
+/* 2.2 What's New */
+"Real app names everywhere" = "Real app names everywhere";
+"App icons in Badges & Cleaner" = "App icons in Badges & Cleaner";
+"App themes" = "App themes";
+"Control Center layout" = "Control Center layout";
+"More translations" = "More translations";
+"App names now come from the LaunchServices store, so Badges and Cleaner show the right names on iOS 27." = "App names now come from the LaunchServices store, so Badges and Cleaner show the right names on iOS 27.";
+"Each app now shows its real icon next to its name." = "Each app now shows its real icon next to its name.";
+"Pick an accent color with presets matched to the app icon, plus Light or Dark." = "Pick an accent color with presets matched to the app icon, plus Light or Dark.";
+"Toggle the Liquid Glass floating tab bar from the Liquid Glass page." = "Toggle the Liquid Glass floating tab bar from the Liquid Glass page.";
+"New Control Center group: tweak icon size, weight, offset, scale and alignment." = "New Control Center group: tweak icon size, weight, offset, scale and alignment.";
+"Every new option is translated across all supported languages." = "Every new option is translated across all supported languages.";
+
+/* Theme: card & background */
+"Card color" = "Card color";
+"Card opacity" = "Card opacity";
+"Reset card style" = "Reset card style";
+"Choose background photo" = "Choose background photo";
+"Change background photo" = "Change background photo";
+"Remove background photo" = "Remove background photo";
+
+/* Control Center alignment picker */
+"Left" = "Left";
+"Center" = "Center";
+"Right" = "Right";
+"How the icon label lines are aligned." = "How the icon label lines are aligned.";
+"How the glyph sits on its baseline." = "How the glyph sits on its baseline.";
+
+/* 2.4 What's New */
+"Accent presets matched to the icon, Light/Dark, a custom card color and transparency, and a photo background." = "Accent presets matched to the icon, Light/Dark, a custom card color and transparency, and a photo background.";
+"Status bar carrier fix" = "Status bar carrier fix";
+"Renaming the carrier no longer forces the 5G indicator." = "Renaming the carrier no longer forces the 5G indicator.";

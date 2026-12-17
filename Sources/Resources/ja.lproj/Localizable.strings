@@ -777,3 +777,103 @@
 "Re-assert tweak changes" = "調整の変更を再適用";
 "Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower — turn on only if changes don't stick." = "GlobalPreferences の調整を複数回書き込んで iOS が元に戻せないようにし、システムが書き戻した場合は警告します。遅くなります — 変更が定着しない場合のみオンにしてください。";
 "iOS wrote the old values back right after saving — the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more." = "保存直後に iOS が古い値を書き戻しました — システムが変更を元に戻しました。今すぐデバイスを強制再起動してください。それでも戻る場合は、もう一度適用してください。";
+
+/* Session additions: themes, Control Center, floating tab bar */
+"Theme" = "テーマ";
+"Automatic" = "自動";
+"Glass switches for the system and X" = "システムとXのガラス切り替え";
+"Accent color for Samae, with presets drawn from the app icon. Light/Dark applies to Samae only." = "Samae のアクセントカラー。アプリアイコンから取ったプリセット付き。ライト/ダークは Samae のみに適用されます。";
+"Default Blue" = "デフォルトブルー";
+"Glass Blue" = "グラスブルー";
+"Glass Lavender" = "グラスラベンダー";
+"Glass Pink" = "グラスピンク";
+"Glass Peach" = "グラスピーチ";
+"Glass Mint" = "グラスミント";
+"Control Center" = "コントロールセンター";
+"Icon font size" = "アイコンのフォントサイズ";
+"Point size of the Control Center icon glyphs." = "コントロールセンターのアイコングリフのポイントサイズ。";
+"Icon font weight" = "アイコンのフォントの太さ";
+"Glyph weight, 0 (light) to 1 (bold)." = "グリフの太さ、0（細い）〜1（太い）。";
+"Icon vertical offset" = "アイコンの垂直オフセット";
+"Moves the glyph up (negative) or down (positive)." = "グリフを上（負の値）または下（正の値）に移動します。";
+"Icon image scale" = "アイコン画像の倍率";
+"Scale factor for the glyph image." = "グリフ画像の拡大率。";
+"Text line alignment" = "テキスト行の配置";
+"Baseline alignment" = "ベースラインの配置";
+"left, center or right." = "左、中央、または右。";
+"pt" = "pt";
+"x" = "×";
+"Floating tab bar" = "フローティングタブバー";
+"Uses the floating Liquid Glass tab bar in apps that support it. Force-restart after applying." = "対応アプリでフローティングの Liquid Glass タブバーを使用します。適用後にデバイスを強制再起動してください。";
+"Experimental — these Control Center icon-layout values may have no effect on some builds. Enable a key, adjust it, then Apply and force-restart." = "実験的 — これらのコントロールセンターのアイコン配置の値は、一部のビルドでは効果がない場合があります。キーを有効にして調整し、適用してから強制再起動してください。";
+
+/* 2.2 What's New */
+"Real app names everywhere" = "すべての場所で正しいアプリ名";
+"App icons in Badges & Cleaner" = "バッジとクリーナーにアプリアイコン";
+"App themes" = "アプリのテーマ";
+"Control Center layout" = "コントロールセンターのレイアウト";
+"More translations" = "翻訳の追加";
+"App names now come from the LaunchServices store, so Badges and Cleaner show the right names on iOS 27." = "アプリ名を LaunchServices ストアから取得するようになり、iOS 27 でもバッジとクリーナーに正しい名前が表示されます。";
+"Each app now shows its real icon next to its name." = "各アプリの名前の横に実際のアイコンが表示されます。";
+"Pick an accent color with presets matched to the app icon, plus Light or Dark." = "アプリアイコンに合わせたプリセットのアクセントカラーを選択でき、ライト／ダークも設定できます。";
+"Toggle the Liquid Glass floating tab bar from the Liquid Glass page." = "Liquid Glass ページからフローティングの Liquid Glass タブバーを切り替えられます。";
+"New Control Center group: tweak icon size, weight, offset, scale and alignment." = "新しいコントロールセンターグループ：アイコンのサイズ、太さ、オフセット、倍率、配置を調整できます。";
+"Every new option is translated across all supported languages." = "新しいオプションはすべて、対応するすべての言語に翻訳されています。";
+
+/* Theme: card & background */
+"Card color" = "カードの色";
+"Card opacity" = "カードの不透明度";
+"Reset card style" = "カードスタイルをリセット";
+"Choose background photo" = "背景写真を選択";
+"Change background photo" = "背景写真を変更";
+"Remove background photo" = "背景写真を削除";
+
+/* Control Center alignment picker */
+"Left" = "左";
+"Center" = "中央";
+"Right" = "右";
+"How the icon label lines are aligned." = "アイコンラベルの行の揃え方。";
+"How the glyph sits on its baseline." = "グリフがベースラインにどう配置されるか。";
+
+/* Backlog completion */
+"Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "WeChat、QQ、X、Weibo、Taobao、RED のガラスデザイン";
+"Checking installed apps…" = "インストール済みアプリを確認中…";
+"File access isn't set up yet." = "ファイルアクセスはまだ設定されていません。";
+"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "ツール → アクセスを設定 を開き、「このiPhone内」内の任意のフォルダを選ぶか、Sandbox Token をインポートしてください。Samae はまず自動で探します。";
+"The helper service is unavailable right now." = "ヘルパーサービスは現在利用できません。";
+"Try again" = "再試行";
+"Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "切り替える前にアプリを完全に終了し、その後デバイスを強制再起動して、システムが古い値を書き戻さないようにしてください。";
+"WeChat not found, or never signed in." = "WeChat が見つからないか、サインインしたことがありません。";
+"QQ not detected, or never signed in." = "QQ が検出されないか、サインインしたことがありません。";
+"Account" = "アカウント";
+"Other apps" = "その他のアプリ";
+"Not installed" = "未インストール";
+"%@ turned on. Fully quit the app, then force-restart your device." = "%@ をオンにしました。アプリを完全に終了し、デバイスを強制再起動してください。";
+"%@ turned off. Fully quit the app, then force-restart your device." = "%@ をオフにしました。アプリを完全に終了し、デバイスを強制再起動してください。";
+"Couldn't apply the change. Make sure the app is fully closed and try again." = "変更を適用できませんでした。アプリが完全に閉じていることを確認して、もう一度お試しください。";
+"Full file access (unsandboxed)." = "完全なファイルアクセス（サンドボックスなし）。";
+"File access via imported token." = "インポートしたトークンによるファイルアクセス。";
+"File access via carrier folder." = "キャリアフォルダによるファイルアクセス。";
+"No file-access route yet." = "ファイルアクセスの経路がまだありません。";
+"Enable the X (Twitter) glass redesign" = "X（Twitter）のガラスデザインを有効にする";
+"X not found, or never signed in." = "X が見つからないか、サインインしたことがありません。";
+"X turned on. Fully quit X, then force-restart your device." = "X をオンにしました。X を完全に終了し、デバイスを強制再起動してください。";
+"X turned off. Fully quit X, then force-restart your device." = "X をオフにしました。X を完全に終了し、デバイスを強制再起動してください。";
+"Couldn't apply the change. Make sure X is fully closed and try again." = "変更を適用できませんでした。X が完全に閉じていることを確認して、もう一度お試しください。";
+"Automatic (On My iPhone)" = "自動（このiPhone内）";
+"Full access — no sandbox" = "フルアクセス — サンドボックスなし";
+"Connected via sandbox token" = "サンドボックストークンで接続済み";
+"Connected automatically" = "自動で接続済み";
+"Access Connected" = "アクセス接続済み";
+"Theme your app icons & auto-hide originals" = "アプリアイコンをテーマ化し、オリジナルを自動で隠します";
+"Paste" = "ペースト";
+"Default" = "デフォルト";
+"Theme source" = "テーマソース";
+"System glass" = "システムガラス";
+"Native iOS Liquid Glass switches. Tap Apply, then force-restart your device." = "ネイティブ iOS の Liquid Glass スイッチ。適用 をタップし、デバイスを強制再起動してください。";
+"Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "設定 → アクセスを設定 を開き、「このiPhone内」内の任意のフォルダを選ぶか、Sandbox Token をインポートしてください。Samae はまず自動で探します。";
+
+/* 2.4 What's New */
+"Accent presets matched to the icon, Light/Dark, a custom card color and transparency, and a photo background." = "アイコンに合わせたアクセントプリセット、ライト/ダーク、カスタムのカード色と透明度、写真背景。";
+"Status bar carrier fix" = "ステータスバーのキャリア修正";
+"Renaming the carrier no longer forces the 5G indicator." = "キャリア名を変更しても 5G 表示が強制されなくなりました。";

@@ -11,6 +11,8 @@ struct RootView: View {
     @EnvironmentObject private var updates: UpdateModel
     @AppStorage("Samae.acceptedWelcome.v2") private var acceptedWelcome = false
     @AppStorage("Samae.lastSeenVersion") private var lastSeenVersion = ""
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
+    @AppStorage(AppAppearance.key) private var appearance = AppAppearance.system.rawValue
     @State private var tab = 0
 
     var body: some View {
@@ -25,7 +27,8 @@ struct RootView: View {
                 .tabItem { Label(L("Settings"), systemImage: "gearshape") }
                 .tag(2)
         }
-        .tint(.blue)
+        .tint(AppThemeStore.theme(for: themeID).accent)
+        .preferredColorScheme((AppAppearance(rawValue: appearance) ?? .system).colorScheme)
         .task { await model.bootstrap() }
         .task { await updates.checkIfDue() }
         .sheet(isPresented: Binding(get: { !acceptedWelcome }, set: { _ in })) {

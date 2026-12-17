@@ -891,3 +891,103 @@
 "Re-assert tweak changes" = "反复写入调整更改";
 "Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower — turn on only if changes don't stick." = "多次写入 GlobalPreferences 调整，使 iOS 无法将其还原，并在系统写回时提醒你。较慢 — 仅在更改无法保留时开启。";
 "iOS wrote the old values back right after saving — the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more." = "保存后 iOS 立即写回了旧值 — 系统还原了更改。请立即强制重启设备；如果仍被还原，请再应用一次。";
+
+/* Session additions: themes, Control Center, floating tab bar */
+"Theme" = "主题";
+"Automatic" = "自动";
+"Glass switches for the system and X" = "系统与 X 的玻璃开关";
+"Accent color for Samae, with presets drawn from the app icon. Light/Dark applies to Samae only." = "Samae 的强调色，预设取自应用图标。浅色/深色仅应用于 Samae。";
+"Default Blue" = "默认蓝";
+"Glass Blue" = "玻璃蓝";
+"Glass Lavender" = "玻璃薰衣草";
+"Glass Pink" = "玻璃粉";
+"Glass Peach" = "玻璃桃";
+"Glass Mint" = "玻璃薄荷";
+"Control Center" = "控制中心";
+"Icon font size" = "图标字体大小";
+"Point size of the Control Center icon glyphs." = "控制中心图标字形的磅值大小。";
+"Icon font weight" = "图标字体粗细";
+"Glyph weight, 0 (light) to 1 (bold)." = "字形粗细，0（细）到 1（粗）。";
+"Icon vertical offset" = "图标垂直偏移";
+"Moves the glyph up (negative) or down (positive)." = "将字形上移（负值）或下移（正值）。";
+"Icon image scale" = "图标图像缩放";
+"Scale factor for the glyph image." = "字形图像的缩放系数。";
+"Text line alignment" = "文本行对齐";
+"Baseline alignment" = "基线对齐";
+"left, center or right." = "左、居中或右。";
+"pt" = "pt";
+"x" = "×";
+"Floating tab bar" = "悬浮标签栏";
+"Uses the floating Liquid Glass tab bar in apps that support it. Force-restart after applying." = "在支持的应用中使用悬浮的 Liquid Glass 标签栏。应用后请强制重启设备。";
+"Experimental — these Control Center icon-layout values may have no effect on some builds. Enable a key, adjust it, then Apply and force-restart." = "实验性 — 这些控制中心图标布局数值在某些系统版本上可能无效。启用某个键并调整，然后点按“应用”并强制重启。";
+
+/* 2.2 What's New */
+"Real app names everywhere" = "处处显示真实应用名称";
+"App icons in Badges & Cleaner" = "角标与清理中显示应用图标";
+"App themes" = "应用主题";
+"Control Center layout" = "控制中心布局";
+"More translations" = "更多翻译";
+"App names now come from the LaunchServices store, so Badges and Cleaner show the right names on iOS 27." = "应用名称现从 LaunchServices 存储读取，因此在 iOS 27 上角标与清理会显示正确名称。";
+"Each app now shows its real icon next to its name." = "现在每个应用都会在名称旁显示其真实图标。";
+"Pick an accent color with presets matched to the app icon, plus Light or Dark." = "选择与应用图标匹配的强调色预设，并可选浅色或深色。";
+"Toggle the Liquid Glass floating tab bar from the Liquid Glass page." = "在 Liquid Glass 页面切换悬浮的 Liquid Glass 标签栏。";
+"New Control Center group: tweak icon size, weight, offset, scale and alignment." = "新增控制中心分组：调整图标的大小、粗细、偏移、缩放和对齐。";
+"Every new option is translated across all supported languages." = "所有新选项均已翻译为全部支持的语言。";
+
+/* Theme: card & background */
+"Card color" = "卡片颜色";
+"Card opacity" = "卡片不透明度";
+"Reset card style" = "重置卡片样式";
+"Choose background photo" = "选择背景照片";
+"Change background photo" = "更改背景照片";
+"Remove background photo" = "移除背景照片";
+
+/* Control Center alignment picker */
+"Left" = "左";
+"Center" = "居中";
+"Right" = "右";
+"How the icon label lines are aligned." = "图标标签文字行的对齐方式。";
+"How the glyph sits on its baseline." = "字形在基线上的放置方式。";
+
+/* Backlog completion */
+"Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "为 WeChat、QQ、X、Weibo、淘宝、RED 重新设计玻璃外观";
+"Checking installed apps…" = "正在检查已安装的应用…";
+"File access isn't set up yet." = "尚未设置文件访问。";
+"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "打开 工具 → 设置访问，在“我的 iPhone”下选择任意文件夹，或导入 Sandbox Token。Samae 会先尝试自动查找。";
+"The helper service is unavailable right now." = "辅助服务当前不可用。";
+"Try again" = "重试";
+"Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "切换前请完全退出该应用，然后强制重启设备，以免系统写回旧值。";
+"WeChat not found, or never signed in." = "未找到 WeChat，或从未登录。";
+"QQ not detected, or never signed in." = "未检测到 QQ，或从未登录。";
+"Account" = "账户";
+"Other apps" = "其他应用";
+"Not installed" = "未安装";
+"%@ turned on. Fully quit the app, then force-restart your device." = "已开启 %@。请完全退出该应用，然后强制重启设备。";
+"%@ turned off. Fully quit the app, then force-restart your device." = "已关闭 %@。请完全退出该应用，然后强制重启设备。";
+"Couldn't apply the change. Make sure the app is fully closed and try again." = "无法应用更改。请确保该应用已完全关闭后重试。";
+"Full file access (unsandboxed)." = "完全文件访问（无沙盒）。";
+"File access via imported token." = "通过导入的令牌进行文件访问。";
+"File access via carrier folder." = "通过运营商文件夹进行文件访问。";
+"No file-access route yet." = "尚无文件访问途径。";
+"Enable the X (Twitter) glass redesign" = "启用 X（Twitter）玻璃重设计";
+"X not found, or never signed in." = "未找到 X，或从未登录。";
+"X turned on. Fully quit X, then force-restart your device." = "已开启 X。请完全退出 X，然后强制重启设备。";
+"X turned off. Fully quit X, then force-restart your device." = "已关闭 X。请完全退出 X，然后强制重启设备。";
+"Couldn't apply the change. Make sure X is fully closed and try again." = "无法应用更改。请确保 X 已完全关闭后重试。";
+"Automatic (On My iPhone)" = "自动（我的 iPhone）";
+"Full access — no sandbox" = "完全访问 — 无沙盒";
+"Connected via sandbox token" = "已通过沙盒令牌连接";
+"Connected automatically" = "已自动连接";
+"Access Connected" = "访问已连接";
+"Theme your app icons & auto-hide originals" = "为应用图标设置主题并自动隐藏原始图标";
+"Paste" = "粘贴";
+"Default" = "默认";
+"Theme source" = "主题源";
+"System glass" = "系统玻璃";
+"Native iOS Liquid Glass switches. Tap Apply, then force-restart your device." = "原生 iOS Liquid Glass 开关。点按“应用”，然后强制重启设备。";
+"Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "打开 设置 → 设置访问，在“我的 iPhone”下选择任意文件夹，或导入 Sandbox Token。Samae 会先尝试自动查找。";
+
+/* 2.4 What's New */
+"Accent presets matched to the icon, Light/Dark, a custom card color and transparency, and a photo background." = "与图标匹配的强调色预设、浅色/深色、自定义卡片颜色与透明度，以及照片背景。";
+"Status bar carrier fix" = "状态栏运营商修复";
+"Renaming the carrier no longer forces the 5G indicator." = "重命名运营商不再强制显示 5G 标识。";

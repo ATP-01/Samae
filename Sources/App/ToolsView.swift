@@ -11,6 +11,7 @@ import UIKit
 struct ToolsView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var updates: UpdateModel
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
 
     var body: some View {
         List {
@@ -40,6 +41,7 @@ struct ToolsView: View {
                     }
                     .padding(.vertical, 4)
                 }
+                .themedCard()
             }
 
             Section(L("Wallet")) {
@@ -51,6 +53,7 @@ struct ToolsView: View {
                             detail: L("Replace pass artwork"))
                 }
             }
+            .themedCard()
 
             Section(L("System")) {
                 NavigationLink {
@@ -159,6 +162,7 @@ struct ToolsView: View {
                             detail: L("Edit restriction & supervision switches"))
                 }
             }
+            .themedCard()
 
             Section {
                 Button {
@@ -183,8 +187,10 @@ struct ToolsView: View {
                             detail: L("What each operation did"))
                 }
             }
+            .themedCard()
         }
         .navigationTitle(Brand.name)
+        .themedScreenBackground(themeID)
     }
 }
 

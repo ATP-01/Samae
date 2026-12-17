@@ -19,6 +19,7 @@ enum PlistDomain: String, CaseIterable {
     case appStore = "com.apple.AppStore"
     case backboardd = "com.apple.backboardd"
     case wifiUI = "com.apple.wifi.ui"
+    case uiKit = "com.apple.UIKit"
 
     var fileName: String { rawValue + ".plist" }
 }

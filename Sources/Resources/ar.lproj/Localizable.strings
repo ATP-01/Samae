@@ -885,3 +885,65 @@
 "System glass" = "زجاج النظام";
 "Native iOS Liquid Glass switches. Tap Apply, then force-restart your device." = "مفاتيح الزجاج السائل الأصلية في iOS. اضغط «تطبيق»، ثم أعد تشغيل جهازك إجباريًا.";
 "Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "افتح الإعدادات ثم «إعداد الوصول» واختر أي مجلد ضمن «على الآيفون»، أو استورد رمز صندوق العزل. يحاول Samae العثور على واحد تلقائيًا أولاً.";
+
+/* Session additions: themes, Control Center, floating tab bar */
+"Theme" = "السمة";
+"Automatic" = "تلقائي";
+"Glass switches for the system and X" = "مفاتيح الزجاج للنظام وتطبيق X";
+"Accent color for Samae, with presets drawn from the app icon. Light/Dark applies to Samae only." = "لون التمييز لتطبيق Samae، مع إعدادات مسبقة مستوحاة من أيقونة التطبيق. الوضع الفاتح/الداكن يُطبّق على Samae فقط.";
+"Default Blue" = "الأزرق الافتراضي";
+"Glass Blue" = "أزرق زجاجي";
+"Glass Lavender" = "بنفسجي زجاجي";
+"Glass Pink" = "وردي زجاجي";
+"Glass Peach" = "خوخي زجاجي";
+"Glass Mint" = "نعناعي زجاجي";
+"Control Center" = "مركز التحكم";
+"Icon font size" = "حجم خط الأيقونة";
+"Point size of the Control Center icon glyphs." = "حجم النقطة لرموز أيقونات مركز التحكم.";
+"Icon font weight" = "وزن خط الأيقونة";
+"Glyph weight, 0 (light) to 1 (bold)." = "وزن الرمز، من 0 (خفيف) إلى 1 (عريض).";
+"Icon vertical offset" = "الإزاحة الرأسية للأيقونة";
+"Moves the glyph up (negative) or down (positive)." = "يحرّك الرمز لأعلى (قيمة سالبة) أو لأسفل (قيمة موجبة).";
+"Icon image scale" = "مقياس صورة الأيقونة";
+"Scale factor for the glyph image." = "عامل التحجيم لصورة الرمز.";
+"Text line alignment" = "محاذاة سطر النص";
+"Baseline alignment" = "محاذاة خط الأساس";
+"left, center or right." = "يسار أو وسط أو يمين.";
+"pt" = "pt";
+"x" = "×";
+"Floating tab bar" = "شريط تبويب عائم";
+"Uses the floating Liquid Glass tab bar in apps that support it. Force-restart after applying." = "يستخدم شريط التبويب العائم بتصميم Liquid Glass في التطبيقات التي تدعمه. أعد تشغيل الجهاز إجبارياً بعد التطبيق.";
+"Experimental — these Control Center icon-layout values may have no effect on some builds. Enable a key, adjust it, then Apply and force-restart." = "تجريبي — قد لا يكون لقيم تخطيط أيقونات مركز التحكم هذه أي تأثير على بعض الإصدارات. فعّل مفتاحاً واضبطه ثم اضغط «تطبيق» وأعد التشغيل إجبارياً.";
+
+/* 2.2 What's New */
+"Real app names everywhere" = "أسماء التطبيقات الحقيقية في كل مكان";
+"App icons in Badges & Cleaner" = "أيقونات التطبيقات في الشارات والمنظّف";
+"App themes" = "سمات التطبيق";
+"Control Center layout" = "تخطيط مركز التحكم";
+"More translations" = "المزيد من الترجمات";
+"App names now come from the LaunchServices store, so Badges and Cleaner show the right names on iOS 27." = "تُقرأ أسماء التطبيقات الآن من مخزن LaunchServices، فتظهر الأسماء الصحيحة في الشارات والمنظّف على iOS 27.";
+"Each app now shows its real icon next to its name." = "يعرض كل تطبيق الآن أيقونته الحقيقية بجوار اسمه.";
+"Pick an accent color with presets matched to the app icon, plus Light or Dark." = "اختر لون تمييز مع إعدادات مسبقة مطابقة لأيقونة التطبيق، مع وضع فاتح أو داكن.";
+"Toggle the Liquid Glass floating tab bar from the Liquid Glass page." = "بدّل شريط التبويب العائم بتصميم Liquid Glass من صفحة Liquid Glass.";
+"New Control Center group: tweak icon size, weight, offset, scale and alignment." = "مجموعة جديدة لمركز التحكم: اضبط حجم الأيقونة ووزنها وإزاحتها ومقياسها ومحاذاتها.";
+"Every new option is translated across all supported languages." = "كل خيار جديد مُترجَم إلى جميع اللغات المدعومة.";
+
+/* Theme: card & background */
+"Card color" = "لون البطاقة";
+"Card opacity" = "شفافية البطاقة";
+"Reset card style" = "إعادة تعيين نمط البطاقة";
+"Choose background photo" = "اختر صورة الخلفية";
+"Change background photo" = "تغيير صورة الخلفية";
+"Remove background photo" = "إزالة صورة الخلفية";
+
+/* Control Center alignment picker */
+"Left" = "يسار";
+"Center" = "وسط";
+"Right" = "يمين";
+"How the icon label lines are aligned." = "طريقة محاذاة أسطر تسمية الأيقونة.";
+"How the glyph sits on its baseline." = "كيفية استقرار الرمز على خط الأساس.";
+
+/* 2.4 What's New */
+"Accent presets matched to the icon, Light/Dark, a custom card color and transparency, and a photo background." = "إعدادات تمييز مطابقة للأيقونة، ووضع فاتح/داكن، ولون بطاقة مخصص وشفافية، وخلفية بصورة.";
+"Status bar carrier fix" = "إصلاح مُشغّل شريط الحالة";
+"Renaming the carrier no longer forces the 5G indicator." = "لم تعد إعادة تسمية المُشغّل تفرض مؤشر 5G.";

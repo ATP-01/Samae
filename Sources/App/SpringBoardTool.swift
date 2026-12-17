@@ -26,10 +26,20 @@ struct SpringBoardTool: View {
                                         Text(L(tweak.titleKey))
                                         Text(L(tweak.detailKey))
                                             .font(.caption).foregroundStyle(.secondary)
-                                        TextField(L(tweak.placeholderKey ?? "Value"), text: textBinding(for: tweak.key))
-                                            .textFieldStyle(.roundedBorder)
-                                            .autocorrectionDisabled(true)
-                                            .textInputAutocapitalization(.words)
+                                        if let options = tweak.stringOptions {
+                                            Picker(L(tweak.titleKey), selection: textBinding(for: tweak.key)) {
+                                                ForEach(options, id: \.self) { opt in
+                                                    Text(L(opt.capitalized)).tag(opt)
+                                                }
+                                            }
+                                            .pickerStyle(.segmented)
+                                            .labelsHidden()
+                                        } else {
+                                            TextField(L(tweak.placeholderKey ?? "Value"), text: textBinding(for: tweak.key))
+                                                .textFieldStyle(.roundedBorder)
+                                                .autocorrectionDisabled(true)
+                                                .textInputAutocapitalization(.words)
+                                        }
                                     }
                                 } else if tweak.explicitTriState {
                                     HStack(alignment: .top, spacing: 12) {
@@ -75,16 +85,23 @@ struct SpringBoardTool: View {
                                     HStack {
                                         Slider(value: sliderBinding(for: tweak.key, spec: spec),
                                                in: spec.minValue...spec.maxValue, step: spec.step)
-                                        Text("\(Int((model.sliderValues[tweak.key] ?? spec.defaultValue).rounded())) \(L(spec.unitKey))")
+                                        Text(spec.isFloat
+                                             ? String(format: "%.2f", model.sliderValues[tweak.key] ?? spec.defaultValue)
+                                                 + (spec.unitKey.isEmpty ? "" : " " + L(spec.unitKey))
+                                             : "\(Int((model.sliderValues[tweak.key] ?? spec.defaultValue).rounded())) \(L(spec.unitKey))")
                                             .font(.caption.monospacedDigit())
                                             .foregroundStyle(.secondary)
-                                            .frame(width: 54, alignment: .trailing)
+                                            .frame(width: 64, alignment: .trailing)
                                     }
                                 }
                             }
                         }
                         if group == "Experimental" {
                             Text(L("These keys are from iOS 27.3. They are unlocked here for every user to try, but may have no effect on earlier versions."))
+                                .font(.caption).foregroundStyle(.orange)
+                        }
+                        if group == "Control Center" {
+                            Text(L("Experimental — these Control Center icon-layout values may have no effect on some builds. Enable a key, adjust it, then Apply and force-restart."))
                                 .font(.caption).foregroundStyle(.orange)
                         }
                     } label: {
@@ -171,6 +188,7 @@ struct SpringBoardTool: View {
         case "Gestures": return "hand.tap"
         case "Diagnostics": return "waveform.path.ecg"
         case "Camera": return "camera"
+        case "Control Center": return "slider.horizontal.3"
         case "Display": return "display"
         case "Safari": return "safari"
         case "Clipboard": return "doc.on.clipboard"

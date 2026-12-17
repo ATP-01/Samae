@@ -777,3 +777,103 @@
 "Re-assert tweak changes" = "Réappliquer les réglages";
 "Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower — turn on only if changes don't stick." = "Écrit les réglages GlobalPreferences plusieurs fois pour qu’iOS ne puisse pas les annuler, et vous avertit si le système les réécrit. Plus lent — à activer seulement si les changements ne tiennent pas.";
 "iOS wrote the old values back right after saving — the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more." = "iOS a réécrit les anciennes valeurs juste après l’enregistrement — le système a annulé le changement. Forcez le redémarrage de votre appareil maintenant ; s’il continue d’annuler, appliquez encore une fois.";
+
+/* Session additions: themes, Control Center, floating tab bar */
+"Theme" = "Thème";
+"Automatic" = "Automatique";
+"Glass switches for the system and X" = "Options de verre pour le système et X";
+"Accent color for Samae, with presets drawn from the app icon. Light/Dark applies to Samae only." = "Couleur d'accent pour Samae, avec des préréglages inspirés de l'icône de l'app. Clair/Sombre s'applique uniquement à Samae.";
+"Default Blue" = "Bleu par défaut";
+"Glass Blue" = "Bleu verre";
+"Glass Lavender" = "Lavande verre";
+"Glass Pink" = "Rose verre";
+"Glass Peach" = "Pêche verre";
+"Glass Mint" = "Menthe verre";
+"Control Center" = "Centre de contrôle";
+"Icon font size" = "Taille de police de l'icône";
+"Point size of the Control Center icon glyphs." = "Taille en points des glyphes d'icônes du centre de contrôle.";
+"Icon font weight" = "Graisse de police de l'icône";
+"Glyph weight, 0 (light) to 1 (bold)." = "Graisse du glyphe, de 0 (fin) à 1 (gras).";
+"Icon vertical offset" = "Décalage vertical de l'icône";
+"Moves the glyph up (negative) or down (positive)." = "Déplace le glyphe vers le haut (négatif) ou vers le bas (positif).";
+"Icon image scale" = "Échelle d'image de l'icône";
+"Scale factor for the glyph image." = "Facteur d'échelle de l'image du glyphe.";
+"Text line alignment" = "Alignement de la ligne de texte";
+"Baseline alignment" = "Alignement de la ligne de base";
+"left, center or right." = "gauche, centre ou droite.";
+"pt" = "pt";
+"x" = "×";
+"Floating tab bar" = "Barre d'onglets flottante";
+"Uses the floating Liquid Glass tab bar in apps that support it. Force-restart after applying." = "Utilise la barre d'onglets flottante Liquid Glass dans les apps compatibles. Forcez le redémarrage après application.";
+"Experimental — these Control Center icon-layout values may have no effect on some builds. Enable a key, adjust it, then Apply and force-restart." = "Expérimental — ces valeurs de disposition des icônes du centre de contrôle peuvent n'avoir aucun effet sur certaines versions. Activez une clé, ajustez-la, puis appliquez et forcez le redémarrage.";
+
+/* 2.2 What's New */
+"Real app names everywhere" = "Vrais noms d'apps partout";
+"App icons in Badges & Cleaner" = "Icônes d'apps dans Badges et Nettoyeur";
+"App themes" = "Thèmes de l'app";
+"Control Center layout" = "Disposition du centre de contrôle";
+"More translations" = "Plus de traductions";
+"App names now come from the LaunchServices store, so Badges and Cleaner show the right names on iOS 27." = "Les noms d'apps proviennent désormais du magasin LaunchServices, donc Badges et Nettoyeur affichent les bons noms sous iOS 27.";
+"Each app now shows its real icon next to its name." = "Chaque app affiche désormais sa véritable icône à côté de son nom.";
+"Pick an accent color with presets matched to the app icon, plus Light or Dark." = "Choisissez une couleur d'accent avec des préréglages assortis à l'icône de l'app, plus Clair ou Sombre.";
+"Toggle the Liquid Glass floating tab bar from the Liquid Glass page." = "Activez la barre d'onglets flottante Liquid Glass depuis la page Liquid Glass.";
+"New Control Center group: tweak icon size, weight, offset, scale and alignment." = "Nouveau groupe Centre de contrôle : réglez la taille, la graisse, le décalage, l'échelle et l'alignement des icônes.";
+"Every new option is translated across all supported languages." = "Chaque nouvelle option est traduite dans toutes les langues prises en charge.";
+
+/* Theme: card & background */
+"Card color" = "Couleur de la carte";
+"Card opacity" = "Opacité de la carte";
+"Reset card style" = "Réinitialiser le style de carte";
+"Choose background photo" = "Choisir une photo d'arrière-plan";
+"Change background photo" = "Changer la photo d'arrière-plan";
+"Remove background photo" = "Supprimer la photo d'arrière-plan";
+
+/* Control Center alignment picker */
+"Left" = "Gauche";
+"Center" = "Centre";
+"Right" = "Droite";
+"How the icon label lines are aligned." = "Comment les lignes du libellé de l'icône sont alignées.";
+"How the glyph sits on its baseline." = "Comment le glyphe repose sur sa ligne de base.";
+
+/* Backlog completion */
+"Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "Refonte en verre pour WeChat, QQ, X, Weibo, Taobao, RED";
+"Checking installed apps…" = "Vérification des apps installées…";
+"File access isn't set up yet." = "L'accès aux fichiers n'est pas encore configuré.";
+"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Ouvrez Outils → Configurer l'accès et choisissez un dossier dans « Sur mon iPhone », ou importez un Sandbox Token. Samae essaie d'abord d'en trouver un automatiquement.";
+"The helper service is unavailable right now." = "Le service auxiliaire est actuellement indisponible.";
+"Try again" = "Réessayer";
+"Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "Quittez complètement l'app avant de basculer, puis forcez le redémarrage de l'appareil pour que le système ne réécrive pas les anciennes valeurs.";
+"WeChat not found, or never signed in." = "WeChat introuvable ou jamais connecté.";
+"QQ not detected, or never signed in." = "QQ non détecté ou jamais connecté.";
+"Account" = "Compte";
+"Other apps" = "Autres apps";
+"Not installed" = "Non installée";
+"%@ turned on. Fully quit the app, then force-restart your device." = "%@ activé. Quittez complètement l'app, puis forcez le redémarrage de l'appareil.";
+"%@ turned off. Fully quit the app, then force-restart your device." = "%@ désactivé. Quittez complètement l'app, puis forcez le redémarrage de l'appareil.";
+"Couldn't apply the change. Make sure the app is fully closed and try again." = "Impossible d'appliquer le changement. Assurez-vous que l'app est entièrement fermée et réessayez.";
+"Full file access (unsandboxed)." = "Accès complet aux fichiers (hors sandbox).";
+"File access via imported token." = "Accès aux fichiers via un jeton importé.";
+"File access via carrier folder." = "Accès aux fichiers via le dossier opérateur.";
+"No file-access route yet." = "Aucune voie d'accès aux fichiers pour l'instant.";
+"Enable the X (Twitter) glass redesign" = "Activer la refonte en verre de X (Twitter)";
+"X not found, or never signed in." = "X introuvable ou jamais connecté.";
+"X turned on. Fully quit X, then force-restart your device." = "X activé. Quittez complètement X, puis forcez le redémarrage de l'appareil.";
+"X turned off. Fully quit X, then force-restart your device." = "X désactivé. Quittez complètement X, puis forcez le redémarrage de l'appareil.";
+"Couldn't apply the change. Make sure X is fully closed and try again." = "Impossible d'appliquer le changement. Assurez-vous que X est entièrement fermé et réessayez.";
+"Automatic (On My iPhone)" = "Automatique (Sur mon iPhone)";
+"Full access — no sandbox" = "Accès complet — sans sandbox";
+"Connected via sandbox token" = "Connecté via un jeton sandbox";
+"Connected automatically" = "Connecté automatiquement";
+"Access Connected" = "Accès connecté";
+"Theme your app icons & auto-hide originals" = "Personnalisez vos icônes d'apps et masquez automatiquement les originales";
+"Paste" = "Coller";
+"Default" = "Par défaut";
+"Theme source" = "Source du thème";
+"System glass" = "Verre du système";
+"Native iOS Liquid Glass switches. Tap Apply, then force-restart your device." = "Options natives Liquid Glass d'iOS. Touchez Appliquer, puis forcez le redémarrage de l'appareil.";
+"Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Ouvrez Réglages → Configurer l'accès et choisissez un dossier dans « Sur mon iPhone », ou importez un Sandbox Token. Samae essaie d'abord d'en trouver un automatiquement.";
+
+/* 2.4 What's New */
+"Accent presets matched to the icon, Light/Dark, a custom card color and transparency, and a photo background." = "Préréglages d'accent assortis à l'icône, Clair/Sombre, une couleur de carte et une transparence personnalisées, et un arrière-plan photo.";
+"Status bar carrier fix" = "Correction de l'opérateur de la barre d'état";
+"Renaming the carrier no longer forces the 5G indicator." = "Renommer l'opérateur ne force plus l'indicateur 5G.";

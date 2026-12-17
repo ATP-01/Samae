@@ -27,9 +27,9 @@ struct LiquidGlassTool: View {
         .refreshable { await store.bootstrap() }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Apply")) { Task { await sb.apply(domains: [.globalPreferences]) } }
+                Button(L("Apply")) { Task { await sb.apply(domains: [.globalPreferences, .uiKit]) } }
                     .fontWeight(.semibold)
-                    .disabled(sb.busy || !sb.isDirty(for: [.globalPreferences]))
+                    .disabled(sb.busy || !sb.isDirty(for: [.globalPreferences, .uiKit]))
             }
         }
         .overlay { if sb.busy { BusyOverlay(title: sb.busyTitle, log: sb.log) } }
@@ -61,12 +61,35 @@ struct LiquidGlassTool: View {
     private var systemGlassSection: some View {
         Section {
             ForEach(SBCatalog.tweaks(in: glassGroup)) { tweak in
-                Toggle(isOn: Binding(
-                    get: { sb.state[tweak.key] ?? false },
-                    set: { sb.state[tweak.key] = $0 })) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(L(tweak.titleKey))
-                        Text(L(tweak.detailKey)).font(.caption).foregroundStyle(.secondary)
+                if tweak.explicitTriState {
+                    HStack(alignment: .top, spacing: 12) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L(tweak.titleKey))
+                            Text(L(tweak.detailKey)).font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 0)
+                        let triState = sb.explicitState[tweak.key] ?? "unset"
+                        Button {
+                            sb.explicitState[tweak.key] =
+                                triState == "unset" ? "true" : (triState == "true" ? "false" : "unset")
+                        } label: {
+                            Text(verbatim: triState == "unset" ? "—" : triState)
+                                .font(.caption.monospaced().weight(.semibold))
+                                .frame(minWidth: 52)
+                        }
+                        .buttonStyle(.bordered)
+                        .buttonBorderShape(.capsule)
+                        .tint(triState == "true" ? .green : (triState == "false" ? .red : .secondary))
+                        .fixedSize()
+                    }
+                } else {
+                    Toggle(isOn: Binding(
+                        get: { sb.state[tweak.key] ?? false },
+                        set: { sb.state[tweak.key] = $0 })) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L(tweak.titleKey))
+                            Text(L(tweak.detailKey)).font(.caption).foregroundStyle(.secondary)
+                        }
                     }
                 }
             }

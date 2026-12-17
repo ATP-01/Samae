@@ -12,6 +12,7 @@ struct BackupsView: View {
     @EnvironmentObject private var statusBar: StatusBarModel
     @EnvironmentObject private var tones: ToneModel
     @State private var confirmRestore: BackupEntry?
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
 
     var body: some View {
         List {
@@ -25,6 +26,7 @@ struct BackupsView: View {
                         }
                     }
                 }
+                .themedCard()
             }
 
             if statusBar.hasBackup {
@@ -36,6 +38,7 @@ struct BackupsView: View {
                     }
                     .disabled(statusBar.busy)
                 }
+                .themedCard()
             }
 
             if springboard.hasBackup(for: [.camera]) {
@@ -47,6 +50,7 @@ struct BackupsView: View {
                     }
                     .disabled(springboard.busy)
                 }
+                .themedCard()
             }
 
             if springboard.hasBackup(for: [.springboard, .globalPreferences]) {
@@ -58,6 +62,7 @@ struct BackupsView: View {
                     }
                     .disabled(springboard.busy)
                 }
+                .themedCard()
             }
 
             if tones.hasBackup {
@@ -69,6 +74,7 @@ struct BackupsView: View {
                     }
                     .disabled(tones.busy || tones.locked == true)
                 }
+                .themedCard()
             }
 
             if model.backups.isEmpty && !statusBar.hasBackup && !springboard.hasBackup && !tones.hasBackup {
@@ -86,9 +92,11 @@ struct BackupsView: View {
                     .padding(.vertical, 24)
                     .listRowBackground(Color.clear)
                 }
+                .themedCard()
             }
         }
         .navigationTitle(L("Backups"))
+        .themedScreenBackground(themeID)
         .confirmationDialog(L("Restore this card?"), isPresented: Binding(
             get: { confirmRestore != nil },
             set: { if !$0 { confirmRestore = nil } }

@@ -777,3 +777,103 @@
 "Re-assert tweak changes" = "Повторно подтверждать изменения";
 "Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower — turn on only if changes don't stick." = "Записывает изменения GlobalPreferences несколько раз, чтобы iOS не смог их откатить, и предупреждает, если система вернёт их обратно. Медленнее — включайте только если изменения не сохраняются.";
 "iOS wrote the old values back right after saving — the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more." = "iOS записал старые значения обратно сразу после сохранения — система откатила изменение. Выполните принудительную перезагрузку устройства сейчас; если откат повторяется, примените ещё раз.";
+
+/* Session additions: themes, Control Center, floating tab bar */
+"Theme" = "Тема";
+"Automatic" = "Автоматически";
+"Glass switches for the system and X" = "Переключатели стекла для системы и X";
+"Accent color for Samae, with presets drawn from the app icon. Light/Dark applies to Samae only." = "Акцентный цвет Samae с пресетами из иконки приложения. Светлая/тёмная тема применяется только к Samae.";
+"Default Blue" = "Синий по умолчанию";
+"Glass Blue" = "Стеклянный синий";
+"Glass Lavender" = "Стеклянная лаванда";
+"Glass Pink" = "Стеклянный розовый";
+"Glass Peach" = "Стеклянный персиковый";
+"Glass Mint" = "Стеклянный мятный";
+"Control Center" = "Пункт управления";
+"Icon font size" = "Размер шрифта значка";
+"Point size of the Control Center icon glyphs." = "Размер в пунктах глифов значков Пункта управления.";
+"Icon font weight" = "Насыщенность шрифта значка";
+"Glyph weight, 0 (light) to 1 (bold)." = "Насыщенность глифа, от 0 (тонкий) до 1 (жирный).";
+"Icon vertical offset" = "Вертикальное смещение значка";
+"Moves the glyph up (negative) or down (positive)." = "Сдвигает глиф вверх (отрицательное) или вниз (положительное).";
+"Icon image scale" = "Масштаб изображения значка";
+"Scale factor for the glyph image." = "Коэффициент масштабирования изображения глифа.";
+"Text line alignment" = "Выравнивание строки текста";
+"Baseline alignment" = "Выравнивание по базовой линии";
+"left, center or right." = "слева, по центру или справа.";
+"pt" = "pt";
+"x" = "×";
+"Floating tab bar" = "Плавающая панель вкладок";
+"Uses the floating Liquid Glass tab bar in apps that support it. Force-restart after applying." = "Использует плавающую панель вкладок Liquid Glass в поддерживающих приложениях. После применения выполните принудительную перезагрузку.";
+"Experimental — these Control Center icon-layout values may have no effect on some builds. Enable a key, adjust it, then Apply and force-restart." = "Экспериментально — эти значения расположения значков Пункта управления могут не действовать в некоторых сборках. Включите ключ, настройте его, затем нажмите «Применить» и выполните принудительную перезагрузку.";
+
+/* 2.2 What's New */
+"Real app names everywhere" = "Настоящие имена приложений везде";
+"App icons in Badges & Cleaner" = "Значки приложений в бейджах и очистке";
+"App themes" = "Темы приложения";
+"Control Center layout" = "Макет Пункта управления";
+"More translations" = "Больше переводов";
+"App names now come from the LaunchServices store, so Badges and Cleaner show the right names on iOS 27." = "Имена приложений теперь берутся из хранилища LaunchServices, поэтому бейджи и очистка показывают правильные имена на iOS 27.";
+"Each app now shows its real icon next to its name." = "Каждое приложение теперь показывает свой настоящий значок рядом с именем.";
+"Pick an accent color with presets matched to the app icon, plus Light or Dark." = "Выберите акцентный цвет с пресетами под иконку приложения, а также светлую или тёмную тему.";
+"Toggle the Liquid Glass floating tab bar from the Liquid Glass page." = "Включайте плавающую панель вкладок Liquid Glass на странице Liquid Glass.";
+"New Control Center group: tweak icon size, weight, offset, scale and alignment." = "Новая группа «Пункт управления»: настройте размер, насыщенность, смещение, масштаб и выравнивание значков.";
+"Every new option is translated across all supported languages." = "Каждая новая опция переведена на все поддерживаемые языки.";
+
+/* Theme: card & background */
+"Card color" = "Цвет карточки";
+"Card opacity" = "Непрозрачность карточки";
+"Reset card style" = "Сбросить стиль карточки";
+"Choose background photo" = "Выбрать фоновое фото";
+"Change background photo" = "Изменить фоновое фото";
+"Remove background photo" = "Удалить фоновое фото";
+
+/* Control Center alignment picker */
+"Left" = "Слева";
+"Center" = "По центру";
+"Right" = "Справа";
+"How the icon label lines are aligned." = "Как выравниваются строки подписи значка.";
+"How the glyph sits on its baseline." = "Как глиф располагается на базовой линии.";
+
+/* Backlog completion */
+"Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "Стеклянный редизайн для WeChat, QQ, X, Weibo, Taobao, RED";
+"Checking installed apps…" = "Проверка установленных приложений…";
+"File access isn't set up yet." = "Доступ к файлам ещё не настроен.";
+"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Откройте «Инструменты» → «Настроить доступ» и выберите любую папку в «На моём iPhone» или импортируйте Sandbox Token. Samae сначала пытается найти его автоматически.";
+"The helper service is unavailable right now." = "Вспомогательная служба сейчас недоступна.";
+"Try again" = "Повторить";
+"Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "Полностью закройте приложение перед переключением, затем выполните принудительную перезагрузку, чтобы система не вернула старые значения.";
+"WeChat not found, or never signed in." = "WeChat не найден или вход никогда не выполнялся.";
+"QQ not detected, or never signed in." = "QQ не обнаружен или вход никогда не выполнялся.";
+"Account" = "Аккаунт";
+"Other apps" = "Другие приложения";
+"Not installed" = "Не установлено";
+"%@ turned on. Fully quit the app, then force-restart your device." = "%@ включено. Полностью закройте приложение, затем выполните принудительную перезагрузку.";
+"%@ turned off. Fully quit the app, then force-restart your device." = "%@ выключено. Полностью закройте приложение, затем выполните принудительную перезагрузку.";
+"Couldn't apply the change. Make sure the app is fully closed and try again." = "Не удалось применить изменение. Убедитесь, что приложение полностью закрыто, и повторите попытку.";
+"Full file access (unsandboxed)." = "Полный доступ к файлам (вне песочницы).";
+"File access via imported token." = "Доступ к файлам через импортированный токен.";
+"File access via carrier folder." = "Доступ к файлам через папку оператора.";
+"No file-access route yet." = "Пока нет способа доступа к файлам.";
+"Enable the X (Twitter) glass redesign" = "Включить стеклянный редизайн X (Twitter)";
+"X not found, or never signed in." = "X не найден или вход никогда не выполнялся.";
+"X turned on. Fully quit X, then force-restart your device." = "X включён. Полностью закройте X, затем выполните принудительную перезагрузку.";
+"X turned off. Fully quit X, then force-restart your device." = "X выключен. Полностью закройте X, затем выполните принудительную перезагрузку.";
+"Couldn't apply the change. Make sure X is fully closed and try again." = "Не удалось применить изменение. Убедитесь, что X полностью закрыт, и повторите попытку.";
+"Automatic (On My iPhone)" = "Автоматически (На моём iPhone)";
+"Full access — no sandbox" = "Полный доступ — без песочницы";
+"Connected via sandbox token" = "Подключено через токен песочницы";
+"Connected automatically" = "Подключено автоматически";
+"Access Connected" = "Доступ подключён";
+"Theme your app icons & auto-hide originals" = "Оформляйте значки приложений и автоматически скрывайте оригиналы";
+"Paste" = "Вставить";
+"Default" = "По умолчанию";
+"Theme source" = "Источник тем";
+"System glass" = "Системное стекло";
+"Native iOS Liquid Glass switches. Tap Apply, then force-restart your device." = "Нативные переключатели Liquid Glass в iOS. Нажмите «Применить», затем выполните принудительную перезагрузку.";
+"Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Откройте «Настройки» → «Настроить доступ» и выберите любую папку в «На моём iPhone» или импортируйте Sandbox Token. Samae сначала пытается найти его автоматически.";
+
+/* 2.4 What's New */
+"Accent presets matched to the icon, Light/Dark, a custom card color and transparency, and a photo background." = "Пресеты акцента под иконку, светлая/тёмная тема, свой цвет карточки и прозрачность, а также фоновое фото.";
+"Status bar carrier fix" = "Исправление оператора в строке состояния";
+"Renaming the carrier no longer forces the 5G indicator." = "Переименование оператора больше не навязывает индикатор 5G.";

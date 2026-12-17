@@ -20,10 +20,10 @@
       "screenshotURLs": [],
       "versions": [
         {
-          "version": "2.0.1",
+          "version": "2.4",
           "date": "2026-12-17",
-          "localizedDescription": "• Liquid Glass: native system glass switches + X (Twitter) in-app redesign\n• Icon Themes with developer credits and a modern theme-source editor\n• Automatic file-access setup (no manual folder pick on most devices)\n• Faster, cleaner container access and app-name resolution\n• Fixes and performance improvements",
-          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/v2.0.1/Samae.ipa",
+          "localizedDescription": "• Reliable app names on iOS 27 via the LaunchServices store\n• App icons in App Badges and the Cleaner\n• App themes: icon-matched accents, Light/Dark, custom card color & transparency, photo background\n• Liquid Glass rebuilt around X with native glass switches and a Floating tab bar toggle\n• Icon Themes: developer credits and a modern source editor\n• Automatic file-access setup; Access moved to Settings\n• System Tweaks: Control Center icon layout (size, weight, offset, scale, alignment)\n• Status bar: renaming the carrier no longer forces 5G\n• Full translations across all 10 languages\n• Faster app-name engine and cleanup",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/v2.4/Samae.ipa",
           "size": 6802289,
           "minOSVersion": "26.0",
           "maxOSVersion": "27.9"

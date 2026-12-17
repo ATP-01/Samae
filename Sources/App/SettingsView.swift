@@ -7,6 +7,7 @@
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
+import PhotosUI
 
 struct SettingsView: View {
     @EnvironmentObject private var updates: UpdateModel
@@ -14,6 +15,12 @@ struct SettingsView: View {
     @AppStorage(IconStyleSetting.key) private var useGlassIcons = true
     @AppStorage(PlistStore.reassertDefaultsKey) private var reassertWrites = false
     @AppStorage("Samae.language") private var language = ""   // "" = follow system
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
+    @AppStorage(AppAppearance.key) private var appearance = AppAppearance.system.rawValue
+    @AppStorage(ThemeStyle.cardColorKey) private var cardHex = ""
+    @AppStorage(ThemeStyle.cardOpacityKey) private var cardOpacity = 1.0
+    @AppStorage(ThemeStyle.bgVersionKey) private var bgVersion = 0
+    @State private var bgPick: PhotosPickerItem?
     @State private var showRestart = false
     @State private var showCarrierPicker = false
     @State private var checkingUpdate = false
@@ -34,6 +41,13 @@ struct SettingsView: View {
         ("hi", "हिन्दी"),
     ]
 
+    private var cardColorBinding: Binding<Color> {
+        Binding(
+            get: { Color(samaeHex: cardHex) ?? Color(.secondarySystemGroupedBackground) },
+            set: { cardHex = $0.samaeHexRGB }
+        )
+    }
+
     var body: some View {
         List {
             Section {
@@ -50,6 +64,7 @@ struct SettingsView: View {
                 .multilineTextAlignment(.center)
                 .padding(.vertical, 14)
             }
+            .themedCard()
 
             Section {
                 Button {
@@ -88,6 +103,83 @@ struct SettingsView: View {
                         .font(.footnote)
                 }
             }
+            .themedCard()
+
+            Section {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 16) {
+                        ForEach(AppThemeStore.all) { theme in
+                            Button {
+                                themeID = theme.id
+                            } label: {
+                                VStack(spacing: 6) {
+                                    Circle()
+                                        .fill(LinearGradient(colors: theme.swatch,
+                                                             startPoint: .topLeading, endPoint: .bottomTrailing))
+                                        .frame(width: 44, height: 44)
+                                        .overlay(Circle().strokeBorder(.primary.opacity(themeID == theme.id ? 0.9 : 0.12),
+                                                                       lineWidth: themeID == theme.id ? 2.5 : 1))
+                                        .overlay(Image(systemName: "checkmark")
+                                            .font(.system(size: 16, weight: .bold))
+                                            .foregroundStyle(.white)
+                                            .opacity(themeID == theme.id ? 1 : 0))
+                                    Text(L(theme.name)).font(.caption2)
+                                        .foregroundStyle(themeID == theme.id ? .primary : .secondary)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.vertical, 6)
+                }
+                Picker(selection: $appearance) {
+                    ForEach(AppAppearance.allCases) { a in
+                        Text(L(a.name)).tag(a.rawValue)
+                    }
+                } label: {
+                    Text(L("Appearance"))
+                }
+                .pickerStyle(.segmented)
+                ColorPicker(L("Card color"), selection: cardColorBinding, supportsOpacity: false)
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack {
+                        Text(L("Card opacity"))
+                        Spacer()
+                        Text("\(Int(cardOpacity * 100))%").monospacedDigit().foregroundStyle(.secondary)
+                    }
+                    Slider(value: $cardOpacity, in: 0.2...1.0, step: 0.05)
+                }
+                if !cardHex.isEmpty || cardOpacity != 1.0 {
+                    Button(L("Reset card style")) { cardHex = ""; cardOpacity = 1.0 }
+                }
+                PhotosPicker(selection: $bgPick, matching: .images) {
+                    Label(ThemeStyle.hasBgPhoto ? L("Change background photo") : L("Choose background photo"),
+                          systemImage: "photo")
+                }
+                .onChange(of: bgPick) { _, item in
+                    guard let item else { return }
+                    Task {
+                        if let data = try? await item.loadTransferable(type: Data.self) {
+                            ThemeStyle.saveBackground(data)
+                            bgVersion += 1
+                        }
+                        bgPick = nil
+                    }
+                }
+                if ThemeStyle.hasBgPhoto {
+                    Button(role: .destructive) {
+                        ThemeStyle.removeBackground(); bgVersion += 1
+                    } label: {
+                        Label(L("Remove background photo"), systemImage: "trash")
+                    }
+                }
+            } header: {
+                Label(L("Theme"), systemImage: "paintpalette")
+            } footer: {
+                Text(L("Accent color for Samae, with presets drawn from the app icon. Light/Dark applies to Samae only."))
+                    .font(.footnote)
+            }
+            .themedCard()
 
             Section {
                 Toggle(isOn: $useGlassIcons) {
@@ -103,6 +195,7 @@ struct SettingsView: View {
                 Text(L("Glass badges use native Liquid Glass on iOS 26+, with a translucent fallback on earlier versions."))
                     .font(.footnote)
             }
+            .themedCard()
 
             Section {
                 Toggle(isOn: $reassertWrites) {
@@ -115,6 +208,7 @@ struct SettingsView: View {
             } header: {
                 Label(L("System Tweaks"), systemImage: "switch.2")
             }
+            .themedCard()
 
             Section {
                 Picker(selection: $language) {
@@ -134,6 +228,7 @@ struct SettingsView: View {
                 Text(L("Choose the app language. Restart the app to apply."))
                     .font(.footnote)
             }
+            .themedCard()
 
             Section {
                 Link(destination: Brand.paypal) {
@@ -163,6 +258,7 @@ struct SettingsView: View {
                 Text(L("Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates."))
                     .font(.footnote)
             }
+            .themedCard()
 
             Section {
                 Button {
@@ -188,11 +284,13 @@ struct SettingsView: View {
             } footer: {
                 Text(String(format: L("Current version: %@"), Brand.version))
             }
+            .themedCard()
 
             Section {
                 LabeledContent(L("Supported OS"), value: Brand.osRange)
                 LabeledContent("iOS", value: UIDevice.current.systemVersion)
             }
+            .themedCard()
 
             Section {
                 NavigationLink {
@@ -206,6 +304,7 @@ struct SettingsView: View {
                     Label(L("Credits & Licenses"), systemImage: "text.book.closed")
                 }
             }
+            .themedCard()
 
             Section {
                 Text(L("For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk."))
@@ -213,8 +312,10 @@ struct SettingsView: View {
             } footer: {
                 aboutFooter
             }
+            .themedCard()
         }
         .navigationTitle(L("Settings"))
+        .themedScreenBackground(themeID)
         .alert(L("Access"), isPresented: Binding(
             get: { model.accessTestResult != nil || model.carrierError != nil },
             set: { if !$0 { model.accessTestResult = nil; model.carrierError = nil } }

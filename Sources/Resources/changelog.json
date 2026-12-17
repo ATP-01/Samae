@@ -1,6 +1,48 @@
 {
   "versions": [
     {
+      "version": "2.4",
+      "date": "2026-12-17",
+      "notes": "# Samae 2.4 — everything since 2.0\n\n## App names & icons\n- App names now read from the LaunchServices store (CSStore) instead of LSApplicationWorkspace, so App Badges and the Cleaner show the correct names on iOS 27.\n- App Badges and App Caches now show each app's real icon (letter avatar for sideloaded apps).\n\n## Liquid Glass\n- Rebuilt around X (Twitter): the heavy WeChat/QQ/Weibo/Taobao/RED engine was removed and X's glass redesign is now a lean Swift implementation.\n- Native iOS Liquid Glass system switches and the X redesign now live together on the Liquid Glass page.\n- New Floating tab bar toggle (true/false).\n- Icon visibility override moved to System Tweaks.\n\n## App themes (new)\n- Theme picker in Settings with accent presets drawn from the app icon.\n- Light / Dark / Automatic override for Samae only.\n- Custom card color with an adjustable transparency slider.\n- Photo background from your library (with a readability scrim); removable.\n\n## Icon Themes\n- Renamed from \\\"Custom App Icons\\\" to \\\"Icon Themes\\\".\n- Theme developer credit with tappable Twitter/GitHub links from the source JSON.\n- Modernized theme-source editor (paste, clear, default).\n\n## File access\n- Automatic access setup: Samae locates a carrier folder on its own and the Access row shows when it is connected.\n- The Access section moved into Settings.\n\n## System Tweaks\n- New Control Center group: icon font size, font weight, vertical offset, image scale, and a Left / Center / Right alignment picker.\n\n## Fixes\n- Status bar: renaming the carrier no longer forces the 5G indicator (network type now defaults to None).\n- Session Log no longer blacks out with many lines.\n\n## Languages\n- Full parity across all 10 languages (English, Arabic, German, Spanish, French, Hindi, Japanese, Russian, Simplified & Traditional Chinese).\n\n## Under the hood\n- Faster, lighter CSStore app-name engine; old resolution path removed; general cleanup.\n",
+      "items": [
+        {
+          "icon": "textformat",
+          "title": "Real app names everywhere",
+          "detail": "App names now come from the LaunchServices store, so Badges and Cleaner show the right names on iOS 27."
+        },
+        {
+          "icon": "app.badge",
+          "title": "App icons in Badges & Cleaner",
+          "detail": "Each app now shows its real icon next to its name."
+        },
+        {
+          "icon": "paintpalette",
+          "title": "App themes",
+          "detail": "Accent presets matched to the icon, Light/Dark, a custom card color and transparency, and a photo background."
+        },
+        {
+          "icon": "drop",
+          "title": "Floating tab bar",
+          "detail": "Toggle the Liquid Glass floating tab bar from the Liquid Glass page."
+        },
+        {
+          "icon": "slider.horizontal.3",
+          "title": "Control Center layout",
+          "detail": "New Control Center group: tweak icon size, weight, offset, scale and alignment."
+        },
+        {
+          "icon": "cellularbars",
+          "title": "Status bar carrier fix",
+          "detail": "Renaming the carrier no longer forces the 5G indicator."
+        },
+        {
+          "icon": "globe",
+          "title": "More translations",
+          "detail": "Every new option is translated across all supported languages."
+        }
+      ]
+    },
+    {
       "version": "2.0",
       "date": "2026-12-16",
       "notes": "# Samae 2.0\n\n## New: Video wallpapers\n- Import a short video (up to 12s) and turn it into a PosterBoard wallpaper, with an optional back-and-forth loop. (Ported from Pocket Poster.)\n\n## PosterBoard wallpapers — fixes & management\n- Fixed: imported wallpapers silently not appearing — descriptor folders now use valid UUID names so PosterBoard registers them.\n- Applying the same pack two or three times no longer creates duplicates (descriptors keyed by content).\n- New Installed wallpapers list: swipe to delete a single wallpaper, or Remove all at once.\n- Fixed: \"Remove all\" previously didn't delete anything — removal now uses real file-system deletion.\n\n## Status bar\n- New Reset status bar — fully deletes the override file so iOS falls back to the real status bar.\n- New keys: Show recording status bar override, Hide screen-sharing status bar override, Show build number.\n\n## Change Resolution\n- New Reset resolution — deletes the resolution plist entirely (separate from Restore, which puts your backup back).\n- Added a warning to connect & trust your Mac first, so you can recover via QuickTime if the screen goes black.\n\n## System Tweaks — new keys\n- Wi-Fi: Show Wi-Fi Aware UI, Show Wi-Fi UI.\n- Display: Force landscape override.\n- Developer: Visualize hit-test regions, Visualize mouse pointer, Show build number.\n\n## Cleaner\n- App Caches scanning now shows a determinate progress bar with a live count.\n\n## What's New screen\n- After updating, a What's New screen shows the release highlights on first launch — now driven by a bundled changelog.json.\n\n## Appearance & Settings\n- Glass tool icons are now on by default.\n- About merged into Settings — app info, Supported OS, Diagnostics and Credits & Licenses now live directly in Settings.\n\n## Languages\n- Added full translations for Russian, French, German, Spanish, and Hindi.\n- Completed the Japanese translation (now 100%).\n\n## Under the hood\n- Cleaned up Swift 6 concurrency and deprecation warnings (AVFoundation async loading, actor isolation, UIScreen).\n",

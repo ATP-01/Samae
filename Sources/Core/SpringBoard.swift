@@ -40,6 +40,9 @@ struct SBTweak: Identifiable {
     var textField: Bool = false
     /// Optional placeholder key shown inside the text field.
     var placeholderKey: String? = nil
+    /// When set, the string value is picked from these options (segmented picker)
+    /// instead of a free text field. Values are written verbatim.
+    var stringOptions: [String]? = nil
     /// Extra domains the same key/value is also written to on Apply (mirror),
     /// in addition to `domain`. Empty for the usual single-domain case.
     var mirrorDomains: [PlistDomain] = []
@@ -63,12 +66,14 @@ struct SBSliderSpec {
     let unitKey: String
     /// Written value = slider value × this. Use 60 to store minutes as seconds.
     let secondsMultiplier: Double
+    /// When true the value is written as a real (Double) instead of an Int.
+    var isFloat: Bool = false
 }
 
 enum SBCatalog {
     static let groups: [String] = [
         "Dynamic Island", "Lock Screen", "Power", "Date & Time", "Status Bar",
-        "AirDrop", "Writing Direction", "Liquid Glass", "Animations", "Experimental", "Gestures", "Diagnostics", "Camera",
+        "Control Center", "AirDrop", "Writing Direction", "Liquid Glass", "Animations", "Experimental", "Gestures", "Diagnostics", "Camera",
         "Display", "Safari", "Clipboard", "Accessibility", "Wi-Fi", "Developer",
     ]
 
@@ -244,6 +249,36 @@ enum SBCatalog {
         SBTweak(key: "SBIconVisibility", domain: .globalPreferences, group: "Experimental",
                 titleKey: "Icon visibility override",
                 detailKey: "Toggles the SBIconVisibility override. Test the effect on your build."),
+        SBTweak(key: "UseFloatingTabBar", domain: .uiKit, group: "Liquid Glass",
+                titleKey: "Floating tab bar",
+                detailKey: "Uses the floating Liquid Glass tab bar in apps that support it. Force-restart after applying.",
+                minOSMajor: 26, explicitTriState: true),
+
+        // Control Center icon view layout (iOS 27.3)
+        SBTweak(key: "ControlIconViewFontPointSize", domain: .globalPreferences, group: "Control Center",
+                titleKey: "Icon font size",
+                detailKey: "Point size of the Control Center icon glyphs.",
+                slider: SBSliderSpec(minValue: 6, maxValue: 20, defaultValue: 11, step: 0.5, unitKey: "pt", secondsMultiplier: 1, isFloat: true)),
+        SBTweak(key: "ControlIconViewFontWeight", domain: .globalPreferences, group: "Control Center",
+                titleKey: "Icon font weight",
+                detailKey: "Glyph weight, 0 (light) to 1 (bold).",
+                slider: SBSliderSpec(minValue: 0, maxValue: 1, defaultValue: 0.55, step: 0.05, unitKey: "", secondsMultiplier: 1, isFloat: true)),
+        SBTweak(key: "ControlIconViewVerticalOffset", domain: .globalPreferences, group: "Control Center",
+                titleKey: "Icon vertical offset",
+                detailKey: "Moves the glyph up (negative) or down (positive).",
+                slider: SBSliderSpec(minValue: -20, maxValue: 20, defaultValue: -8, step: 0.5, unitKey: "pt", secondsMultiplier: 1, isFloat: true)),
+        SBTweak(key: "ControlIconViewImageScale", domain: .globalPreferences, group: "Control Center",
+                titleKey: "Icon image scale",
+                detailKey: "Scale factor for the glyph image.",
+                slider: SBSliderSpec(minValue: 0.5, maxValue: 2.0, defaultValue: 1.15, step: 0.05, unitKey: "x", secondsMultiplier: 1, isFloat: true)),
+        SBTweak(key: "ControlIconViewTextlineAlignment", domain: .globalPreferences, group: "Control Center",
+                titleKey: "Text line alignment",
+                detailKey: "How the icon label lines are aligned.",
+                textField: true, stringOptions: ["left", "center", "right"]),
+        SBTweak(key: "ControlIconViewBaselineAlignment", domain: .globalPreferences, group: "Control Center",
+                titleKey: "Baseline alignment",
+                detailKey: "How the glyph sits on its baseline.",
+                textField: true, stringOptions: ["left", "center", "right"]),
         SBTweak(key: "SBDisallowGlassButtons", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disallow glass buttons",
                 detailKey: "Stops SpringBoard buttons from using the Liquid Glass material."),
@@ -534,7 +569,9 @@ final class SpringBoardModel: ObservableObject {
                             if let spec = tweak.slider {
                                 let minutes = (desiredSliders[tweak.key] ?? spec.defaultValue)
                                     .clamped(spec.minValue, spec.maxValue)
-                                value = Int((minutes * spec.secondsMultiplier).rounded())
+                                value = spec.isFloat
+                                    ? (minutes * spec.secondsMultiplier)
+                                    : Int((minutes * spec.secondsMultiplier).rounded())
                             } else {
                                 value = tweak.onValue ?? true
                             }
