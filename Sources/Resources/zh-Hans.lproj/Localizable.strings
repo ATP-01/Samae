@@ -883,3 +883,11 @@
 "Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "完全删除分辨率 plist 并清除其备份。进行 respring 或重启以应用。";
 "Resolution plist deleted. Respring or reboot to apply." = "已删除分辨率 plist。进行 respring 或重启以应用。";
 "could not delete the resolution plist" = "无法删除分辨率 plist";
+
+/* SpringBoard — turned-off restart guidance */
+"Turned options off and verified on disk. Force-restart your device now — don’t respring and don’t wait, or iOS may write the old values back." = "已关闭选项并在磁盘上验证。请立即强制重启设备 — 不要注销 SpringBoard，也不要等待，否则 iOS 可能会写回旧值。";
+
+/* Settings — re-assert writes option + revert alert */
+"Re-assert tweak changes" = "反复写入调整更改";
+"Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower — turn on only if changes don't stick." = "多次写入 GlobalPreferences 调整，使 iOS 无法将其还原，并在系统写回时提醒你。较慢 — 仅在更改无法保留时开启。";
+"iOS wrote the old values back right after saving — the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more." = "保存后 iOS 立即写回了旧值 — 系统还原了更改。请立即强制重启设备；如果仍被还原，请再应用一次。";

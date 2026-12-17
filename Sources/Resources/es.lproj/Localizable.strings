@@ -769,3 +769,11 @@
 "Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "Elimina por completo el plist de resolución y borra su copia de seguridad. Haz respring o reinicia para aplicar.";
 "Resolution plist deleted. Respring or reboot to apply." = "plist de resolución eliminado. Haz respring o reinicia para aplicar.";
 "could not delete the resolution plist" = "no se pudo eliminar el plist de resolución";
+
+/* SpringBoard — turned-off restart guidance */
+"Turned options off and verified on disk. Force-restart your device now — don’t respring and don’t wait, or iOS may write the old values back." = "Opciones desactivadas y verificadas en el disco. Fuerza el reinicio de tu dispositivo ahora — no hagas respring ni esperes, o iOS podría volver a escribir los valores antiguos.";
+
+/* Settings — re-assert writes option + revert alert */
+"Re-assert tweak changes" = "Reafirmar los cambios de ajustes";
+"Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower — turn on only if changes don't stick." = "Escribe los ajustes de GlobalPreferences varias veces para que iOS no pueda revertirlos, y te avisa si el sistema los vuelve a escribir. Más lento — actívalo solo si los cambios no se mantienen.";
+"iOS wrote the old values back right after saving — the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more." = "iOS volvió a escribir los valores antiguos justo después de guardar — el sistema revirtió el cambio. Fuerza el reinicio de tu dispositivo ahora; si sigue revirtiéndose, aplícalo una vez más.";

@@ -831,3 +831,11 @@
 "Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "يحذف ملف plist الخاص بالدقة بالكامل ويمسح نسخته الاحتياطية. أجرِ ريسبرينغ أو أعد التشغيل للتطبيق.";
 "Resolution plist deleted. Respring or reboot to apply." = "تم حذف ملف plist الخاص بالدقة. أجرِ ريسبرينغ أو أعد التشغيل للتطبيق.";
 "could not delete the resolution plist" = "تعذّر حذف ملف plist الخاص بالدقة";
+
+/* SpringBoard — turned-off restart guidance */
+"Turned options off and verified on disk. Force-restart your device now — don’t respring and don’t wait, or iOS may write the old values back." = "تم إيقاف الخيارات والتحقق منها على القرص. أعد تشغيل جهازك قسريًا الآن — لا تُجرِ ريسبرينغ ولا تنتظر، وإلا فقد يعيد iOS كتابة القيم القديمة.";
+
+/* Settings — re-assert writes option + revert alert */
+"Re-assert tweak changes" = "إعادة تأكيد تغييرات التعديلات";
+"Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower — turn on only if changes don't stick." = "يكتب تعديلات GlobalPreferences عدة مرات حتى لا يتمكن iOS من التراجع عنها، وينبّهك إذا أعاد النظام كتابتها. أبطأ — فعّله فقط إذا لم تثبت التغييرات.";
+"iOS wrote the old values back right after saving — the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more." = "أعاد iOS كتابة القيم القديمة فور الحفظ — تراجع النظام عن التغيير. أعد تشغيل جهازك قسريًا الآن؛ وإذا استمر التراجع، فطبّق مرة أخرى.";

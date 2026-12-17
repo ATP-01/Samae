@@ -483,13 +483,17 @@ final class SpringBoardModel: ObservableObject {
         let store = PlistStore.shared
         let targetDomains = PlistDomain.allCases.filter { domains.contains($0) }
 
-        let result: Result<Bool, Error> = await Task.detached(priority: .userInitiated) {
+        let result: Result<(reboot: Bool, globalOff: Bool, reverted: Bool), Error> = await Task.detached(priority: .userInitiated) {
             do {
                 // Only .GlobalPreferences is cached by cfprefsd across the whole
                 // system and needs a full reboot; every other domain is picked
                 // up by a SpringBoard restart. Track whether a global write
                 // happened so Apply can suggest the lighter respring otherwise.
                 var touchedGlobal = false
+                // A GlobalPreferences key turned OFF this apply: cfprefsd re-flushes
+                // its cached (old) value over a bare removal, so the UI must tell
+                // the user to force-restart promptly rather than wait.
+                var globalOff = false
                 // Accumulate changes per domain first so a tweak can also mirror
                 // its key into another domain (e.g. .globalPreferences) even when
                 // that domain is iterated earlier.
@@ -539,19 +543,29 @@ final class SpringBoardModel: ObservableObject {
                                 for extra in tweak.companionKeys { stage(true, forKey: extra, in: d) }
                             }
                         } else {
+                            // For a plain boolean toggle, write an explicit false
+                            // instead of removing the key: cfprefsd caches the
+                            // domain and re-flushes its old value over a bare
+                            // removal, so an unambiguous false on disk survives the
+                            // force-restart. Sliders / custom onValue keep removal,
+                            // since false is not their "off".
+                            let offValue: Any? = (tweak.slider == nil && tweak.onValue == nil)
+                                ? false : Optional<Any>.none
                             for d in targets {
-                                stage(Optional<Any>.none, forKey: tweak.key, in: d)
-                                for extra in tweak.companionKeys { stage(Optional<Any>.none, forKey: extra, in: d) }
+                                stage(offValue, forKey: tweak.key, in: d)
+                                for extra in tweak.companionKeys { stage(offValue, forKey: extra, in: d) }
+                                if d == .globalPreferences { globalOff = true }
                             }
                         }
                     }
                 }
+                var reverted = false
                 for domain in PlistDomain.allCases {
                     guard let changes = perDomain[domain], !changes.isEmpty else { continue }
-                    _ = try store.write(domain, changes: changes, log: { collector.add($0) })
+                    if try store.write(domain, changes: changes, log: { collector.add($0) }) { reverted = true }
                     if domain == .globalPreferences { touchedGlobal = true }
                 }
-                return .success(touchedGlobal)
+                return .success((touchedGlobal, globalOff, reverted))
             } catch {
                 collector.add("❌ \(error.localizedDescription)")
                 return .failure(error)
@@ -561,7 +575,8 @@ final class SpringBoardModel: ObservableObject {
         busy = false
         log = collector.snapshot
         switch result {
-        case .success(let requiresReboot):
+        case .success(let flags):
+            let requiresReboot = flags.reboot
             for tweak in SBCatalog.availableTweaks(for: domains) {
                 if tweak.textField {
                     baselineText[tweak.key] = textValues[tweak.key] ?? ""
@@ -575,7 +590,12 @@ final class SpringBoardModel: ObservableObject {
                 if tweak.slider != nil { baselineSliders[tweak.key] = desiredSliders[tweak.key] }
             }
             suggestRespring = !requiresReboot
-            if requiresReboot {
+            if flags.reverted {
+                suggestRespring = false
+                alertMessage = L("iOS wrote the old values back right after saving \u{2014} the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more.")
+            } else if requiresReboot && flags.globalOff {
+                alertMessage = L("Turned options off and verified on disk. Force-restart your device now \u{2014} don\u{2019}t respring and don\u{2019}t wait, or iOS may write the old values back.")
+            } else if requiresReboot {
                 alertMessage = L("Saved to GlobalPreferences and verified on disk. Wait 1–2 minutes for the change to settle, then force-restart your device (don\u{2019}t respring) to apply it.")
             } else {
                 alertMessage = L("Changes written. Refresh SpringBoard to apply them.")

@@ -125,13 +125,67 @@ final class PlistStore {
     /// Always returns `true` (direct-file write) because `cfprefsd` caches preferences in memory
     /// and requires a full device reboot to reload disk edits.
     @discardableResult
+    /// UserDefaults key (Settings toggle, OFF by default). When on, writes are
+    /// re-asserted several times to beat cfprefsd and the result is read back to
+    /// detect a revert. When off, a single plain write is done.
+    static let reassertDefaultsKey = "Samae.reassertWrites"
+
+    /// Writes `changes` to the domain plist. Returns whether the system reverted
+    /// the change shortly after — only checked when re-assert is enabled;
+    /// otherwise always returns false.
+    @discardableResult
     func write(_ domain: PlistDomain, changes: [String: Any?], log: (String) -> Void) throws -> Bool {
         guard !changes.isEmpty else { return false }
         for (key, value) in changes {
             SamaeLog.shared.append("[prefs] set \(key) = \(value.map { "\($0)" } ?? "<remove>") in \(domain.fileName)")
         }
         try writeFileFallback(domain, changes: changes, captureOriginals: true, log: log)
-        return true
+        guard UserDefaults.standard.bool(forKey: Self.reassertDefaultsKey) else { return false }
+        reinforce(domain, changes: changes, log: log)
+        let didRevert = systemReverted(domain, changes: changes)
+        if didRevert { log("\u{26A0} \(domain.fileName): the system wrote the old values back") }
+        return didRevert
+    }
+
+    /// After a short settle delay, re-reads the on-disk plist to see whether
+    /// cfprefsd restored the old values over our write.
+    private func systemReverted(_ domain: PlistDomain, changes: [String: Any?]) -> Bool {
+        Thread.sleep(forTimeInterval: 1.0)
+        let url = URL(fileURLWithPath: "/private/var/mobile/Library/Preferences/" + domain.fileName)
+        guard let data = try? Data(contentsOf: url),
+              let dict = try? StoredFile.dictionary(data, at: url) else { return false }
+        for (key, value) in changes {
+            if let value {
+                if !Self.plistEqual(dict[key], value) { return true }
+            } else if dict[key] != nil {
+                return true
+            }
+        }
+        return false
+    }
+
+    private static func plistEqual(_ a: Any?, _ b: Any?) -> Bool {
+        guard let a = a as? NSObject else { return b == nil }
+        guard let b = b as? NSObject else { return false }
+        return a.isEqual(b)
+    }
+
+    /// cfprefsd keeps the domain cached in RAM and re-flushes its old copy over
+    /// our direct on-disk edit within a second or two — so a single write often
+    /// gets reverted before the user can force-restart (writing it "2-3 times"
+    /// by hand is what makes it stick). Re-assert the same change a few times
+    /// over a couple of seconds so our value is the one on disk at reboot.
+    private func reinforce(_ domain: PlistDomain, changes: [String: Any?], log: (String) -> Void) {
+        for round in 1...6 {
+            Thread.sleep(forTimeInterval: 0.4)
+            do {
+                try writeFileFallback(domain, changes: changes, captureOriginals: false, log: { _ in })
+            } catch {
+                SamaeLog.shared.append("[prefs] reinforce round \(round) failed: \(error.localizedDescription)")
+                break
+            }
+        }
+        log("re-asserted \(changes.count) key(s) in \(domain.fileName) over several rounds to beat cfprefsd")
     }
 
     /// Writes the plist file directly after granting `/private/var/mobile/Library`.

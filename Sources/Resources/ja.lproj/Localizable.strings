@@ -769,3 +769,11 @@
 "Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "解像度の plist を完全に削除し、そのバックアップも消去します。適用するにはリスプリングまたは再起動してください。";
 "Resolution plist deleted. Respring or reboot to apply." = "解像度の plist を削除しました。適用するにはリスプリングまたは再起動してください。";
 "could not delete the resolution plist" = "解像度の plist を削除できませんでした";
+
+/* SpringBoard — turned-off restart guidance */
+"Turned options off and verified on disk. Force-restart your device now — don’t respring and don’t wait, or iOS may write the old values back." = "オプションをオフにし、ディスク上で検証しました。今すぐデバイスを強制再起動してください — リスプリングせず、待たないでください。さもないと iOS が古い値を書き戻す場合があります。";
+
+/* Settings — re-assert writes option + revert alert */
+"Re-assert tweak changes" = "調整の変更を再適用";
+"Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower — turn on only if changes don't stick." = "GlobalPreferences の調整を複数回書き込んで iOS が元に戻せないようにし、システムが書き戻した場合は警告します。遅くなります — 変更が定着しない場合のみオンにしてください。";
+"iOS wrote the old values back right after saving — the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more." = "保存直後に iOS が古い値を書き戻しました — システムが変更を元に戻しました。今すぐデバイスを強制再起動してください。それでも戻る場合は、もう一度適用してください。";

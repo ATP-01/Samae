@@ -9,6 +9,7 @@ import SwiftUI
 struct SettingsView: View {
     @EnvironmentObject private var updates: UpdateModel
     @AppStorage(IconStyleSetting.key) private var useGlassIcons = true
+    @AppStorage(PlistStore.reassertDefaultsKey) private var reassertWrites = false
     @AppStorage("Samae.language") private var language = ""   // "" = follow system
     @State private var showRestart = false
     @State private var checkingUpdate = false
@@ -59,6 +60,18 @@ struct SettingsView: View {
             } footer: {
                 Text(L("Glass badges use native Liquid Glass on iOS 26+, with a translucent fallback on earlier versions."))
                     .font(.footnote)
+            }
+
+            Section {
+                Toggle(isOn: $reassertWrites) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("Re-assert tweak changes"))
+                        Text(L("Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower \u{2014} turn on only if changes don't stick."))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            } header: {
+                Label(L("System Tweaks"), systemImage: "switch.2")
             }
 
             Section {
