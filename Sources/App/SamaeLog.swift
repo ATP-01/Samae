@@ -74,13 +74,26 @@ struct LogView: View {
     }
 
     var body: some View {
-        ScrollView {
-            Text(log.lines.isEmpty ? L("No activity yet.") : log.text)
-                .font(.system(.caption, design: .monospaced))
-                .textSelection(.enabled)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
-                .environment(\.layoutDirection, .leftToRight)
+        Group {
+            if log.lines.isEmpty {
+                ContentUnavailableView(L("No activity yet."), systemImage: "text.alignleft")
+            } else {
+                // Lazy rows: a single Text with the whole log exceeds the max
+                // renderable layer size once there are many lines and SwiftUI
+                // blanks it to black. A List draws only the visible lines.
+                List {
+                    ForEach(Array(log.lines.enumerated()), id: \.offset) { _, line in
+                        Text(line)
+                            .font(.system(.caption, design: .monospaced))
+                            .textSelection(.enabled)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .listRowSeparator(.hidden)
+                            .listRowInsets(EdgeInsets(top: 1, leading: 12, bottom: 1, trailing: 12))
+                            .environment(\.layoutDirection, .leftToRight)
+                    }
+                }
+                .listStyle(.plain)
+            }
         }
         .navigationTitle(L("Session Log"))
         .navigationBarTitleDisplayMode(.inline)

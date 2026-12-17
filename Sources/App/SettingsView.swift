@@ -5,13 +5,17 @@
 //
 
 import SwiftUI
+import UIKit
+import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @EnvironmentObject private var updates: UpdateModel
+    @EnvironmentObject private var model: AppModel
     @AppStorage(IconStyleSetting.key) private var useGlassIcons = true
     @AppStorage(PlistStore.reassertDefaultsKey) private var reassertWrites = false
     @AppStorage("Samae.language") private var language = ""   // "" = follow system
     @State private var showRestart = false
+    @State private var showCarrierPicker = false
     @State private var checkingUpdate = false
     @State private var upToDate = false
 
@@ -45,6 +49,44 @@ struct SettingsView: View {
                 .frame(maxWidth: .infinity)
                 .multilineTextAlignment(.center)
                 .padding(.vertical, 14)
+            }
+
+            Section {
+                Button {
+                    showCarrierPicker = true
+                } label: {
+                    ToolRow(icon: model.accessReady ? "checkmark.shield.fill" : "folder.badge.plus",
+                            tint: model.accessReady ? .green : .orange,
+                            title: model.accessReady ? L("Access Connected") : L("Set Up Access"),
+                            detail: model.carrierDetail)
+                }
+                .sheet(isPresented: $showCarrierPicker) {
+                    CarrierFolderPicker { url in
+                        model.setCarrier(url)
+                    }
+                    .ignoresSafeArea()
+                }
+                Button {
+                    model.testAccess()
+                } label: {
+                    ToolRow(icon: "stethoscope", tint: .blue,
+                            title: L("Test Access"),
+                            detail: L("Check the exploit against system folders"))
+                }
+                NavigationLink {
+                    SandboxTokenView()
+                } label: {
+                    ToolRow(icon: "key.horizontal.fill", tint: .teal,
+                            title: L("Sandbox Token"),
+                            detail: L("Run under any Bundle ID with a blobswap token"))
+                }
+            } header: {
+                Label(L("Access"), systemImage: "lock.open")
+            } footer: {
+                if !model.accessReady {
+                    Text(L("Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read."))
+                        .font(.footnote)
+                }
             }
 
             Section {
@@ -173,6 +215,14 @@ struct SettingsView: View {
             }
         }
         .navigationTitle(L("Settings"))
+        .alert(L("Access"), isPresented: Binding(
+            get: { model.accessTestResult != nil || model.carrierError != nil },
+            set: { if !$0 { model.accessTestResult = nil; model.carrierError = nil } }
+        )) {
+            Button(L("OK")) { model.accessTestResult = nil; model.carrierError = nil }
+        } message: {
+            Text(model.accessTestResult ?? model.carrierError ?? "")
+        }
         .alert(L("You’re up to date."), isPresented: $upToDate) {
             Button(L("OK"), role: .cancel) {}
         }
@@ -206,6 +256,35 @@ struct SettingsView: View {
             UserDefaults.standard.removeObject(forKey: "AppleLanguages")
         } else {
             UserDefaults.standard.set([code], forKey: "AppleLanguages")
+        }
+    }
+}
+
+private struct CarrierFolderPicker: UIViewControllerRepresentable {
+    let onPick: @MainActor (URL) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(onPick: onPick) }
+
+    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.folder], asCopy: false)
+        picker.allowsMultipleSelection = false
+        picker.delegate = context.coordinator
+        return picker
+    }
+
+    func updateUIViewController(_ controller: UIDocumentPickerViewController, context: Context) {}
+
+    @MainActor
+    final class Coordinator: NSObject, UIDocumentPickerDelegate {
+        private let onPick: @MainActor (URL) -> Void
+        private var completed = false
+
+        init(onPick: @escaping @MainActor (URL) -> Void) { self.onPick = onPick }
+
+        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+            guard !completed, let url = urls.first else { return }
+            completed = true
+            onPick(url)
         }
     }
 }

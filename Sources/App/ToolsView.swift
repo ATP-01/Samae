@@ -11,7 +11,6 @@ import UIKit
 struct ToolsView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var updates: UpdateModel
-    @State private var showCarrierPicker = false
 
     var body: some View {
         List {
@@ -40,44 +39,6 @@ struct ToolsView: View {
                         }
                     }
                     .padding(.vertical, 4)
-                }
-            }
-
-            Section {
-                Button {
-                    showCarrierPicker = true
-                } label: {
-                    ToolRow(icon: model.accessReady ? "checkmark.shield.fill" : "folder.badge.plus",
-                            tint: model.accessReady ? .green : .orange,
-                            title: model.accessReady ? L("Access Connected") : L("Set Up Access"),
-                            detail: model.carrierDetail)
-                }
-                .sheet(isPresented: $showCarrierPicker) {
-                    CarrierFolderPicker { url in
-                        model.setCarrier(url)
-                    }
-                    .ignoresSafeArea()
-                }
-                Button {
-                    model.testAccess()
-                } label: {
-                    ToolRow(icon: "stethoscope", tint: .blue,
-                            title: L("Test Access"),
-                            detail: L("Check the exploit against system folders"))
-                }
-                NavigationLink {
-                    SandboxTokenView()
-                } label: {
-                    ToolRow(icon: "key.horizontal.fill", tint: .teal,
-                            title: L("Sandbox Token"),
-                            detail: L("Run under any Bundle ID with a blobswap token"))
-                }
-            } header: {
-                Label(L("Access"), systemImage: "lock.open")
-            } footer: {
-                if !model.accessReady {
-                    Text(L("Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read."))
-                        .font(.footnote)
                 }
             }
 
@@ -224,14 +185,6 @@ struct ToolsView: View {
             }
         }
         .navigationTitle(Brand.name)
-        .alert(L("Access"), isPresented: Binding(
-            get: { model.accessTestResult != nil || model.carrierError != nil },
-            set: { if !$0 { model.accessTestResult = nil; model.carrierError = nil } }
-        )) {
-            Button(L("OK")) { model.accessTestResult = nil; model.carrierError = nil }
-        } message: {
-            Text(model.accessTestResult ?? model.carrierError ?? "")
-        }
     }
 }
 
@@ -268,41 +221,6 @@ struct ToolRow: View {
                 .foregroundStyle(.white)
                 .frame(width: 30, height: 30)
                 .background(tint, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
-        }
-    }
-}
-
-
-/// Folder picker for the blobswap carrier. Uses UIDocumentPickerViewController
-/// directly (`asCopy: false`) instead of SwiftUI's `.fileImporter`, so the
-/// folder chosen under "On My iPhone" keeps its FileProvider identifier. The
-/// SwiftUI importer can return a URL whose bookmark lacks that identifier,
-/// which makes Hotd0g.saveCarrier reject an otherwise valid carrier folder.
-private struct CarrierFolderPicker: UIViewControllerRepresentable {
-    let onPick: @MainActor (URL) -> Void
-
-    func makeCoordinator() -> Coordinator { Coordinator(onPick: onPick) }
-
-    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.folder], asCopy: false)
-        picker.allowsMultipleSelection = false
-        picker.delegate = context.coordinator
-        return picker
-    }
-
-    func updateUIViewController(_ controller: UIDocumentPickerViewController, context: Context) {}
-
-    @MainActor
-    final class Coordinator: NSObject, UIDocumentPickerDelegate {
-        private let onPick: @MainActor (URL) -> Void
-        private var completed = false
-
-        init(onPick: @escaping @MainActor (URL) -> Void) { self.onPick = onPick }
-
-        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-            guard !completed, let url = urls.first else { return }
-            completed = true
-            onPick(url)
         }
     }
 }
