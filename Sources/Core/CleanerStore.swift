@@ -204,6 +204,11 @@ enum CleanerStore {
         for (v, c) in vCount where c == 1 { vendorIndex[v] = vName[v] }
         log("LaunchServices mapped \(lsByUUID.count) container(s)")
 
+        // Grant the Containers parent once: a single subtree grant covers
+        // Data/Application, Shared/AppGroup and Data/PluginKitPlugin, which the
+        // deeper per-root inode walk can miss.
+        try? Hotd0g.grant("/private/var/mobile/Containers")
+
         // Pre-list every container first so the total is known up front and the
         // caller can show a determinate progress bar.
         var plan: [(kind: CacheKind, uuid: String)] = []
