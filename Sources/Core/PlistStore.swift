@@ -121,10 +121,6 @@ final class PlistStore {
 
     // MARK: - Write
 
-    /// Applies `changes` directly to `/private/var/mobile/Library/Preferences/<domain>.plist`.
-    /// Always returns `true` (direct-file write) because `cfprefsd` caches preferences in memory
-    /// and requires a full device reboot to reload disk edits.
-    @discardableResult
     /// UserDefaults key (Settings toggle, OFF by default). When on, writes are
     /// re-asserted several times to beat cfprefsd and the result is read back to
     /// detect a revert. When off, a single plain write is done.

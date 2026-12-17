@@ -265,24 +265,31 @@ enum Hotd0g {
         if restoreCarrier() != nil, carrierHasFpid { return true }
         if carrierAutoTried { return carrierHasFpid }
         carrierAutoTried = true
-        let home = NSHomeDirectory()
+        let fm = FileManager.default
+        let docs = (NSHomeDirectory() as NSString).appendingPathComponent("Documents")
+        // Primary self-carrier: a file in the app's own Documents. With
+        // UIFileSharingEnabled + LSSupportsOpeningDocumentsInPlace the app is a
+        // Files in-place provider, so this bookmark carries an fp: identifier —
+        // no folder picking needed. The other paths are best-effort fallbacks.
+        let carrierFile = (docs as NSString).appendingPathComponent(".samae-carrier")
+        if !fm.fileExists(atPath: carrierFile) {
+            try? Data("samae".utf8).write(to: URL(fileURLWithPath: carrierFile))
+        }
         var candidates = [
-            (home as NSString).appendingPathComponent("Documents"),
+            carrierFile, docs,
             "/private/var/mobile/Library/Mobile Documents",
             "/private/var/mobile/Library/Mobile Documents/com~apple~CloudDocs",
         ]
-        if let u = FileManager.default.url(forUbiquityContainerIdentifier: nil)?.path { candidates.append(u) }
-        let fm = FileManager.default
-        for dir in candidates {
-            var isDir: ObjCBool = false
-            guard fm.fileExists(atPath: dir, isDirectory: &isDir), isDir.boolValue,
-                  let bm = try? URL(fileURLWithPath: dir).bookmarkData(
+        if let u = fm.url(forUbiquityContainerIdentifier: nil)?.path { candidates.append(u) }
+        for path in candidates {
+            guard fm.fileExists(atPath: path),
+                  let bm = try? URL(fileURLWithPath: path).bookmarkData(
                       options: [], includingResourceValuesForKeys: nil, relativeTo: nil)
             else { continue }
             hd_set_carrier(bm)
             if carrierHasFpid {
                 UserDefaults.standard.set(bm, forKey: carrierDefaultsKey)
-                SamaeLog.shared.append("[hotd0g] auto carrier: " + dir)
+                SamaeLog.shared.append("[hotd0g] auto carrier: " + path)
                 return true
             }
             hd_set_carrier(nil)

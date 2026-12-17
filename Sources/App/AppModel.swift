@@ -53,8 +53,16 @@ final class AppModel: ObservableObject {
     var cardsRoot: String? { CardStore.shared.cardsRoot }
     var accessMethod: String { CardStore.shared.accessMethod }
     var hasCarrier: Bool { carrierPath != nil }
+    /// Whether file access actually works now — a carrier, an imported token, or
+    /// an unsandboxed build all count, so the Access row can show "connected".
+    var accessReady: Bool {
+        carrierPath != nil || Hotd0g.isUnsandboxed || !Hotd0g.activeTokenPaths.isEmpty || Hotd0g.carrierHasFpid
+    }
     var carrierDetail: String {
-        if let carrierPath = carrierPath { return carrierPath }
+        if Hotd0g.isUnsandboxed { return L("Full access — no sandbox") }
+        if !Hotd0g.activeTokenPaths.isEmpty { return L("Connected via sandbox token") }
+        if let carrierPath { return carrierPath }
+        if Hotd0g.carrierHasFpid { return L("Connected automatically") }
         return L("Pick any folder under On My iPhone")
     }
 
@@ -64,7 +72,11 @@ final class AppModel: ObservableObject {
         SamaeLog.shared.append("[app] Samae \(Brand.version) (\(Brand.build)) · iOS \(UIDevice.current.systemVersion) · \(UIDevice.current.model)")
         SamaeLog.shared.append("[app] signing: " + Hotd0g.signingSummary())
         carrierPath = Hotd0g.restoreCarrier()
-        needsCarrier = carrierPath == nil
+        if carrierPath == nil {
+            let found = await Task.detached { Hotd0g.autoDiscoverCarrier() }.value
+            if found { carrierPath = Hotd0g.restoreCarrier() ?? L("Automatic (On My iPhone)") }
+        }
+        needsCarrier = carrierPath == nil && !Hotd0g.isUnsandboxed && Hotd0g.activeTokenPaths.isEmpty
         SamaeLog.shared.append("[access] carrier status: \(Hotd0g.carrierStatus())")
         if let carrierPath = carrierPath {
             SamaeLog.shared.append("[access] carrier folder: \(carrierPath)")

@@ -919,3 +919,10 @@
 "X turned on. Fully quit X, then force-restart your device." = "X turned on. Fully quit X, then force-restart your device.";
 "X turned off. Fully quit X, then force-restart your device." = "X turned off. Fully quit X, then force-restart your device.";
 "Couldn't apply the change. Make sure X is fully closed and try again." = "Couldn't apply the change. Make sure X is fully closed and try again.";
+
+// Access status
+"Automatic (On My iPhone)" = "Automatic (On My iPhone)";
+"Full access — no sandbox" = "Full access — no sandbox";
+"Connected via sandbox token" = "Connected via sandbox token";
+"Connected automatically" = "Connected automatically";
+"Access Connected" = "Access Connected";

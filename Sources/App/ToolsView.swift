@@ -47,9 +47,9 @@ struct ToolsView: View {
                 Button {
                     showCarrierPicker = true
                 } label: {
-                    ToolRow(icon: model.hasCarrier ? "checkmark.shield.fill" : "folder.badge.plus",
-                            tint: model.hasCarrier ? .green : .orange,
-                            title: model.hasCarrier ? L("Carrier Folder") : L("Set Up Access"),
+                    ToolRow(icon: model.accessReady ? "checkmark.shield.fill" : "folder.badge.plus",
+                            tint: model.accessReady ? .green : .orange,
+                            title: model.accessReady ? L("Access Connected") : L("Set Up Access"),
                             detail: model.carrierDetail)
                 }
                 .sheet(isPresented: $showCarrierPicker) {
@@ -75,7 +75,7 @@ struct ToolsView: View {
             } header: {
                 Label(L("Access"), systemImage: "lock.open")
             } footer: {
-                if !model.hasCarrier {
+                if !model.accessReady {
                     Text(L("Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read."))
                         .font(.footnote)
                 }

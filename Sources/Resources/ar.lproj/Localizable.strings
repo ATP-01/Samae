@@ -867,3 +867,10 @@
 "X turned on. Fully quit X, then force-restart your device." = "تم تفعيل X. أغلق X تمامًا، ثم أعد تشغيل جهازك إجباريًا.";
 "X turned off. Fully quit X, then force-restart your device." = "تم إيقاف X. أغلق X تمامًا، ثم أعد تشغيل جهازك إجباريًا.";
 "Couldn't apply the change. Make sure X is fully closed and try again." = "تعذّر تطبيق التغيير. تأكد من إغلاق X تمامًا وحاول مرة أخرى.";
+
+// Access status
+"Automatic (On My iPhone)" = "تلقائي (على الآيفون)";
+"Full access — no sandbox" = "وصول كامل — دون صندوق عزل";
+"Connected via sandbox token" = "متصل عبر رمز صندوق العزل";
+"Connected automatically" = "متصل تلقائيًا";
+"Access Connected" = "الوصول متصل";
