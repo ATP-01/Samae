@@ -1,0 +1,39 @@
+{
+  "name": "Samae",
+  "identifier": "com.hitori.samae.source",
+  "subtitle": "No-jailbreak customization for iOS 26–27.",
+  "description": "Samae is a no-jailbreak customization toolbox for iPhone and iPad on iOS 26–27. Icon themes, wallpapers, status bar, resolution, badges, dialer & passcode themes, a cleaner, Wallet card art, Liquid Glass tweaks, and more — all through a sandbox-escape data layer, with no injection and no re-signing. For learning and research; originals are backed up first.",
+  "iconURL": "https://raw.githubusercontent.com/Mikasa-san/Samae/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+  "headerURL": "https://raw.githubusercontent.com/Mikasa-san/Samae/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+  "website": "https://github.com/Mikasa-san/Samae",
+  "tintColor": "C9A227",
+  "apps": [
+    {
+      "name": "Samae",
+      "bundleIdentifier": "com.hitori.samae",
+      "developerName": "mikasa-san",
+      "subtitle": "Customize your iPhone — no jailbreak.",
+      "localizedDescription": "Samae is a no-jailbreak customization toolbox for iPhone and iPad on iOS 26–27. Icon themes, wallpapers, status bar, resolution, badges, dialer & passcode themes, a cleaner, Wallet card art, Liquid Glass tweaks, and more — all through a sandbox-escape data layer, with no injection and no re-signing. For learning and research; originals are backed up first.",
+      "iconURL": "https://raw.githubusercontent.com/Mikasa-san/Samae/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "tintColor": "C9A227",
+      "category": "utilities",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "2.0.1",
+          "date": "2026-12-17",
+          "localizedDescription": "• Liquid Glass: native system glass switches + X (Twitter) in-app redesign\n• Icon Themes with developer credits and a modern theme-source editor\n• Automatic file-access setup (no manual folder pick on most devices)\n• Faster, cleaner container access and app-name resolution\n• Fixes and performance improvements",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/v2.0.1/Samae.ipa",
+          "size": 6802289,
+          "minOSVersion": "26.0",
+          "maxOSVersion": "27.9"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
