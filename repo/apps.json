@@ -35,5 +35,16 @@
       }
     }
   ],
-  "news": []
+  "news": [
+    {
+      "appID": "com.hitori.samae",
+      "title": "Samae 2.4 is out 🪩",
+      "identifier": "samae-2.4",
+      "caption": "Reliable app names on iOS 27, full app theming (card color, transparency & photo background), new Control Center controls, a status-bar carrier fix, and full translations.",
+      "date": "2026-12-17",
+      "tintColor": "C9A227",
+      "notify": true,
+      "url": "https://github.com/Mikasa-san/Samae/releases/tag/v2.4"
+    }
+  ]
 }
