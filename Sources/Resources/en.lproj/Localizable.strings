@@ -891,3 +891,31 @@
 "Re-assert tweak changes" = "Re-assert tweak changes";
 "Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower — turn on only if changes don't stick." = "Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower — turn on only if changes don't stick.";
 "iOS wrote the old values back right after saving — the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more." = "iOS wrote the old values back right after saving — the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more.";
+
+// Liquid Glass
+"Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED";
+"Checking installed apps…" = "Checking installed apps…";
+"File access isn't set up yet." = "File access isn't set up yet.";
+"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first.";
+"The helper service is unavailable right now." = "The helper service is unavailable right now.";
+"Try again" = "Try again";
+"Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back.";
+"WeChat not found, or never signed in." = "WeChat not found, or never signed in.";
+"QQ not detected, or never signed in." = "QQ not detected, or never signed in.";
+"Account" = "Account";
+"Other apps" = "Other apps";
+"Not installed" = "Not installed";
+"%@ turned on. Fully quit the app, then force-restart your device." = "%@ turned on. Fully quit the app, then force-restart your device.";
+"%@ turned off. Fully quit the app, then force-restart your device." = "%@ turned off. Fully quit the app, then force-restart your device.";
+"Couldn't apply the change. Make sure the app is fully closed and try again." = "Couldn't apply the change. Make sure the app is fully closed and try again.";
+"Full file access (unsandboxed)." = "Full file access (unsandboxed).";
+"File access via imported token." = "File access via imported token.";
+"File access via carrier folder." = "File access via carrier folder.";
+"No file-access route yet." = "No file-access route yet.";
+
+// Liquid Glass (X)
+"Enable the X (Twitter) glass redesign" = "Enable the X (Twitter) glass redesign";
+"X not found, or never signed in." = "X not found, or never signed in.";
+"X turned on. Fully quit X, then force-restart your device." = "X turned on. Fully quit X, then force-restart your device.";
+"X turned off. Fully quit X, then force-restart your device." = "X turned off. Fully quit X, then force-restart your device.";
+"Couldn't apply the change. Make sure X is fully closed and try again." = "Couldn't apply the change. Make sure X is fully closed and try again.";

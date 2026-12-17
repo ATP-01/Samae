@@ -251,6 +251,45 @@ enum Hotd0g {
         return url.path
     }
 
+    private static var carrierAutoTried = false
+
+    /// Best-effort automatic carrier discovery so the user need not pick a
+    /// folder by hand: a direct route (unsandboxed / token) needs none; else
+    /// reuse the saved carrier, else probe iCloud / On-My-iPhone locations
+    /// whose bookmark carries a FileProvider identifier and keep the first that
+    /// works. Returns true when a usable route exists.
+    @discardableResult
+    static func autoDiscoverCarrier() -> Bool {
+        if isUnsandboxed || !activeTokenPaths.isEmpty { return true }
+        if carrierHasFpid { return true }
+        if restoreCarrier() != nil, carrierHasFpid { return true }
+        if carrierAutoTried { return carrierHasFpid }
+        carrierAutoTried = true
+        let home = NSHomeDirectory()
+        var candidates = [
+            (home as NSString).appendingPathComponent("Documents"),
+            "/private/var/mobile/Library/Mobile Documents",
+            "/private/var/mobile/Library/Mobile Documents/com~apple~CloudDocs",
+        ]
+        if let u = FileManager.default.url(forUbiquityContainerIdentifier: nil)?.path { candidates.append(u) }
+        let fm = FileManager.default
+        for dir in candidates {
+            var isDir: ObjCBool = false
+            guard fm.fileExists(atPath: dir, isDirectory: &isDir), isDir.boolValue,
+                  let bm = try? URL(fileURLWithPath: dir).bookmarkData(
+                      options: [], includingResourceValuesForKeys: nil, relativeTo: nil)
+            else { continue }
+            hd_set_carrier(bm)
+            if carrierHasFpid {
+                UserDefaults.standard.set(bm, forKey: carrierDefaultsKey)
+                SamaeLog.shared.append("[hotd0g] auto carrier: " + dir)
+                return true
+            }
+            hd_set_carrier(nil)
+        }
+        return false
+    }
+
     // MARK: - File I/O
 
     /// Reads a whole file, or nil when it does not exist. When a consumed token

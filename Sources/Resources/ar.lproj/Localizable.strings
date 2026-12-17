@@ -839,3 +839,31 @@
 "Re-assert tweak changes" = "إعادة تأكيد تغييرات التعديلات";
 "Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower — turn on only if changes don't stick." = "يكتب تعديلات GlobalPreferences عدة مرات حتى لا يتمكن iOS من التراجع عنها، وينبّهك إذا أعاد النظام كتابتها. أبطأ — فعّله فقط إذا لم تثبت التغييرات.";
 "iOS wrote the old values back right after saving — the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more." = "أعاد iOS كتابة القيم القديمة فور الحفظ — تراجع النظام عن التغيير. أعد تشغيل جهازك قسريًا الآن؛ وإذا استمر التراجع، فطبّق مرة أخرى.";
+
+// Liquid Glass
+"Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "مظهر الزجاج في WeChat وQQ وX وWeibo وTaobao وRED";
+"Checking installed apps…" = "جارٍ فحص التطبيقات المثبتة…";
+"File access isn't set up yet." = "لم يتم إعداد الوصول إلى الملفات بعد.";
+"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "افتح الأدوات ثم «إعداد الوصول» واختر أي مجلد ضمن «على الآيفون»، أو استورد رمز صندوق العزل. يحاول Samae العثور على واحد تلقائيًا أولاً.";
+"The helper service is unavailable right now." = "خدمة المساعدة غير متاحة حاليًا.";
+"Try again" = "حاول مرة أخرى";
+"Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "أغلق التطبيق تمامًا قبل التبديل، ثم أعد تشغيل جهازك إجباريًا حتى لا يعيد النظام كتابة القيم القديمة.";
+"WeChat not found, or never signed in." = "لم يتم العثور على WeChat، أو لم يُسجَّل الدخول إليه.";
+"QQ not detected, or never signed in." = "لم يتم اكتشاف QQ، أو لم يُسجَّل الدخول إليه.";
+"Account" = "الحساب";
+"Other apps" = "تطبيقات أخرى";
+"Not installed" = "غير مثبّت";
+"%@ turned on. Fully quit the app, then force-restart your device." = "تم تفعيل %@. أغلق التطبيق تمامًا، ثم أعد تشغيل جهازك إجباريًا.";
+"%@ turned off. Fully quit the app, then force-restart your device." = "تم إيقاف %@. أغلق التطبيق تمامًا، ثم أعد تشغيل جهازك إجباريًا.";
+"Couldn't apply the change. Make sure the app is fully closed and try again." = "تعذّر تطبيق التغيير. تأكد من إغلاق التطبيق تمامًا وحاول مرة أخرى.";
+"Full file access (unsandboxed)." = "وصول كامل إلى الملفات (بدون صندوق عزل).";
+"File access via imported token." = "الوصول إلى الملفات عبر رمز مستورد.";
+"File access via carrier folder." = "الوصول إلى الملفات عبر مجلد الناقل.";
+"No file-access route yet." = "لا يوجد مسار للوصول إلى الملفات بعد.";
+
+// Liquid Glass (X)
+"Enable the X (Twitter) glass redesign" = "تفعيل مظهر الزجاج في X (تويتر)";
+"X not found, or never signed in." = "لم يتم العثور على X، أو لم يُسجَّل الدخول إليه.";
+"X turned on. Fully quit X, then force-restart your device." = "تم تفعيل X. أغلق X تمامًا، ثم أعد تشغيل جهازك إجباريًا.";
+"X turned off. Fully quit X, then force-restart your device." = "تم إيقاف X. أغلق X تمامًا، ثم أعد تشغيل جهازك إجباريًا.";
+"Couldn't apply the change. Make sure X is fully closed and try again." = "تعذّر تطبيق التغيير. تأكد من إغلاق X تمامًا وحاول مرة أخرى.";

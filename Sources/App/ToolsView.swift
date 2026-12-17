@@ -156,6 +156,13 @@ struct ToolsView: View {
                             detail: L("Hidden preference toggles"))
                 }
                 NavigationLink {
+                    LiquidGlassTool()
+                } label: {
+                    ToolRow(icon: "circle.hexagongrid.fill", tint: .pink,
+                            title: L("Liquid Glass"),
+                            detail: L("Enable the X (Twitter) glass redesign"))
+                }
+                NavigationLink {
                     SystemActionsView()
                 } label: {
                     ToolRow(icon: "wrench.and.screwdriver.fill", tint: .brown,
