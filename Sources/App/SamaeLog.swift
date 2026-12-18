@@ -19,7 +19,7 @@ final class SamaeLog: ObservableObject {
     nonisolated private init() {
         // The hotd0g access layer forwards every step over this notification
         // (connected / bootstrap / carrier / grant / lease …), so the session
-        // log reads like GestaltX's [worse_query] lines.
+        // log captures the full access sequence.
         observer = NotificationCenter.default.addObserver(
             forName: Notification.Name("CardFace.access.log"),
             object: nil,
@@ -103,6 +103,7 @@ struct LogView: View {
                             .textSelection(.enabled)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .listRowSeparator(.hidden)
+                            .listRowBackground(Color.clear)
                             .listRowInsets(EdgeInsets(top: 1, leading: 12, bottom: 1, trailing: 12))
                             .environment(\.layoutDirection, .leftToRight)
                     }
