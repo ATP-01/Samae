@@ -933,3 +933,15 @@
 /* MobileGestalt iPadOS */
 "Enable iPadOS UI" = "iPadOS の UI を有効にする";
 "Switch the interface toward iPadOS (Medusa capabilities)." = "インターフェイスを iPadOS 寄りに切り替えます（Medusa 機能）。";
+
+/* MG backup/restore + status bar v2 */
+"Restore original values" = "元の値を復元";
+"No backup yet" = "まだバックアップがありません";
+"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "最初の変更前に、元の MobileGestalt の値のバックアップが自動的に保存されます。「復元」で戻せます。";
+"Restore original values?" = "元の値を復元しますか？";
+"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "MobileGestalt の変更をすべて、Samae が編集する前の状態に戻します。完全な電源オフ再起動が必要です。";
+"Restored to the original values. Power your device fully off and on to load the change." = "元の値に復元しました。変更を読み込むにはデバイスを完全に電源オフして再度オンにしてください。";
+"Restore didn't stick. This build no longer allows MobileGestalt edits." = "復元が保持されませんでした。このビルドでは MobileGestalt の編集ができません。";
+"Couldn't restore: " = "復元できませんでした: ";
+"No MobileGestalt backup found." = "MobileGestalt のバックアップが見つかりません。";
+"Override network type" = "ネットワーク種別を上書き";

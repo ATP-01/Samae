@@ -24,6 +24,9 @@ struct StatusBarTool: View {
                         .textInputAutocapitalization(.never)
                 }
                 if model.usesArchive {
+                    Toggle(L("Override network type"), isOn: $model.config.cellularTypeOn)
+                }
+                if model.usesArchive && model.config.cellularTypeOn {
                     Picker(L("Network type"), selection: $model.config.cellularType) {
                         Text("5G").tag(10)
                         Text("5GA").tag(15)
@@ -40,7 +43,6 @@ struct StatusBarTool: View {
                         Text("GPRS").tag(2)
                         Text("1x").tag(1)
                         Text(L("Satellite")).tag(14)
-                        Text(L("None")).tag(0)
                     }
                 }
             } header: {

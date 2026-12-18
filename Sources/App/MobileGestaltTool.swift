@@ -16,6 +16,8 @@ final class MGModel: ObservableObject {
     @Published var loaded = false
     @Published var log: [String] = []
     @Published var alert: String?
+    @Published var hasBackup = false
+    @Published var confirmRestore = false
 
     func binding(for key: String) -> Binding<Bool> {
         Binding(get: { self.enabled[key] ?? false },
@@ -33,7 +35,33 @@ final class MGModel: ObservableObject {
         enabled = en
         region = extra[MobileGestalt.regionCode] != nil
         prodType = extra[MobileGestalt.prodType] as? String ?? ""
+        hasBackup = MobileGestaltStore.hasBackup
         loaded = true
+    }
+
+    func restore() async {
+        guard !busy else { return }
+        busy = true; log = []
+        let result: Result<Bool, Error> = await Task.detached(priority: .userInitiated) {
+            do {
+                let ok = try MobileGestaltStore.restore { line in
+                    SamaeLog.shared.append("[gestalt] " + line)
+                }
+                return .success(ok)
+            } catch {
+                return .failure(error)
+            }
+        }.value
+        busy = false
+        switch result {
+        case .success(true):
+            alert = L("Restored to the original values. Power your device fully off and on to load the change.")
+        case .success(false):
+            alert = L("Restore didn\'t stick. This build no longer allows MobileGestalt edits.")
+        case .failure(let e):
+            alert = L("Couldn\'t restore: ") + "\(e.localizedDescription)"
+        }
+        await load()
     }
 
     func apply() async {
@@ -126,6 +154,25 @@ struct MobileGestaltTool: View {
                 Text(L("Reports a different device model identifier. Use with care."))
                     .font(.footnote)
             }
+
+            Section {
+                if model.hasBackup {
+                    Button(role: .destructive) {
+                        model.confirmRestore = true
+                    } label: {
+                        Label(L("Restore original values"), systemImage: "arrow.uturn.backward")
+                    }
+                    .disabled(model.busy || !model.loaded)
+                } else {
+                    Label(L("No backup yet"), systemImage: "externaldrive.badge.xmark")
+                        .foregroundStyle(.secondary)
+                }
+            } header: {
+                Text(L("Backup"))
+            } footer: {
+                Text(L("A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back."))
+                    .font(.footnote)
+            }
         }
         .navigationTitle(L("MobileGestalt"))
         .navigationBarTitleDisplayMode(.inline)
@@ -144,6 +191,12 @@ struct MobileGestaltTool: View {
             Button(L("OK")) { model.alert = nil }
         } message: {
             Text(model.alert ?? "")
+        }
+        .alert(L("Restore original values?"), isPresented: $model.confirmRestore) {
+            Button(L("Cancel"), role: .cancel) { }
+            Button(L("Restore"), role: .destructive) { Task { await model.restore() } }
+        } message: {
+            Text(L("This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required."))
         }
     }
 }

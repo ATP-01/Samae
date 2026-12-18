@@ -933,3 +933,15 @@
 /* MobileGestalt iPadOS */
 "Enable iPadOS UI" = "iPadOS-UI aktivieren";
 "Switch the interface toward iPadOS (Medusa capabilities)." = "Oberfläche in Richtung iPadOS umstellen (Medusa-Funktionen).";
+
+/* MG backup/restore + status bar v2 */
+"Restore original values" = "Originalwerte wiederherstellen";
+"No backup yet" = "Noch keine Sicherung";
+"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "Eine Sicherung deiner ursprünglichen MobileGestalt-Werte wird automatisch vor der ersten Änderung gespeichert. «Wiederherstellen» stellt sie zurück.";
+"Restore original values?" = "Originalwerte wiederherstellen?";
+"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "Setzt jede MobileGestalt-Änderung auf den Zustand vor Samaes Bearbeitung zurück. Ein vollständiger Neustart (Aus/Ein) ist erforderlich.";
+"Restored to the original values. Power your device fully off and on to load the change." = "Auf die Originalwerte zurückgesetzt. Schalte dein Gerät vollständig aus und wieder ein, um die Änderung zu laden.";
+"Restore didn't stick. This build no longer allows MobileGestalt edits." = "Wiederherstellung blieb nicht erhalten. Dieser Build erlaubt keine MobileGestalt-Änderungen mehr.";
+"Couldn't restore: " = "Konnte nicht wiederhergestellt werden: ";
+"No MobileGestalt backup found." = "Keine MobileGestalt-Sicherung gefunden.";
+"Override network type" = "Netzwerktyp überschreiben";

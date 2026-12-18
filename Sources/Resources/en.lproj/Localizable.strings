@@ -1055,3 +1055,15 @@
 /* MobileGestalt iPadOS */
 "Enable iPadOS UI" = "Enable iPadOS UI";
 "Switch the interface toward iPadOS (Medusa capabilities)." = "Switch the interface toward iPadOS (Medusa capabilities).";
+
+/* MG backup/restore + status bar v2 */
+"Restore original values" = "Restore original values";
+"No backup yet" = "No backup yet";
+"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back.";
+"Restore original values?" = "Restore original values?";
+"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required.";
+"Restored to the original values. Power your device fully off and on to load the change." = "Restored to the original values. Power your device fully off and on to load the change.";
+"Restore didn't stick. This build no longer allows MobileGestalt edits." = "Restore didn't stick. This build no longer allows MobileGestalt edits.";
+"Couldn't restore: " = "Couldn't restore: ";
+"No MobileGestalt backup found." = "No MobileGestalt backup found.";
+"Override network type" = "Override network type";

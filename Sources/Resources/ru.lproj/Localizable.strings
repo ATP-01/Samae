@@ -933,3 +933,15 @@
 /* MobileGestalt iPadOS */
 "Enable iPadOS UI" = "Включить интерфейс iPadOS";
 "Switch the interface toward iPadOS (Medusa capabilities)." = "Переключает интерфейс в сторону iPadOS (возможности Medusa).";
+
+/* MG backup/restore + status bar v2 */
+"Restore original values" = "Восстановить исходные значения";
+"No backup yet" = "Резервной копии пока нет";
+"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "Перед первым изменением автоматически создаётся резервная копия исходных значений MobileGestalt. Восстановление возвращает их.";
+"Restore original values?" = "Восстановить исходные значения?";
+"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "Это откатывает все изменения MobileGestalt к состоянию до редактирования Samae. Требуется полная перезагрузка (выкл./вкл.).";
+"Restored to the original values. Power your device fully off and on to load the change." = "Восстановлено до исходных значений. Полностью выключите и включите устройство, чтобы загрузить изменение.";
+"Restore didn't stick. This build no longer allows MobileGestalt edits." = "Восстановление не сохранилось. Эта сборка больше не допускает правки MobileGestalt.";
+"Couldn't restore: " = "Не удалось восстановить: ";
+"No MobileGestalt backup found." = "Резервная копия MobileGestalt не найдена.";
+"Override network type" = "Переопределить тип сети";

@@ -933,3 +933,15 @@
 /* MobileGestalt iPadOS */
 "Enable iPadOS UI" = "iPadOS UI सक्षम करें";
 "Switch the interface toward iPadOS (Medusa capabilities)." = "इंटरफ़ेस को iPadOS की ओर बदलें (Medusa क्षमताएँ)।";
+
+/* MG backup/restore + status bar v2 */
+"Restore original values" = "मूल मान पुनर्स्थापित करें";
+"No backup yet" = "अभी कोई बैकअप नहीं";
+"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "पहले बदलाव से पहले आपके मूल MobileGestalt मानों का बैकअप स्वचालित रूप से सहेजा जाता है। पुनर्स्थापना उन्हें वापस लाती है।";
+"Restore original values?" = "मूल मान पुनर्स्थापित करें?";
+"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "यह प्रत्येक MobileGestalt बदलाव को उस स्थिति में लौटाता है जैसा Samae के संपादन से पहले था। पावर-ऑफ रीस्टार्ट आवश्यक है।";
+"Restored to the original values. Power your device fully off and on to load the change." = "मूल मानों में पुनर्स्थापित। बदलाव लोड करने के लिए डिवाइस को पूरी तरह बंद करके चालू करें।";
+"Restore didn't stick. This build no longer allows MobileGestalt edits." = "पुनर्स्थापना टिकी नहीं। यह बिल्ड अब MobileGestalt संपादन की अनुमति नहीं देता।";
+"Couldn't restore: " = "पुनर्स्थापित नहीं हो सका: ";
+"No MobileGestalt backup found." = "कोई MobileGestalt बैकअप नहीं मिला।";
+"Override network type" = "नेटवर्क प्रकार अधिरोहित करें";

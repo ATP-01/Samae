@@ -108,9 +108,11 @@ enum StatusBarArchive {
             return .uid(idx)
         }
 
-        func addCellular(_ carrier: String?, bars: Int?, type: Int = 0) -> Int {
+        // type == nil -> entry is live-passthrough: don't force a network type,
+        // so the real cellular indicator (5G/LTE/…) keeps working.
+        func addCellular(_ carrier: String?, bars: Int?, type: Int?) -> Int {
             let clamped = max(0, min(5, bars ?? 4))
-            let clampedType = max(0, min(15, type))
+            let clampedType = max(0, min(15, type ?? 0))
             let textRef: BPValue
             if let carrier, !carrier.isEmpty {
                 textRef = .uid(add(.string(String(carrier.prefix(64)))))
@@ -123,7 +125,10 @@ enum StatusBarArchive {
                 ("crossfadeString", textRef),
                 ("displayRawValue", .int(0)),
                 ("displayValue", .int(clamped)),
-                ("enabled", .bool(true)),
+                // Mark the entry as live when nothing about the signal was
+                // explicitly overridden — SpringBoard then keeps the real bars
+                // and the real 5G/LTE indicator even though we forced the name.
+                ("enabled", .bool(bars != nil || type != nil)),
                 ("isBootstrapCellular", .bool(false)),
                 ("lowDataModeActive", .bool(false)),
                 ("numberSharingState", .int(0)),
@@ -133,7 +138,7 @@ enum StatusBarArchive {
                 ("status", .int(5)),
                 ("string", textRef),
                 ("suffixString", .uid(0)),
-                ("type", .int(clampedType)),
+                ("type", .int(clampedType)),  // ignored by SpringBoard when `enabled`==false, but kept for shape
                 ("wifiCallingEnabled", .bool(false)),
                 ("$class", classUID("STStatusBarDataCellularEntry", cellularChain)),
             ]
@@ -231,12 +236,13 @@ enum StatusBarArchive {
         if hasPrimaryCellular {
             let name = config.carrierOn ? config.carrier : nil
             let bars = config.gsmOn ? config.gsmBars : nil
-            dataPairs.append(("cellularEntry", .uid(addCellular(name, bars: bars, type: config.cellularType))))
+            let type: Int? = config.cellularTypeOn ? config.cellularType : nil
+            dataPairs.append(("cellularEntry", .uid(addCellular(name, bars: bars, type: type))))
         }
         if (config.secondaryCarrierOn && !config.secondaryCarrier.isEmpty) || config.secondaryGsmOn {
             let name = config.secondaryCarrierOn ? config.secondaryCarrier : nil
             let bars = config.secondaryGsmOn ? config.secondaryGsmBars : nil
-            let secondaryType = hasPrimaryCellular ? 0 : config.cellularType
+            let secondaryType: Int? = config.cellularTypeOn ? (hasPrimaryCellular ? 0 : config.cellularType) : nil
             dataPairs.append(("secondaryCellularEntry", .uid(addCellular(name, bars: bars, type: secondaryType))))
         }
         if config.timeOn && !config.time.isEmpty {
