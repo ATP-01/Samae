@@ -213,7 +213,7 @@
 		8DBB0DCEB1DBB6E9C50617F9 /* PortableSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortableSettings.swift; sourceTree = "<group>"; };
 		8E7DD57A093CF16AF4F4F3B6 /* AirBeepStartSilence.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = AirBeepStartSilence.caf; sourceTree = "<group>"; };
 		8F67946A0583A383F11C9320 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
-		9007D22C660F0307EA895822 /* SamaeWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SamaeWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		9007D22C660F0307EA895822 /* SamaeWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SamaeWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		92C8384FA6C2125E21230362 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		96D9ADEA21B6BAC8CBF178DD /* ToneStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneStore.swift; sourceTree = "<group>"; };
 		9968480FE8D68481243EDB15 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -508,15 +508,6 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
-				TargetAttributes = {
-					DE8AEEF0371A698636A6E1B2 = {
-						ProvisioningStyle = Automatic;
-					};
-					F92008BD9A502CAD192782C9 = {
-						DevelopmentTeam = "";
-						ProvisioningStyle = Automatic;
-					};
-				};
 			};
 			buildConfigurationList = CE19CD0FE15D53E9772A7A31 /* Build configuration list for PBXProject "Samae" */;
 			developmentRegion = en;
@@ -805,7 +796,6 @@
 				CODE_SIGNING_REQUIRED = NO;
 				CODE_SIGN_ENTITLEMENTS = Samae.entitlements;
 				CODE_SIGN_IDENTITY = "";
-				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -815,6 +805,8 @@
 				OTHER_LDFLAGS = "-Wl,-no_compact_unwind";
 				PRODUCT_BUNDLE_IDENTIFIER = com.hitori.samae;
 				PRODUCT_NAME = Samae;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				REGISTER_APP_GROUPS = YES;
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Sources/Access/CardFace-Bridging-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -901,6 +893,7 @@
 				OTHER_LDFLAGS = "-Wl,-no_compact_unwind";
 				PRODUCT_BUNDLE_IDENTIFIER = com.hitori.samae.Widgets;
 				PRODUCT_NAME = SamaeWidgets;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = WIDGET_EXTENSION;
@@ -918,7 +911,6 @@
 				CODE_SIGNING_REQUIRED = NO;
 				CODE_SIGN_ENTITLEMENTS = Samae.entitlements;
 				CODE_SIGN_IDENTITY = "";
-				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -928,6 +920,8 @@
 				OTHER_LDFLAGS = "-Wl,-no_compact_unwind";
 				PRODUCT_BUNDLE_IDENTIFIER = com.hitori.samae;
 				PRODUCT_NAME = Samae;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				REGISTER_APP_GROUPS = YES;
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "Sources/Access/CardFace-Bridging-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -952,6 +946,7 @@
 				OTHER_LDFLAGS = "-Wl,-no_compact_unwind";
 				PRODUCT_BUNDLE_IDENTIFIER = com.hitori.samae.Widgets;
 				PRODUCT_NAME = SamaeWidgets;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = WIDGET_EXTENSION;
