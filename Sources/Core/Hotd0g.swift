@@ -76,12 +76,22 @@ enum Hotd0g {
     /// skips the XPC grant dance entirely (the fast path below).
     private static let tokenDefaultsKey = "Samae.sandboxTokens.v1"
     private static let tokenLock = NSLock()
+    /// Broad roots covered by imported blobswap tokens (persisted).
     private static var consumedRoots: Set<String> = []
+    /// Narrow, in-process roots minted by the MCM class-7 escape (not persisted).
+    private static var adoptedRoots: Set<String> = []
 
-    /// Absolute roots currently covered by a consumed token.
+    /// Absolute roots currently covered by any consumed token.
     static var activeTokenPaths: [String] {
         tokenLock.lock(); defer { tokenLock.unlock() }
-        return consumedRoots.sorted()
+        return consumedRoots.union(adoptedRoots).sorted()
+    }
+
+    /// True when a broad imported blobswap token covers system paths, as
+    /// opposed to the narrow MCM token that only covers its own target.
+    static var hasBroadToken: Bool {
+        tokenLock.lock(); defer { tokenLock.unlock() }
+        return !consumedRoots.isEmpty
     }
 
     static var savedTokenStrings: [String] {
@@ -107,7 +117,7 @@ enum Hotd0g {
     static func hasTokenCoverage(for path: String) -> Bool {
         if isUnsandboxed { return true }
         let target = normalizePath(path)
-        tokenLock.lock(); let roots = consumedRoots; tokenLock.unlock()
+        tokenLock.lock(); let roots = consumedRoots.union(adoptedRoots); tokenLock.unlock()
         for root in roots where target == root || target.hasPrefix(root + "/") {
             return true
         }
@@ -160,6 +170,16 @@ enum Hotd0g {
         tokenLock.lock(); consumedRoots.removeAll(); tokenLock.unlock()
     }
 
+    /// Registers an in-process token (for example the MCM class-7 extension)
+    /// so the direct-I/O fast path covers `path`. Not persisted: these tokens
+    /// die with the process and are re-minted on the next launch.
+    static func adoptTokenRoot(_ path: String) {
+        let norm = normalizePath(path)
+        tokenLock.lock()
+        adoptedRoots.insert(norm)
+        tokenLock.unlock()
+    }
+
     // MARK: - Connection
 
     /// True when the binary carries the TrollStore no-sandbox entitlement, so
@@ -174,7 +194,7 @@ enum Hotd0g {
 
     @discardableResult
     static func connect() -> Bool {
-        if !activeTokenPaths.isEmpty { return true }
+        if hasBroadToken { return true }
         return withTransportLock { dict(hd_connect())["ok"] as? Bool == true }
     }
 
@@ -260,7 +280,7 @@ enum Hotd0g {
     /// works. Returns true when a usable route exists.
     @discardableResult
     static func autoDiscoverCarrier() -> Bool {
-        if isUnsandboxed || !activeTokenPaths.isEmpty { return true }
+        if isUnsandboxed || hasBroadToken { return true }
         if carrierHasFpid { return true }
         if restoreCarrier() != nil, carrierHasFpid { return true }
         if carrierAutoTried { return carrierHasFpid }
@@ -271,12 +291,17 @@ enum Hotd0g {
         // UIFileSharingEnabled + LSSupportsOpeningDocumentsInPlace the app is a
         // Files in-place provider, so this bookmark carries an fp: identifier —
         // no folder picking needed. The other paths are best-effort fallbacks.
-        let carrierFile = (docs as NSString).appendingPathComponent(".samae-carrier")
+        // iOS 27.3: the on-device LocalStorage FileProvider domain does not
+        // reliably index a hidden dotfile, so its fp: identifier fails to resolve
+        // and the forged hotd0g grant is "interrupted". A *visible* file is
+        // indexed and its identifier resolves, matching a manually-picked folder.
+        let carrierFile = (docs as NSString).appendingPathComponent("Samae.carrier")
         if !fm.fileExists(atPath: carrierFile) {
             try? Data("samae".utf8).write(to: URL(fileURLWithPath: carrierFile))
         }
+        let legacyCarrier = (docs as NSString).appendingPathComponent(".samae-carrier")
         var candidates = [
-            carrierFile, docs,
+            carrierFile, docs, legacyCarrier,
             "/private/var/mobile/Library/Mobile Documents",
             "/private/var/mobile/Library/Mobile Documents/com~apple~CloudDocs",
         ]

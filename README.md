@@ -56,8 +56,11 @@ An iOS customization toolbox: custom app icons and themes, animated wallpapers, 
 
 ## Install
 
-1. Download the IPA from [Releases](https://github.com/Mikasa-san/Samae/releases/latest) and sideload it (SideStore, AltStore, LiveContainer, or your own signing). No App Group or pairing file needed.
-2. On first launch, open **Tools → Access → Set Up Access** and pick any folder under **On My iPhone** (in Files). Only the folder's access token is used; its contents are never read.
+1. Download the IPA from [Releases](https://github.com/Mikasa-san/Samae/releases/latest) and sideload it (SideStore, AltStore, LiveContainer, or your own signing). No pairing file needed.
+2. On launch Samae automatically mints an MCM class-7 sandbox token for the MobileGestalt cache (`MCMExploit.swift`, ported from `main.swift`). That token is process-wide and lets the app read and write under `/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches`.
+3. For the other tools, open **Tools → Access → Set Up Access** and pick any folder under **On My iPhone** (in Files). Only the folder's access token is used; its contents are never read.
+
+> The MCM token needs `com.apple.security.application-groups` in the signed entitlements (`group.com.hitori.samae` in `Samae.entitlements`); the provisioning profile must grant that group. If no app group is available the app falls back to its own container, and then to the blobswap/hotd0g routes.
 
 > When self-signing, make sure the app's Bundle ID matches your provisioning profile (or use a wildcard profile).
 
@@ -86,6 +89,7 @@ An iOS customization toolbox: custom app icons and themes, animated wallpapers, 
 - [huami1314 — Facet (base project)](https://github.com/huami1314/Facet)
 - [lostfnm / Simon Münch — hotd0g](https://github.com/lostfnm/hotd0g)
 - [rooootdev — blobswap](https://github.com/rooootdev/blobswap)
+- MCM class-7 part-path sandbox escape PoC (`main.swift`) — adapted into `MCMExploit.swift`
 - [rooootdev — NeoSpring](https://github.com/rooootdev/neospring)
 - [LinkPass888 — AirBeep](https://github.com/LinkPass888/AirBeep)
 - [leminlimez — Nugget](https://github.com/leminlimez/Nugget)

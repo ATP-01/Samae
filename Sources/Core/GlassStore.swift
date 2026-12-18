@@ -23,7 +23,7 @@ final class GlassStore: ObservableObject {
     @Published var errorText: String?
 
     private var hasAccess: Bool {
-        Hotd0g.isUnsandboxed || !Hotd0g.activeTokenPaths.isEmpty || Hotd0g.carrierHasFpid
+        Hotd0g.isUnsandboxed || Hotd0g.hasBroadToken || Hotd0g.carrierHasFpid
     }
 
     func bootstrap() async {

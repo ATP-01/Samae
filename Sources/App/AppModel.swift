@@ -56,13 +56,14 @@ final class AppModel: ObservableObject {
     /// Whether file access actually works now — a carrier, an imported token, or
     /// an unsandboxed build all count, so the Access row can show "connected".
     var accessReady: Bool {
-        carrierPath != nil || Hotd0g.isUnsandboxed || !Hotd0g.activeTokenPaths.isEmpty || Hotd0g.carrierHasFpid
+        carrierPath != nil || Hotd0g.isUnsandboxed || Hotd0g.hasBroadToken || Hotd0g.carrierHasFpid
     }
     var carrierDetail: String {
         if Hotd0g.isUnsandboxed { return L("Full access — no sandbox") }
-        if !Hotd0g.activeTokenPaths.isEmpty { return L("Connected via sandbox token") }
+        if Hotd0g.hasBroadToken { return L("Connected via sandbox token") }
         if let carrierPath { return carrierPath }
         if Hotd0g.carrierHasFpid { return L("Connected automatically") }
+        if MCMExploit.isActive { return L("MCM token active for MobileGestalt only") }
         return L("Pick any folder under On My iPhone")
     }
 
@@ -71,12 +72,24 @@ final class AppModel: ObservableObject {
         Hotd0g.installLogger()
         SamaeLog.shared.append("[app] Samae \(Brand.version) (\(Brand.build)) · iOS \(UIDevice.current.systemVersion) · \(UIDevice.current.model)")
         SamaeLog.shared.append("[app] signing: " + Hotd0g.signingSummary())
+        // MCM class-7 escape: mint a process-wide token for the MobileGestalt
+        // cache before the blobswap carrier is needed. Tokens die with the
+        // process, so this runs on every launch.
+        let mcmToken = await Task.detached(priority: .userInitiated) {
+            MCMExploit.acquireAutoToken()
+        }.value
+        SamaeLog.shared.append("[access] MCM class-7: \(MCMExploit.statusDetail)")
+        if mcmToken {
+            SamaeLog.shared.append("[access] MCM token active for \(MCMExploit.defaultTarget)")
+        }
         carrierPath = Hotd0g.restoreCarrier()
         if carrierPath == nil {
             let found = await Task.detached { Hotd0g.autoDiscoverCarrier() }.value
-            if found { carrierPath = Hotd0g.restoreCarrier() ?? L("Automatic (On My iPhone)") }
+            if found, Hotd0g.carrierHasFpid {
+                carrierPath = Hotd0g.restoreCarrier() ?? L("Automatic (On My iPhone)")
+            }
         }
-        needsCarrier = carrierPath == nil && !Hotd0g.isUnsandboxed && Hotd0g.activeTokenPaths.isEmpty
+        needsCarrier = carrierPath == nil && !Hotd0g.isUnsandboxed && !Hotd0g.hasBroadToken
         SamaeLog.shared.append("[access] carrier status: \(Hotd0g.carrierStatus())")
         if let carrierPath = carrierPath {
             SamaeLog.shared.append("[access] carrier folder: \(carrierPath)")
@@ -120,6 +133,8 @@ final class AppModel: ObservableObject {
             var lines: [String] = []
             lines.append("carrier: \(carrier)")
             lines.append("carrier fpid: \(Hotd0g.carrierHasFpid ? "yes" : "no")")
+            lines.append("MCM status: \(MCMExploit.statusDetail)")
+            lines.append("MCM active: \(MCMExploit.isActive ? "yes" : "no")")
             lines.append("connect: \(Hotd0g.connect() ? "ok" : "failed")")
             for path in ["/private/var/mobile/Library",
                          "/private/var/mobile/Library/FrontBoard",
@@ -131,6 +146,11 @@ final class AppModel: ObservableObject {
                 } catch {
                     lines.append("grant \(path): \(error.localizedDescription)")
                 }
+            }
+            if let data = MCMExploit.readMobileGestalt() {
+                lines.append("MobileGestalt: \(data.count) bytes")
+            } else {
+                lines.append("MobileGestalt: unreadable")
             }
             let text = lines.joined(separator: "\n")
             NSLog("[Samae] access-test\n%@", text)

@@ -126,6 +126,15 @@ struct ToolsView: View {
                             title: L("Liquid Glass"),
                             detail: L("Glass switches for the system and X"))
                 }
+                if MGCompat.isSupported {
+                    NavigationLink {
+                        MobileGestaltTool()
+                    } label: {
+                        ToolRow(icon: "cpu", tint: .mint,
+                                title: L("MobileGestalt"),
+                                detail: L("Device capability flags (iOS 26 – 27.3 b1)"))
+                    }
+                }
                 NavigationLink {
                     SystemActionsView()
                 } label: {

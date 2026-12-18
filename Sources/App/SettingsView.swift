@@ -18,7 +18,7 @@ struct SettingsView: View {
     @AppStorage(AppThemeStore.key) private var themeID = "default"
     @AppStorage(AppAppearance.key) private var appearance = AppAppearance.system.rawValue
     @AppStorage(ThemeStyle.cardColorKey) private var cardHex = ""
-    @AppStorage(ThemeStyle.cardOpacityKey) private var cardOpacity = 1.0
+    @AppStorage(ThemeStyle.cardOpacityKey) private var cardOpacity = 0.8
     @AppStorage(ThemeStyle.bgVersionKey) private var bgVersion = 0
     @State private var bgPick: PhotosPickerItem?
     @State private var showRestart = false
@@ -116,14 +116,19 @@ struct SettingsView: View {
                                     Circle()
                                         .fill(LinearGradient(colors: theme.swatch,
                                                              startPoint: .topLeading, endPoint: .bottomTrailing))
-                                        .frame(width: 44, height: 44)
-                                        .overlay(Circle().strokeBorder(.primary.opacity(themeID == theme.id ? 0.9 : 0.12),
-                                                                       lineWidth: themeID == theme.id ? 2.5 : 1))
+                                        .frame(width: 52, height: 52)
+                                        .shadow(color: theme.accent.opacity(themeID == theme.id ? 0.5 : 0.2),
+                                                radius: themeID == theme.id ? 7 : 3, y: 2)
+                                        .overlay(Circle().strokeBorder(themeID == theme.id ? theme.accent : .white.opacity(0.25),
+                                                                       lineWidth: themeID == theme.id ? 3 : 1))
                                         .overlay(Image(systemName: "checkmark")
-                                            .font(.system(size: 16, weight: .bold))
+                                            .font(.system(size: 18, weight: .bold))
                                             .foregroundStyle(.white)
+                                            .shadow(radius: 1)
                                             .opacity(themeID == theme.id ? 1 : 0))
-                                    Text(L(theme.name)).font(.caption2)
+                                        .padding(.top, 2)
+                                    Text(L(theme.name))
+                                        .font(.caption2.weight(themeID == theme.id ? .semibold : .regular))
                                         .foregroundStyle(themeID == theme.id ? .primary : .secondary)
                                 }
                             }
@@ -149,8 +154,8 @@ struct SettingsView: View {
                     }
                     Slider(value: $cardOpacity, in: 0.2...1.0, step: 0.05)
                 }
-                if !cardHex.isEmpty || cardOpacity != 1.0 {
-                    Button(L("Reset card style")) { cardHex = ""; cardOpacity = 1.0 }
+                if !cardHex.isEmpty || cardOpacity != 0.8 {
+                    Button(L("Reset card style")) { cardHex = ""; cardOpacity = 0.8 }
                 }
                 PhotosPicker(selection: $bgPick, matching: .images) {
                     Label(ThemeStyle.hasBgPhoto ? L("Change background photo") : L("Choose background photo"),

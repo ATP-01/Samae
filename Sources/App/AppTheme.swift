@@ -128,9 +128,15 @@ struct ThemeBackground: View {
                 LinearGradient(colors: [.black.opacity(0.28), .black.opacity(0.06)],
                                startPoint: .top, endPoint: .bottom)
             } else {
-                LinearGradient(colors: [t.swatch.first!.opacity(0.30),
-                                        t.swatch.last!.opacity(0.14),
+                // Modern layered backdrop: a soft glow from the top plus a gentle
+                // diagonal tint, tuned to stay readable behind translucent cards.
+                RadialGradient(colors: [t.swatch.first!.opacity(0.40),
+                                        t.swatch.last!.opacity(0.12),
                                         Color.clear],
+                               center: .top, startRadius: 0, endRadius: 620)
+                LinearGradient(colors: [t.accent.opacity(0.12),
+                                        Color.clear,
+                                        t.swatch.last!.opacity(0.14)],
                                startPoint: .topLeading, endPoint: .bottomTrailing)
             }
         }
@@ -142,7 +148,7 @@ struct ThemeBackground: View {
 /// Themed section card: user color (or system) at a chosen opacity.
 struct ThemedCard: ViewModifier {
     @AppStorage(ThemeStyle.cardColorKey) private var cardHex = ""
-    @AppStorage(ThemeStyle.cardOpacityKey) private var cardOpacity = 1.0
+    @AppStorage(ThemeStyle.cardOpacityKey) private var cardOpacity = 0.8
     func body(content: Content) -> some View {
         let base = Color(samaeHex: cardHex) ?? Color(.secondarySystemGroupedBackground)
         return content.listRowBackground(base.opacity(cardOpacity))
