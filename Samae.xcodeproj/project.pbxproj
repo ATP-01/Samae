@@ -16,11 +16,13 @@
 		0A0C0179014076BB30B24E21 /* DialerThemeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E02903EF16C055F14D4E0B9 /* DialerThemeStore.swift */; };
 		0EE1BBA6017F7C111F21A7ED /* SamaeLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD29CE94E8B2923F5CF2239A /* SamaeLog.swift */; };
 		0F227BD8ED1B48785A65C662 /* Hotd0g.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3DCAD5EFFBA7C264D1F73F /* Hotd0g.swift */; };
+		16C5C620AE4693B6C8E45D41 /* AppSoundsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8D05CD3AA5B48DEEAE13174 /* AppSoundsView.swift */; };
 		17DBFA9CE62057B5FE6EEC68 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 5D51E69469FEFC973FA6ECD6 /* ZIPFoundation */; };
 		19DE88489FDA125DA5CFA766 /* TemporaryExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82D74D6D7544F575B360C80F /* TemporaryExport.swift */; };
 		19E96BEB395170A8760447A5 /* CallToneTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A1197B9DDFCE11AEC8498E /* CallToneTool.swift */; };
 		1AF42A2B6F9045DA6DCDEB9F /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8E1FC7A2DABA69F5C55E79E7 /* Localizable.strings */; };
 		23BDE4C40D77255B05AF4D87 /* SpringBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F35C241E0EBA98D52813934D /* SpringBoard.swift */; };
+		2422CCDE00B1B66EE3860991 /* LaunchImagesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACFD7B24F718AFE4D3EA99A /* LaunchImagesView.swift */; };
 		278CB56BC8DC3B61D426E521 /* StatusPresets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87AD47719292FB4DAFCCEBD5 /* StatusPresets.swift */; };
 		299F9E8DA301DE3E93BBD13D /* IconThemeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C947B6AA4429CF2639999EE /* IconThemeStore.swift */; };
 		2BE6542402A352A49660E1D2 /* StoredFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BB1E7131E17A5C7BB9D6E87 /* StoredFile.swift */; };
@@ -37,6 +39,7 @@
 		3BB8823EB112E4EEEFE8A755 /* LiquidGlassPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 184A26C6E7D8B5C529935CC6 /* LiquidGlassPreview.swift */; };
 		3BCDE0906906F0BD17480E1C /* CPBitmapTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F67E46D0E218C0A167719DE /* CPBitmapTemplate.swift */; };
 		3BFA25B3555160C61EDD177C /* MobileGestalt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 455107546F31C3620F3698AA /* MobileGestalt.swift */; };
+		3C1D74253B60F9ED00083E1D /* AppSoundsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 044187F09493645D15E36BA7 /* AppSoundsStore.swift */; };
 		3EB9A3691FE2AFF8E85EAB32 /* PosterTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CFAE92ADD7EE675848ADC1E /* PosterTool.swift */; };
 		43ED512024E1A7D52C81E909 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = C4ECC2D79BC47345CB9CDC18 /* Localizable.strings */; };
 		482216D0ABCD6D7AF581B58F /* Displays.json in Resources */ = {isa = PBXBuildFile; fileRef = 3C228F75E87A40E233CF30A1 /* Displays.json */; };
@@ -62,6 +65,7 @@
 		903BEB484A36E36E98F22141 /* CCBitmapWriter.m in Sources */ = {isa = PBXBuildFile; fileRef = 13F592156964833B8E0F8054 /* CCBitmapWriter.m */; };
 		93E6721ED9ACECD7CDC79AB7 /* AirBeepStartSilence.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5C405A64ABBAC30A78A19961 /* AirBeepStartSilence.m4a */; };
 		94EC7125940114C2CC89CC4B /* MCMExploit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28C78F960B2EB35170EEAE47 /* MCMExploit.swift */; };
+		9535395CD29644EA1998DA19 /* LaunchImagesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10676D65836E16D0E36C32EF /* LaunchImagesStore.swift */; };
 		963C3D0041177A16CAF15817 /* ToneStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96D9ADEA21B6BAC8CBF178DD /* ToneStore.swift */; };
 		9A3BC7FCF04D99116F3907A7 /* BinaryPlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3219ACE8FC4D1D4C230EC87B /* BinaryPlist.swift */; };
 		9AA30CACFE0E52A1EF31AE8C /* SpringBoardTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 836356980F2053F831612942 /* SpringBoardTool.swift */; };
@@ -139,6 +143,7 @@
 /* Begin PBXFileReference section */
 		02090DC2FBA20D627DB144F4 /* SandboxTokenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SandboxTokenView.swift; sourceTree = "<group>"; };
 		0404C39E563FB695C458FA99 /* BadgeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeStore.swift; sourceTree = "<group>"; };
+		044187F09493645D15E36BA7 /* AppSoundsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSoundsStore.swift; sourceTree = "<group>"; };
 		06BCAEAE2F4A31389213DF1B /* ResolutionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResolutionStore.swift; sourceTree = "<group>"; };
 		06D1EB056C0B1124839B46C6 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		0950739FA58BB73A4E4FAAE3 /* GlassStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassStore.swift; sourceTree = "<group>"; };
@@ -146,6 +151,7 @@
 		0C947B6AA4429CF2639999EE /* IconThemeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconThemeStore.swift; sourceTree = "<group>"; };
 		0D1CFD84336D35B1EA04712B /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		0DC974B4E07A11771F2ADF37 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
+		10676D65836E16D0E36C32EF /* LaunchImagesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchImagesStore.swift; sourceTree = "<group>"; };
 		13F592156964833B8E0F8054 /* CCBitmapWriter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CCBitmapWriter.m; sourceTree = "<group>"; };
 		17EACD94BC97210FA6F6CBAD /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		184A26C6E7D8B5C529935CC6 /* LiquidGlassPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassPreview.swift; sourceTree = "<group>"; };
@@ -176,6 +182,7 @@
 		455107546F31C3620F3698AA /* MobileGestalt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileGestalt.swift; sourceTree = "<group>"; };
 		462F8E921BFE4796F2CCA65A /* ToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsView.swift; sourceTree = "<group>"; };
 		475AE430F1522D8286BCD2AF /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		4DC2232FA84A91ED1D717D5D /* fil */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fil; path = fil.lproj/Localizable.strings; sourceTree = "<group>"; };
 		4EB48019A23007D64BEA31E9 /* StatusBar.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StatusBar.h; sourceTree = "<group>"; };
 		54935968C0DF6E2B447ABB11 /* CSStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CSStore.h; sourceTree = "<group>"; };
 		5856BDA219A86F80FAE8FADF /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -200,6 +207,7 @@
 		74770ED0539BE1DB4833C190 /* BadgeIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeIntents.swift; sourceTree = "<group>"; };
 		74C729F4D9356BD2AE856E52 /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/Localizable.strings; sourceTree = "<group>"; };
 		74CAAF419DF40AA0B88DAF8D /* IconBatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconBatchView.swift; sourceTree = "<group>"; };
+		7947AC28D180A725175D7F4D /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
 		79958A1FEF5C44BBBC9960EE /* LockScreenTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenTool.swift; sourceTree = "<group>"; };
 		79FA7C216CFBA11229CAF2BC /* bookmark.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bookmark.h; sourceTree = "<group>"; };
 		7A2DBCB5C088CD9C1CF101C5 /* ProfilesTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilesTool.swift; sourceTree = "<group>"; };
@@ -232,6 +240,7 @@
 		ADDEB108DB584DB0674ACAF8 /* LockScreenDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenDesign.swift; sourceTree = "<group>"; };
 		AE27273F24EF1AFFE97CE704 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		B2D088A56E88A7F72380AB7F /* PlistStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlistStore.swift; sourceTree = "<group>"; };
+		B8D05CD3AA5B48DEEAE13174 /* AppSoundsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSoundsView.swift; sourceTree = "<group>"; };
 		BBE0CDD99625E909D4F3E035 /* CardFace-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "CardFace-Bridging-Header.h"; sourceTree = "<group>"; };
 		BC86B84CF142D47855427A03 /* PosterStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PosterStore.swift; sourceTree = "<group>"; };
 		BF1B8CD5838B7E876C876239 /* KeypadThemeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeypadThemeStore.swift; sourceTree = "<group>"; };
@@ -257,6 +266,7 @@
 		F4FD7F1DD28E06C87A9D63AA /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		F93F8C1D88F7593F065502F2 /* OTATool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTATool.swift; sourceTree = "<group>"; };
 		FA48B5D39D3F2734F34DF29C /* Skins.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Skins.swift; sourceTree = "<group>"; };
+		FACFD7B24F718AFE4D3EA99A /* LaunchImagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchImagesView.swift; sourceTree = "<group>"; };
 		FC8CAFD2CFD2BFE4F69188AF /* StatusBar.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = StatusBar.m; sourceTree = "<group>"; };
 		FEC8E57A33796357C286B3BD /* MobileGestaltTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileGestaltTool.swift; sourceTree = "<group>"; };
 		FEE6A27F60EE1A52F6985D63 /* Hotd0gShim.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Hotd0gShim.h; sourceTree = "<group>"; };
@@ -356,6 +366,7 @@
 				A56A92396B6F3912429AC17E /* Access */,
 				EE304DBAF75992A9931F956E /* App */,
 				587BE383D253E960F92E1CFC /* Core */,
+				954C8F3DC886A7EC367897CB /* Features */,
 				A936ABDBAB8BC95FD557B380 /* Glass */,
 				F8A38ADCACB597588DF9721A /* Resources */,
 				F5E211E544A221341DD475D0 /* Widgets */,
@@ -371,6 +382,24 @@
 				31FD7E3BF90FCA4FBB6860C3 /* AirBeepStopSilence.caf */,
 			);
 			path = SilentTones;
+			sourceTree = "<group>";
+		};
+		954C8F3DC886A7EC367897CB /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				957AE0732E257A0C260BF67B /* Launch */,
+				E7BC86E43F1C6AE0F1F949A4 /* Sound */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		957AE0732E257A0C260BF67B /* Launch */ = {
+			isa = PBXGroup;
+			children = (
+				10676D65836E16D0E36C32EF /* LaunchImagesStore.swift */,
+				FACFD7B24F718AFE4D3EA99A /* LaunchImagesView.swift */,
+			);
+			path = Launch;
 			sourceTree = "<group>";
 		};
 		A56A92396B6F3912429AC17E /* Access */ = {
@@ -395,6 +424,15 @@
 				AC210267025059FA99ED05D5 /* TwitterGlass.swift */,
 			);
 			path = Glass;
+			sourceTree = "<group>";
+		};
+		E7BC86E43F1C6AE0F1F949A4 /* Sound */ = {
+			isa = PBXGroup;
+			children = (
+				044187F09493645D15E36BA7 /* AppSoundsStore.swift */,
+				B8D05CD3AA5B48DEEAE13174 /* AppSoundsView.swift */,
+			);
+			path = Sound;
 			sourceTree = "<group>";
 		};
 		EE304DBAF75992A9931F956E /* App */ = {
@@ -537,9 +575,11 @@
 				de,
 				en,
 				es,
+				fil,
 				fr,
 				hi,
 				ja,
+				ko,
 				ru,
 				"zh-Hans",
 				"zh-Hant",
@@ -610,6 +650,8 @@
 				C3A45715A98432C1900F13BD /* AppCatalog.swift in Sources */,
 				B9968A647F5C212AB8996B21 /* AppIconView.swift in Sources */,
 				DAA9B6D401EF008CD434E5E3 /* AppModel.swift in Sources */,
+				3C1D74253B60F9ED00083E1D /* AppSoundsStore.swift in Sources */,
+				16C5C620AE4693B6C8E45D41 /* AppSoundsView.swift in Sources */,
 				E87A9F861052655C45A6DF09 /* AppTheme.swift in Sources */,
 				E43EEB7B52268E890F960367 /* BackupsView.swift in Sources */,
 				9F6E3CCE6DB9FF0CE16A4179 /* BadgeIntents.swift in Sources */,
@@ -640,6 +682,8 @@
 				D68D228B7EFACF4EB438BE46 /* IconThemeTool.swift in Sources */,
 				589E6CB6AA77A782808D63C9 /* KeypadThemeImportSession.swift in Sources */,
 				E72A17B3E8D6360F84E9378A /* KeypadThemeStore.swift in Sources */,
+				9535395CD29644EA1998DA19 /* LaunchImagesStore.swift in Sources */,
+				2422CCDE00B1B66EE3860991 /* LaunchImagesView.swift in Sources */,
 				38F76DAD7D0468C050E3C61B /* LiquidGlass.swift in Sources */,
 				3BB8823EB112E4EEEFE8A755 /* LiquidGlassPreview.swift in Sources */,
 				C8B0BC1185183E1F78FBBA9C /* LiquidGlassTool.swift in Sources */,
@@ -727,9 +771,11 @@
 				CA2CD27FD49B21204D6038CD /* de */,
 				0D1CFD84336D35B1EA04712B /* en */,
 				A2E973388F602296201E30FB /* es */,
+				4DC2232FA84A91ED1D717D5D /* fil */,
 				5856BDA219A86F80FAE8FADF /* fr */,
 				74C729F4D9356BD2AE856E52 /* hi */,
 				6182C82948A301036AAE5324 /* ja */,
+				7947AC28D180A725175D7F4D /* ko */,
 				92C8384FA6C2125E21230362 /* ru */,
 				A9085DC5CAEB23F3049A3502 /* zh-Hans */,
 				5AEF5094682895CF9732693F /* zh-Hant */,
