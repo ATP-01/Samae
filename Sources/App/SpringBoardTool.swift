@@ -7,6 +7,7 @@ import SwiftUI
 import UIKit
 
 struct SpringBoardTool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var model: SpringBoardModel
     @EnvironmentObject private var app: AppModel
     var domains: Set<PlistDomain> = [.springboard, .globalPreferences]
@@ -113,6 +114,7 @@ struct SpringBoardTool: View {
                             .font(.headline)
                     }
                 }
+                .themedCard()
             }
 
             Section {
@@ -124,6 +126,7 @@ struct SpringBoardTool: View {
             } footer: {
                 Text(L("If a tweak doesn’t take effect after Apply: apply it, open Reduce Motion, turn it on then off, and reboot your device."))
             }
+            .themedCard()
 
             Section {
                 if model.hasBackup(for: domains) {
@@ -135,9 +138,11 @@ struct SpringBoardTool: View {
                     .disabled(model.busy)
                 }
             }
+            .themedCard()
         }
         .navigationTitle(L(titleKey))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await model.apply(domains: domains) } }

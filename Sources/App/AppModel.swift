@@ -97,8 +97,12 @@ final class AppModel: ObservableObject {
             SamaeLog.shared.append("[access] no carrier folder yet; choose one under On My iPhone")
         }
         if Hotd0g.bundleMismatch() {
-            SamaeLog.shared.append("[app] the signature application-identifier belongs to another app; siriactionsd will refuse XPC (4097)")
-            alertMessage = L("This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.hitori.samae.")
+            let appID = Hotd0g.signingAppIdentifier
+            let bundleID = Bundle.main.bundleIdentifier ?? "?"
+            SamaeLog.shared.append("[app] the signature application-identifier \(appID) does not match bundle \(bundleID); siriactionsd will refuse XPC (4097)")
+            alertMessage = L("This build's signature uses application-identifier ") + appID
+                + L(", but the bundle ID is ") + bundleID
+                + L(". The helper service refuses that mismatch (4097). Re-sign with a provisioning profile whose App ID matches the bundle ID (or a wildcard). The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature.")
         }
         await rescan(showSpinner: cards.isEmpty)
         await runSelfTestIfNeeded()
@@ -133,6 +137,7 @@ final class AppModel: ObservableObject {
             var lines: [String] = []
             lines.append("carrier: \(carrier)")
             lines.append("carrier fpid: \(Hotd0g.carrierHasFpid ? "yes" : "no")")
+            lines.append("signing: \(Hotd0g.signingSummary())")
             lines.append("MCM status: \(MCMExploit.statusDetail)")
             lines.append("MCM active: \(MCMExploit.isActive ? "yes" : "no")")
             lines.append("connect: \(Hotd0g.connect() ? "ok" : "failed")")

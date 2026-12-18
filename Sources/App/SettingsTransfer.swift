@@ -27,6 +27,7 @@ private struct SettingsFile: FileDocument {
 }
 
 struct SettingsTransfer: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var status: StatusBarModel
     @EnvironmentObject private var springboard: SpringBoardModel
     @State private var document: SettingsFile?
@@ -55,6 +56,7 @@ struct SettingsTransfer: View {
             } footer: {
                 Text(L("JSON includes status bar settings, presets and supported preference switches. It excludes images, certificates and system backups."))
             }
+            .themedCard()
             .disabled(reading || !springboard.loaded || springboard.busy || status.busy)
             if let settings = pending {
                 Section {
@@ -81,12 +83,14 @@ struct SettingsTransfer: View {
                 } footer: {
                     Text(L("This replaces drafts and saved presets. Review each tool and tap Apply before leaving the app."))
                 }
+                .themedCard()
             }
             if let message {
                 Text(message)
             }
         }
-        .navigationTitle(L("Transfer settings"))
+        .navigationTitle(L("Transfer settings")
+        .themedScreenBackground(themeID))
         .task {
             await springboard.load()
         }

@@ -66,6 +66,26 @@ struct SettingsView: View {
             }
             .themedCard()
 
+            if Hotd0g.bundleMismatch() {
+                Section {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label(L("Signature mismatch"), systemImage: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.orange)
+                        Text(L("The signed application-identifier does not match this app's bundle ID, so siriactionsd refuses the helper connection (4097). Re-sign with a profile whose App ID matches the bundle ID. The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature."))
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                        Text(Hotd0g.signingSummary())
+                            .font(.caption.monospaced())
+                            .foregroundStyle(.secondary)
+                            .textSelection(.enabled)
+                    }
+                    .padding(.vertical, 4)
+                } header: {
+                    Label(L("Signing"), systemImage: "signature")
+                }
+                .themedCard()
+            }
+
             Section {
                 Button {
                     showCarrierPicker = true

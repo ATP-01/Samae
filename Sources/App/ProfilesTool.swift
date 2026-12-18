@@ -7,6 +7,7 @@
 import SwiftUI
 
 struct ProfilesTool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     var body: some View {
         List {
             Section {
@@ -25,6 +26,7 @@ struct ProfilesTool: View {
             } footer: {
                 Text(L("Edit the restriction and supervision switches stored in the device configuration profiles. Originals are backed up before the first change."))
             }
+            .themedCard()
 
             Section {
                 NavigationLink {
@@ -40,13 +42,16 @@ struct ProfilesTool: View {
             } footer: {
                 Text(L("Set the text shown at the bottom of the Lock Screen (LockScreenFootnote)."))
             }
+            .themedCard()
         }
         .navigationTitle(L("Configuration Profiles"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
     }
 }
 
 private struct ProfileEditor: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let file: ProfileFile
 
     @State private var options: [ProfileOption] = []
@@ -84,11 +89,14 @@ private struct ProfileEditor: View {
                         .font(.footnote)
                         .foregroundStyle(.orange)
                 }
+                .themedCard()
             }
             if loading {
                 Section { HStack { ProgressView(); Text(L("Loading…")) } }
+                .themedCard()
             } else if options.isEmpty {
                 Section { Text(L("No editable switches were found.")).foregroundStyle(.secondary) }
+                .themedCard()
             } else {
                 Section {
                     ForEach(filtered) { option in
@@ -104,6 +112,7 @@ private struct ProfileEditor: View {
                 } header: {
                     Text(String(format: L("%d switches"), options.count))
                 }
+                .themedCard()
             }
 
             if hasBackup {
@@ -113,11 +122,13 @@ private struct ProfileEditor: View {
                     }
                     .disabled(busy)
                 }
+                .themedCard()
             }
         }
         .searchable(text: $query, prompt: Text(L("Search switches")))
         .navigationTitle(Text(verbatim: file.rawValue))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { apply() }
@@ -275,6 +286,7 @@ private struct ProfileEditor: View {
 }
 
 private struct FootnoteEditor: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @State private var text = ""
     @State private var original = ""
     @State private var loading = true
@@ -298,6 +310,7 @@ private struct FootnoteEditor: View {
             } footer: {
                 Text(L("Leave empty to remove the footnote. Changes take effect after you reboot."))
             }
+            .themedCard()
             if hasBackup {
                 Section {
                     Button(role: .destructive) { confirmRestore = true } label: {
@@ -305,10 +318,12 @@ private struct FootnoteEditor: View {
                     }
                     .disabled(busy)
                 }
+                .themedCard()
             }
         }
         .navigationTitle(L("Lock Screen Footnote"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { apply() }

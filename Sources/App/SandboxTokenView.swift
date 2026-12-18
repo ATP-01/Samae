@@ -9,6 +9,7 @@ import SwiftUI
 import UIKit
 
 struct SandboxTokenView: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @State private var paths: [String] = Hotd0g.activeTokenPaths
     @State private var statusMessage: String?
 
@@ -34,6 +35,7 @@ struct SandboxTokenView: View {
             } footer: {
                 Text(L("Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID."))
             }
+            .themedCard()
 
             if !paths.isEmpty {
                 Section(L("Active Token Paths")) {
@@ -44,6 +46,7 @@ struct SandboxTokenView: View {
                             .textSelection(.enabled)
                     }
                 }
+                .themedCard()
             }
 
             Section {
@@ -51,9 +54,11 @@ struct SandboxTokenView: View {
                     Label("YangJiiii / blobswap", systemImage: "arrow.up.right.square")
                 }
             }
+            .themedCard()
         }
         .navigationTitle(L("Sandbox Token (blobswap)"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .onAppear { paths = Hotd0g.activeTokenPaths }
         .alert(Brand.name, isPresented: Binding(
             get: { statusMessage != nil },

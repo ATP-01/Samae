@@ -9,6 +9,7 @@ import SwiftUI
 // MARK: - Credits (separate page, like GestaltX)
 
 struct CreditsView: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     private struct Credit: Identifiable {
         let id = UUID()
         let name: String
@@ -50,6 +51,7 @@ struct CreditsView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
+            .themedCard()
 
             Section(L("Credits")) {
                 ForEach(credits) { credit in
@@ -65,21 +67,25 @@ struct CreditsView: View {
                     }
                 }
             }
+            .themedCard()
 
             Section {
                 Text(L("NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
+            .themedCard()
         }
         .navigationTitle(L("Credits & Licenses"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
     }
 }
 
 // MARK: - Diagnostics
 
 struct DiagnosticsView: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var springboard: SpringBoardModel
     @EnvironmentObject private var statusBar: StatusBarModel
@@ -101,6 +107,7 @@ struct DiagnosticsView: View {
                 }
                 .disabled(running)
             }
+            .themedCard()
             if !text.isEmpty {
                 Section {
                     Text(text)
@@ -114,10 +121,12 @@ struct DiagnosticsView: View {
                         Label(copied ? L("Copied") : L("Copy"), systemImage: copied ? "checkmark" : "doc.on.doc")
                     }
                 }
+                .themedCard()
             }
         }
         .navigationTitle(L("Diagnostics"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
     }
 
     private func run() async {

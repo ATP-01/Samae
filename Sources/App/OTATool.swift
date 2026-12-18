@@ -61,6 +61,7 @@ final class OTAModel: ObservableObject {
 }
 
 struct OTATool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = OTAModel()
 
     var body: some View {
@@ -78,6 +79,7 @@ struct OTATool: View {
                 }
                 .padding(.vertical, 4)
             }
+            .themedCard()
 
             Section {
                 Toggle(L("Block OTA updates"), isOn: $model.wantBlock)
@@ -86,6 +88,7 @@ struct OTATool: View {
                 Text(L("Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist."))
                     .font(.footnote)
             }
+            .themedCard()
 
             Section {
                 Toggle(L("Also use MobileGestalt"), isOn: $model.useGestalt)
@@ -101,6 +104,7 @@ struct OTATool: View {
                 Text(L("Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong."))
                     .font(.footnote)
             }
+            .themedCard()
 
             Section {
                 HStack {
@@ -118,9 +122,11 @@ struct OTATool: View {
             } header: {
                 Text(L("Current status"))
             }
+            .themedCard()
         }
         .navigationTitle(L("OTA Update"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await model.apply() } }

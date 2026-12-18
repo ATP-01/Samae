@@ -64,6 +64,7 @@ struct ShareSheet: UIViewControllerRepresentable {
 }
 
 struct LogView: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @ObservedObject private var log = SamaeLog.shared
     @State private var export: TemporaryExport?
 
@@ -97,6 +98,7 @@ struct LogView: View {
         }
         .navigationTitle(L("Session Log"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { shareLog() } label: { Image(systemName: "square.and.arrow.up") }

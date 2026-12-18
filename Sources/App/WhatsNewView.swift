@@ -50,6 +50,7 @@ enum WhatsNew {
 }
 
 struct WhatsNewView: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let version: String
     let onContinue: () -> Void
 
@@ -67,6 +68,7 @@ struct WhatsNewView: View {
                     }
                     .padding(.vertical, 8)
                 }
+                .themedCard()
 
                 Section {
                     ForEach(WhatsNew.items) { item in
@@ -81,9 +83,11 @@ struct WhatsNewView: View {
                         .padding(.vertical, 2)
                     }
                 }
+                .themedCard()
             }
             .navigationTitle(L("What\u{2019}s New"))
             .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
             .safeAreaInset(edge: .bottom) {
                 Button(action: onContinue) {
                     Text(L("Continue")).fontWeight(.semibold).frame(maxWidth: .infinity)

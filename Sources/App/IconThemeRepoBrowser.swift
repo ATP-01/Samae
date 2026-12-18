@@ -197,6 +197,7 @@ enum IconThemeRepo {
 // MARK: - Generic theme browser (grid / list + saved)
 
 struct ThemeRepoBrowser: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let kind: ThemeKind
     var onIcons: (([IconImport]) -> Void)? = nil
     var onPasscode: ((URL) -> Void)? = nil
@@ -301,6 +302,7 @@ struct ThemeRepoBrowser: View {
                     Text(L("Paste any Cowabunga-format themes JSON URL, or use the built-in repo."))
                         .font(.footnote)
                 }
+                .themedCard()
 
                 if let error { Text(error).foregroundStyle(.red) }
 
@@ -319,6 +321,7 @@ struct ThemeRepoBrowser: View {
                     } header: {
                         Label(L("Saved"), systemImage: "tray.full")
                     }
+                    .themedCard()
                 }
 
                 Section {
@@ -332,9 +335,11 @@ struct ThemeRepoBrowser: View {
                 } header: {
                     Text(L("Online"))
                 }
+                .themedCard()
             }
             .navigationTitle(Text(verbatim: kind.title))
             .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(L("Done")) { dismiss() } }
                 ToolbarItem(placement: .topBarTrailing) {

@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ResolutionTool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var app: AppModel
     @State private var width = ""
     @State private var height = ""
@@ -47,6 +48,7 @@ struct ResolutionTool: View {
                       systemImage: "desktopcomputer")
                     .font(.footnote).foregroundStyle(.orange)
             }
+            .themedCard()
 
             Section {
                 LabeledContent(L("This device"), value: "\(native.width) × \(native.height)")
@@ -58,6 +60,7 @@ struct ResolutionTool: View {
             } header: {
                 Label(L("Resolution"), systemImage: "rectangle.ratio.3.to.4")
             }
+            .themedCard()
 
             Section {
                 Button {
@@ -76,6 +79,7 @@ struct ResolutionTool: View {
             } footer: {
                 Text(L("Width 320–4096, height 480–4096. Portrait pixel values (e.g. 1179 × 2556)."))
             }
+            .themedCard()
 
             Section {
                 Button {
@@ -85,6 +89,7 @@ struct ResolutionTool: View {
                 }
                 .disabled(busy || !canApply)
             }
+            .themedCard()
 
             if hasBackup || currentOverride != nil {
                 Section {
@@ -93,6 +98,7 @@ struct ResolutionTool: View {
                     }
                     .disabled(busy)
                 }
+                .themedCard()
             }
 
             Section {
@@ -103,9 +109,11 @@ struct ResolutionTool: View {
             } footer: {
                 Text(L("Reset fully deletes the resolution plist so iOS falls back to the device's native resolution."))
             }
+            .themedCard()
         }
         .navigationTitle(L("Change Resolution"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .overlay {
             if busy {
                 ProgressView().padding(20)
@@ -217,6 +225,7 @@ struct ResolutionTool: View {
 // MARK: - Preset picker (ported from ResSet's DisplayPicker)
 
 private struct DisplayPresetPicker: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @Environment(\.dismiss) private var dismiss
     @State private var search = ""
     @State private var padsExpanded = false
@@ -252,6 +261,7 @@ private struct DisplayPresetPicker: View {
             .searchable(text: $search, prompt: Text(L("Model or dimensions")))
             .navigationTitle(L("Presets"))
             .navigationBarTitleDisplayMode(.inline)
+            .themedScreenBackground(themeID)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Done")) { dismiss() } } }
         }
     }

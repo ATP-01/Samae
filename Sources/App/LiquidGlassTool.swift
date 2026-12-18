@@ -9,6 +9,7 @@
 import SwiftUI
 
 struct LiquidGlassTool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var store = GlassStore()
     @EnvironmentObject private var sb: SpringBoardModel
     @EnvironmentObject private var app: AppModel
@@ -33,6 +34,7 @@ struct LiquidGlassTool: View {
         }
         .navigationTitle(L("Liquid Glass"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .task { if store.phase == .idle { await store.bootstrap() } }
         .task { await sb.load() }
         .refreshable { await store.bootstrap() }
@@ -77,6 +79,7 @@ struct LiquidGlassTool: View {
         } header: {
             Label(L("Preview"), systemImage: "eye")
         }
+        .themedCard()
     }
 
     /// Visible compatibility note about iOS 27 behaviour.
@@ -91,6 +94,7 @@ struct LiquidGlassTool: View {
             }
             .padding(.vertical, 2)
         }
+        .themedCard()
     }
 
     /// Native iOS Liquid Glass switches (moved here from System Tweaks).
@@ -136,6 +140,7 @@ struct LiquidGlassTool: View {
             Text(L("Native iOS Liquid Glass switches. Tap Apply, then force-restart your device."))
                 .font(.footnote)
         }
+        .themedCard()
     }
 
     /// X (Twitter) in-app Liquid Glass redesign.
@@ -149,6 +154,7 @@ struct LiquidGlassTool: View {
                     Text(L("Checking installed apps…")).foregroundStyle(.secondary)
                 }
             }
+            .themedCard()
         case .needsAccess:
             Section("X") {
                 Label(L("File access isn't set up yet."), systemImage: "lock.trianglebadge.exclamationmark")
@@ -156,6 +162,7 @@ struct LiquidGlassTool: View {
                 Text(L("Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first."))
                     .font(.footnote).foregroundStyle(.secondary)
             }
+            .themedCard()
         case .ready:
             Section {
                 if store.available {
@@ -176,6 +183,7 @@ struct LiquidGlassTool: View {
                         .font(.footnote)
                 }
             }
+            .themedCard()
         }
     }
 

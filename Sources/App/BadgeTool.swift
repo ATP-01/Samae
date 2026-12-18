@@ -7,6 +7,7 @@
 import SwiftUI
 
 struct BadgeTool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var model: BadgeModel
     @EnvironmentObject private var app: AppModel
     @State private var query = ""
@@ -40,6 +41,7 @@ struct BadgeTool: View {
                         Button(L("Cancel"), role: .cancel) {}
                     }
                 }
+                .themedCard()
             }
 
             Section(L("Apps")) {
@@ -71,10 +73,12 @@ struct BadgeTool: View {
                     }
                 }
             }
+            .themedCard()
         }
         .searchable(text: $query, prompt: L("Search apps or Bundle ID"))
         .navigationTitle(L("App Badges"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {

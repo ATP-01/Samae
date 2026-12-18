@@ -8,6 +8,7 @@ import SwiftUI
 import PhotosUI
 
 struct DialerThemeTool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var app: AppModel
     @State private var snapshot: DialerThemeStore.Snapshot?
     @State private var current: [String: Data] = [:]   // current/applied preview per key
@@ -36,6 +37,7 @@ struct DialerThemeTool: View {
         List {
             if loading {
                 Section { HStack { ProgressView(); Text(L("Loading…")) } }
+                .themedCard()
             } else if let loadError {
                 Section {
                     VStack(spacing: 10) {
@@ -45,6 +47,7 @@ struct DialerThemeTool: View {
                     }
                     .frame(maxWidth: .infinity).padding(.vertical, 8)
                 }
+                .themedCard()
             } else {
                 Section {
                     LazyVGrid(columns: columns, spacing: 16) {
@@ -56,6 +59,7 @@ struct DialerThemeTool: View {
                 } footer: {
                     Text(L("Tap a key to pick an image, then Apply. Images are resized to the original key size."))
                 }
+                .themedCard()
 
                 if hasBackup {
                     Section {
@@ -64,11 +68,13 @@ struct DialerThemeTool: View {
                         }
                         .disabled(busy)
                     }
+                    .themedCard()
                 }
             }
         }
         .navigationTitle(L("Dialer Theme"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
@@ -259,6 +265,7 @@ struct DialerThemeTool: View {
 
 /// Lists saved passcode themes so their key images can be applied to the dialer.
 private struct PasscodeThemePickerForDialer: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @Environment(\.dismiss) private var dismiss
     let onPick: ([Data]) -> Void
 
@@ -289,6 +296,7 @@ private struct PasscodeThemePickerForDialer: View {
             }
             .navigationTitle(L("Passcode Themes"))
             .navigationBarTitleDisplayMode(.inline)
+            .themedScreenBackground(themeID)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("Cancel")) { dismiss() } } }
             .task { await load() }
         }

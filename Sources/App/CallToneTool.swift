@@ -6,6 +6,7 @@
 import SwiftUI
 
 struct CallToneTool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var model: ToneModel
 
     private var isSilenced: Bool? { model.silenced }
@@ -28,6 +29,7 @@ struct CallToneTool: View {
                 }
                 .padding(.vertical, 4)
             }
+            .themedCard()
 
             // Single control that reflects and flips the state.
             Section {
@@ -38,6 +40,7 @@ struct CallToneTool: View {
             } footer: {
                 Text(L("Replaces the three call-recording disclosure tones with silence. The originals are backed up before the first change."))
             }
+            .themedCard()
 
             // Backup state, spelled out.
             Section(L("Backup")) {
@@ -55,6 +58,7 @@ struct CallToneTool: View {
                 }
                 .disabled(model.busy || !model.hasBackup || model.locked != false)
             }
+            .themedCard()
 
             // Experimental lock.
             Section {
@@ -72,9 +76,11 @@ struct CallToneTool: View {
             } header: {
                 Text(L("Experimental"))
             }
+            .themedCard()
         }
         .navigationTitle(L("Call Recording Tones"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .task { await model.refresh() }
         .overlay { if model.busy { BusyOverlay(title: model.busyTitle, log: model.log) } }
         .animation(.easeInOut(duration: 0.18), value: model.busy)

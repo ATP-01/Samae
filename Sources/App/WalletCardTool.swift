@@ -9,6 +9,7 @@ import PhotosUI
 import UIKit
 
 struct WalletCardTool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var model: AppModel
 
     var body: some View {
@@ -21,6 +22,7 @@ struct WalletCardTool: View {
                     Label(L("Not connected"), systemImage: "exclamationmark.triangle")
                         .foregroundStyle(.orange)
                 }
+                .themedCard()
             }
 
             if !model.cards.isEmpty {
@@ -35,14 +37,17 @@ struct WalletCardTool: View {
                 } header: {
                     Text(L("Cards"))
                 }
+                .themedCard()
             } else if model.errorText == nil {
                 Section {
                     HStack { Spacer(); ProgressView(); Spacer() }
                 }
+                .themedCard()
             }
         }
         .navigationTitle(L("Wallet Card Face"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { Task { await model.rescan() } } label: {
@@ -67,6 +72,7 @@ struct WalletCardTool: View {
 // MARK: - Card detail (second-level page)
 
 struct CardDetailView: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let cardID: String
 
     @EnvironmentObject private var model: AppModel
@@ -119,6 +125,7 @@ struct CardDetailView: View {
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
                 }
+                .themedCard()
 
                 Section {
                     Button {
@@ -137,6 +144,7 @@ struct CardDetailView: View {
                         .disabled(model.busy)
                     }
                 }
+                .themedCard()
 
                 Section(L("Card Info")) {
                     LabeledContent(L("Name"), value: card.displayName)
@@ -148,6 +156,7 @@ struct CardDetailView: View {
                     }
                     LabeledContent(L("Backups"), value: "\(cardBackups.count)")
                 }
+                .themedCard()
 
                 if cardBackups.count > 1 {
                     Section(L("Backup History")) {
@@ -173,6 +182,7 @@ struct CardDetailView: View {
                             .disabled(model.busy)
                         }
                     }
+                    .themedCard()
                 }
 
                 if card.organization.contains("Apple") {
@@ -180,11 +190,13 @@ struct CardDetailView: View {
                         Label(L("Apple Card and Apple Cash render in real time with Metal and have no static artwork, so a replacement will not show."), systemImage: "exclamationmark.circle")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
+                    .themedCard()
                 }
             }
         }
         .navigationTitle(card?.displayName ?? L("Card"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .photosPicker(isPresented: $showPicker, selection: $pickerItem, matching: .images)
         .onChange(of: pickerItem) { _, item in
             guard let item else { return }
@@ -235,6 +247,7 @@ struct CardDetailView: View {
 }
 
 struct CardRowContent: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let card: WalletCard
 
     var body: some View {
@@ -257,6 +270,7 @@ struct CardRowContent: View {
 }
 
 struct CardThumbnail: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let data: Data?
 
     var body: some View {
@@ -283,6 +297,7 @@ struct CardThumbnail: View {
 // MARK: - Interactive crop & write
 
 struct SkinPreviewSheet: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let card: WalletCard
     let image: UIImage
     let onApply: (Data) -> Void
@@ -370,6 +385,7 @@ struct SkinPreviewSheet: View {
                 } footer: {
                     Text(L("Drag to reposition and pinch to zoom."))
                 }
+                .themedCard()
 
                 Section {
                     HStack {
@@ -403,16 +419,19 @@ struct SkinPreviewSheet: View {
                     LabeledContent(L("Card"), value: card.displayName)
                     LabeledContent(L("Output"), value: "1536×969 · PNG / PDF")
                 }
+                .themedCard()
 
                 if card.organization.contains("Apple") {
                     Section {
                         Label(L("Apple Card and Apple Cash render in real time with Metal and have no static artwork, so a replacement will not show."), systemImage: "exclamationmark.circle")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
+                    .themedCard()
                 }
             }
             .navigationTitle(L("Crop & Preview"))
             .navigationBarTitleDisplayMode(.inline)
+            .themedScreenBackground(themeID)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(L("Cancel")) { dismiss() }
@@ -475,6 +494,7 @@ struct SkinPreviewSheet: View {
 }
 
 private struct CropGridOverlay: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     var body: some View {
         GeometryReader { geo in
             let w = geo.size.width
@@ -498,6 +518,7 @@ private struct CropGridOverlay: View {
 // MARK: - Busy overlay
 
 struct BusyOverlay: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let title: String
     let log: [String]
 

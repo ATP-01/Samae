@@ -12,6 +12,7 @@ import PhotosUI
 
 @MainActor
 struct PosterTool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var imports = PosterImports()
     @State private var busy = false
     @State private var showImporter = false
@@ -50,6 +51,7 @@ struct PosterTool: View {
             } header: {
                 Label(L("Get Wallpapers"), systemImage: "photo.on.rectangle.angled")
             }
+            .themedCard()
 
             // 2 · Review
             Section {
@@ -85,6 +87,7 @@ struct PosterTool: View {
                     Text(L("Import up to about 5 wallpaper packs at a time. Importing many at once is not recommended."))
                 }
             }
+            .themedCard()
 
             // 2b · Import video
             Section {
@@ -98,6 +101,7 @@ struct PosterTool: View {
             } footer: {
                 Text(L("Turns a short video (up to 12 seconds) into a PosterBoard wallpaper. The template is iPad-oriented (810 × 1080); it still installs on iPhone but may be cropped."))
             }
+            .themedCard()
 
             // 3 · Apply
             Section {
@@ -118,6 +122,7 @@ struct PosterTool: View {
                 Text(L("Writes the imported wallpaper packs into PosterBoard. Open PosterBoard afterwards and close it from the App Switcher to apply."))
                     .padding(.top, 6)
             }
+            .themedCard()
 
             // 4 · Installed on device
             if !installed.isEmpty {
@@ -142,10 +147,12 @@ struct PosterTool: View {
                 } footer: {
                     Text(L("Swipe a wallpaper to delete just that one, or remove all at once. Open PosterBoard and close it from the App Switcher afterwards."))
                 }
+                .themedCard()
             }
         }
         .navigationTitle(Text(verbatim: "PosterBoard"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .disabled(busy)
         .overlay { if busy { busyOverlay } }
         .onAppear { imports.reload(); installed = PosterStore.installedWallpapers() }
@@ -292,6 +299,7 @@ struct PosterTool: View {
 
 @MainActor
 struct TendiesBrowser: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @ObservedObject var imports: PosterImports
     @Environment(\.dismiss) private var dismiss
     @StateObject private var vm = TendiesVM()
@@ -311,6 +319,7 @@ struct TendiesBrowser: View {
             content
                 .navigationTitle(L("Wallpapers"))
                 .navigationBarTitleDisplayMode(.inline)
+                .themedScreenBackground(themeID)
                 .searchable(text: $vm.query,
                             placement: .navigationBarDrawer(displayMode: .always),
                             prompt: Text(L("Search wallpapers")))
@@ -423,6 +432,7 @@ struct TendiesBrowser: View {
                                         sectionHeader(title, count: section.items.count)
                                     }
                                 }
+                                .themedCard()
                             }
                         }
                     }

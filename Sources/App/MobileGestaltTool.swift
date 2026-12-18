@@ -109,6 +109,7 @@ final class MGModel: ObservableObject {
 }
 
 struct MobileGestaltTool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = MGModel()
 
     var body: some View {
@@ -136,6 +137,7 @@ struct MobileGestaltTool: View {
                 }
                 .padding(.vertical, 4)
             }
+            .themedCard()
 
             ForEach(MGGroup.allCases) { group in
                 Section(L(group.rawValue)) {
@@ -156,6 +158,7 @@ struct MobileGestaltTool: View {
                         .disabled(model.busy || !model.loaded)
                     }
                 }
+                .themedCard()
             }
 
             Section {
@@ -170,6 +173,7 @@ struct MobileGestaltTool: View {
             } footer: {
                 Text(L("Switches RegionCode and RegionInfo. Keep Current leaves it alone.")).font(.footnote)
             }
+            .themedCard()
 
             Section {
                 Picker(L("Model identifier"), selection: $model.prodType) {
@@ -191,6 +195,7 @@ struct MobileGestaltTool: View {
                 Text(L("Reports a different device model identifier and model A-number. Use with care."))
                     .font(.footnote)
             }
+            .themedCard()
 
             Section {
                 if model.hasBackup {
@@ -210,9 +215,11 @@ struct MobileGestaltTool: View {
                 Text(L("A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back."))
                     .font(.footnote)
             }
+            .themedCard()
         }
         .navigationTitle(L("MobileGestalt"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await model.apply() } }

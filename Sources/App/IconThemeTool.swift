@@ -9,6 +9,7 @@ import PhotosUI
 import UIKit
 
 struct IconThemeTool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var model: IconThemeModel
     @EnvironmentObject private var app: AppModel
     @State private var showBatch = false
@@ -64,12 +65,14 @@ struct IconThemeTool: View {
             } footer: {
                 Text(L("Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first."))
             }
+            .themedCard()
 
             Section {
                 Toggle(L("Hide labels on themed apps"), isOn: $hideLabels)
             } footer: {
                 Text(L("Removes the name under each themed icon. Applies to icons you theme from now on; re-apply a theme to update existing ones."))
             }
+            .themedCard()
 
             Section {
                 Toggle(L("Skip Clock"), isOn: $skipClock)
@@ -79,6 +82,7 @@ struct IconThemeTool: View {
             } footer: {
                 Text(L("Clock and Calendar animate their icons (seconds hand, today\u{2019}s date). Theming them freezes that, so they are skipped by default."))
             }
+            .themedCard()
 
             if !model.records.isEmpty {
                 Section(L("Themed Icons")) {
@@ -105,6 +109,7 @@ struct IconThemeTool: View {
                         .padding(.vertical, 3)
                     }
                 }
+                .themedCard()
             }
 
             if model.hasLayoutBackup || !model.records.isEmpty {
@@ -132,6 +137,7 @@ struct IconThemeTool: View {
                         .disabled(model.busy)
                     }
                 }
+                .themedCard()
             }
 
             Section {
@@ -164,9 +170,11 @@ struct IconThemeTool: View {
             } footer: {
                 Text(L("Save the whole Home Screen \u{2014} including the current theme \u{2014} then switch back anytime."))
             }
+            .themedCard()
         }
         .navigationTitle(L("Icon Themes"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .task { await model.refreshApps() }
         .sheet(isPresented: $showBatch) {
             IconBatchView()
@@ -259,6 +267,7 @@ struct IconThemeTool: View {
 }
 
 struct IconThumb: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let data: Data?
 
     var body: some View {
@@ -283,6 +292,7 @@ struct IconThumb: View {
 // MARK: - Editor & Interactive Square Crop
 
 private struct IconThemeEditorSheet: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let homeApps: [HomeScreenApp]
     let onApply: (String, String, Data, Bool) -> Void
 
@@ -328,6 +338,7 @@ private struct IconThemeEditorSheet: View {
                         .font(.subheadline.monospaced())
                     TextField(L("Display Name"), text: $title)
                 }
+                .themedCard()
 
                 Section {
                     if let img = normalized {
@@ -434,15 +445,18 @@ private struct IconThemeEditorSheet: View {
                         Text(L("Drag to reposition and pinch to zoom."))
                     }
                 }
+                .themedCard()
 
                 Section {
                     Toggle(L("Auto-hide original app & replace in place"), isOn: $hideOriginal)
                 } footer: {
                     Text(L("Moves the original app icon into the App Library and places the custom icon in its exact Home Screen spot after a SpringBoard refresh."))
                 }
+                .themedCard()
             }
             .navigationTitle(L("New Custom Icon"))
             .navigationBarTitleDisplayMode(.inline)
+            .themedScreenBackground(themeID)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(L("Cancel")) { dismiss() }
@@ -516,6 +530,7 @@ private struct IconThemeEditorSheet: View {
 }
 
 private struct HomeScreenAppPickerSheet: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let apps: [HomeScreenApp]
     let onSelect: (HomeScreenApp) -> Void
 
@@ -547,6 +562,7 @@ private struct HomeScreenAppPickerSheet: View {
             .searchable(text: $query, prompt: L("Search apps or Bundle ID"))
             .navigationTitle(L("Home Screen Apps"))
             .navigationBarTitleDisplayMode(.inline)
+            .themedScreenBackground(themeID)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(L("Cancel")) { dismiss() }

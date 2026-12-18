@@ -6,6 +6,7 @@
 import SwiftUI
 
 struct StatusBarTool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var model: StatusBarModel
     @EnvironmentObject private var app: AppModel
 
@@ -50,6 +51,7 @@ struct StatusBarTool: View {
             } footer: {
                 Text(L("Override the cellular name shown in the status bar. The second SIM only appears on a dual-SIM device."))
             }
+            .themedCard()
 
             Section {
                 Toggle(L("Clock text"), isOn: $model.config.timeOn)
@@ -57,6 +59,7 @@ struct StatusBarTool: View {
                     TextField(L("Clock text"), text: $model.config.time)
                 }
             }
+            .themedCard()
 
             Section {
                 Toggle(L("Battery percentage"), isOn: $model.config.batteryOn)
@@ -66,6 +69,7 @@ struct StatusBarTool: View {
                     }
                 }
             }
+            .themedCard()
 
             Section {
                 Toggle(L("Cellular bars"), isOn: $model.config.gsmOn)
@@ -87,6 +91,7 @@ struct StatusBarTool: View {
                     }
                 }
             }
+            .themedCard()
 
             if model.usesArchive {
                 Section(L("Hide Icons")) {
@@ -98,6 +103,7 @@ struct StatusBarTool: View {
                     Toggle(L("Hide Focus"), isOn: $model.config.hideQuietMode)
                     Toggle(L("Hide Bluetooth"), isOn: $model.config.hideBluetooth)
                 }
+                .themedCard()
             }
 
             Section {
@@ -116,9 +122,11 @@ struct StatusBarTool: View {
             } footer: {
                 Text(L("Reset fully deletes the status bar override file so iOS falls back to the real status bar."))
             }
+            .themedCard()
         }
         .navigationTitle(L("Status Bar"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await model.apply() } }

@@ -11,6 +11,7 @@ private func formatBytes(_ bytes: Int64) -> String {
 }
 
 struct CleanerView: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @StateObject private var model = CleanerModel()
 
     var body: some View {
@@ -24,6 +25,7 @@ struct CleanerView: View {
                             detail: L("Free cached data per app"))
                 }
             }
+            .themedCard()
 
             Section {
                 HStack {
@@ -49,9 +51,11 @@ struct CleanerView: View {
             } footer: {
                 Text(L("Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove."))
             }
+            .themedCard()
         }
         .navigationTitle(L("Cleaner"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .overlay {
             if model.busy {
                 Group {
@@ -75,12 +79,14 @@ struct CleanerView: View {
 }
 
 private struct AppCachesView: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @ObservedObject var model: CleanerModel
 
     var body: some View {
         List {
             if model.caches.isEmpty && !model.busy {
                 Section { Text(L("No app caches found. Tap Scan.")).foregroundStyle(.secondary) }
+                .themedCard()
             }
             if !model.caches.isEmpty {
                 Section {
@@ -92,6 +98,7 @@ private struct AppCachesView: View {
                     }
                     .disabled(model.busy)
                 }
+                .themedCard()
                 ForEach(CacheKind.allCases, id: \.self) { kind in
                     let kindItems = model.caches.filter { $0.kind == kind }
                     if !kindItems.isEmpty {
@@ -119,12 +126,14 @@ private struct AppCachesView: View {
                         } header: {
                             Text("\(kind.title) · \(kindItems.count)")
                         }
+                        .themedCard()
                     }
                 }
             }
         }
         .navigationTitle(L("App Caches"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Scan")) { model.scanCaches() }.disabled(model.busy)

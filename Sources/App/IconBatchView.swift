@@ -47,6 +47,7 @@ struct IconImport: Identifiable {
 }
 
 struct IconBatchView: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var model: IconThemeModel
     @State private var picking = false
@@ -80,6 +81,7 @@ struct IconBatchView: View {
                 } footer: {
                     Text(L("Pick an online theme, a theme folder (files named by Bundle ID such as com.apple.Maps-large.png), or individual PNGs. Review titles before applying."))
                 }
+                .themedCard()
                 if let failure {
                     Text(failure).foregroundStyle(.red)
                 }
@@ -98,6 +100,7 @@ struct IconBatchView: View {
             }
             .navigationTitle(L("Import icon theme"))
             .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(L("Cancel")) {

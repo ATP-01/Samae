@@ -61,6 +61,8 @@ An iOS customization toolbox: custom app icons and themes, animated wallpapers, 
 3. For the other tools, open **Tools → Access → Set Up Access** and pick any folder under **On My iPhone** (in Files). Only the folder's access token is used; its contents are never read.
 
 > The MCM token needs `com.apple.security.application-groups` in the signed entitlements (`group.com.hitori.samae` in `Samae.entitlements`); the provisioning profile must grant that group. If no app group is available the app falls back to its own container, and then to the blobswap/hotd0g routes.
+>
+> MCM class-7 tokens are only issued for **MCM container paths** (the MobileGestalt SystemGroup cache, app data containers, app groups). It cannot replace the SiriActionsd route for raw paths such as `/private/var/mobile/Library`; those tools still require a signature whose `application-identifier` matches the bundle ID (or a wildcard profile). Samae now only tries MCM for container paths.
 
 > When self-signing, make sure the app's Bundle ID matches your provisioning profile (or use a wildcard profile).
 
@@ -70,6 +72,7 @@ An iOS customization toolbox: custom app icons and themes, animated wallpapers, 
 | --- | --- |
 | A System Tweak didn't take effect | Apply it, open **Settings → Accessibility → Motion**, turn **Reduce Motion** on then off, then **reboot** your device. |
 | "Set Up Access" / folder keeps getting rejected | Pick a folder under **On My iPhone** in the Files app — not iCloud Drive or a third-party provider. |
+| Helper service refuses the connection (4097) / "Could not obtain access" | The build's signed `application-identifier` belongs to a different app than the bundle ID (`Settings → Access` shows the mismatch). Re-sign with a provisioning profile whose App ID matches `com.hitori.samae`, or a wildcard profile. The MCM token only covers MCM container paths such as the MobileGestalt cache. |
 | A custom icon shows up next to the original (duplicate) | Keep **Auto-hide original** on, then **Refresh SpringBoard** or reboot. Icons are only applied to apps you have installed. |
 | I want my original icons back | **Custom App Icons → Restore All & Original Layout**, or **Restore icon layout from backup**. |
 | The app is stuck in the wrong language | **Settings → Language**, choose a language, then quit and reopen the app. |

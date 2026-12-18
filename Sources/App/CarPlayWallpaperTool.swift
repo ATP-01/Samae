@@ -8,6 +8,7 @@ import SwiftUI
 import PhotosUI
 
 struct CarPlayWallpaperTool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @EnvironmentObject private var app: AppModel
     @AppStorage("Samae.carplay.channelOrder") private var channelOrderRaw = CPBitmapTemplate.ChannelOrder.bgra.rawValue
     @AppStorage("Samae.carplay.seenGuide") private var seenGuide = false
@@ -40,9 +41,11 @@ struct CarPlayWallpaperTool: View {
             } footer: {
                 Text(L("Pick a photo for a wallpaper slot, then Apply. Your image is rendered into the slot's exact size. Reconnect CarPlay to see it."))
             }
+            .themedCard()
 
             if loading {
                 Section { HStack { ProgressView(); Text(L("Loading…")) } }
+                .themedCard()
             } else if let loadError {
                 Section {
                     VStack(spacing: 10) {
@@ -51,8 +54,10 @@ struct CarPlayWallpaperTool: View {
                         Button(L("Try Again")) { Task { await load() } }.buttonStyle(.borderedProminent)
                     }.frame(maxWidth: .infinity).padding(.vertical, 8)
                 }
+                .themedCard()
             } else if items.isEmpty {
                 Section { Text(L("No CarPlay wallpaper cache was found yet. Connect to CarPlay once so it generates the wallpapers.")).foregroundStyle(.secondary) }
+                .themedCard()
             } else {
                 Section {
                     ForEach(items) { item in row(item) }
@@ -61,6 +66,7 @@ struct CarPlayWallpaperTool: View {
                 } footer: {
                     Text(L("Dark and Light are the two CarPlay appearances. Each slot keeps a backup you can restore."))
                 }
+                .themedCard()
             }
 
             Section {
@@ -75,9 +81,11 @@ struct CarPlayWallpaperTool: View {
             } footer: {
                 Text(L("If the applied wallpaper's colors look swapped (red/blue), switch the channel order and apply again."))
             }
+            .themedCard()
         }
         .navigationTitle(L("CarPlay Wallpaper"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .overlay { if busy { ProgressView().padding(20).background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12)) } }
         .task { await load(); if !seenGuide { showGuide = true } }
         .photosPicker(isPresented: $showPicker, selection: $pickerItem, matching: .images)
@@ -136,6 +144,7 @@ struct CarPlayWallpaperTool: View {
             }
             .navigationTitle(L("Quick Start"))
             .navigationBarTitleDisplayMode(.inline)
+            .themedScreenBackground(themeID)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(L("Done")) { seenGuide = true; showGuide = false } } }
         }
     }

@@ -117,6 +117,11 @@ enum Hotd0g {
     static func hasTokenCoverage(for path: String) -> Bool {
         if isUnsandboxed { return true }
         let target = normalizePath(path)
+        // App Group container is always reachable from the app's own sandbox —
+        // no XPC grant, no token needed.
+        if let ag = appGroupRoot, target == ag || target.hasPrefix(ag + "/") {
+            return true
+        }
         tokenLock.lock(); let roots = consumedRoots.union(adoptedRoots); tokenLock.unlock()
         for root in roots where target == root || target.hasPrefix(root + "/") {
             return true
@@ -192,6 +197,90 @@ enum Hotd0g {
         return false
     }()
 
+    // MARK: - App Group container (always-reachable sandbox area)
+
+    /// App Group IDs declared in our own code signature's
+    /// `com.apple.security.application-groups` entitlement. Read lazily and
+    /// dynamically (SecTask isn't in the public iOS SDK headers) so the app
+    /// still builds on toolchains that don't link Security publicly.
+    private static func entitledAppGroups() -> [String] {
+        guard let sec = dlopen("/System/Library/Frameworks/Security.framework/Security", RTLD_NOW),
+              let createP = dlsym(sec, "SecTaskCreateFromSelf"),
+              let copyP = dlsym(sec, "SecTaskCopyValueForEntitlement") else { return [] }
+        typealias CreateFn = @convention(c) (UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer?
+        typealias CopyFn = @convention(c) (UnsafeMutableRawPointer?, UnsafeMutableRawPointer?,
+                                           UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer?
+        let create = unsafeBitCast(createP, to: CreateFn.self)
+        let copy = unsafeBitCast(copyP, to: CopyFn.self)
+        guard let taskRaw = create(nil) else { return [] }
+        let task = Unmanaged<AnyObject>.fromOpaque(taskRaw)
+        defer { task.release() }
+        let key = "com.apple.security.application-groups" as CFString
+        let keyPtr = Unmanaged.passUnretained(key).toOpaque()
+        guard let valueRaw = copy(taskRaw, keyPtr, nil) else { return [] }
+        let value = Unmanaged<AnyObject>.fromOpaque(valueRaw).takeRetainedValue()
+        return value as? [String] ?? []
+    }
+
+    /// Absolute path of the first usable app-group container (nil when no
+    /// group is entitled or none has a provisioned container). The container
+    /// is a normal sandbox location — any file beneath it is readable and
+    /// writable without any sandbox-extension token, so it's an always-safe
+    /// staging area for stores like MCMExploit, MobileGestaltStore and the
+    /// OTA/Screen Time helpers.
+    static let appGroupRoot: String? = {
+        let fm = FileManager.default
+        for g in entitledAppGroups() where !g.isEmpty {
+            if let url = fm.containerURL(forSecurityApplicationGroupIdentifier: g) {
+                return normalizePath(url.path)
+            }
+        }
+        return nil
+    }()
+
+    /// Identifier of the first usable app group, for diagnostics.
+    static let appGroupIdentifier: String? = {
+        let fm = FileManager.default
+        for g in entitledAppGroups() where !g.isEmpty {
+            if fm.containerURL(forSecurityApplicationGroupIdentifier: g) != nil { return g }
+        }
+        return nil
+    }()
+
+    /// True when a usable app-group container is reachable. Exposed for UI and
+    /// for tools (OTA, MobileGestalt) that prefer the app group over carrier.
+    static var hasAppGroup: Bool { appGroupRoot != nil }
+
+    /// Build an absolute path under the app's own app-group container. Returns
+    /// nil when no app group is entitled or provisioned, so callers can fall
+    /// back to another route.
+    static func appGroupPath(_ relative: String) -> String? {
+        guard let root = appGroupRoot else { return nil }
+        if relative.isEmpty { return root }
+        let trimmed = relative.hasPrefix("/") ? String(relative.dropFirst()) : relative
+        return root + "/" + trimmed
+    }
+
+    /// True when `path` lies inside an MCM container (app data container, app
+    /// group, SystemGroup, ...). The class-7 part-path escape only mints a
+    /// sandbox token for container targets; a raw system path such as
+    /// `/private/var/mobile/Library` returns a query result but NO token.
+    static func isMCMContainerPath(_ path: String) -> Bool {
+        let p = normalizePath(path)
+        let containers = [
+            "/private/var/mobile/Containers/Data/Application",
+            "/private/var/mobile/Containers/Data/InternalDaemon",
+            "/private/var/mobile/Containers/Shared/AppGroup",
+            "/private/var/mobile/Containers/Shared/SystemGroup",
+            "/private/var/mobile/Containers/Bundle/Application",
+            "/private/var/containers/Data/System",
+            "/private/var/containers/Shared/AppGroup",
+            "/private/var/containers/Shared/SystemGroup",
+        ]
+        for root in containers where p.hasPrefix(root + "/") { return true }
+        return false
+    }
+
     @discardableResult
     static func connect() -> Bool {
         if hasBroadToken { return true }
@@ -201,8 +290,52 @@ enum Hotd0g {
     static func grant(_ path: String) throws {
         if isUnsandboxed { return }
         if hasTokenCoverage(for: path) { return }
+        // Paths this process can already write (its own container, the app
+        // group) need no escape; skipping MCM/XPC there avoids consuming a
+        // one-shot token or failing on a mismatched signature.
+        if access(path, W_OK) == 0 { return }
+        // MCM-first, but only for MCM container paths. The class-7 token is
+        // issued for the resolved part path only when that path belongs to an
+        // MCM container; raw Library paths return no token (siriactionsd 4097 is
+        // unavoidable there and needs a matching signing profile).
+        // Only compiled into the main app — the widget extension doesn't
+        // need the MCM machinery (it reads from the app group directly).
+        #if !WIDGET_EXTENSION
+        if tryMCMGrant(for: path), hasTokenCoverage(for: path) { return }
+        #endif
         try withTransportLock { try check(dict(hd_grant_path(path))) }
     }
+
+    #if !WIDGET_EXTENSION
+    /// Attempt an MCM class-7 mint for `path` or its parent directory.
+    /// Returns true when the mint succeeded (Hotd0g.adoptTokenRoot was then
+    /// called by MCMExploit, so hasTokenCoverage will reflect it).
+    @discardableResult
+    private static func tryMCMGrant(for path: String) -> Bool {
+        guard hasAppGroup else { return false }
+        let normalized = normalizePath(path)
+        // containermanagerd expects a directory. If the caller gave a file,
+        // mint for its parent so sibling reads/writes are also covered.
+        var isDir: ObjCBool = false
+        let exists = FileManager.default.fileExists(atPath: normalized, isDirectory: &isDir)
+        let parent = (normalized as NSString).deletingLastPathComponent
+        let dirTarget: String
+        if exists && isDir.boolValue {
+            dirTarget = normalized
+        } else if exists && !isDir.boolValue {
+            dirTarget = parent
+        } else if isMCMContainerPath(normalized) {
+            // An inaccessible path inside an MCM container: the container
+            // itself may still be tokenizable even though we cannot stat it.
+            dirTarget = normalized
+        } else {
+            dirTarget = parent
+        }
+        guard !dirTarget.isEmpty, dirTarget != "/" else { return false }
+        guard isMCMContainerPath(dirTarget) else { return false }
+        return MCMExploit.acquireAutoToken(target: dirTarget)
+    }
+    #endif
 
     // MARK: - Carrier (blobswap route)
 
@@ -438,6 +571,13 @@ enum Hotd0g {
 
     static func signingSummary() -> String {
         withTransportLock { dict(hd_signing_info())["summary"] as? String ?? "unknown" }
+    }
+
+    /// The signed application-identifier (e.g. `TEAM.bundle.id`).
+    static var signingAppIdentifier: String {
+        withTransportLock {
+            dict(hd_signing_info())["applicationIdentifier"] as? String ?? ""
+        }
     }
 
     /// True when the signature's application-identifier belongs to another app.

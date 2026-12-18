@@ -7,6 +7,7 @@
 import SwiftUI
 
 struct SystemActionsView: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @State private var busy = false
     @State private var message: String?
     @State private var screenTimeBackup = SystemActionsStore.hasAnyScreenTimeBackup()
@@ -36,6 +37,7 @@ struct SystemActionsView: View {
             } footer: {
                 Text(L("Moves ScreenTimeAgent.plist aside to ScreenTimeAgent.plist.bak so Screen Time cannot load. A full power-off restart is required for it to take effect. Restore puts the original file back."))
             }
+            .themedCard()
 
             Section {
                 Button {
@@ -59,9 +61,11 @@ struct SystemActionsView: View {
             } footer: {
                 Text(L("Writes the NanoRegistry pairing keys to com.apple.NanoRegistry.plist, creating the file if it is missing. A reboot is required."))
             }
+            .themedCard()
         }
         .navigationTitle(L("System Actions"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .disabled(busy)
         .overlay { if busy { ProgressView() } }
         .alert(Brand.name, isPresented: Binding(

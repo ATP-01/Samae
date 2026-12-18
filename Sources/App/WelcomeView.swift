@@ -7,6 +7,7 @@
 import SwiftUI
 
 struct WelcomeView: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     let onContinue: () -> Void
 
     var body: some View {
@@ -22,6 +23,7 @@ struct WelcomeView: View {
                     }
                     .padding(.vertical, 8)
                 }
+                .themedCard()
 
                 Section(L("What it does")) {
                     featureRow("creditcard", L("Wallet Card Face"),
@@ -31,6 +33,7 @@ struct WelcomeView: View {
                     featureRow("phone.badge.waveform", L("Call Recording Tones"),
                                L("Silence the call-recording disclosure tones, with a one-tap restore."))
                 }
+                .themedCard()
 
                 Section(L("Compatibility")) {
                     LabeledContent(L("Supported"), value: Brand.osRange)
@@ -38,6 +41,7 @@ struct WelcomeView: View {
                     Text(L("No pairing file, no computer and no jailbreak. A plain self-signed certificate is enough; the Siri entitlement is optional. Available features vary by iOS version, device and signing."))
                         .font(.footnote).foregroundStyle(.secondary)
                 }
+                .themedCard()
 
                 Section(L("Before you start")) {
                     Text(L("Back up your device before making changes. Modifying system files carries a risk of SpringBoard crashes, Recovery Mode, or data loss."))
@@ -46,9 +50,11 @@ struct WelcomeView: View {
                     Text(L("This software is provided as-is without warranty, under the GNU GPL v3."))
                         .font(.footnote).foregroundStyle(.secondary)
                 }
+                .themedCard()
             }
             .navigationTitle(L("Welcome"))
             .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
             .safeAreaInset(edge: .bottom) {
                 Button(action: onContinue) {
                     Text(L("Continue")).fontWeight(.semibold).frame(maxWidth: .infinity)
