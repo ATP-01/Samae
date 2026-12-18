@@ -8,12 +8,13 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "2.4"
+    MARKETING_VERSION: "2.5"
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: ""
     ENABLE_BITCODE: NO
+    REGISTER_APP_GROUPS: YES
 
 packages:
   ZIPFoundation:

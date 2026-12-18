@@ -223,45 +223,83 @@ struct ThemeRepoBrowser: View {
         NavigationStack {
             List {
                 Section {
-                    HStack(spacing: 8) {
-                        Image(systemName: "link").foregroundStyle(.secondary)
+                    // URL card — link icon, monospaced text, clear button inside a pill.
+                    HStack(spacing: 10) {
+                        Image(systemName: "link")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(.secondary)
+                            .frame(width: 20)
                         TextField(L("Repository JSON URL"), text: $repoURL)
-                            .textInputAutocapitalization(.never).autocorrectionDisabled()
-                            .font(.caption.monospaced())
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .font(.system(size: 13, design: .monospaced))
+                            .lineLimit(1)
+                            .truncationMode(.middle)
                         if !repoURL.isEmpty {
-                            Button { repoURL = "" } label: { Image(systemName: "xmark.circle.fill") }
-                                .buttonStyle(.plain).foregroundStyle(.tertiary)
+                            Button { repoURL = "" } label: {
+                                Image(systemName: "xmark.circle.fill")
+                                    .foregroundStyle(.secondary)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
+                    .padding(.vertical, 2)
+
+                    // Primary action row — Load fills the row, Paste sits to its right.
                     HStack(spacing: 10) {
-                        Button { Task { await load() } } label: {
-                            Label(L("Load"), systemImage: "arrow.clockwise")
+                        Button {
+                            Task { await load() }
+                        } label: {
+                            HStack(spacing: 6) {
+                                if loading {
+                                    ProgressView().controlSize(.mini).tint(.white)
+                                } else {
+                                    Image(systemName: "arrow.down.circle.fill")
+                                }
+                                Text(L("Load"))
+                                    .fontWeight(.semibold)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 8)
                         }
-                        .buttonStyle(.borderedProminent).controlSize(.small)
+                        .buttonStyle(.borderedProminent)
+                        .buttonBorderShape(.capsule)
+                        .controlSize(.regular)
                         .disabled(loading || repoURL.trimmingCharacters(in: .whitespaces).isEmpty)
+
                         Button {
                             if let s = UIPasteboard.general.string {
                                 repoURL = s.trimmingCharacters(in: .whitespacesAndNewlines)
                             }
-                        } label: { Label(L("Paste"), systemImage: "doc.on.clipboard") }
-                        .buttonStyle(.bordered).controlSize(.small)
-                        Spacer()
-                        Button {
-                            repoURL = kind.defaultRepoURL
-                            IconThemeRepo.setCustomURL("", kind)
-                            Task { await load() }
-                        } label: { Label(L("Default"), systemImage: "arrow.uturn.backward") }
-                        .buttonStyle(.bordered).controlSize(.small).foregroundStyle(.secondary)
+                        } label: {
+                            Image(systemName: "doc.on.clipboard")
+                                .font(.system(size: 15, weight: .semibold))
+                                .frame(width: 44, height: 34)
+                        }
+                        .buttonStyle(.bordered)
+                        .buttonBorderShape(.capsule)
+                        .accessibilityLabel(L("Paste"))
                     }
-                    Picker(L("View"), selection: $gridMode) {
-                        Label(L("Grid"), systemImage: "square.grid.2x2").tag(true)
-                        Label(L("List"), systemImage: "list.bullet").tag(false)
+                    .listRowSeparator(.hidden)
+
+                    // Secondary: reset to built-in source, as a quiet text link.
+                    Button {
+                        repoURL = kind.defaultRepoURL
+                        IconThemeRepo.setCustomURL("", kind)
+                        Task { await load() }
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "arrow.uturn.backward")
+                            Text(L("Reset to default source"))
+                        }
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                     }
-                    .pickerStyle(.segmented)
                 } header: {
                     Label(L("Theme source"), systemImage: "shippingbox")
                 } footer: {
                     Text(L("Paste any Cowabunga-format themes JSON URL, or use the built-in repo."))
+                        .font(.footnote)
                 }
 
                 if let error { Text(error).foregroundStyle(.red) }

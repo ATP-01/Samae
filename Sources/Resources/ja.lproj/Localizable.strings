@@ -618,7 +618,6 @@
 "Screen Time Agent neutralized." = "スクリーンタイムエージェントを無効化しました。";
 "Restore Screen Time Agent" = "スクリーンタイムエージェントを復元";
 "Screen Time Agent restored." = "スクリーンタイムエージェントを復元しました。";
-"Replaces ScreenTimeAgent.plist with an empty file. A reboot is required for it to take effect." = "ScreenTimeAgent.plist を空のファイルに置き換えます。反映には再起動が必要です。";
 "watchOS Compatibility" = "watchOS 互換性";
 "Enable watchOS Compatibility" = "watchOS 互換性を有効化";
 "watchOS compatibility keys written." = "watchOS 互換性キーを書き込みました。";
@@ -945,3 +944,137 @@
 "Couldn't restore: " = "復元できませんでした: ";
 "No MobileGestalt backup found." = "MobileGestalt のバックアップが見つかりません。";
 "Override network type" = "ネットワーク種別を上書き";
+
+/* MG expansion (GestaltX keys) */
+"Device" = "デバイス";
+"Intelligence" = "インテリジェンス";
+"Advanced" = "詳細";
+"High-Luminance Always-On Display" = "High-Luminance Always-On Display";
+"Always-On Display Flipbook" = "Always-On Display Flipbook";
+"AOD Flipbook Count" = "AOD Flipbook Count";
+"HDR Photo Display" = "HDR Photo Display";
+"DisplayPort Output" = "DisplayPort Output";
+"Liquid Glass Low-Power Rendering" = "Liquid Glass Low-Power Rendering";
+"Boot & Shutdown Chime" = "Boot & Shutdown Chime";
+"Crash Detection (Collision SOS)" = "Crash Detection (Collision SOS)";
+"Audio Mix" = "Audio Mix";
+"Spatial FaceTime Audio" = "Spatial FaceTime Audio";
+"Siri AI Mode" = "Siri AI Mode";
+"On-Device Siri" = "On-Device Siri";
+"Audio Intelligence" = "Audio Intelligence";
+"Personal Translator" = "Personal Translator";
+"Photos Clean Up" = "Photos Clean Up";
+"Handwriting Synthesis" = "Handwriting Synthesis";
+"Always-Listening Hey Siri" = "Always-Listening Hey Siri";
+"iPad App Compatibility" = "iPad App Compatibility";
+"Apple Internal Features" = "Apple Internal Features";
+"Internal Build" = "Internal Build";
+"Security Research Device" = "Security Research Device";
+"Internal Settings Bundle" = "Internal Settings Bundle";
+"Model number" = "モデル番号";
+"Enable Always-On Display. May increase power use." = "常時表示ディスプレイを有効にします。電力消費が増える場合があります。";
+"Adjust Always-On rendering capabilities." = "Always-On のレンダリング機能を調整します。";
+"Allow Always-On Display to reach a higher brightness level." = "常時表示ディスプレイがより高い輝度に到達できるようにします。";
+"Enable AOD flipbook widgets on the Lock Screen." = "ロック画面の AOD flipbook ウィジェットを有効にします。";
+"Set how many AOD flipbook entries are allowed. Experimental." = "許可する AOD flipbook エントリの数を設定します。実験的。";
+"Disable Wallpaper Parallax" = "壁紙の視差を無効化";
+"Stop the wallpaper from moving with device motion." = "デバイスの動きに合わせて壁紙が動くのを防ぎます。";
+"Enable true HDR rendering for photos." = "写真の真の HDR レンダリングを有効にします。";
+"Advertise PWM display support. Behavior depends on the panel." = "PWM ディスプレイ対応を広告します。動作はパネルに依存。";
+"Advertise DisplayPort output. Compatible hardware still required." = "DisplayPort 出力を広告します。対応ハードウェアが必要。";
+"Use the low-performance rendering capability on iOS 26 and later." = "iOS 26 以降で低性能レンダリング機能を使用します。";
+"Expose the startup and shutdown sound capability." = "起動音と終了音の機能を公開します。";
+"Expose tap-to-wake on devices where it is hidden." = "非表示のデバイスでタップしてスリープ解除を公開します。";
+"Show Camera Control settings. Does not add a physical button." = "Camera Control の設定を表示します。物理ボタンは追加されません。";
+"Show the Action Button settings page." = "アクションボタンの設定ページを表示します。";
+"Show collision detection in Emergency SOS. Hardware support still required." = "緊急 SOS に衝突事故検出を表示します。ハードウェア対応が必要。";
+"Enable the audio mix capability for supported media." = "対応メディアのオーディオミックス機能を有効化。";
+"Enable spatial audio playback for FaceTime." = "FaceTime の空間オーディオ再生を有効化。";
+"Enable Apple Intelligence. Needs supported hardware and region." = "Apple Intelligence を有効化。対応ハードウェアと地域が必要。";
+"Set SiriMode to 2. Experimental; downloads and availability not guaranteed." = "SiriMode を 2 に設定。実験的；ダウンロードは保証されません。";
+"Changing this may affect the Apple Intelligence Siri interface." = "変更すると Apple Intelligence の Siri インターフェイスに影響する可能性があります。";
+"Advertise the iOS 27 audio intelligence capability." = "iOS 27 の Audio Intelligence 機能を広告。";
+"Advertise the personal translator capability." = "パーソナル翻訳機能を広告。";
+"Advertise the photos inpainting (Clean Up) capability." = "写真インペインティング (Clean Up) 機能を広告。";
+"Advertise the handwriting synthesis model capability." = "手書き合成モデルの機能を広告。";
+"Advertise always-listening Hey Siri support." = "常時待ち受け Hey Siri を広告。";
+"Expose Apple Pencil settings. Hardware support still required." = "Apple Pencil の設定を公開。対応ハードウェアが必要。";
+"Expose Stage Manager support. Layout varies by device." = "Stage Manager 対応を公開。レイアウトはデバイスによります。";
+"Allow iPad app compatibility types on iPhone." = "iPhone 上で iPad アプリの互換性タイプを許可。";
+"Expose internal menus. Some services may behave differently." = "内部メニューを公開。一部サービスの動作が変わる可能性があります。";
+"Changes the system-wide InternalBuild flag. Services may behave differently." = "システム全体の InternalBuild フラグを変更。サービスの動作が変わる可能性。";
+"Change the SRD capability flag. Does not turn the device into an Apple SRD." = "SRD の機能フラグを変更。デバイスを Apple SRD に変えるわけではありません。";
+"Expose Apple's internal settings bundle." = "Apple の内部設定バンドルを公開。";
+"Keep Current" = "現在の値を維持";
+"United States" = "アメリカ合衆国";
+"Hong Kong" = "香港";
+"Japan" = "日本";
+"China (Mainland)" = "中国（本土）";
+"Taiwan" = "台湾";
+"United Kingdom" = "イギリス";
+"Canada" = "カナダ";
+"Switches RegionCode and RegionInfo. Keep Current leaves it alone." = "RegionCode と RegionInfo を切替。現在の値を維持は変更しません。";
+"Reports a different device model identifier and model A-number. Use with care." = "異なるデバイス識別子と A ナンバーを報告します。慎重に使用してください。";
+"Important - read before editing" = "重要 - 編集前にお読みください";
+"Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. A full power-off restart is required for any change to apply - a respring is not enough. Spoofing capabilities your device does not really have may cause instability; if that happens, use Restore and restart." = "Samae は最初の変更前に、元の値のバックアップを自動的に保存するので、いつでも「復元」をタップできます。変更の適用には完全な電源オフ再起動が必要です - 再スプリングでは不十分です。実際には備えていない機能を偽装すると不安定になる場合があります。その場合は「復元」して再起動してください。";
+"Backup saved - Restore is available." = "バックアップ保存済み - 復元が利用可能。";
+"No backup yet - one will be created automatically on your first Apply." = "まだバックアップはありません - 初めて「適用」を押すと自動で作成されます。";
+
+/* OTA Update */
+"OTA Update" = "OTA アップデート";
+"Block or restore iOS software updates" = "iOS ソフトウェアアップデートをブロックまたは復元";
+"Block OTA software updates" = "OTA ソフトウェアアップデートをブロック";
+"Block OTA updates" = "OTA アップデートをブロック";
+"Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "iOS が OTA アップデートを提示するのを防ぎます。2 つの Software Update 設定 plist に SUQueryCustomerBuilds を書き込み、対応 iOS では 3 つの MobileGestalt 内部フラグを設定して、iOS が署名済み OTA を提供しない Apple の内部カタログに問い合わせるようにします。iTunes/Finder または IPSW 経由の更新は止めません - OTA のみです。";
+"Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "com.apple.softwareupdateservicesd.plist と com.apple.MobileSoftwareUpdate.plist に影響します。";
+"Also use MobileGestalt" = "MobileGestalt も使用";
+"MobileGestalt layer" = "MobileGestalt レイヤー";
+"MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1." = "MobileGestalt レイヤー: iOS 26.0 - 27.3 beta 1 のみ対応。";
+"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "デバイス機能キャッシュに InternalBuild、InternalInstall、InternalSettings フラグを設定します。このレイヤーの反映には完全な電源オフ再起動が必要です。最初の変更前にバックアップが自動取得されます - 問題があれば MobileGestalt ツールの「復元」を使用してください。";
+"Preference plists" = "設定 plist";
+"Current status" = "現在の状態";
+"OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply." = "OTA アップデートはブロックされました。設定 plist と MobileGestalt フラグが設定されました。再スプリングで適用。";
+"OTA preference plists are set. Respring to apply." = "OTA 設定 plist が設定されました。再スプリングで適用。";
+"OTA block cleared. Respring to apply." = "OTA ブロックを解除しました。再スプリングで適用。";
+"The change didn't stick. Nothing was saved." = "変更が保持されませんでした。何も保存されていません。";
+
+/* Liquid Glass extra */
+"App Notification" = "App 通知";
+"This is a notification!" = "これは通知です！";
+"Some Liquid Glass keys don't take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying." = "一部の Liquid Glass キーは iOS 27 では有効になりません。Disable Liquid Glass と Solarium Fallback が最も確実な 2 つのスイッチです。Solarium HDR、外側屈折、ビルドチェック、スペキュラのトグルはビルドによって無視される場合があります。適用後はデバイスを強制再起動してください。";
+"Disable Liquid Glass" = "Liquid Glass を無効化";
+"Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center." = "UI を iOS 18 の非グラススタイルに戻します。iOS 27 以降では、特にコントロールセンターで視覚的な不具合が起きる可能性があります。";
+"Enable Solarium Fallback" = "Solarium Fallback を有効化";
+"Gives every Liquid Glass element a gray background instead of the glass material." = "すべての Liquid Glass 要素にガラス素材ではなくグレーの背景を与えます。";
+"Disable Outer Refraction" = "外側の屈折を無効化";
+"Removes the outer refraction/edge bending on Liquid Glass surfaces." = "Liquid Glass 面の外側屈折とエッジの歪みを取り除きます。";
+"Disable Solarium HDR" = "Solarium HDR を無効化";
+"Disables Liquid Glass HDR rendering." = "Liquid Glass の HDR レンダリングを無効にします。";
+"Ignore Liquid Glass app build check" = "Liquid Glass アプリのビルドチェックを無視";
+"Applies Liquid Glass to apps that were not built against the iOS 26+ SDK." = "iOS 26+ SDK でビルドされていないアプリにも Liquid Glass を適用します。";
+
+/* Screen Time rename to .bak */
+"Moves ScreenTimeAgent.plist aside to ScreenTimeAgent.plist.bak so Screen Time cannot load. A full power-off restart is required for it to take effect. Restore puts the original file back." = "ScreenTimeAgent.plist を ScreenTimeAgent.plist.bak に退避させ、Screen Time を読み込めなくします。反映には完全な電源オフ再起動が必要です。復元で元のファイルに戻せます。";
+
+/* Demo Mode */
+"Demo Mode" = "デモモード";
+"Store demo app lock" = "ストアデモアプリロック";
+"Locks the device to the demo app. Combine with other demo flags for full store-demo behaviour." = "デバイスをデモアプリに固定します。完全なストアデモ動作には他のデモフラグと組み合わせてください。";
+"Allow testing store demo mode" = "ストアデモモードのテストを許可";
+"Permits SpringBoard's store-demo code paths to run." = "SpringBoard のストアデモコードパスの実行を許可します。";
+"Menu bar demo mode" = "メニューバーデモモード";
+"Enables a menu-bar demo mode (iPad). Numeric value." = "メニューバーデモモードを有効化 (iPad)。数値。";
+"Store demo mode" = "ストアデモモード";
+"Turns Apple Store demo mode on. May lock the Home Screen and delete web clips on reboot." = "Apple Store デモモードをオンにします。再起動時にホーム画面がロックされ、Web クリップが削除される場合があります。";
+"Lock Home Screen icons" = "ホーム画面のアイコンをロック";
+"While demo mode is on, prevents rearranging or editing Home Screen icons." = "デモモードが有効な間、ホーム画面アイコンの並べ替えや編集を禁止します。";
+"Demo program number" = "デモプログラム番号";
+"Demo program ID (numeric)." = "デモプログラム ID (数値)。";
+"Nano press demo mode" = "Nano Press デモモード";
+"Apple Watch press/demo mode. iOS 27 only." = "Apple Watch プレス/デモモード。iOS 27 のみ。";
+"Dangerous — Apple Store demo-mode flags. They can lock your Home Screen, block Control Center and delete web clips on reboot. Only enable if you know what you are doing. To undo, turn every demo key off, Apply, then force-restart." = "危険 — Apple Store デモモードフラグです。ホーム画面のロック、コントロールセンターのブロック、再起動時の Web クリップ削除を引き起こす可能性があります。意味を分かっている場合のみ有効化してください。元に戻すには、すべてのデモキーをオフにして「適用」後に強制再起動してください。";
+"Store Demo Mode" = "ストアデモモード";
+"Reports the device as an Apple Store demo unit. May lock Home Screen and delete web clips. Pair with demo-settings keys for full effect." = "デバイスを Apple Store のデモユニットとして報告します。ホーム画面のロックや Web クリップの削除が発生する可能性があります。完全な効果には demo-settings キーと組み合わせてください。";
+
+/* Theme source redesign */
+"Reset to default source" = "デフォルトのソースにリセット";

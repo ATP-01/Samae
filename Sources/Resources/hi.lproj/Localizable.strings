@@ -618,7 +618,6 @@
 "Screen Time Agent neutralized." = "Screen Time Agent निष्प्रभावी किया गया।";
 "Restore Screen Time Agent" = "Screen Time Agent पुनर्स्थापित करें";
 "Screen Time Agent restored." = "Screen Time Agent पुनर्स्थापित हुआ।";
-"Replaces ScreenTimeAgent.plist with an empty file. A reboot is required for it to take effect." = "ScreenTimeAgent.plist को एक खाली फ़ाइल से बदल देता है। प्रभावी होने के लिए रीबूट आवश्यक है।";
 "watchOS Compatibility" = "watchOS संगतता";
 "Enable watchOS Compatibility" = "watchOS संगतता सक्षम करें";
 "watchOS compatibility keys written." = "watchOS संगतता कुंजियाँ लिखी गईं।";
@@ -945,3 +944,137 @@
 "Couldn't restore: " = "पुनर्स्थापित नहीं हो सका: ";
 "No MobileGestalt backup found." = "कोई MobileGestalt बैकअप नहीं मिला।";
 "Override network type" = "नेटवर्क प्रकार अधिरोहित करें";
+
+/* MG expansion (GestaltX keys) */
+"Device" = "डिवाइस";
+"Intelligence" = "इंटेलिजेंस";
+"Advanced" = "उन्नत";
+"High-Luminance Always-On Display" = "High-Luminance Always-On Display";
+"Always-On Display Flipbook" = "Always-On Display Flipbook";
+"AOD Flipbook Count" = "AOD Flipbook Count";
+"HDR Photo Display" = "HDR Photo Display";
+"DisplayPort Output" = "DisplayPort Output";
+"Liquid Glass Low-Power Rendering" = "Liquid Glass Low-Power Rendering";
+"Boot & Shutdown Chime" = "Boot & Shutdown Chime";
+"Crash Detection (Collision SOS)" = "Crash Detection (Collision SOS)";
+"Audio Mix" = "Audio Mix";
+"Spatial FaceTime Audio" = "Spatial FaceTime Audio";
+"Siri AI Mode" = "Siri AI Mode";
+"On-Device Siri" = "On-Device Siri";
+"Audio Intelligence" = "Audio Intelligence";
+"Personal Translator" = "Personal Translator";
+"Photos Clean Up" = "Photos Clean Up";
+"Handwriting Synthesis" = "Handwriting Synthesis";
+"Always-Listening Hey Siri" = "Always-Listening Hey Siri";
+"iPad App Compatibility" = "iPad App Compatibility";
+"Apple Internal Features" = "Apple Internal Features";
+"Internal Build" = "Internal Build";
+"Security Research Device" = "Security Research Device";
+"Internal Settings Bundle" = "Internal Settings Bundle";
+"Model number" = "मॉडल नंबर";
+"Enable Always-On Display. May increase power use." = "ऑलवेज-ऑन डिस्प्ले सक्षम करें। बिजली खपत बढ़ा सकता है।";
+"Adjust Always-On rendering capabilities." = "ऑलवेज-ऑन रेंडरिंग क्षमताएँ समायोजित करें।";
+"Allow Always-On Display to reach a higher brightness level." = "ऑलवेज-ऑन डिस्प्ले को उच्च चमक स्तर तक पहुँचने दें।";
+"Enable AOD flipbook widgets on the Lock Screen." = "लॉक स्क्रीन पर AOD flipbook विजेट सक्षम करें।";
+"Set how many AOD flipbook entries are allowed. Experimental." = "AOD flipbook की कितनी प्रविष्टियाँ अनुमत हैं, निर्धारित करें। प्रयोगात्मक।";
+"Disable Wallpaper Parallax" = "वॉलपेपर पैरालैक्स अक्षम करें";
+"Stop the wallpaper from moving with device motion." = "डिवाइस की हलचल के साथ वॉलपेपर को हिलने से रोकें।";
+"Enable true HDR rendering for photos." = "फ़ोटो के लिए असली HDR रेंडरिंग सक्षम करें।";
+"Advertise PWM display support. Behavior depends on the panel." = "PWM डिस्प्ले समर्थन घोषित करें। व्यवहार पैनल पर निर्भर है।";
+"Advertise DisplayPort output. Compatible hardware still required." = "DisplayPort आउटपुट घोषित करें। संगत हार्डवेयर अभी भी आवश्यक।";
+"Use the low-performance rendering capability on iOS 26 and later." = "iOS 26 और उसके बाद कम-प्रदर्शन रेंडरिंग का उपयोग करें।";
+"Expose the startup and shutdown sound capability." = "स्टार्टअप और शटडाउन ध्वनि क्षमता दिखाएँ।";
+"Expose tap-to-wake on devices where it is hidden." = "जहाँ छिपा हो वहाँ टैप टू वेक दिखाएँ।";
+"Show Camera Control settings. Does not add a physical button." = "Camera Control सेटिंग्स दिखाएँ। भौतिक बटन नहीं जोड़ता।";
+"Show the Action Button settings page." = "Action Button सेटिंग पेज दिखाएँ।";
+"Show collision detection in Emergency SOS. Hardware support still required." = "Emergency SOS में क्रैश डिटेक्शन दिखाएँ। हार्डवेयर समर्थन आवश्यक।";
+"Enable the audio mix capability for supported media." = "समर्थित मीडिया के लिए ऑडियो मिक्स सक्षम करें।";
+"Enable spatial audio playback for FaceTime." = "FaceTime के लिए स्थानिक ऑडियो प्लेबैक सक्षम करें।";
+"Enable Apple Intelligence. Needs supported hardware and region." = "Apple Intelligence सक्षम करें। समर्थित हार्डवेयर और क्षेत्र चाहिए।";
+"Set SiriMode to 2. Experimental; downloads and availability not guaranteed." = "SiriMode को 2 पर सेट करें। प्रयोगात्मक; डाउनलोड की गारंटी नहीं।";
+"Changing this may affect the Apple Intelligence Siri interface." = "इसे बदलने से Apple Intelligence Siri इंटरफ़ेस प्रभावित हो सकता है।";
+"Advertise the iOS 27 audio intelligence capability." = "iOS 27 की Audio Intelligence क्षमता घोषित करें।";
+"Advertise the personal translator capability." = "व्यक्तिगत अनुवादक क्षमता घोषित करें।";
+"Advertise the photos inpainting (Clean Up) capability." = "फ़ोटो इनपेंटिंग (Clean Up) क्षमता घोषित करें।";
+"Advertise the handwriting synthesis model capability." = "हैंडराइटिंग सिंथेसिस मॉडल क्षमता घोषित करें।";
+"Advertise always-listening Hey Siri support." = "ऑलवेज-लिसनिंग Hey Siri समर्थन घोषित करें।";
+"Expose Apple Pencil settings. Hardware support still required." = "Apple Pencil सेटिंग्स दिखाएँ। हार्डवेयर समर्थन आवश्यक।";
+"Expose Stage Manager support. Layout varies by device." = "Stage Manager समर्थन दिखाएँ। लेआउट डिवाइस के अनुसार बदलता है।";
+"Allow iPad app compatibility types on iPhone." = "iPhone पर iPad ऐप संगतता प्रकारों की अनुमति दें।";
+"Expose internal menus. Some services may behave differently." = "आंतरिक मेनू दिखाएँ। कुछ सेवाएँ भिन्न तरीके से व्यवहार कर सकती हैं।";
+"Changes the system-wide InternalBuild flag. Services may behave differently." = "सिस्टम-व्यापी InternalBuild फ़्लैग बदलता है। सेवाएँ भिन्न व्यवहार कर सकती हैं।";
+"Change the SRD capability flag. Does not turn the device into an Apple SRD." = "SRD क्षमता फ़्लैग बदलें। डिवाइस को Apple SRD में नहीं बदलता।";
+"Expose Apple's internal settings bundle." = "Apple का आंतरिक सेटिंग्स बंडल दिखाएँ।";
+"Keep Current" = "वर्तमान रखें";
+"United States" = "अमेरिका";
+"Hong Kong" = "हांगकांग";
+"Japan" = "जापान";
+"China (Mainland)" = "चीन (मुख्य भूमि)";
+"Taiwan" = "ताइवान";
+"United Kingdom" = "यूनाइटेड किंगडम";
+"Canada" = "कनाडा";
+"Switches RegionCode and RegionInfo. Keep Current leaves it alone." = "RegionCode और RegionInfo बदलता है। वर्तमान रखें इसे वैसे ही छोड़ देता है।";
+"Reports a different device model identifier and model A-number. Use with care." = "एक अलग डिवाइस मॉडल पहचानकर्ता और A-नंबर रिपोर्ट करता है। सावधानी से उपयोग करें।";
+"Important - read before editing" = "महत्वपूर्ण - संपादित करने से पहले पढ़ें";
+"Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. A full power-off restart is required for any change to apply - a respring is not enough. Spoofing capabilities your device does not really have may cause instability; if that happens, use Restore and restart." = "Samae पहले बदलाव से पहले आपके मूल मानों का स्वचालित बैकअप सहेजती है, ताकि आप कभी भी Restore टैप कर सकें। किसी भी बदलाव के लिए पूरा पावर-ऑफ रीस्टार्ट आवश्यक है - रीस्प्रिंग पर्याप्त नहीं। जो क्षमताएँ आपके डिवाइस में वास्तव में नहीं हैं, उन्हें स्पूफ करने से अस्थिरता हो सकती है; ऐसा हो तो Restore का उपयोग करें और रीस्टार्ट करें।";
+"Backup saved - Restore is available." = "बैकअप सहेजा गया - Restore उपलब्ध है।";
+"No backup yet - one will be created automatically on your first Apply." = "अभी कोई बैकअप नहीं - पहले Apply पर स्वचालित रूप से बन जाएगा।";
+
+/* OTA Update */
+"OTA Update" = "OTA अपडेट";
+"Block or restore iOS software updates" = "iOS सॉफ्टवेयर अपडेट ब्लॉक या पुनर्स्थापित करें";
+"Block OTA software updates" = "OTA सॉफ्टवेयर अपडेट ब्लॉक करें";
+"Block OTA updates" = "OTA अपडेट ब्लॉक करें";
+"Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "iOS को OTA अपडेट प्रस्तुत करने से रोकता है। दोनों Software Update प्राथमिकता plist में SUQueryCustomerBuilds लिखता है, और (समर्थित iOS पर) तीन MobileGestalt आंतरिक फ़्लैग सेट करता है ताकि iOS उन आंतरिक Apple कैटलॉग से पूछताछ करे जो हस्ताक्षरित OTA नहीं भेजते। iTunes/Finder या IPSW के माध्यम से अपडेट को नहीं रोकता - केवल OTA।";
+"Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "com.apple.softwareupdateservicesd.plist और com.apple.MobileSoftwareUpdate.plist को प्रभावित करता है।";
+"Also use MobileGestalt" = "MobileGestalt का भी उपयोग करें";
+"MobileGestalt layer" = "MobileGestalt परत";
+"MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1." = "MobileGestalt परत: केवल iOS 26.0 - 27.3 बीटा 1 पर समर्थित।";
+"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "डिवाइस क्षमता कैश में InternalBuild, InternalInstall और InternalSettings फ़्लैग सेट करता है। इस परत के लिए पूरा पावर-ऑफ रीस्टार्ट आवश्यक है। पहले बदलाव से पहले स्वचालित बैकअप लिया जाता है - कुछ गलत होने पर MobileGestalt टूल का Restore उपयोग करें।";
+"Preference plists" = "प्राथमिकता plist";
+"Current status" = "वर्तमान स्थिति";
+"OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply." = "OTA अपडेट अब ब्लॉक हैं। प्राथमिकता plist और MobileGestalt फ़्लैग सेट हैं। लागू करने के लिए Respring करें।";
+"OTA preference plists are set. Respring to apply." = "OTA प्राथमिकता plist सेट हैं। लागू करने के लिए Respring करें।";
+"OTA block cleared. Respring to apply." = "OTA ब्लॉक हटा दिया गया। लागू करने के लिए Respring करें।";
+"The change didn't stick. Nothing was saved." = "बदलाव नहीं टिका। कुछ भी सहेजा नहीं गया।";
+
+/* Liquid Glass extra */
+"App Notification" = "ऐप सूचना";
+"This is a notification!" = "यह एक सूचना है!";
+"Some Liquid Glass keys don't take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying." = "कुछ Liquid Glass कीज़ iOS 27 पर लागू नहीं होतीं। Disable Liquid Glass और Solarium Fallback सबसे विश्वसनीय दो स्विच हैं; Solarium HDR, आउटर रिफ्रेक्शन, बिल्ड-चेक और स्पेकुलर टॉगल आपके बिल्ड के आधार पर अनदेखे किए जा सकते हैं। लागू करने के बाद डिवाइस को फ़ोर्स-रीस्टार्ट करें।";
+"Disable Liquid Glass" = "Liquid Glass अक्षम करें";
+"Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center." = "UI को iOS 18 के नॉन-ग्लास स्टाइल पर वापस लाता है। iOS 27+ पर यह विज़ुअल बग्स पैदा कर सकता है, विशेषतः Control Center में।";
+"Enable Solarium Fallback" = "Solarium Fallback सक्षम करें";
+"Gives every Liquid Glass element a gray background instead of the glass material." = "हर Liquid Glass तत्व को ग्लास मटेरियल के बजाय ग्रे बैकग्राउंड देता है।";
+"Disable Outer Refraction" = "बाहरी रिफ्रैक्शन अक्षम करें";
+"Removes the outer refraction/edge bending on Liquid Glass surfaces." = "Liquid Glass सतहों से बाहरी रिफ्रैक्शन/एज बेंडिंग हटाता है।";
+"Disable Solarium HDR" = "Solarium HDR अक्षम करें";
+"Disables Liquid Glass HDR rendering." = "Liquid Glass HDR रेंडरिंग अक्षम करता है।";
+"Ignore Liquid Glass app build check" = "Liquid Glass ऐप बिल्ड चेक अनदेखा करें";
+"Applies Liquid Glass to apps that were not built against the iOS 26+ SDK." = "उन ऐप्स पर Liquid Glass लागू करता है जो iOS 26+ SDK के विरुद्ध नहीं बनाए गए।";
+
+/* Screen Time rename to .bak */
+"Moves ScreenTimeAgent.plist aside to ScreenTimeAgent.plist.bak so Screen Time cannot load. A full power-off restart is required for it to take effect. Restore puts the original file back." = "ScreenTimeAgent.plist को ScreenTimeAgent.plist.bak पर खिसकाता है ताकि Screen Time लोड न हो सके। प्रभावी होने के लिए पूर्ण पावर-ऑफ रीस्टार्ट आवश्यक है। Restore मूल फ़ाइल वापस लाता है।";
+
+/* Demo Mode */
+"Demo Mode" = "डेमो मोड";
+"Store demo app lock" = "स्टोर डेमो ऐप लॉक";
+"Locks the device to the demo app. Combine with other demo flags for full store-demo behaviour." = "डिवाइस को डेमो ऐप पर लॉक करता है। पूर्ण स्टोर-डेमो व्यवहार के लिए अन्य डेमो फ़्लैग के साथ संयोजित करें।";
+"Allow testing store demo mode" = "स्टोर डेमो मोड परीक्षण की अनुमति दें";
+"Permits SpringBoard's store-demo code paths to run." = "SpringBoard के स्टोर-डेमो कोड पाथ चलने देता है।";
+"Menu bar demo mode" = "मेनू बार डेमो मोड";
+"Enables a menu-bar demo mode (iPad). Numeric value." = "मेनू बार डेमो मोड सक्षम करता है (iPad)। संख्यात्मक मान।";
+"Store demo mode" = "स्टोर डेमो मोड";
+"Turns Apple Store demo mode on. May lock the Home Screen and delete web clips on reboot." = "Apple Store डेमो मोड चालू करता है। रीबूट पर Home Screen लॉक और web clips हटा सकता है।";
+"Lock Home Screen icons" = "Home Screen आइकन लॉक करें";
+"While demo mode is on, prevents rearranging or editing Home Screen icons." = "डेमो मोड चालू होने पर, Home Screen आइकनों को पुन:व्यवस्थित या संपादित करने से रोकता है।";
+"Demo program number" = "डेमो प्रोग्राम नंबर";
+"Demo program ID (numeric)." = "डेमो प्रोग्राम ID (संख्यात्मक)।";
+"Nano press demo mode" = "Nano press डेमो मोड";
+"Apple Watch press/demo mode. iOS 27 only." = "Apple Watch press/demo मोड। केवल iOS 27।";
+"Dangerous — Apple Store demo-mode flags. They can lock your Home Screen, block Control Center and delete web clips on reboot. Only enable if you know what you are doing. To undo, turn every demo key off, Apply, then force-restart." = "खतरनाक — Apple Store डेमो-मोड फ़्लैग। ये आपकी Home Screen लॉक कर सकते हैं, Control Center ब्लॉक कर सकते हैं, और रीबूट पर web clips हटा सकते हैं। केवल तब सक्षम करें जब आप जानते हों कि क्या कर रहे हैं। पूर्ववत करने के लिए सभी डेमो कीज़ बंद करें, Apply दबाएँ, फिर फ़ोर्स-रीस्टार्ट करें।";
+"Store Demo Mode" = "स्टोर डेमो मोड";
+"Reports the device as an Apple Store demo unit. May lock Home Screen and delete web clips. Pair with demo-settings keys for full effect." = "डिवाइस को Apple Store डेमो यूनिट के रूप में रिपोर्ट करता है। Home Screen लॉक और web clips हटा सकता है। पूर्ण प्रभाव के लिए demo-settings कीज़ के साथ संयोजित करें।";
+
+/* Theme source redesign */
+"Reset to default source" = "डिफ़ॉल्ट स्रोत पर रीसेट करें";

@@ -689,7 +689,6 @@
 "Screen Time Agent neutralized." = "已停用屏幕使用时间代理。";
 "Restore Screen Time Agent" = "还原屏幕使用时间代理";
 "Screen Time Agent restored." = "已还原屏幕使用时间代理。";
-"Replaces ScreenTimeAgent.plist with an empty file. A reboot is required for it to take effect." = "用空文件替换 ScreenTimeAgent.plist。需要重启设备才能生效。";
 "watchOS Compatibility" = "watchOS 兼容性";
 "Enable watchOS Compatibility" = "启用 watchOS 兼容性";
 "watchOS compatibility keys written." = "已写入 watchOS 兼容性键。";
@@ -1059,3 +1058,137 @@
 "Couldn't restore: " = "无法恢复：";
 "No MobileGestalt backup found." = "未找到 MobileGestalt 备份。";
 "Override network type" = "覆盖网络类型";
+
+/* MG expansion (GestaltX keys) */
+"Device" = "设备";
+"Intelligence" = "智能";
+"Advanced" = "高级";
+"High-Luminance Always-On Display" = "High-Luminance Always-On Display";
+"Always-On Display Flipbook" = "Always-On Display Flipbook";
+"AOD Flipbook Count" = "AOD Flipbook Count";
+"HDR Photo Display" = "HDR Photo Display";
+"DisplayPort Output" = "DisplayPort Output";
+"Liquid Glass Low-Power Rendering" = "Liquid Glass Low-Power Rendering";
+"Boot & Shutdown Chime" = "Boot & Shutdown Chime";
+"Crash Detection (Collision SOS)" = "Crash Detection (Collision SOS)";
+"Audio Mix" = "Audio Mix";
+"Spatial FaceTime Audio" = "Spatial FaceTime Audio";
+"Siri AI Mode" = "Siri AI Mode";
+"On-Device Siri" = "On-Device Siri";
+"Audio Intelligence" = "Audio Intelligence";
+"Personal Translator" = "Personal Translator";
+"Photos Clean Up" = "Photos Clean Up";
+"Handwriting Synthesis" = "Handwriting Synthesis";
+"Always-Listening Hey Siri" = "Always-Listening Hey Siri";
+"iPad App Compatibility" = "iPad App Compatibility";
+"Apple Internal Features" = "Apple Internal Features";
+"Internal Build" = "Internal Build";
+"Security Research Device" = "Security Research Device";
+"Internal Settings Bundle" = "Internal Settings Bundle";
+"Model number" = "型号";
+"Enable Always-On Display. May increase power use." = "启用常亮显示。可能增加功耗。";
+"Adjust Always-On rendering capabilities." = "调整常亮渲染能力。";
+"Allow Always-On Display to reach a higher brightness level." = "允许常亮显示达到更高亮度。";
+"Enable AOD flipbook widgets on the Lock Screen." = "在锁屏上启用 AOD flipbook 小组件。";
+"Set how many AOD flipbook entries are allowed. Experimental." = "设置允许的 AOD flipbook 条目数。实验性。";
+"Disable Wallpaper Parallax" = "关闭壁纸视差";
+"Stop the wallpaper from moving with device motion." = "阻止壁纸随设备动作移动。";
+"Enable true HDR rendering for photos." = "为照片启用真实 HDR 渲染。";
+"Advertise PWM display support. Behavior depends on the panel." = "声明 PWM 显示支持。行为依面板而定。";
+"Advertise DisplayPort output. Compatible hardware still required." = "声明 DisplayPort 输出。仍需兼容硬件。";
+"Use the low-performance rendering capability on iOS 26 and later." = "在 iOS 26 及更高版本上使用低性能渲染。";
+"Expose the startup and shutdown sound capability." = "显示开/关机提示音能力。";
+"Expose tap-to-wake on devices where it is hidden." = "在隐藏该功能的设备上显示轻点唤醒。";
+"Show Camera Control settings. Does not add a physical button." = "显示相机控制设置。不会添加实体按键。";
+"Show the Action Button settings page." = "显示操作按钮设置页。";
+"Show collision detection in Emergency SOS. Hardware support still required." = "在紧急求救中显示车祸检测。仍需硬件支持。";
+"Enable the audio mix capability for supported media." = "为受支持媒体启用音频混合。";
+"Enable spatial audio playback for FaceTime." = "为 FaceTime 启用空间音频播放。";
+"Enable Apple Intelligence. Needs supported hardware and region." = "启用 Apple Intelligence。需支持的硬件和地区。";
+"Set SiriMode to 2. Experimental; downloads and availability not guaranteed." = "将 SiriMode 设为 2。实验性；不保证下载。";
+"Changing this may affect the Apple Intelligence Siri interface." = "更改此项可能影响 Apple Intelligence 的 Siri 界面。";
+"Advertise the iOS 27 audio intelligence capability." = "声明 iOS 27 的音频智能能力。";
+"Advertise the personal translator capability." = "声明个人翻译能力。";
+"Advertise the photos inpainting (Clean Up) capability." = "声明照片修复（Clean Up）能力。";
+"Advertise the handwriting synthesis model capability." = "声明手写合成模型能力。";
+"Advertise always-listening Hey Siri support." = "声明始终聆听 Hey Siri 支持。";
+"Expose Apple Pencil settings. Hardware support still required." = "显示 Apple Pencil 设置。仍需硬件支持。";
+"Expose Stage Manager support. Layout varies by device." = "显示台前调度支持。布局因设备而异。";
+"Allow iPad app compatibility types on iPhone." = "在 iPhone 上允许 iPad 应用兼容类型。";
+"Expose internal menus. Some services may behave differently." = "显示内部菜单。部分服务行为可能不同。";
+"Changes the system-wide InternalBuild flag. Services may behave differently." = "更改系统级 InternalBuild 标志。服务行为可能不同。";
+"Change the SRD capability flag. Does not turn the device into an Apple SRD." = "更改 SRD 能力标志。不会把设备变成 Apple SRD。";
+"Expose Apple's internal settings bundle." = "显示 Apple 的内部设置捆绑包。";
+"Keep Current" = "保留当前";
+"United States" = "美国";
+"Hong Kong" = "香港";
+"Japan" = "日本";
+"China (Mainland)" = "中国（大陆）";
+"Taiwan" = "台湾";
+"United Kingdom" = "英国";
+"Canada" = "加拿大";
+"Switches RegionCode and RegionInfo. Keep Current leaves it alone." = "切换 RegionCode 和 RegionInfo。保留当前不做更改。";
+"Reports a different device model identifier and model A-number. Use with care." = "报告不同的设备型号标识符和 A 编号。请谨慎使用。";
+"Important - read before editing" = "重要 - 编辑前请阅读";
+"Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. A full power-off restart is required for any change to apply - a respring is not enough. Spoofing capabilities your device does not really have may cause instability; if that happens, use Restore and restart." = "Samae 在首次更改前会自动保存原始值的备份，你可以随时点按恢复。应用任何更改都需要完全关机重启——注销重启不够。伪造设备实际不具备的能力可能导致不稳定；若发生此情况，请使用恢复并重启。";
+"Backup saved - Restore is available." = "备份已保存 - 可使用恢复。";
+"No backup yet - one will be created automatically on your first Apply." = "尚无备份 - 首次应用时将自动创建。";
+
+/* OTA Update */
+"OTA Update" = "OTA 更新";
+"Block or restore iOS software updates" = "阻止或恢复 iOS 软件更新";
+"Block OTA software updates" = "阻止 OTA 软件更新";
+"Block OTA updates" = "阻止 OTA 更新";
+"Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "防止 iOS 提供 OTA 更新。将 SUQueryCustomerBuilds 写入两个软件更新偏好 plist，并在受支持的 iOS 上设置三个 MobileGestalt 内部标志，使 iOS 查询不提供已签名 OTA 的 Apple 内部目录。不会阻止通过 iTunes/Finder 或 IPSW 更新 - 仅限 OTA。";
+"Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "影响 com.apple.softwareupdateservicesd.plist 和 com.apple.MobileSoftwareUpdate.plist。";
+"Also use MobileGestalt" = "同时使用 MobileGestalt";
+"MobileGestalt layer" = "MobileGestalt 层";
+"MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1." = "MobileGestalt 层：仅在 iOS 26.0 - 27.3 beta 1 上支持。";
+"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "在设备能力缓存中设置 InternalBuild、InternalInstall 和 InternalSettings 标志。此层需要完全关机重启才能生效。首次更改前会自动备份 - 如出问题，请使用 MobileGestalt 工具的恢复。";
+"Preference plists" = "偏好 plist";
+"Current status" = "当前状态";
+"OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply." = "OTA 更新已被阻止。偏好 plist 和 MobileGestalt 标志已设置。注销重启以应用。";
+"OTA preference plists are set. Respring to apply." = "OTA 偏好 plist 已设置。注销重启以应用。";
+"OTA block cleared. Respring to apply." = "已解除 OTA 阻止。注销重启以应用。";
+"The change didn't stick. Nothing was saved." = "更改未生效。未保存任何内容。";
+
+/* Liquid Glass extra */
+"App Notification" = "应用通知";
+"This is a notification!" = "这是一条通知！";
+"Some Liquid Glass keys don't take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying." = "iOS 27 上部分 Liquid Glass 键不起作用。Disable Liquid Glass 和 Solarium Fallback 是两个最可靠的开关；Solarium HDR、外部折射、构建检查和镜面反射开关可能因版本而被忽略。应用后请强制重启设备。";
+"Disable Liquid Glass" = "停用 Liquid Glass";
+"Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center." = "将界面还原为 iOS 18 的非玻璃样式。在 iOS 27+ 上可能出现视觉异常，尤其是在控制中心。";
+"Enable Solarium Fallback" = "启用 Solarium Fallback";
+"Gives every Liquid Glass element a gray background instead of the glass material." = "为每个 Liquid Glass 元素赋予灰色背景，代替玻璃材质。";
+"Disable Outer Refraction" = "关闭外部折射";
+"Removes the outer refraction/edge bending on Liquid Glass surfaces." = "移除 Liquid Glass 表面的外部折射与边缘弯曲。";
+"Disable Solarium HDR" = "关闭 Solarium HDR";
+"Disables Liquid Glass HDR rendering." = "关闭 Liquid Glass 的 HDR 渲染。";
+"Ignore Liquid Glass app build check" = "忽略 Liquid Glass 应用构建检查";
+"Applies Liquid Glass to apps that were not built against the iOS 26+ SDK." = "对未使用 iOS 26+ SDK 构建的应用也应用 Liquid Glass。";
+
+/* Screen Time rename to .bak */
+"Moves ScreenTimeAgent.plist aside to ScreenTimeAgent.plist.bak so Screen Time cannot load. A full power-off restart is required for it to take effect. Restore puts the original file back." = "将 ScreenTimeAgent.plist 移至 ScreenTimeAgent.plist.bak，使 Screen Time 无法加载。需要完全关机重启才能生效。恢复可将原始文件放回。";
+
+/* Demo Mode */
+"Demo Mode" = "演示模式";
+"Store demo app lock" = "门店演示 App 锁定";
+"Locks the device to the demo app. Combine with other demo flags for full store-demo behaviour." = "将设备锁定到演示 App。与其他演示标志配合使用以获得完整门店演示行为。";
+"Allow testing store demo mode" = "允许测试门店演示模式";
+"Permits SpringBoard's store-demo code paths to run." = "允许 SpringBoard 的门店演示代码路径运行。";
+"Menu bar demo mode" = "菜单栏演示模式";
+"Enables a menu-bar demo mode (iPad). Numeric value." = "启用菜单栏演示模式 (iPad)。数值。";
+"Store demo mode" = "门店演示模式";
+"Turns Apple Store demo mode on. May lock the Home Screen and delete web clips on reboot." = "开启 Apple Store 演示模式。重启后可能锁定主屏幕并删除 Web Clip。";
+"Lock Home Screen icons" = "锁定主屏幕图标";
+"While demo mode is on, prevents rearranging or editing Home Screen icons." = "演示模式开启时，阻止重新排列或编辑主屏幕图标。";
+"Demo program number" = "演示程序编号";
+"Demo program ID (numeric)." = "演示程序 ID（数值）。";
+"Nano press demo mode" = "Nano Press 演示模式";
+"Apple Watch press/demo mode. iOS 27 only." = "Apple Watch 媒体/演示模式。仅 iOS 27。";
+"Dangerous — Apple Store demo-mode flags. They can lock your Home Screen, block Control Center and delete web clips on reboot. Only enable if you know what you are doing. To undo, turn every demo key off, Apply, then force-restart." = "危险 — Apple Store 演示模式标志。可能锁定主屏幕、阻止控制中心并在重启时删除 Web Clip。仅当你知道自己在做什么时才启用。撤销方法：关闭所有演示键，应用，然后强制重启。";
+"Store Demo Mode" = "门店演示模式";
+"Reports the device as an Apple Store demo unit. May lock Home Screen and delete web clips. Pair with demo-settings keys for full effect." = "将设备报告为 Apple Store 演示单元。可能锁定主屏幕并删除 Web Clip。配合 demo-settings 键使用以获得完整效果。";
+
+/* Theme source redesign */
+"Reset to default source" = "重置为默认来源";

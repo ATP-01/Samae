@@ -637,7 +637,6 @@
 "Screen Time Agent neutralized." = "تم تعطيل وكيل وقت الشاشة.";
 "Restore Screen Time Agent" = "استعادة وكيل وقت الشاشة";
 "Screen Time Agent restored." = "تمت استعادة وكيل وقت الشاشة.";
-"Replaces ScreenTimeAgent.plist with an empty file. A reboot is required for it to take effect." = "يستبدل ScreenTimeAgent.plist بملف فارغ. يلزم إعادة التشغيل ليسري المفعول.";
 "watchOS Compatibility" = "توافق watchOS";
 "Enable watchOS Compatibility" = "تفعيل توافق watchOS";
 "watchOS compatibility keys written." = "تمت كتابة مفاتيح توافق watchOS.";
@@ -1015,3 +1014,137 @@
 "Couldn't restore: " = "تعذّرت الاستعادة: ";
 "No MobileGestalt backup found." = "لم يتم العثور على نسخة احتياطية لـ MobileGestalt.";
 "Override network type" = "تجاوز نوع الشبكة";
+
+/* MG expansion (GestaltX keys) */
+"Device" = "الجهاز";
+"Intelligence" = "الذكاء";
+"Advanced" = "متقدم";
+"High-Luminance Always-On Display" = "High-Luminance Always-On Display";
+"Always-On Display Flipbook" = "Always-On Display Flipbook";
+"AOD Flipbook Count" = "AOD Flipbook Count";
+"HDR Photo Display" = "HDR Photo Display";
+"DisplayPort Output" = "DisplayPort Output";
+"Liquid Glass Low-Power Rendering" = "Liquid Glass Low-Power Rendering";
+"Boot & Shutdown Chime" = "Boot & Shutdown Chime";
+"Crash Detection (Collision SOS)" = "Crash Detection (Collision SOS)";
+"Audio Mix" = "Audio Mix";
+"Spatial FaceTime Audio" = "Spatial FaceTime Audio";
+"Siri AI Mode" = "Siri AI Mode";
+"On-Device Siri" = "On-Device Siri";
+"Audio Intelligence" = "Audio Intelligence";
+"Personal Translator" = "Personal Translator";
+"Photos Clean Up" = "Photos Clean Up";
+"Handwriting Synthesis" = "Handwriting Synthesis";
+"Always-Listening Hey Siri" = "Always-Listening Hey Siri";
+"iPad App Compatibility" = "iPad App Compatibility";
+"Apple Internal Features" = "Apple Internal Features";
+"Internal Build" = "Internal Build";
+"Security Research Device" = "Security Research Device";
+"Internal Settings Bundle" = "Internal Settings Bundle";
+"Model number" = "رقم الطراز";
+"Enable Always-On Display. May increase power use." = "تفعيل العرض الدائم. قد يزيد من استهلاك الطاقة.";
+"Adjust Always-On rendering capabilities." = "ضبط قدرات عرض Always-On.";
+"Allow Always-On Display to reach a higher brightness level." = "السماح للعرض الدائم بالوصول إلى مستوى سطوع أعلى.";
+"Enable AOD flipbook widgets on the Lock Screen." = "تفعيل عناصر AOD flipbook على شاشة القفل.";
+"Set how many AOD flipbook entries are allowed. Experimental." = "حدّد عدد إدخالات AOD flipbook المسموح بها. تجريبي.";
+"Disable Wallpaper Parallax" = "تعطيل اختلاف منظر الخلفية";
+"Stop the wallpaper from moving with device motion." = "إيقاف تحرّك الخلفية مع حركة الجهاز.";
+"Enable true HDR rendering for photos." = "تفعيل عرض HDR الحقيقي للصور.";
+"Advertise PWM display support. Behavior depends on the panel." = "الإعلان عن دعم شاشة PWM. يعتمد السلوك على اللوحة.";
+"Advertise DisplayPort output. Compatible hardware still required." = "الإعلان عن دعم خرج DisplayPort. تظل الأجهزة المتوافقة مطلوبة.";
+"Use the low-performance rendering capability on iOS 26 and later." = "استخدام قدرة العرض منخفضة الأداء على iOS 26 وما بعده.";
+"Expose the startup and shutdown sound capability." = "إظهار قدرة أصوات بدء التشغيل والإغلاق.";
+"Expose tap-to-wake on devices where it is hidden." = "إظهار النقر للتنبيه في الأجهزة المخفي فيها.";
+"Show Camera Control settings. Does not add a physical button." = "إظهار إعدادات Camera Control. لا يضيف زراً فعلياً.";
+"Show the Action Button settings page." = "إظهار صفحة إعدادات زر الإجراء.";
+"Show collision detection in Emergency SOS. Hardware support still required." = "إظهار كشف الحوادث في SOS. الدعم العتادي لا يزال مطلوباً.";
+"Enable the audio mix capability for supported media." = "تفعيل قدرة Audio Mix للوسائط المدعومة.";
+"Enable spatial audio playback for FaceTime." = "تفعيل تشغيل الصوت المكاني في FaceTime.";
+"Enable Apple Intelligence. Needs supported hardware and region." = "تفعيل Apple Intelligence. يحتاج عتاداً ومنطقة مدعومة.";
+"Set SiriMode to 2. Experimental; downloads and availability not guaranteed." = "ضبط SiriMode على 2. تجريبي؛ لا يُضمن التنزيل والتوفر.";
+"Changing this may affect the Apple Intelligence Siri interface." = "قد يؤثر تغيير هذا على واجهة Siri لـ Apple Intelligence.";
+"Advertise the iOS 27 audio intelligence capability." = "الإعلان عن قدرة Audio Intelligence في iOS 27.";
+"Advertise the personal translator capability." = "الإعلان عن قدرة المترجم الشخصي.";
+"Advertise the photos inpainting (Clean Up) capability." = "الإعلان عن قدرة Photos Clean Up.";
+"Advertise the handwriting synthesis model capability." = "الإعلان عن قدرة نموذج Handwriting Synthesis.";
+"Advertise always-listening Hey Siri support." = "الإعلان عن دعم Hey Siri المستمع دوماً.";
+"Expose Apple Pencil settings. Hardware support still required." = "إظهار إعدادات Apple Pencil. دعم العتاد لا يزال مطلوباً.";
+"Expose Stage Manager support. Layout varies by device." = "إظهار دعم Stage Manager. يختلف التخطيط حسب الجهاز.";
+"Allow iPad app compatibility types on iPhone." = "السماح بأنواع توافق تطبيقات iPad على iPhone.";
+"Expose internal menus. Some services may behave differently." = "إظهار القوائم الداخلية. قد تسلك بعض الخدمات سلوكاً مختلفاً.";
+"Changes the system-wide InternalBuild flag. Services may behave differently." = "يغيّر علم InternalBuild على مستوى النظام. قد تسلك الخدمات سلوكاً مختلفاً.";
+"Change the SRD capability flag. Does not turn the device into an Apple SRD." = "تغيير علم قدرة SRD. لا يحوّل الجهاز إلى Apple SRD.";
+"Expose Apple's internal settings bundle." = "إظهار حزمة إعدادات Apple الداخلية.";
+"Keep Current" = "الإبقاء على الحالي";
+"United States" = "الولايات المتحدة";
+"Hong Kong" = "هونغ كونغ";
+"Japan" = "اليابان";
+"China (Mainland)" = "الصين (البر الرئيسي)";
+"Taiwan" = "تايوان";
+"United Kingdom" = "المملكة المتحدة";
+"Canada" = "كندا";
+"Switches RegionCode and RegionInfo. Keep Current leaves it alone." = "يبدّل RegionCode و RegionInfo. الإبقاء على الحالي لا يغيّر شيئاً.";
+"Reports a different device model identifier and model A-number. Use with care." = "يبلّغ عن معرّف طراز ورقم طراز A مختلفين. استخدم بحذر.";
+"Important - read before editing" = "مهم - اقرأ قبل التعديل";
+"Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. A full power-off restart is required for any change to apply - a respring is not enough. Spoofing capabilities your device does not really have may cause instability; if that happens, use Restore and restart." = "تحفظ Samae تلقائياً نسخة احتياطية من قيمك الأصلية قبل أول تغيير، حتى تتمكّن من الاستعادة في أي وقت. يلزم إيقاف تشغيل كامل ثم تشغيل لتطبيق أي تغيير - إعادة تشغيل الواجهة لا تكفي. انتحال قدرات لا يدعمها جهازك فعلياً قد يسبب عدم الاستقرار؛ في هذه الحالة استخدم الاستعادة وأعد التشغيل.";
+"Backup saved - Restore is available." = "تم حفظ النسخة الاحتياطية - الاستعادة متاحة.";
+"No backup yet - one will be created automatically on your first Apply." = "لا توجد نسخة احتياطية بعد - ستُنشأ تلقائياً عند أول تطبيق.";
+
+/* OTA Update */
+"OTA Update" = "تحديث OTA";
+"Block or restore iOS software updates" = "حظر أو استعادة تحديثات نظام iOS";
+"Block OTA software updates" = "حظر تحديثات OTA";
+"Block OTA updates" = "حظر تحديثات OTA";
+"Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "يمنع iOS من عرض تحديثات OTA. يكتب SUQueryCustomerBuilds في ملفَّي تفضيلات تحديث البرامج، و(على أنظمة iOS المدعومة) يضبط أعلام MobileGestalt الداخلية الثلاثة ليستعلم iOS من كتالوجات Apple الداخلية التي لا تصدر OTA موقّعة. لا يمنع التحديث عبر iTunes/Finder أو IPSW - فقط OTA.";
+"Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "يؤثر على com.apple.softwareupdateservicesd.plist و com.apple.MobileSoftwareUpdate.plist.";
+"Also use MobileGestalt" = "استخدم MobileGestalt أيضاً";
+"MobileGestalt layer" = "طبقة MobileGestalt";
+"MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1." = "طبقة MobileGestalt: مدعومة فقط على iOS 26.0 - 27.3 بيتا 1.";
+"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "يضبط أعلام InternalBuild و InternalInstall و InternalSettings في ذاكرة قدرات الجهاز. يلزم إيقاف تشغيل كامل ثم تشغيل ليسري مفعول هذه الطبقة. يتم حفظ نسخة احتياطية تلقائياً قبل أول تغيير - استخدم الاستعادة في أداة MobileGestalt إذا حدث خطأ.";
+"Preference plists" = "ملفات التفضيلات";
+"Current status" = "الحالة الحالية";
+"OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply." = "تم حظر تحديثات OTA. تم ضبط ملفات التفضيلات وأعلام MobileGestalt. أعد تشغيل الواجهة للتطبيق.";
+"OTA preference plists are set. Respring to apply." = "تم ضبط ملفات تفضيلات OTA. أعد تشغيل الواجهة للتطبيق.";
+"OTA block cleared. Respring to apply." = "تم مسح حظر OTA. أعد تشغيل الواجهة للتطبيق.";
+"The change didn't stick. Nothing was saved." = "لم يثبت التغيير. لم يُحفظ شيء.";
+
+/* Liquid Glass extra */
+"App Notification" = "إشعار التطبيق";
+"This is a notification!" = "هذا إشعار!";
+"Some Liquid Glass keys don't take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying." = "بعض مفاتيح Liquid Glass لا تعمل على iOS 27. «تعطيل Liquid Glass» و«Solarium Fallback» هما المفتاحان الأكثر موثوقية؛ قد يتم تجاهل مفاتيح Solarium HDR والانكسار الخارجي وفحص البناء واللمعان حسب إصدارك. أعد تشغيل الجهاز بالقوة بعد التطبيق.";
+"Disable Liquid Glass" = "تعطيل Liquid Glass";
+"Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center." = "يعيد الواجهة إلى نمط iOS 18 بدون Liquid Glass. قد يسبب ذلك مشاكل بصرية على iOS 27 وما بعد، خاصة في مركز التحكم.";
+"Enable Solarium Fallback" = "تفعيل Solarium Fallback";
+"Gives every Liquid Glass element a gray background instead of the glass material." = "يمنح كل عناصر Liquid Glass خلفية رمادية بدلاً من مادة الزجاج.";
+"Disable Outer Refraction" = "تعطيل الانكسار الخارجي";
+"Removes the outer refraction/edge bending on Liquid Glass surfaces." = "يزيل الانكسار الخارجي وانحناء الحواف على أسطح Liquid Glass.";
+"Disable Solarium HDR" = "تعطيل Solarium HDR";
+"Disables Liquid Glass HDR rendering." = "يعطّل عرض HDR الخاص بـ Liquid Glass.";
+"Ignore Liquid Glass app build check" = "تجاهل فحص بناء تطبيقات Liquid Glass";
+"Applies Liquid Glass to apps that were not built against the iOS 26+ SDK." = "يطبّق Liquid Glass على التطبيقات التي لم تُبنَ باستخدام SDK iOS 26+.";
+
+/* Screen Time rename to .bak */
+"Moves ScreenTimeAgent.plist aside to ScreenTimeAgent.plist.bak so Screen Time cannot load. A full power-off restart is required for it to take effect. Restore puts the original file back." = "يحرّك ScreenTimeAgent.plist جانباً إلى ScreenTimeAgent.plist.bak بحيث لا تستطيع Screen Time التحميل. يلزم إيقاف تشغيل كامل ثم تشغيل ليسري مفعول ذلك. الاستعادة تعيد الملف الأصلي.";
+
+/* Demo Mode */
+"Demo Mode" = "وضع العرض";
+"Store demo app lock" = "قفل تطبيق عرض المتجر";
+"Locks the device to the demo app. Combine with other demo flags for full store-demo behaviour." = "يقفل الجهاز على تطبيق العرض. اجمعها مع أعلام العرض الأخرى للحصول على سلوك عرض المتجر الكامل.";
+"Allow testing store demo mode" = "السماح باختبار وضع عرض المتجر";
+"Permits SpringBoard's store-demo code paths to run." = "يسمح بتشغيل مسارات كود عرض المتجر في SpringBoard.";
+"Menu bar demo mode" = "وضع عرض شريط القوائم";
+"Enables a menu-bar demo mode (iPad). Numeric value." = "يفعّل وضع عرض شريط القوائم (iPad). قيمة عددية.";
+"Store demo mode" = "وضع عرض المتجر";
+"Turns Apple Store demo mode on. May lock the Home Screen and delete web clips on reboot." = "يفعّل وضع عرض Apple Store. قد يقفل الشاشة الرئيسية ويحذف اختصارات الويب عند إعادة التشغيل.";
+"Lock Home Screen icons" = "قفل أيقونات الشاشة الرئيسية";
+"While demo mode is on, prevents rearranging or editing Home Screen icons." = "عند تفعيل وضع العرض، يمنع إعادة ترتيب أو تحرير أيقونات الشاشة الرئيسية.";
+"Demo program number" = "رقم برنامج العرض";
+"Demo program ID (numeric)." = "معرّف برنامج العرض (عددي).";
+"Nano press demo mode" = "وضع عرض Nano press";
+"Apple Watch press/demo mode. iOS 27 only." = "وضع press/demo لـ Apple Watch. iOS 27 فقط.";
+"Dangerous — Apple Store demo-mode flags. They can lock your Home Screen, block Control Center and delete web clips on reboot. Only enable if you know what you are doing. To undo, turn every demo key off, Apply, then force-restart." = "خطير — أعلام وضع عرض Apple Store. قد تقفل الشاشة الرئيسية، وتحجب مركز التحكم، وتحذف اختصارات الويب عند إعادة التشغيل. فعّلها فقط إذا كنت تعرف ما تفعل. للتراجع: أوقف كل مفتاح عرض، ثم طبّق، ثم أعد التشغيل بالقوة.";
+"Store Demo Mode" = "وضع عرض المتجر";
+"Reports the device as an Apple Store demo unit. May lock Home Screen and delete web clips. Pair with demo-settings keys for full effect." = "يبلّغ عن الجهاز كوحدة عرض Apple Store. قد يقفل الشاشة الرئيسية ويحذف اختصارات الويب. اقرنه بمفاتيح demo-settings للحصول على التأثير الكامل.";
+
+/* Theme source redesign */
+"Reset to default source" = "إعادة تعيين إلى المصدر الافتراضي";

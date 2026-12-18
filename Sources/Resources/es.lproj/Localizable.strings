@@ -618,7 +618,6 @@
 "Screen Time Agent neutralized." = "Agente de Tiempo de uso neutralizado.";
 "Restore Screen Time Agent" = "Restaurar el agente de Tiempo de uso";
 "Screen Time Agent restored." = "Agente de Tiempo de uso restaurado.";
-"Replaces ScreenTimeAgent.plist with an empty file. A reboot is required for it to take effect." = "Reemplaza ScreenTimeAgent.plist por un archivo vacío. Se requiere un reinicio para que surta efecto.";
 "watchOS Compatibility" = "Compatibilidad con watchOS";
 "Enable watchOS Compatibility" = "Activar compatibilidad con watchOS";
 "watchOS compatibility keys written." = "Claves de compatibilidad con watchOS escritas.";
@@ -945,3 +944,137 @@
 "Couldn't restore: " = "No se pudo restaurar: ";
 "No MobileGestalt backup found." = "No se encontró ninguna copia de seguridad de MobileGestalt.";
 "Override network type" = "Anular tipo de red";
+
+/* MG expansion (GestaltX keys) */
+"Device" = "Dispositivo";
+"Intelligence" = "Inteligencia";
+"Advanced" = "Avanzado";
+"High-Luminance Always-On Display" = "High-Luminance Always-On Display";
+"Always-On Display Flipbook" = "Always-On Display Flipbook";
+"AOD Flipbook Count" = "AOD Flipbook Count";
+"HDR Photo Display" = "HDR Photo Display";
+"DisplayPort Output" = "DisplayPort Output";
+"Liquid Glass Low-Power Rendering" = "Liquid Glass Low-Power Rendering";
+"Boot & Shutdown Chime" = "Boot & Shutdown Chime";
+"Crash Detection (Collision SOS)" = "Crash Detection (Collision SOS)";
+"Audio Mix" = "Audio Mix";
+"Spatial FaceTime Audio" = "Spatial FaceTime Audio";
+"Siri AI Mode" = "Siri AI Mode";
+"On-Device Siri" = "On-Device Siri";
+"Audio Intelligence" = "Audio Intelligence";
+"Personal Translator" = "Personal Translator";
+"Photos Clean Up" = "Photos Clean Up";
+"Handwriting Synthesis" = "Handwriting Synthesis";
+"Always-Listening Hey Siri" = "Always-Listening Hey Siri";
+"iPad App Compatibility" = "iPad App Compatibility";
+"Apple Internal Features" = "Apple Internal Features";
+"Internal Build" = "Internal Build";
+"Security Research Device" = "Security Research Device";
+"Internal Settings Bundle" = "Internal Settings Bundle";
+"Model number" = "Número de modelo";
+"Enable Always-On Display. May increase power use." = "Activar la pantalla siempre activa. Puede aumentar el consumo de energia.";
+"Adjust Always-On rendering capabilities." = "Ajusta las capacidades de renderizado Always-On.";
+"Allow Always-On Display to reach a higher brightness level." = "Permite que la pantalla siempre activa alcance mayor brillo.";
+"Enable AOD flipbook widgets on the Lock Screen." = "Activa widgets AOD flipbook en la pantalla bloqueada.";
+"Set how many AOD flipbook entries are allowed. Experimental." = "Define cuantas entradas de AOD flipbook se permiten. Experimental.";
+"Disable Wallpaper Parallax" = "Desactivar paralaje del fondo";
+"Stop the wallpaper from moving with device motion." = "Evita que el fondo se mueva con el movimiento del dispositivo.";
+"Enable true HDR rendering for photos." = "Activa el renderizado HDR real de las fotos.";
+"Advertise PWM display support. Behavior depends on the panel." = "Anunciar soporte de pantalla PWM. El comportamiento depende del panel.";
+"Advertise DisplayPort output. Compatible hardware still required." = "Anunciar salida DisplayPort. Se requiere hardware compatible.";
+"Use the low-performance rendering capability on iOS 26 and later." = "Usar el renderizado de bajo rendimiento en iOS 26 y posteriores.";
+"Expose the startup and shutdown sound capability." = "Mostrar la capacidad de sonido de inicio y apagado.";
+"Expose tap-to-wake on devices where it is hidden." = "Expone tocar para activar en dispositivos donde esta oculto.";
+"Show Camera Control settings. Does not add a physical button." = "Muestra los ajustes de Camera Control. No anade un boton fisico.";
+"Show the Action Button settings page." = "Muestra la pagina de ajustes del boton de accion.";
+"Show collision detection in Emergency SOS. Hardware support still required." = "Muestra deteccion de accidentes en SOS. Se requiere soporte de hardware.";
+"Enable the audio mix capability for supported media." = "Activa la capacidad de mezcla de audio para medios compatibles.";
+"Enable spatial audio playback for FaceTime." = "Activa la reproduccion de audio espacial en FaceTime.";
+"Enable Apple Intelligence. Needs supported hardware and region." = "Activa Apple Intelligence. Requiere hardware y region compatibles.";
+"Set SiriMode to 2. Experimental; downloads and availability not guaranteed." = "Establece SiriMode en 2. Experimental; descargas no garantizadas.";
+"Changing this may affect the Apple Intelligence Siri interface." = "Cambiar esto puede afectar la interfaz de Siri con Apple Intelligence.";
+"Advertise the iOS 27 audio intelligence capability." = "Anuncia la capacidad de Audio Intelligence de iOS 27.";
+"Advertise the personal translator capability." = "Anuncia la capacidad de traductor personal.";
+"Advertise the photos inpainting (Clean Up) capability." = "Anuncia la capacidad de inpainting de fotos (Clean Up).";
+"Advertise the handwriting synthesis model capability." = "Anuncia la capacidad del modelo de sintesis de escritura.";
+"Advertise always-listening Hey Siri support." = "Anuncia compatibilidad con Hey Siri siempre activo.";
+"Expose Apple Pencil settings. Hardware support still required." = "Muestra los ajustes de Apple Pencil. Se requiere hardware compatible.";
+"Expose Stage Manager support. Layout varies by device." = "Expone compatibilidad con Stage Manager. El diseno varia segun el dispositivo.";
+"Allow iPad app compatibility types on iPhone." = "Permite tipos de compatibilidad de apps de iPad en iPhone.";
+"Expose internal menus. Some services may behave differently." = "Muestra menus internos. Algunos servicios pueden comportarse distinto.";
+"Changes the system-wide InternalBuild flag. Services may behave differently." = "Cambia el indicador InternalBuild del sistema. Los servicios pueden comportarse distinto.";
+"Change the SRD capability flag. Does not turn the device into an Apple SRD." = "Cambia el indicador SRD. No convierte el dispositivo en un Apple SRD.";
+"Expose Apple's internal settings bundle." = "Muestra el paquete de ajustes internos de Apple.";
+"Keep Current" = "Mantener actual";
+"United States" = "Estados Unidos";
+"Hong Kong" = "Hong Kong";
+"Japan" = "Japon";
+"China (Mainland)" = "China (continental)";
+"Taiwan" = "Taiwan";
+"United Kingdom" = "Reino Unido";
+"Canada" = "Canada";
+"Switches RegionCode and RegionInfo. Keep Current leaves it alone." = "Cambia RegionCode y RegionInfo. Mantener actual no lo modifica.";
+"Reports a different device model identifier and model A-number. Use with care." = "Informa un identificador y numero A de modelo distintos. Usalo con cuidado.";
+"Important - read before editing" = "Importante - lee antes de editar";
+"Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. A full power-off restart is required for any change to apply - a respring is not enough. Spoofing capabilities your device does not really have may cause instability; if that happens, use Restore and restart." = "Samae guarda automaticamente una copia de seguridad de tus valores originales antes del primer cambio, asi puedes tocar Restaurar cuando quieras. Se requiere apagar y encender por completo para aplicar cualquier cambio - un respring no basta. Falsear capacidades que tu dispositivo no tiene realmente puede causar inestabilidad; si ocurre, usa Restaurar y reinicia.";
+"Backup saved - Restore is available." = "Copia guardada - Restaurar esta disponible.";
+"No backup yet - one will be created automatically on your first Apply." = "Aun no hay copia - se creara automaticamente al pulsar Aplicar por primera vez.";
+
+/* OTA Update */
+"OTA Update" = "Actualización OTA";
+"Block or restore iOS software updates" = "Bloquea o restaura las actualizaciones de iOS";
+"Block OTA software updates" = "Bloquear actualizaciones OTA";
+"Block OTA updates" = "Bloquear actualizaciones OTA";
+"Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "Impide que iOS ofrezca actualizaciones OTA. Escribe SUQueryCustomerBuilds en los dos plists de preferencias de Software Update y (en iOS compatible) establece los tres indicadores internos de MobileGestalt para que iOS consulte catálogos internos de Apple que no distribuyen OTA firmadas. No detiene actualizaciones por iTunes/Finder ni por IPSW - solo OTA.";
+"Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "Afecta a com.apple.softwareupdateservicesd.plist y com.apple.MobileSoftwareUpdate.plist.";
+"Also use MobileGestalt" = "Usar también MobileGestalt";
+"MobileGestalt layer" = "Capa MobileGestalt";
+"MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1." = "Capa MobileGestalt: solo compatible con iOS 26.0 - 27.3 beta 1.";
+"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "Establece los indicadores InternalBuild, InternalInstall y InternalSettings en la caché de capacidades. Esta capa requiere apagar y encender por completo. Se guarda una copia de seguridad automática antes del primer cambio - usa Restaurar en la herramienta MobileGestalt si algo sale mal.";
+"Preference plists" = "Plists de preferencias";
+"Current status" = "Estado actual";
+"OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply." = "Las actualizaciones OTA están bloqueadas. Se han establecido plists de preferencias e indicadores MobileGestalt. Respring para aplicar.";
+"OTA preference plists are set. Respring to apply." = "Plists de preferencias OTA establecidos. Respring para aplicar.";
+"OTA block cleared. Respring to apply." = "Bloqueo de OTA eliminado. Respring para aplicar.";
+"The change didn't stick. Nothing was saved." = "El cambio no se mantuvo. No se guardó nada.";
+
+/* Liquid Glass extra */
+"App Notification" = "Notificación de app";
+"This is a notification!" = "Esto es una notificación.";
+"Some Liquid Glass keys don't take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying." = "Algunas claves de Liquid Glass no surten efecto en iOS 27. Desactivar Liquid Glass y Solarium Fallback son los dos interruptores más fiables; los toggles de Solarium HDR, refracción exterior, comprobación de build y specular pueden ignorarse según tu build. Reinicia a la fuerza tras aplicar.";
+"Disable Liquid Glass" = "Desactivar Liquid Glass";
+"Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center." = "Revierte la interfaz al estilo sin cristal de iOS 18. En iOS 27+ puede causar fallos visuales, sobre todo en el Centro de Control.";
+"Enable Solarium Fallback" = "Activar Solarium Fallback";
+"Gives every Liquid Glass element a gray background instead of the glass material." = "Da a cada elemento de Liquid Glass un fondo gris en lugar del material de cristal.";
+"Disable Outer Refraction" = "Desactivar refracción exterior";
+"Removes the outer refraction/edge bending on Liquid Glass surfaces." = "Elimina la refracción exterior y la curvatura de bordes en superficies de Liquid Glass.";
+"Disable Solarium HDR" = "Desactivar Solarium HDR";
+"Disables Liquid Glass HDR rendering." = "Desactiva el renderizado HDR de Liquid Glass.";
+"Ignore Liquid Glass app build check" = "Ignorar comprobación de build de apps Liquid Glass";
+"Applies Liquid Glass to apps that were not built against the iOS 26+ SDK." = "Aplica Liquid Glass a apps no compiladas con el SDK de iOS 26+.";
+
+/* Screen Time rename to .bak */
+"Moves ScreenTimeAgent.plist aside to ScreenTimeAgent.plist.bak so Screen Time cannot load. A full power-off restart is required for it to take effect. Restore puts the original file back." = "Mueve ScreenTimeAgent.plist a ScreenTimeAgent.plist.bak para que Screen Time no pueda cargar. Se requiere apagar y encender por completo. Restaurar devuelve el archivo original.";
+
+/* Demo Mode */
+"Demo Mode" = "Modo demo";
+"Store demo app lock" = "Bloqueo de app demo de tienda";
+"Locks the device to the demo app. Combine with other demo flags for full store-demo behaviour." = "Bloquea el dispositivo a la app demo. Combina con otros indicadores demo para el comportamiento completo de tienda.";
+"Allow testing store demo mode" = "Permitir probar modo demo de tienda";
+"Permits SpringBoard's store-demo code paths to run." = "Permite que se ejecuten las rutas de código de demo de SpringBoard.";
+"Menu bar demo mode" = "Modo demo de barra de menú";
+"Enables a menu-bar demo mode (iPad). Numeric value." = "Activa un modo demo de barra de menú (iPad). Valor numérico.";
+"Store demo mode" = "Modo demo de tienda";
+"Turns Apple Store demo mode on. May lock the Home Screen and delete web clips on reboot." = "Activa el modo demo de Apple Store. Puede bloquear la pantalla de inicio y borrar web clips al reiniciar.";
+"Lock Home Screen icons" = "Bloquear iconos de pantalla de inicio";
+"While demo mode is on, prevents rearranging or editing Home Screen icons." = "Con el modo demo activo, impide reorganizar o editar los iconos de la pantalla de inicio.";
+"Demo program number" = "Número de programa demo";
+"Demo program ID (numeric)." = "ID de programa demo (numérico).";
+"Nano press demo mode" = "Modo demo Nano Press";
+"Apple Watch press/demo mode. iOS 27 only." = "Modo press/demo de Apple Watch. Solo iOS 27.";
+"Dangerous — Apple Store demo-mode flags. They can lock your Home Screen, block Control Center and delete web clips on reboot. Only enable if you know what you are doing. To undo, turn every demo key off, Apply, then force-restart." = "Peligroso — indicadores de modo demo de Apple Store. Pueden bloquear la pantalla de inicio, bloquear el Centro de Control y borrar web clips al reiniciar. Actívalos solo si sabes lo que haces. Para deshacer: desactiva todas las claves demo, Aplicar, y reinicia a la fuerza.";
+"Store Demo Mode" = "Modo demo de tienda";
+"Reports the device as an Apple Store demo unit. May lock Home Screen and delete web clips. Pair with demo-settings keys for full effect." = "Reporta el dispositivo como unidad demo de Apple Store. Puede bloquear la pantalla de inicio y borrar web clips. Combina con las claves demo-settings para efecto completo.";
+
+/* Theme source redesign */
+"Reset to default source" = "Restablecer a origen por defecto";

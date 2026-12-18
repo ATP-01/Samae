@@ -9,7 +9,7 @@ import SwiftUI
 struct SystemActionsView: View {
     @State private var busy = false
     @State private var message: String?
-    @State private var screenTimeBackup = SystemActionsStore.hasBackup("ScreenTimeAgent.plist")
+    @State private var screenTimeBackup = SystemActionsStore.hasAnyScreenTimeBackup()
     @State private var watchBackup = SystemActionsStore.hasBackup("com.apple.NanoRegistry.plist")
 
     var body: some View {
@@ -34,7 +34,7 @@ struct SystemActionsView: View {
             } header: {
                 Text(L("Screen Time"))
             } footer: {
-                Text(L("Replaces ScreenTimeAgent.plist with an empty file. A reboot is required for it to take effect."))
+                Text(L("Moves ScreenTimeAgent.plist aside to ScreenTimeAgent.plist.bak so Screen Time cannot load. A full power-off restart is required for it to take effect. Restore puts the original file back."))
             }
 
             Section {

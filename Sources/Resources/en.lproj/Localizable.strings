@@ -689,7 +689,6 @@
 "Screen Time Agent neutralized." = "Screen Time Agent neutralized.";
 "Restore Screen Time Agent" = "Restore Screen Time Agent";
 "Screen Time Agent restored." = "Screen Time Agent restored.";
-"Replaces ScreenTimeAgent.plist with an empty file. A reboot is required for it to take effect." = "Replaces ScreenTimeAgent.plist with an empty file. A reboot is required for it to take effect.";
 "watchOS Compatibility" = "watchOS Compatibility";
 "Enable watchOS Compatibility" = "Enable watchOS Compatibility";
 "watchOS compatibility keys written." = "watchOS compatibility keys written.";
@@ -1067,3 +1066,137 @@
 "Couldn't restore: " = "Couldn't restore: ";
 "No MobileGestalt backup found." = "No MobileGestalt backup found.";
 "Override network type" = "Override network type";
+
+/* MG expansion (GestaltX keys) */
+"Device" = "Device";
+"Intelligence" = "Intelligence";
+"Advanced" = "Advanced";
+"High-Luminance Always-On Display" = "High-Luminance Always-On Display";
+"Always-On Display Flipbook" = "Always-On Display Flipbook";
+"AOD Flipbook Count" = "AOD Flipbook Count";
+"HDR Photo Display" = "HDR Photo Display";
+"DisplayPort Output" = "DisplayPort Output";
+"Liquid Glass Low-Power Rendering" = "Liquid Glass Low-Power Rendering";
+"Boot & Shutdown Chime" = "Boot & Shutdown Chime";
+"Crash Detection (Collision SOS)" = "Crash Detection (Collision SOS)";
+"Audio Mix" = "Audio Mix";
+"Spatial FaceTime Audio" = "Spatial FaceTime Audio";
+"Siri AI Mode" = "Siri AI Mode";
+"On-Device Siri" = "On-Device Siri";
+"Audio Intelligence" = "Audio Intelligence";
+"Personal Translator" = "Personal Translator";
+"Photos Clean Up" = "Photos Clean Up";
+"Handwriting Synthesis" = "Handwriting Synthesis";
+"Always-Listening Hey Siri" = "Always-Listening Hey Siri";
+"iPad App Compatibility" = "iPad App Compatibility";
+"Apple Internal Features" = "Apple Internal Features";
+"Internal Build" = "Internal Build";
+"Security Research Device" = "Security Research Device";
+"Internal Settings Bundle" = "Internal Settings Bundle";
+"Model number" = "Model number";
+"Enable Always-On Display. May increase power use." = "Enable Always-On Display. May increase power use.";
+"Adjust Always-On rendering capabilities." = "Adjust Always-On rendering capabilities.";
+"Allow Always-On Display to reach a higher brightness level." = "Allow Always-On Display to reach a higher brightness level.";
+"Enable AOD flipbook widgets on the Lock Screen." = "Enable AOD flipbook widgets on the Lock Screen.";
+"Set how many AOD flipbook entries are allowed. Experimental." = "Set how many AOD flipbook entries are allowed. Experimental.";
+"Disable Wallpaper Parallax" = "Disable Wallpaper Parallax";
+"Stop the wallpaper from moving with device motion." = "Stop the wallpaper from moving with device motion.";
+"Enable true HDR rendering for photos." = "Enable true HDR rendering for photos.";
+"Advertise PWM display support. Behavior depends on the panel." = "Advertise PWM display support. Behavior depends on the panel.";
+"Advertise DisplayPort output. Compatible hardware still required." = "Advertise DisplayPort output. Compatible hardware still required.";
+"Use the low-performance rendering capability on iOS 26 and later." = "Use the low-performance rendering capability on iOS 26 and later.";
+"Expose the startup and shutdown sound capability." = "Expose the startup and shutdown sound capability.";
+"Expose tap-to-wake on devices where it is hidden." = "Expose tap-to-wake on devices where it is hidden.";
+"Show Camera Control settings. Does not add a physical button." = "Show Camera Control settings. Does not add a physical button.";
+"Show the Action Button settings page." = "Show the Action Button settings page.";
+"Show collision detection in Emergency SOS. Hardware support still required." = "Show collision detection in Emergency SOS. Hardware support still required.";
+"Enable the audio mix capability for supported media." = "Enable the audio mix capability for supported media.";
+"Enable spatial audio playback for FaceTime." = "Enable spatial audio playback for FaceTime.";
+"Enable Apple Intelligence. Needs supported hardware and region." = "Enable Apple Intelligence. Needs supported hardware and region.";
+"Set SiriMode to 2. Experimental; downloads and availability not guaranteed." = "Set SiriMode to 2. Experimental; downloads and availability not guaranteed.";
+"Changing this may affect the Apple Intelligence Siri interface." = "Changing this may affect the Apple Intelligence Siri interface.";
+"Advertise the iOS 27 audio intelligence capability." = "Advertise the iOS 27 audio intelligence capability.";
+"Advertise the personal translator capability." = "Advertise the personal translator capability.";
+"Advertise the photos inpainting (Clean Up) capability." = "Advertise the photos inpainting (Clean Up) capability.";
+"Advertise the handwriting synthesis model capability." = "Advertise the handwriting synthesis model capability.";
+"Advertise always-listening Hey Siri support." = "Advertise always-listening Hey Siri support.";
+"Expose Apple Pencil settings. Hardware support still required." = "Expose Apple Pencil settings. Hardware support still required.";
+"Expose Stage Manager support. Layout varies by device." = "Expose Stage Manager support. Layout varies by device.";
+"Allow iPad app compatibility types on iPhone." = "Allow iPad app compatibility types on iPhone.";
+"Expose internal menus. Some services may behave differently." = "Expose internal menus. Some services may behave differently.";
+"Changes the system-wide InternalBuild flag. Services may behave differently." = "Changes the system-wide InternalBuild flag. Services may behave differently.";
+"Change the SRD capability flag. Does not turn the device into an Apple SRD." = "Change the SRD capability flag. Does not turn the device into an Apple SRD.";
+"Expose Apple's internal settings bundle." = "Expose Apple's internal settings bundle.";
+"Keep Current" = "Keep Current";
+"United States" = "United States";
+"Hong Kong" = "Hong Kong";
+"Japan" = "Japan";
+"China (Mainland)" = "China (Mainland)";
+"Taiwan" = "Taiwan";
+"United Kingdom" = "United Kingdom";
+"Canada" = "Canada";
+"Switches RegionCode and RegionInfo. Keep Current leaves it alone." = "Switches RegionCode and RegionInfo. Keep Current leaves it alone.";
+"Reports a different device model identifier and model A-number. Use with care." = "Reports a different device model identifier and model A-number. Use with care.";
+"Important - read before editing" = "Important - read before editing";
+"Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. A full power-off restart is required for any change to apply - a respring is not enough. Spoofing capabilities your device does not really have may cause instability; if that happens, use Restore and restart." = "Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. A full power-off restart is required for any change to apply - a respring is not enough. Spoofing capabilities your device does not really have may cause instability; if that happens, use Restore and restart.";
+"Backup saved - Restore is available." = "Backup saved - Restore is available.";
+"No backup yet - one will be created automatically on your first Apply." = "No backup yet - one will be created automatically on your first Apply.";
+
+/* OTA Update */
+"OTA Update" = "OTA Update";
+"Block or restore iOS software updates" = "Block or restore iOS software updates";
+"Block OTA software updates" = "Block OTA software updates";
+"Block OTA updates" = "Block OTA updates";
+"Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA.";
+"Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist.";
+"Also use MobileGestalt" = "Also use MobileGestalt";
+"MobileGestalt layer" = "MobileGestalt layer";
+"MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1." = "MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1.";
+"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong.";
+"Preference plists" = "Preference plists";
+"Current status" = "Current status";
+"OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply." = "OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply.";
+"OTA preference plists are set. Respring to apply." = "OTA preference plists are set. Respring to apply.";
+"OTA block cleared. Respring to apply." = "OTA block cleared. Respring to apply.";
+"The change didn't stick. Nothing was saved." = "The change didn't stick. Nothing was saved.";
+
+/* Liquid Glass extra */
+"App Notification" = "App Notification";
+"This is a notification!" = "This is a notification!";
+"Some Liquid Glass keys don't take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying." = "Some Liquid Glass keys don't take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying.";
+"Disable Liquid Glass" = "Disable Liquid Glass";
+"Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center." = "Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center.";
+"Enable Solarium Fallback" = "Enable Solarium Fallback";
+"Gives every Liquid Glass element a gray background instead of the glass material." = "Gives every Liquid Glass element a gray background instead of the glass material.";
+"Disable Outer Refraction" = "Disable Outer Refraction";
+"Removes the outer refraction/edge bending on Liquid Glass surfaces." = "Removes the outer refraction/edge bending on Liquid Glass surfaces.";
+"Disable Solarium HDR" = "Disable Solarium HDR";
+"Disables Liquid Glass HDR rendering." = "Disables Liquid Glass HDR rendering.";
+"Ignore Liquid Glass app build check" = "Ignore Liquid Glass app build check";
+"Applies Liquid Glass to apps that were not built against the iOS 26+ SDK." = "Applies Liquid Glass to apps that were not built against the iOS 26+ SDK.";
+
+/* Screen Time rename to .bak */
+"Moves ScreenTimeAgent.plist aside to ScreenTimeAgent.plist.bak so Screen Time cannot load. A full power-off restart is required for it to take effect. Restore puts the original file back." = "Moves ScreenTimeAgent.plist aside to ScreenTimeAgent.plist.bak so Screen Time cannot load. A full power-off restart is required for it to take effect. Restore puts the original file back.";
+
+/* Demo Mode */
+"Demo Mode" = "Demo Mode";
+"Store demo app lock" = "Store demo app lock";
+"Locks the device to the demo app. Combine with other demo flags for full store-demo behaviour." = "Locks the device to the demo app. Combine with other demo flags for full store-demo behaviour.";
+"Allow testing store demo mode" = "Allow testing store demo mode";
+"Permits SpringBoard's store-demo code paths to run." = "Permits SpringBoard's store-demo code paths to run.";
+"Menu bar demo mode" = "Menu bar demo mode";
+"Enables a menu-bar demo mode (iPad). Numeric value." = "Enables a menu-bar demo mode (iPad). Numeric value.";
+"Store demo mode" = "Store demo mode";
+"Turns Apple Store demo mode on. May lock the Home Screen and delete web clips on reboot." = "Turns Apple Store demo mode on. May lock the Home Screen and delete web clips on reboot.";
+"Lock Home Screen icons" = "Lock Home Screen icons";
+"While demo mode is on, prevents rearranging or editing Home Screen icons." = "While demo mode is on, prevents rearranging or editing Home Screen icons.";
+"Demo program number" = "Demo program number";
+"Demo program ID (numeric)." = "Demo program ID (numeric).";
+"Nano press demo mode" = "Nano press demo mode";
+"Apple Watch press/demo mode. iOS 27 only." = "Apple Watch press/demo mode. iOS 27 only.";
+"Dangerous — Apple Store demo-mode flags. They can lock your Home Screen, block Control Center and delete web clips on reboot. Only enable if you know what you are doing. To undo, turn every demo key off, Apply, then force-restart." = "Dangerous — Apple Store demo-mode flags. They can lock your Home Screen, block Control Center and delete web clips on reboot. Only enable if you know what you are doing. To undo, turn every demo key off, Apply, then force-restart.";
+"Store Demo Mode" = "Store Demo Mode";
+"Reports the device as an Apple Store demo unit. May lock Home Screen and delete web clips. Pair with demo-settings keys for full effect." = "Reports the device as an Apple Store demo unit. May lock Home Screen and delete web clips. Pair with demo-settings keys for full effect.";
+
+/* Theme source redesign */
+"Reset to default source" = "Reset to default source";

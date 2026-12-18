@@ -23,6 +23,14 @@ enum SystemActionsStore {
     private static let fm = FileManager.default
     private static let libraryRoot = "/private/var/mobile/Library"
 
+    /// Both Screen Time agent preference files. iOS installations have been
+    /// observed to use either (or both) depending on the build.
+    static let screenTimePaths = [
+        "/private/var/mobile/Library/Preferences/ScreenTimeAgent.plist",
+        "/private/var/mobile/Library/Preferences/com.apple.ScreenTimeAgent.plist",
+    ]
+    static func screenTimeBakPath(for path: String) -> String { path + ".bak" }
+    /// Primary path (first one) kept for callers that expect a single path.
     static let screenTimePath = "/private/var/mobile/Library/Preferences/ScreenTimeAgent.plist"
     static let nanoPath = "/private/var/mobile/Library/Preferences/com.apple.NanoRegistry.plist"
 
@@ -50,6 +58,17 @@ enum SystemActionsStore {
 
     static func hasBackup(_ name: String) -> Bool {
         fm.fileExists(atPath: backupURL(name).path) || fm.fileExists(atPath: absentMarkerURL(name).path)
+    }
+
+    /// True when either Screen Time plist has been neutralized (Documents backup
+    /// exists for it, or a .bak sits beside the original).
+    static func hasAnyScreenTimeBackup() -> Bool {
+        for path in screenTimePaths {
+            let name = (path as NSString).lastPathComponent
+            if hasBackup(name) { return true }
+            if fm.fileExists(atPath: screenTimeBakPath(for: path)) { return true }
+        }
+        return false
     }
 
     /// Saves the current file (or an absent-marker) once, before the first edit.
@@ -88,10 +107,47 @@ enum SystemActionsStore {
 
     // MARK: - Actions
 
-    /// Replaces ScreenTimeAgent.plist with an empty property list.
+    /// Moves both ScreenTimeAgent.plist files aside to .bak so ScreenTimeAgent
+    /// fails to load its preferences on next boot and stays inactive. Also
+    /// keeps an app-Documents safety copy for each file. Idempotent: calling
+    /// again when a .bak already exists is a no-op for that file. Succeeds as
+    /// long as at least one of the two files was moved (or both were already
+    /// moved); throws only if every present file failed to move.
     static func neutralizeScreenTime() throws {
-        try backupOnce(path: screenTimePath, name: "ScreenTimeAgent.plist")
-        try writePlist([:], to: screenTimePath)
+        try Hotd0g.grant(libraryRoot)
+        var anyMoved = false
+        var anyPresent = false
+        var lastError: Error?
+        for path in screenTimePaths {
+            let name = (path as NSString).lastPathComponent
+            try? backupOnce(path: path, name: name)
+            let srcURL = URL(fileURLWithPath: path)
+            let bakURL = URL(fileURLWithPath: screenTimeBakPath(for: path))
+            if !fm.fileExists(atPath: path) {
+                // Already moved (bak exists) or never existed. Treat as success
+                // for this file so we don't block the whole operation.
+                if fm.fileExists(atPath: bakURL.path) { anyMoved = true }
+                continue
+            }
+            anyPresent = true
+            guard let data = try? Data(contentsOf: srcURL) else {
+                lastError = SystemActionsError.io("could not read \(path)"); continue
+            }
+            if fm.fileExists(atPath: bakURL.path) { try? fm.removeItem(at: bakURL) }
+            do { try data.write(to: bakURL, options: .atomic) }
+            catch { lastError = SystemActionsError.io("write .bak: \(error.localizedDescription)"); continue }
+            do { try fm.removeItem(at: srcURL) }
+            catch { lastError = SystemActionsError.io("remove original: \(error.localizedDescription)"); continue }
+            guard fm.fileExists(atPath: bakURL.path), !fm.fileExists(atPath: path) else {
+                lastError = SystemActionsError.verifyFailed; continue
+            }
+            anyMoved = true
+        }
+        // Succeed if nothing was present to move (already-neutral state) or if
+        // we moved at least one file.
+        if !anyPresent || anyMoved { return }
+        if let e = lastError { throw e }
+        throw SystemActionsError.verifyFailed
     }
 
     /// Creates or updates com.apple.NanoRegistry.plist with the pairing keys
@@ -119,6 +175,38 @@ enum SystemActionsStore {
         try? fm.removeItem(at: backupURL(name))
     }
 
-    static func restoreScreenTime() throws { try restore(path: screenTimePath, name: "ScreenTimeAgent.plist") }
+    /// Puts both ScreenTimeAgent.plist files back. For each path, prefers the
+    /// in-place .bak created by neutralize; falls back to the app-Documents
+    /// copy otherwise. Missing files are skipped silently.
+    static func restoreScreenTime() throws {
+        try Hotd0g.grant(libraryRoot)
+        var lastError: Error?
+        var anyRestored = false
+        for path in screenTimePaths {
+            let name = (path as NSString).lastPathComponent
+            let srcURL = URL(fileURLWithPath: path)
+            let bakURL = URL(fileURLWithPath: screenTimeBakPath(for: path))
+            if fm.fileExists(atPath: bakURL.path), let data = try? Data(contentsOf: bakURL) {
+                do {
+                    try data.write(to: srcURL, options: .atomic)
+                    try? fm.removeItem(at: bakURL)
+                    try? fm.removeItem(at: backupURL(name))
+                    try? fm.removeItem(at: absentMarkerURL(name))
+                    anyRestored = true
+                } catch {
+                    lastError = SystemActionsError.io("restore from .bak: \(error.localizedDescription)")
+                }
+                continue
+            }
+            // Fall back to the Documents backup.
+            do {
+                try restore(path: path, name: name)
+                if fm.fileExists(atPath: path) || fm.fileExists(atPath: absentMarkerURL(name).path) {
+                    anyRestored = true
+                }
+            } catch { lastError = error }
+        }
+        if !anyRestored, let e = lastError { throw e }
+    }
     static func restoreWatchCompatibility() throws { try restore(path: nanoPath, name: "com.apple.NanoRegistry.plist") }
 }

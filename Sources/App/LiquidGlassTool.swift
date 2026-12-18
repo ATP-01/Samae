@@ -15,8 +15,19 @@ struct LiquidGlassTool: View {
 
     private let glassGroup = "Liquid Glass"
 
+    private var disableGlassBinding: Binding<Bool> {
+        Binding(get: { sb.state["com.apple.SwiftUI.DisableSolarium"] ?? false },
+                set: { sb.state["com.apple.SwiftUI.DisableSolarium"] = $0 })
+    }
+    private var fallbackBinding: Binding<Bool> {
+        Binding(get: { sb.state["SolariumForceFallback"] ?? false },
+                set: { sb.state["SolariumForceFallback"] = $0 })
+    }
+
     var body: some View {
         List {
+            previewSection
+            warningSection
             systemGlassSection
             xSection
         }
@@ -53,6 +64,32 @@ struct LiquidGlassTool: View {
             }
         } message: {
             Text(sb.alertMessage ?? "")
+        }
+    }
+
+    /// Live preview of what Disable / Fallback do to a notification and two
+    /// action buttons on a sample wallpaper.
+    @ViewBuilder
+    private var previewSection: some View {
+        Section {
+            LiquidGlassPreview(lgDisabled: disableGlassBinding, lgFallback: fallbackBinding)
+                .listRowInsets(EdgeInsets())
+        } header: {
+            Label(L("Preview"), systemImage: "eye")
+        }
+    }
+
+    /// Visible compatibility note about iOS 27 behaviour.
+    @ViewBuilder
+    private var warningSection: some View {
+        Section {
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange)
+                Text(L("Some Liquid Glass keys don\'t take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying."))
+                    .font(.footnote)
+            }
+            .padding(.vertical, 2)
         }
     }
 

@@ -1,6 +1,73 @@
 {
   "versions": [
     {
+      "version": "2.5",
+      "date": "2026-12-18",
+      "notes": "# Samae 2.5\n\n## MobileGestalt — major expansion\n- New **Display**, **Device**, **Intelligence**, **iPadOS** and **Advanced** groups with 35 capability flags.\n- Dynamic Island, Always-On Display (incl. flipbook + high-luminance), Charge Limit, Boot Chime, Crash Detection, Camera Control, Action Button, HDR Photo Display, PWM, DisplayPort, Liquid Glass low-power rendering, Audio Mix, Spatial FaceTime Audio.\n- Apple Intelligence, Siri AI Mode, On-Device Siri, Audio Intelligence, Personal Translator, Photos Clean Up, Handwriting Synthesis, Always-Listening Hey Siri.\n- Apple Pencil, Stage Manager, iPad App Compatibility, **Enable iPadOS UI** (Medusa capabilities).\n- Apple Internal Features, Internal Build, SRD, Internal Settings Bundle, **Store Demo Mode** (MobileGestalt hash).\n- Routed through **MCMExploit**'s class-7 token for reliable access on supported iOS.\n\n## MobileGestalt — backup & restore\n- Automatic snapshot of your original CacheExtra before the very first change.\n- Restore button in the MobileGestalt tool brings everything back to how it was.\n- Prominent warning banner explains the risks and the reboot requirement.\n\n## Region & model spoofing\n- Region picker: Keep Current / US / Hong Kong / Japan / China / Taiwan / UK / Canada.\n- ProductType identifier picker and A-number picker for iPhone 18 Pro / Pro Max / Air variants.\n\n## OTA Update blocker (new tool)\n- Sets SUQueryCustomerBuilds in com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist.\n- Also marks the device as internal in MobileGestalt (iOS 26.0 – 27.3 b1) so iOS queries internal Apple catalogs with no signed OTAs.\n- Clear status section and a one-tap toggle to restore.\n\n## Liquid Glass\n- **Live preview** at the top: a sample notification and action buttons on a wallpaper so you can see what each toggle changes.\n- Visible **iOS 27 compatibility warning** — some Solarium keys don't take effect on all 27 builds.\n- 5 new keys: Disable Liquid Glass, Enable Solarium Fallback, Disable Outer Refraction, Disable Solarium HDR, Ignore Liquid Glass app build check.\n\n## Status bar fix\n- New **Override network type** toggle, separate from the carrier-rename toggle: renaming the carrier no longer replaces your real 5G/LTE indicator.\n- The cellular override is now live-passthrough when you only renamed, so real signal and real network type stay visible.\n\n## Screen Time\n- Now moves BOTH `ScreenTimeAgent.plist` AND `com.apple.ScreenTimeAgent.plist` to `.bak` so Screen Time cannot load on reboot.\n- Restore pulls the in-place .bak back; falls back to an app-Documents safety copy.\n- Idempotent: safely re-runnable even if one of the two files is missing on your build.\n\n## Demo Mode (new group in System Tweaks)\n- 7 Apple Store demo flags across `com.apple.springboard` and `com.apple.demo-settings` (StoreDemoMode, LockIcons, FProgramNumber, NanoPressDemoMode, SBStoreDemoAppLock, SBAllowsTestingStoreDemoMode, SBMenuBarDemoMode).\n- Plus the MobileGestalt `StoreDemoMode` capability flag in the Advanced group for devices that check both sources.\n- Red danger footer explaining the risks (can lock Home Screen, block Control Center, delete web clips).\n\n## Icon Themes browser\n- Theme source editor redesigned: prominent URL card, large **Load** capsule, compact clipboard-icon Paste pill, quiet \"Reset to default source\" link.\n- Removed the duplicated Grid/List picker (it already lives in the toolbar).\n\n## App theming — Tools view fix\n- The custom card color / opacity / background now applies behind every row in the Tools list, including every NavigationLink (previously hidden by iOS 26's row chrome).\n\n\n## 🩹 Signing-mismatch workaround (Hotd0g)\n- When the IPA is signed with a profile for a different bundle ID, `siriactionsd` refuses the XPC with error 4097 — blobswap and hotd0g grants both fail. Hotd0g now tries **MCM class-7** for the requested path first and only falls back to XPC if MCM can't help. As long as the signing profile carries any usable **app group** (which `containermanagerd` still accepts), reads and writes succeed anyway. Means Wallet, SpringBoard prefs, OTA plists and the Screen Time dance now work on mismatched signatures too.\n## Signing\n- App Group entitlement wired into both the main app and the SamaeWidgets extension for reliable MCM class-7 token minting.\n\n## Languages\n- Full parity across all 10 languages (English, Arabic, German, Spanish, French, Hindi, Japanese, Russian, Simplified & Traditional Chinese).\n",
+      "items": [
+        {
+          "icon": "cpu",
+          "title": "MobileGestalt expanded",
+          "detail": "35 capability flags across Display, Device, Intelligence, iPadOS and Advanced groups — plus Enable iPadOS UI and Store Demo Mode."
+        },
+        {
+          "icon": "arrow.uturn.backward",
+          "title": "MobileGestalt backup & restore",
+          "detail": "Automatic snapshot of your original values. Restore brings them back in one tap."
+        },
+        {
+          "icon": "globe",
+          "title": "Region & model spoofing",
+          "detail": "Switch region (US/HK/JP/CN/TW/UK/CA) and spoof model identifier + A-number."
+        },
+        {
+          "icon": "arrow.down.circle.dotted",
+          "title": "OTA Update blocker",
+          "detail": "Prevents iOS from offering OTA updates. Prefs plists + MobileGestalt internal flags."
+        },
+        {
+          "icon": "eye",
+          "title": "Liquid Glass preview",
+          "detail": "Live sample with notification and buttons so you can see what each toggle does. iOS 27 warning included."
+        },
+        {
+          "icon": "drop",
+          "title": "5 new Liquid Glass keys",
+          "detail": "Disable Liquid Glass, Solarium Fallback, Outer Refraction, HDR, app build-check."
+        },
+        {
+          "icon": "antenna.radiowaves.left.and.right",
+          "title": "Status bar network-type fix",
+          "detail": "Renaming the carrier no longer hides your real 5G/LTE indicator."
+        },
+        {
+          "icon": "hourglass",
+          "title": "Screen Time — both plists",
+          "detail": "Moves ScreenTimeAgent.plist AND com.apple.ScreenTimeAgent.plist to .bak. Restore brings them back."
+        },
+        {
+          "icon": "storefront",
+          "title": "Demo Mode tweaks",
+          "detail": "7 Apple Store demo keys across SpringBoard and com.apple.demo-settings, plus the MobileGestalt flag. Visible danger warning."
+        },
+        {
+          "icon": "shippingbox",
+          "title": "Icon Themes source editor",
+          "detail": "Prominent URL card, big Load button, clipboard-pill Paste, quiet Reset link."
+        },
+        {
+          "icon": "paintpalette",
+          "title": "Tools view theming fix",
+          "detail": "Your custom card color and opacity now show behind every tool row on iOS 26+."
+        },
+        {
+          "icon": "bandage",
+          "title": "Works on mismatched signatures",
+          "detail": "Hotd0g tries MCM class-7 before XPC, so Wallet/OTA/Screen Time keep working when siriactionsd refuses with 4097."
+        }
+      ]
+    },
+    {
       "version": "2.4",
       "date": "2026-12-17",
       "notes": "# Samae 2.4 — everything since 2.0\n\n## App names & icons\n- App names now read from the LaunchServices store (CSStore) instead of LSApplicationWorkspace, so App Badges and the Cleaner show the correct names on iOS 27.\n- App Badges and App Caches now show each app's real icon (letter avatar for sideloaded apps).\n\n## Liquid Glass\n- Rebuilt around X (Twitter): the heavy WeChat/QQ/Weibo/Taobao/RED engine was removed and X's glass redesign is now a lean Swift implementation.\n- Native iOS Liquid Glass system switches and the X redesign now live together on the Liquid Glass page.\n- New Floating tab bar toggle (true/false).\n- Icon visibility override moved to System Tweaks.\n\n## App themes (new)\n- Theme picker in Settings with accent presets drawn from the app icon.\n- Light / Dark / Automatic override for Samae only.\n- Custom card color with an adjustable transparency slider.\n- Photo background from your library (with a readability scrim); removable.\n\n## Icon Themes\n- Renamed from \\\"Custom App Icons\\\" to \\\"Icon Themes\\\".\n- Theme developer credit with tappable Twitter/GitHub links from the source JSON.\n- Modernized theme-source editor (paste, clear, default).\n\n## File access\n- Automatic access setup: Samae locates a carrier folder on its own and the Access row shows when it is connected.\n- The Access section moved into Settings.\n\n## System Tweaks\n- New Control Center group: icon font size, font weight, vertical offset, image scale, and a Left / Center / Right alignment picker.\n\n## Fixes\n- Status bar: renaming the carrier no longer forces the 5G indicator (network type now defaults to None).\n- Session Log no longer blacks out with many lines.\n\n## Languages\n- Full parity across all 10 languages (English, Arabic, German, Spanish, French, Hindi, Japanese, Russian, Simplified & Traditional Chinese).\n\n## Under the hood\n- Faster, lighter CSStore app-name engine; old resolution path removed; general cleanup.\n",

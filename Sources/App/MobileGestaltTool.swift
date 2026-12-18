@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  MobileGestaltTool.swift
-//  Edit MobileGestalt capability flags (iOS 26.0 – 27.3 beta 1). A full restart
-//  is required after Apply; a respring is not enough.
+//  Edit MobileGestalt capability flags (iOS 26.0 – 27.3 beta 1). A full
+//  power-off restart is required after Apply; a respring is not enough.
 //
 
 import SwiftUI
@@ -10,8 +10,9 @@ import SwiftUI
 @MainActor
 final class MGModel: ObservableObject {
     @Published var enabled: [String: Bool] = [:]
-    @Published var region = false
+    @Published var regionID = ""
     @Published var prodType = ""
+    @Published var modelNumber = ""
     @Published var busy = false
     @Published var loaded = false
     @Published var log: [String] = []
@@ -29,59 +30,37 @@ final class MGModel: ObservableObject {
         var en: [String: Bool] = [:]
         for g in MGGroup.allCases {
             for t in MobileGestalt.tweaks(in: g) {
-                en[t.key] = (extra[t.key] as? NSNumber)?.intValue == 1
+                en[t.key] = extra[t.key] != nil
             }
         }
         enabled = en
-        region = extra[MobileGestalt.regionCode] != nil
+        let code = extra[MobileGestalt.regionCode] as? String ?? ""
+        regionID = MobileGestalt.regionPresets.first(where: { $0.code == code })?.id ?? ""
         prodType = extra[MobileGestalt.prodType] as? String ?? ""
+        modelNumber = extra[MobileGestalt.modelNumber] as? String ?? ""
         hasBackup = MobileGestaltStore.hasBackup
         loaded = true
-    }
-
-    func restore() async {
-        guard !busy else { return }
-        busy = true; log = []
-        let result: Result<Bool, Error> = await Task.detached(priority: .userInitiated) {
-            do {
-                let ok = try MobileGestaltStore.restore { line in
-                    SamaeLog.shared.append("[gestalt] " + line)
-                }
-                return .success(ok)
-            } catch {
-                return .failure(error)
-            }
-        }.value
-        busy = false
-        switch result {
-        case .success(true):
-            alert = L("Restored to the original values. Power your device fully off and on to load the change.")
-        case .success(false):
-            alert = L("Restore didn\'t stick. This build no longer allows MobileGestalt edits.")
-        case .failure(let e):
-            alert = L("Couldn\'t restore: ") + "\(e.localizedDescription)"
-        }
-        await load()
     }
 
     func apply() async {
         guard !busy else { return }
         busy = true; log = []
-        let en = enabled, reg = region, pt = prodType
+        let en = enabled, rid = regionID, pt = prodType, mn = modelNumber
         let result: Result<Bool, Error> = await Task.detached(priority: .userInitiated) {
             do {
                 var set: [String: Any] = [:]
                 for g in MGGroup.allCases {
                     for t in MobileGestalt.tweaks(in: g) where en[t.key] == true {
-                        set[t.key] = 1
-                        for c in t.companions { set[c] = 1 }
+                        set[t.key] = t.value
+                        for c in t.companions { set[c] = NSNumber(value: 1) }
                     }
                 }
-                if reg {
-                    set[MobileGestalt.regionCode] = "LL"
-                    set[MobileGestalt.regionSysconfig] = "LL/A"
+                if let r = MobileGestalt.regionPresets.first(where: { $0.id == rid }), !r.code.isEmpty {
+                    set[MobileGestalt.regionCode] = r.code
+                    set[MobileGestalt.regionSysconfig] = r.info
                 }
                 if !pt.isEmpty { set[MobileGestalt.prodType] = pt }
+                if !mn.isEmpty { set[MobileGestalt.modelNumber] = mn }
                 let remove = MobileGestalt.managedKeys.subtracting(set.keys)
                 let ok = try MobileGestaltStore.apply(set: set, remove: remove) { line in
                     SamaeLog.shared.append("[gestalt] " + line)
@@ -102,6 +81,31 @@ final class MGModel: ObservableObject {
         }
         await load()
     }
+
+    func restore() async {
+        guard !busy else { return }
+        busy = true; log = []
+        let result: Result<Bool, Error> = await Task.detached(priority: .userInitiated) {
+            do {
+                let ok = try MobileGestaltStore.restore { line in
+                    SamaeLog.shared.append("[gestalt] " + line)
+                }
+                return .success(ok)
+            } catch {
+                return .failure(error)
+            }
+        }.value
+        busy = false
+        switch result {
+        case .success(true):
+            alert = L("Restored to the original values. Power your device fully off and on to load the change.")
+        case .success(false):
+            alert = L("Restore didn't stick. This build no longer allows MobileGestalt edits.")
+        case .failure(let e):
+            alert = L("Couldn't restore: ") + "\(e.localizedDescription)"
+        }
+        await load()
+    }
 }
 
 struct MobileGestaltTool: View {
@@ -109,9 +113,28 @@ struct MobileGestaltTool: View {
 
     var body: some View {
         List {
+            // Prominent warning banner — always visible so the user knows a
+            // backup is taken and what the risks of editing MobileGestalt are.
             Section {
-                Text(L("Edits the device capability cache (MobileGestalt). Changes need a full power-off restart, not a respring. Spoofing values your device doesn't really support may cause glitches."))
-                    .font(.footnote).foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 10) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .font(.title3).foregroundStyle(.orange)
+                        Text(L("Important — read before editing"))
+                            .font(.headline)
+                    }
+                    Text(L("Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. A full power-off restart is required for any change to apply — a respring is not enough. Spoofing capabilities your device doesn't really have may cause instability; if that happens, use Restore and restart."))
+                        .font(.footnote).foregroundStyle(.secondary)
+                    HStack(spacing: 6) {
+                        Image(systemName: model.hasBackup ? "checkmark.shield.fill" : "shield")
+                            .foregroundStyle(model.hasBackup ? .green : .orange)
+                        Text(model.hasBackup
+                             ? L("Backup saved — Restore is available.")
+                             : L("No backup yet — one will be created automatically on your first Apply."))
+                            .font(.footnote)
+                    }
+                }
+                .padding(.vertical, 4)
             }
 
             ForEach(MGGroup.allCases) { group in
@@ -119,8 +142,15 @@ struct MobileGestaltTool: View {
                     ForEach(MobileGestalt.tweaks(in: group)) { tweak in
                         Toggle(isOn: model.binding(for: tweak.key)) {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(L(tweak.titleKey))
-                                Text(L(tweak.detailKey)).font(.caption).foregroundStyle(.secondary)
+                                HStack(spacing: 6) {
+                                    Text(L(tweak.titleKey))
+                                    if tweak.caution {
+                                        Image(systemName: "exclamationmark.triangle.fill")
+                                            .font(.caption2).foregroundStyle(.orange)
+                                    }
+                                }
+                                Text(L(tweak.detailKey))
+                                    .font(.caption).foregroundStyle(.secondary)
                             }
                         }
                         .disabled(model.busy || !model.loaded)
@@ -129,15 +159,16 @@ struct MobileGestaltTool: View {
             }
 
             Section {
-                Toggle(isOn: $model.region) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(L("Unlock region restrictions"))
-                        Text(L("Sets RegionCode to LL (US), lifting region limits.")).font(.caption).foregroundStyle(.secondary)
+                Picker(L("Region"), selection: $model.regionID) {
+                    ForEach(MobileGestalt.regionPresets) { r in
+                        Text(L(r.titleKey)).tag(r.id)
                     }
                 }
                 .disabled(model.busy || !model.loaded)
             } header: {
                 Text(L("Region"))
+            } footer: {
+                Text(L("Switches RegionCode and RegionInfo. Keep Current leaves it alone.")).font(.footnote)
             }
 
             Section {
@@ -148,10 +179,16 @@ struct MobileGestaltTool: View {
                     }
                 }
                 .disabled(model.busy || !model.loaded)
+                Picker(L("Model number"), selection: $model.modelNumber) {
+                    ForEach(MobileGestalt.modelNumbers) { m in
+                        Text(m.id.isEmpty ? L(m.label) : m.label).tag(m.id)
+                    }
+                }
+                .disabled(model.busy || !model.loaded)
             } header: {
                 Text(L("Spoof ProductType"))
             } footer: {
-                Text(L("Reports a different device model identifier. Use with care."))
+                Text(L("Reports a different device model identifier and model A-number. Use with care."))
                     .font(.footnote)
             }
 

@@ -52,8 +52,8 @@ struct ToolsView: View {
                             title: L("Wallet Card Face"),
                             detail: L("Replace pass artwork"))
                 }
+                .themedCard()
             }
-            .themedCard()
 
             Section(L("System")) {
                 NavigationLink {
@@ -63,6 +63,7 @@ struct ToolsView: View {
                             title: "Passcode Theme",
                             detail: "Customize system passcode key artwork")
                 }
+                .themedCard()
                 NavigationLink {
                     DialerThemeTool()
                 } label: {
@@ -70,6 +71,7 @@ struct ToolsView: View {
                             title: L("Dialer Theme"),
                             detail: L("Replace the Phone dialpad key artwork"))
                 }
+                .themedCard()
                 NavigationLink {
                     ResolutionTool()
                 } label: {
@@ -77,6 +79,7 @@ struct ToolsView: View {
                             title: L("Change Resolution"),
                             detail: L("Set a custom render resolution"))
                 }
+                .themedCard()
                 NavigationLink {
                     PosterTool()
                 } label: {
@@ -84,6 +87,7 @@ struct ToolsView: View {
                             title: L("Wallpapers"),
                             detail: L("Apply PosterBoard .tendies packs"))
                 }
+                .themedCard()
                 NavigationLink {
                     IconThemeTool()
                 } label: {
@@ -91,6 +95,7 @@ struct ToolsView: View {
                             title: L("Icon Themes"),
                             detail: L("Theme your app icons & auto-hide originals"))
                 }
+                .themedCard()
                 NavigationLink {
                     BadgeTool()
                 } label: {
@@ -98,6 +103,7 @@ struct ToolsView: View {
                             title: L("App Badges"),
                             detail: L("Customize or clear Home Screen red badges"))
                 }
+                .themedCard()
                 NavigationLink {
                     StatusBarTool()
                 } label: {
@@ -105,6 +111,7 @@ struct ToolsView: View {
                             title: L("Status Bar"),
                             detail: L("Carrier, battery and bars (dual-SIM)"))
                 }
+                .themedCard()
                 NavigationLink {
                     SpringBoardTool(domains: [.camera], titleKey: "Camera")
                 } label: {
@@ -112,6 +119,7 @@ struct ToolsView: View {
                             title: L("Camera"),
                             detail: L("Hidden camera switches"))
                 }
+                .themedCard()
                 NavigationLink {
                     SpringBoardTool(domains: [.springboard, .globalPreferences, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd, .wifiUI], titleKey: "System Tweaks", hiddenGroups: ["Liquid Glass"])
                 } label: {
@@ -119,6 +127,7 @@ struct ToolsView: View {
                             title: L("System Tweaks"),
                             detail: L("Hidden preference toggles"))
                 }
+                .themedCard()
                 NavigationLink {
                     LiquidGlassTool()
                 } label: {
@@ -126,6 +135,15 @@ struct ToolsView: View {
                             title: L("Liquid Glass"),
                             detail: L("Glass switches for the system and X"))
                 }
+                .themedCard()
+                NavigationLink {
+                    OTATool()
+                } label: {
+                    ToolRow(icon: "arrow.down.circle.dotted", tint: .orange,
+                            title: L("OTA Update"),
+                            detail: L("Block or restore iOS software updates"))
+                }
+                .themedCard()
                 if MGCompat.isSupported {
                     NavigationLink {
                         MobileGestaltTool()
@@ -134,6 +152,7 @@ struct ToolsView: View {
                                 title: L("MobileGestalt"),
                                 detail: L("Device capability flags (iOS 26 – 27.3 b1)"))
                     }
+                    .themedCard()
                 }
                 NavigationLink {
                     SystemActionsView()
@@ -142,6 +161,7 @@ struct ToolsView: View {
                             title: L("System Actions"),
                             detail: L("Screen Time & watchOS compatibility"))
                 }
+                .themedCard()
                 NavigationLink {
                     CleanerView()
                 } label: {
@@ -149,6 +169,7 @@ struct ToolsView: View {
                             title: L("Cleaner"),
                             detail: L("Free app caches and logs"))
                 }
+                .themedCard()
                 NavigationLink {
                     CarPlayWallpaperTool()
                 } label: {
@@ -156,6 +177,7 @@ struct ToolsView: View {
                             title: L("CarPlay Wallpaper"),
                             detail: L("Replace the CarPlay wallpapers"))
                 }
+                .themedCard()
                 NavigationLink {
                     CallToneTool()
                 } label: {
@@ -163,6 +185,7 @@ struct ToolsView: View {
                             title: L("Call Recording Tones"),
                             detail: L("Silence the disclosure beeps"))
                 }
+                .themedCard()
                 NavigationLink {
                     ProfilesTool()
                 } label: {
@@ -170,8 +193,8 @@ struct ToolsView: View {
                             title: L("Configuration Profiles"),
                             detail: L("Edit restriction & supervision switches"))
                 }
+                .themedCard()
             }
-            .themedCard()
 
             Section {
                 Button {
@@ -181,6 +204,7 @@ struct ToolsView: View {
                             title: L("Refresh SpringBoard"),
                             detail: L("Reload the home screen to apply system changes"))
                 }
+                .themedCard()
                 NavigationLink {
                     SettingsTransfer()
                 } label: {
@@ -188,6 +212,7 @@ struct ToolsView: View {
                             title: L("Transfer settings"),
                             detail: L("Import or export settings and presets"))
                 }
+                .themedCard()
                 NavigationLink {
                     LogView()
                 } label: {
@@ -195,8 +220,8 @@ struct ToolsView: View {
                             title: L("Session Log"),
                             detail: L("What each operation did"))
                 }
+                .themedCard()
             }
-            .themedCard()
         }
         .navigationTitle(Brand.name)
         .themedScreenBackground(themeID)

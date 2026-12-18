@@ -104,6 +104,10 @@ struct SpringBoardTool: View {
                             Text(L("Experimental — these Control Center icon-layout values may have no effect on some builds. Enable a key, adjust it, then Apply and force-restart."))
                                 .font(.caption).foregroundStyle(.orange)
                         }
+                        if group == "Demo Mode" {
+                            Text(L("Dangerous — Apple Store demo-mode flags. They can lock your Home Screen, block Control Center and delete web clips on reboot. Only enable if you know what you are doing. To undo, turn every demo key off, Apply, then force-restart."))
+                                .font(.caption).foregroundStyle(.red)
+                        }
                     } label: {
                         Label(L(group), systemImage: icon(for: group))
                             .font(.headline)
@@ -189,6 +193,7 @@ struct SpringBoardTool: View {
         case "Diagnostics": return "waveform.path.ecg"
         case "Camera": return "camera"
         case "Control Center": return "slider.horizontal.3"
+        case "Demo Mode": return "storefront"
         case "Display": return "display"
         case "Safari": return "safari"
         case "Clipboard": return "doc.on.clipboard"
