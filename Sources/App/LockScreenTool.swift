@@ -5,6 +5,7 @@ import UIKit
 
 @MainActor
 struct LockScreenTool: View {
+    @AppStorage(AppThemeStore.key) private var themeID = "default"
     @State private var design = LockScreenDesign()
     @StateObject private var themeImport = KeypadThemeImportSession(log: { message in
         SamaeLog.shared.append("[KeypadImport] \(message)")
@@ -62,10 +63,10 @@ struct LockScreenTool: View {
             collection
             restoreSection
         }
-        .tint(.blue)
         .disabled(busy || themeImport.isWorking)
         .navigationTitle(Text(verbatim: "Passcode Theme"))
         .navigationBarTitleDisplayMode(.inline)
+        .themedScreenBackground(themeID)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
@@ -175,6 +176,7 @@ struct LockScreenTool: View {
         } footer: {
             Text(verbatim: "Choose a .passthm or ZIP archive containing all 10 key images, 0–9.")
         }
+        .themedCard()
     }
 
     private var previewSection: some View {
@@ -218,6 +220,7 @@ struct LockScreenTool: View {
         } header: {
             Text(verbatim: "Current Theme")
         }
+        .themedCard()
     }
 
     @ViewBuilder private var importStatus: some View {
@@ -297,6 +300,7 @@ struct LockScreenTool: View {
         } footer: {
             Text(verbatim: applyReadiness)
         }
+        .themedCard()
     }
 
     private var backupSection: some View {
@@ -312,6 +316,7 @@ struct LockScreenTool: View {
         } footer: {
             Text(verbatim: "The saved artwork is the state before the first Samae apply. It may include a theme applied by EnsWilde or another app. Later changes keep that saved copy.")
         }
+        .themedCard()
     }
 
     private var restoreSection: some View {
@@ -339,6 +344,7 @@ struct LockScreenTool: View {
                 Text(verbatim: "This restores the artwork saved before the first Samae apply. It may include a theme applied by EnsWilde or another app.")
             }
         }
+        .themedCard()
     }
 
     private var detailsSection: some View {
@@ -379,6 +385,7 @@ struct LockScreenTool: View {
             }
             .accessibilityIdentifier("keypad-diagnostics")
         }
+        .themedCard()
     }
 
     private var applyReadiness: String {
@@ -583,6 +590,7 @@ struct LockScreenTool: View {
         } footer: {
             Text(verbatim: "Themes are saved on this device. Swipe left to delete.")
         }
+        .themedCard()
     }
 
     /// Swipe-to-delete removes the theme right away (no extra menu).

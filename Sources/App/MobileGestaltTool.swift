@@ -19,6 +19,10 @@ final class MGModel: ObservableObject {
     @Published var alert: String?
     @Published var hasBackup = false
     @Published var confirmRestore = false
+    /// Toggles as loaded from the device and the pre-Samae CacheExtra, so Apply
+    /// only changes capabilities the user actually flipped.
+    private var loadedEnabled: [String: Bool] = [:]
+    private var originalExtra: [String: Any] = [:]
 
     func binding(for key: String) -> Binding<Bool> {
         Binding(get: { self.enabled[key] ?? false },
@@ -27,13 +31,15 @@ final class MGModel: ObservableObject {
 
     func load() async {
         let extra = await Task.detached(priority: .userInitiated) { MobileGestaltStore.cacheExtra() }.value
+        originalExtra = MobileGestaltStore.originalCacheExtra() ?? extra
         var en: [String: Bool] = [:]
         for g in MGGroup.allCases {
             for t in MobileGestalt.tweaks(in: g) {
-                en[t.key] = extra[t.key] != nil
+                en[t.key] = MobileGestalt.isEnabled(t, in: extra)
             }
         }
         enabled = en
+        loadedEnabled = en
         let code = extra[MobileGestalt.regionCode] as? String ?? ""
         regionID = MobileGestalt.regionPresets.first(where: { $0.code == code })?.id ?? ""
         prodType = extra[MobileGestalt.prodType] as? String ?? ""
@@ -46,22 +52,57 @@ final class MGModel: ObservableObject {
         guard !busy else { return }
         busy = true; log = []
         let en = enabled, rid = regionID, pt = prodType, mn = modelNumber
+        let loaded = loadedEnabled
+        let original = originalExtra
         let result: Result<Bool, Error> = await Task.detached(priority: .userInitiated) {
             do {
-                var set: [String: Any] = [:]
+                // Keys still required by any capability the user has enabled.
+                var needed: Set<String> = []
                 for g in MGGroup.allCases {
                     for t in MobileGestalt.tweaks(in: g) where en[t.key] == true {
+                        needed.insert(t.key)
+                        needed.formUnion(t.companions)
+                    }
+                }
+
+                var set: [String: Any] = [:]
+                var remove: Set<String> = []
+
+                // Turned-off capabilities: restore the pre-Samae value when the
+                // key existed originally, otherwise remove the key Samae added.
+                // This avoids deleting unrelated fields the system still expects.
+                for g in MGGroup.allCases {
+                    for t in MobileGestalt.tweaks(in: g) {
+                        guard loaded[t.key] == true, en[t.key] != true else { continue }
+                        for key in [t.key] + t.companions where !needed.contains(key) {
+                            if let originalValue = original[key] {
+                                set[key] = originalValue
+                            } else {
+                                remove.insert(key)
+                            }
+                        }
+                    }
+                }
+
+                // Turned-on capabilities. This second pass lets an enabled
+                // capability win over a shared companion key.
+                for g in MGGroup.allCases {
+                    for t in MobileGestalt.tweaks(in: g) where en[t.key] == true && loaded[t.key] != true {
                         set[t.key] = t.value
                         for c in t.companions { set[c] = NSNumber(value: 1) }
                     }
                 }
+                remove.subtract(set.keys)
+
+                // Capabilities the user did not touch are left completely alone.
+                // "Keep Current"/"Off" must not delete existing RegionCode,
+                // RegionInfo, ProductType or ModelNumber fields.
                 if let r = MobileGestalt.regionPresets.first(where: { $0.id == rid }), !r.code.isEmpty {
                     set[MobileGestalt.regionCode] = r.code
                     set[MobileGestalt.regionSysconfig] = r.info
                 }
                 if !pt.isEmpty { set[MobileGestalt.prodType] = pt }
                 if !mn.isEmpty { set[MobileGestalt.modelNumber] = mn }
-                let remove = MobileGestalt.managedKeys.subtracting(set.keys)
                 let ok = try MobileGestaltStore.apply(set: set, remove: remove) { line in
                     SamaeLog.shared.append("[gestalt] " + line)
                 }

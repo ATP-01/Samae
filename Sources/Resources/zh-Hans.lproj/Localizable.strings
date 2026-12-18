@@ -1192,3 +1192,57 @@
 
 /* Theme source redesign */
 "Reset to default source" = "重置为默认来源";
+
+/* MG persistent intent */
+"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "你的选择已保存，但系统拒绝了写入。可能是 iOS 27.3 beta 2 或更高版本，不再允许编辑 MobileGestalt。开关仍反映你的选择。";
+"Your choices are still saved and will be re-attempted next time you tap Apply." = "你的选择仍已保存，下次点按应用时会再次尝试。";
+
+/* Test Access v2 */
+"Signing" = "签名";
+"Carrier (blobswap)" = "载体 (blobswap)";
+"Bookmark saved" = "书签已保存";
+"FileProvider identifier present" = "存在 FileProvider 标识符";
+"MCM class-7 token" = "MCM class-7 令牌";
+"Token minted and consumed" = "令牌已铸造并消费";
+"App Group" = "App 组";
+"XPC connect" = "XPC 连接";
+"Refused" = "已拒绝";
+"Representative paths" = "代表路径";
+"MobileGestalt cache" = "MobileGestalt 缓存";
+"Readable (%@)" = "可读取 (%@)";
+"Unreadable" = "无法读取";
+
+/* Launch Images + App Sound Files tool rows */
+"App Launch Images" = "App 启动图";
+"Replace per-app launch artwork" = "替换各 App 的启动图";
+"App Sound Files" = "App 声音文件";
+"Replace per-app bundled sounds" = "替换各 App 的内置声音";
+
+/* Launch Images + App Sound Files feature strings */
+"Audio files" = "音频文件";
+"Could not read that photo." = "无法读取该照片。";
+"No audio files found in this app." = "此 App 中未找到音频文件。";
+"No launch images found. Open the app once, then come back here." = "No launch images found. Open the app once, then come back here.";
+"No launch snapshots found. Open the app once, then come back here." = "No launch snapshots found. Open the app once, then come back here.";
+"No user apps found." = "未找到用户 App。";
+"Reading installed apps…" = "正在读取已安装的 App…";
+"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later.";
+"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later.";
+"Replace with file" = "用文件替换";
+"Replace with photo" = "用照片替换";
+"Replaced." = "已替换。";
+"Restored." = "已恢复。";
+"Scanning bundle…" = "正在扫描 Bundle…";
+"Scanning launch snapshots…" = "正在扫描启动快照…";
+"Search apps" = "搜索 App";
+"Snapshots" = "快照";
+"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Supported formats: caf, aif, m4a, m4r, wav, mp3, aac.";
+"Tap a snapshot to replace it with a photo. The original is kept." = "Tap a snapshot to replace it with a photo. The original is kept.";
+"That audio file is too large." = "That audio file is too large.";
+"That audio file no longer exists." = "That audio file no longer exists.";
+"That file is not a supported audio format." = "That file is not a supported audio format.";
+"That launch snapshot no longer exists." = "That launch snapshot no longer exists.";
+"The app's bundle could not be located." = "The app's bundle could not be located.";
+"The device container could not be reached." = "The device container could not be reached.";
+"The image is too large to replace this launch snapshot." = "The image is too large to replace this launch snapshot.";
+"This image could not be used. Choose another image." = "This image could not be used. Choose another image.";

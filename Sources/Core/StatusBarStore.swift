@@ -27,7 +27,6 @@ enum StatusBarStoreError: LocalizedError {
 struct StatusBarConfig: Equatable, Codable {
     var carrierOn = false
     var carrier = ""
-    var cellularTypeOn = false
     var cellularType = 10
     var secondaryCarrierOn = false
     var secondaryCarrier = ""
@@ -57,7 +56,6 @@ struct StatusBarConfig: Equatable, Codable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         carrierOn = try c.decodeIfPresent(Bool.self, forKey: .carrierOn) ?? false
         carrier = try c.decodeIfPresent(String.self, forKey: .carrier) ?? ""
-        cellularTypeOn = try c.decodeIfPresent(Bool.self, forKey: .cellularTypeOn) ?? false
         cellularType = try c.decodeIfPresent(Int.self, forKey: .cellularType) ?? 10
         secondaryCarrierOn = try c.decodeIfPresent(Bool.self, forKey: .secondaryCarrierOn) ?? false
         secondaryCarrier = try c.decodeIfPresent(String.self, forKey: .secondaryCarrier) ?? ""

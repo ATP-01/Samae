@@ -54,6 +54,7 @@ struct StatusPresets: View {
         } footer: {
             Text(L("Select a preset or reset an item, then tap Apply."))
         }
+        .themedCard()
         .disabled(model.busy)
         .alert(L("Save current preset"), isPresented: $naming) {
             TextField(L("Preset name"), text: $name)

@@ -1,0 +1,1256 @@
+// Samae localization
+"%d files" = "%d na file";
+"A toolbox for your iPhone" = "Toolbox para sa iyong iPhone";
+"About" = "Tungkol";
+"Access" = "Access";
+"Access uses the hotd0g sandbox escape: it forges a FileProvider bookmark that siriactionsd resolves, which issues a sandbox extension for the Wallet, preference and tone files. No App Group, no pairing file, no jailbreak." = "Gumagamit ang Access ng hotd0g sandbox escape: gumagawa ito ng FileProvider bookmark na niri-resolve ng siriactionsd, na nagbibigay ng sandbox extension para sa Wallet, preference at tone files. Walang App Group, walang pairing file, walang jailbreak.";
+"After writing, swipe up to force-quit Wallet and reopen it, or the cached artwork will not refresh. The original is backed up automatically." = "Pagkatapos magsulat, mag-swipe up para i-force-quit ang Wallet at buksan itong muli, kung hindi ay hindi mare-refresh ang naka-cache na artwork. Awtomatikong naka-backup ang orihinal.";
+"Apple Card and Apple Cash render in real time with Metal and have no static artwork, so a replacement will not show." = "Ang Apple Card at Apple Cash ay nirender nang real time gamit ang Metal at walang static na artwork, kaya hindi lalabas ang kapalit.";
+"Apply" = "I-apply";
+"Applying changes…" = "Inilalapat ang mga pagbabago…";
+"Backup" = "Backup";
+"Backups" = "Mga Backup";
+"Before you start" = "Bago ka magsimula";
+"Call Recording Tones" = "Mga Tono ng Pag-record ng Tawag";
+"Cancel" = "Kanselahin";
+"Cards" = "Mga Card";
+"Changes written. Restart the device (or respring) to apply." = "Naisulat ang mga pagbabago. I-restart ang device (o mag-respring) para i-apply.";
+"Channel" = "Channel";
+"Compatibility" = "Pagkakatugma";
+"Continue" = "Magpatuloy";
+"Copied" = "Nakopya";
+"Copy" = "Kopyahin";
+"Could not list cards: " = "Hindi mailista ang mga card: ";
+"Could not obtain a lease: " = "Hindi makakuha ng lease: ";
+"Could not obtain access: " = "Hindi makakuha ng access: ";
+"Credits & Licenses" = "Mga Kredito at Lisensya";
+"Delete" = "Burahin";
+"Diagnostics" = "Mga Diagnostic";
+"Every change backs up the original file first, and can be restored from the Backups tab." = "Bawat pagbabago ay nagba-backup muna ng orihinal na file, at maibabalik mula sa Backups tab.";
+"Every change backs up the original file here first." = "Bawat pagbabago ay nagba-backup muna ng orihinal na file dito.";
+"Experimental" = "Eksperimental";
+"Failed: " = "Nabigo: ";
+"Flip hidden SpringBoard preferences, such as always showing the Dynamic Island in screenshots." = "I-toggle ang mga nakatagong SpringBoard preference, gaya ng palaging pagpapakita ng Dynamic Island sa mga screenshot.";
+"For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk." = "Para sa pag-aaral at pananaliksik. Hindi opisyal ang pagsusulat muli ng mga system file at maaaring maging kakaiba ang kilos ng Wallet, SpringBoard o call recording. Naka-backup muna ang mga orihinal, ngunit gamitin sa sarili mong responsibilidad.";
+"GitHub Repository" = "GitHub Repository";
+"Hidden SpringBoard preferences" = "Mga nakatagong SpringBoard preference";
+"Lock tone files" = "I-lock ang mga tone file";
+"Locking files…" = "Nila-lock ang mga file…";
+"Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "Minamarkahan ang mga file na immutable para panatilihin ng system ang kasalukuyang mga tono. Naka-block ang silence at restore habang naka-lock.";
+"No .pkpass found in the Passes directory" = "Walang .pkpass na nakita sa Passes directory";
+"No backups yet" = "Wala pang backup";
+"No original tone backup is available." = "Walang available na backup ng orihinal na tono.";
+"No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "Walang pairing file, walang computer at walang jailbreak. Sapat na ang isang self-signed certificate na may Siri entitlement. Nag-iiba ang mga available na feature ayon sa bersyon ng iOS, device at signing.";
+"None" = "Wala";
+"Not connected" = "Hindi nakakonekta";
+"OK" = "OK";
+"Original" = "Orihinal";
+"Original preferences restored. Restart the device to apply." = "Naibalik ang orihinal na mga preference. I-restart ang device para i-apply.";
+"Output" = "Output";
+"Preview" = "Preview";
+"Puts the original pre-write artwork files back." = "Ibinabalik ang orihinal na artwork files bago ang pagsusulat.";
+"Read/write failed: " = "Nabigo ang pagbasa/pagsulat: ";
+"Ready" = "Handa";
+"Replace" = "Palitan";
+"Replace pass artwork" = "Palitan ang pass artwork";
+"Replace the artwork on your Wallet passes with your own image." = "Palitan ang artwork sa iyong mga Wallet pass ng sarili mong larawan.";
+"Replaces the three call-recording disclosure tones with silence. The originals are backed up before the first change and can be restored any time." = "Pinapalitan ng katahimikan ang tatlong disclosure tone ng call recording. Naka-backup ang mga orihinal bago ang unang pagbabago at maibabalik anumang oras.";
+"Restore" = "Ibalik";
+"Restore failed: " = "Nabigo ang pagbabalik: ";
+"Restore original preferences" = "Ibalik ang orihinal na mga preference";
+"Restore original tones" = "Ibalik ang orihinal na mga tono";
+"Restore this card?" = "Ibalik ang card na ito?";
+"Restored %d files. Force-quit Wallet and reopen it to apply." = "Naibalik ang %d na file. I-force-quit ang Wallet at buksan itong muli para i-apply.";
+"Restoring" = "Ibinabalik";
+"Restoring tones…" = "Ibinabalik ang mga tono…";
+"Restoring…" = "Ibinabalik…";
+"Retry" = "Subukang muli";
+"Run diagnostics" = "Patakbuhin ang diagnostics";
+"Running diagnostics…" = "Pinapatakbo ang diagnostics…";
+"Scanning Wallet…" = "Sine-scan ang Wallet…";
+"Silence the call-recording disclosure tones, with a one-tap restore." = "I-silence ang mga disclosure tone ng call recording, na may one-tap na restore.";
+"Silence the disclosure beeps" = "I-silence ang mga disclosure beep";
+"Silence tones" = "I-silence ang mga tono";
+"Silenced" = "Na-silence";
+"Silencing tones…" = "Sinasilence ang mga tono…";
+"Some changes only take effect after you force-quit the affected app or restart the device." = "May mga pagbabagong nagkakabisa lang pagkatapos mong i-force-quit ang apektadong app o i-restart ang device.";
+"SpringBoard Tweaks" = "Mga SpringBoard Tweak";
+"Status" = "Status";
+"Supported" = "Suportado";
+"Supported OS" = "Suportadong OS";
+"System" = "System";
+"Target" = "Target";
+"The bundled silent tones are missing." = "Nawawala ang mga bundled na silent tone.";
+"The original recording tones were restored." = "Naibalik ang mga orihinal na recording tone.";
+"The recording tones are now silent." = "Tahimik na ngayon ang mga recording tone.";
+"The tone files are locked. Unlock them first." = "Naka-lock ang mga tone file. I-unlock muna ang mga ito.";
+"These are unofficial changes to system files. Use only a device you own, and accept the risk yourself." = "Mga hindi opisyal na pagbabago ito sa mga system file. Gamitin lang sa device na pagmamay-ari mo, at tanggapin mo ang panganib.";
+"These write to the user preference domain under Library/Preferences. A reboot is usually needed before SpringBoard picks them up, and whether a key is honored depends on the iOS version. The original plist is backed up before the first change." = "Sumusulat ang mga ito sa user preference domain sa ilalim ng Library/Preferences. Karaniwang kailangan ng reboot bago ito makita ng SpringBoard, at depende sa bersyon ng iOS kung igagalang ang isang key. Naka-backup ang orihinal na plist bago ang unang pagbabago.";
+"This software is provided without warranty, under the GNU GPL v3." = "Ibinibigay ang software na ito nang walang warranty, sa ilalim ng GNU GPL v3.";
+"Tone files locked." = "Naka-lock ang mga tone file.";
+"Tone files unlocked." = "Na-unlock ang mga tone file.";
+"Tools" = "Mga Kagamitan";
+"Unknown" = "Hindi alam";
+"Unlocking files…" = "Ina-unlock ang mga file…";
+"Version" = "Bersyon";
+"Wallet" = "Wallet";
+"Wallet Card Face" = "Wallet Card Face";
+"Welcome" = "Maligayang pagdating";
+"Welcome to Samae" = "Maligayang pagdating sa Samae";
+"What it does" = "Ano ang ginagawa nito";
+"Write" = "Isulat";
+"Writing" = "Sinusulat";
+"Wrote %d files (sha256 %@…). Force-quit Wallet and reopen it to refresh the artwork." = "Naisulat ang %d na file (sha256 %@…). I-force-quit ang Wallet at buksan itong muli para i-refresh ang artwork.";
+"is missing" = "ay nawawala";
+"verification failed: " = "Nabigo ang pag-verify: ";
+"Dynamic Island" = "Dynamic Island";
+"Lock Screen" = "Lock Screen";
+"Power" = "Power";
+"Status Bar" = "Status Bar";
+"Developer" = "Developer";
+"Show Dynamic Island in screenshots" = "Ipakita ang Dynamic Island sa mga screenshot";
+"On a device with a Dynamic Island, screenshots keep showing it even with no Live Activity." = "Sa device na may Dynamic Island, patuloy itong ipinapakita sa mga screenshot kahit walang Live Activity.";
+"Hide the Dynamic Island UI" = "Itago ang Dynamic Island UI";
+"Suppresses the software Dynamic Island while using the device. The physical cutout stays." = "Pinipigil ang software Dynamic Island habang ginagamit ang device. Nananatili ang pisikal na cutout.";
+"Show authentication debug lines" = "Ipakita ang authentication debug lines";
+"Draws the red/green engineering indicators during Lock Screen authentication." = "Nagdo-draw ng pula/berdeng engineering indicator habang nag-aauthenticate sa Lock Screen.";
+"Hide the back-to-app breadcrumb" = "Itago ang back-to-app breadcrumb";
+"Removes the top-left “back to …” chip after following a link into another app." = "Inaalis ang kaliwang-itaas na “back to …” chip pagkatapos sundan ang isang link papunta sa ibang app.";
+"Show supervision text on Lock Screen" = "Ipakita ang supervision text sa Lock Screen";
+"Shows the device-supervision line on the Lock Screen." = "Ipinapakita ang device-supervision line sa Lock Screen.";
+"Don’t lock after a crash" = "Huwag mag-lock pagkatapos ng crash";
+"Keeps the device unlocked after a SpringBoard crash instead of returning to the Lock Screen." = "Pinapanatiling naka-unlock ang device pagkatapos ng SpringBoard crash sa halip na bumalik sa Lock Screen.";
+"Hide the charging banner" = "Itago ang charging banner";
+"Hides the on-screen charging notice. Charging itself is unchanged." = "Itinatago ang on-screen na charging notice. Hindi nagbabago ang mismong pag-charge.";
+"Stay awake while charging" = "Manatiling gising habang nagcha-charge";
+"Keeps the screen from auto-dimming and locking while connected to power." = "Pinipigilan ang screen na mag-auto-dim at mag-lock habang nakakonekta sa power.";
+"Hide low power alerts" = "Itago ang mga low power alert";
+"Hides the low-battery prompts. It does not turn on Low Power Mode." = "Itinatago ang mga low-battery prompt. Hindi nito binubuksan ang Low Power Mode.";
+"Show build number in the status bar" = "Ipakita ang build number sa status bar";
+"Replaces the status-bar clock area with the system build number." = "Pinapalitan ang clock area ng status bar ng system build number.";
+"Freeze the Clock icon second hand" = "I-freeze ang second hand ng Clock icon";
+"Metal performance HUD" = "Metal performance HUD";
+"Forces the Metal performance overlay on apps that render with Metal." = "Pinipilit ang Metal performance overlay sa mga app na nagre-render gamit ang Metal.";
+"Accessory developer mode" = "Accessory developer mode";
+"Enables the accessory developer options." = "Pinapagana ang accessory developer options.";
+"No activity yet." = "Wala pang aktibidad.";
+"Session Log" = "Session Log";
+"Clear" = "I-clear";
+"What each operation did" = "Ano ang ginawa ng bawat operasyon";
+
+/* v0.3 — respring + structured log */
+"Refresh SpringBoard" = "I-refresh ang SpringBoard";
+"Reload the home screen to apply system changes" = "I-reload ang home screen para i-apply ang mga pagbabago sa system";
+"Respring now" = "Mag-respring ngayon";
+"Changes written. Respring or restart the device to apply them." = "Naisulat ang mga pagbabago. Mag-respring o i-restart ang device para i-apply.";
+"Original preferences restored. Respring or restart the device to apply them." = "Naibalik ang orihinal na mga preference. Mag-respring o i-restart ang device para i-apply.";
+"These are written through cfprefsd, the same domain SpringBoard reads. SpringBoard usually picks them up after a respring; whether a key is honored depends on the iOS version. The original plist is backed up before the first change." = "Isinusulat ang mga ito sa pamamagitan ng cfprefsd, ang parehong domain na binabasa ng SpringBoard. Karaniwang nakukuha ito ng SpringBoard pagkatapos ng respring; depende sa bersyon ng iOS kung igagalang ang isang key. Naka-backup ang orihinal na plist bago ang unang pagbabago.";
+"Info" = "Info";
+"Success" = "Tagumpay";
+"Warning" = "Babala";
+"Error" = "Error";
+"All Levels" = "Lahat ng Antas";
+"Search log" = "Maghanap sa log";
+"Filter by level" = "I-filter ayon sa antas";
+"No entries match this filter." = "Walang entry na tumutugma sa filter na ito.";
+"Share Log" = "Ibahagi ang Log";
+"Samae is released under the GNU GPL v3. Source is available in the repository above." = "Inilabas ang Samae sa ilalim ng GNU GPL v3. Available ang source sa repository sa itaas.";
+"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "Ang NeoSpring respring ay isang WebKit-based na teknik. Hindi ito jailbreak at hindi nito binabago ang mga system binary.";
+"Silence recording tones" = "I-silence ang mga recording tone";
+"Original tones backed up" = "Naka-backup ang orihinal na mga tono";
+"Tones silenced" = "Na-silence ang mga tono";
+"Original tones" = "Orihinal na mga tono";
+"Checking…" = "Sinusuri…";
+"Recording beeps are off" = "Naka-off ang mga recording beep";
+"Default disclosure beeps play" = "Tumutugtog ang mga default na disclosure beep";
+"Reading current state…" = "Binabasa ang kasalukuyang state…";
+"Override carrier, time, battery and bars" = "I-override ang carrier, oras, baterya at bars";
+"Carrier name" = "Pangalan ng carrier";
+"Carrier text" = "Teksto ng carrier";
+"The primary cellular name shown in the status bar." = "Ang pangunahing cellular name na ipinapakita sa status bar.";
+"Clock text" = "Teksto ng orasan";
+"Battery percentage" = "Porsyento ng baterya";
+"Shown value" = "Ipinapakitang halaga";
+"Cellular bars" = "Cellular bars";
+"Bars" = "Bars";
+"Wi-Fi bars" = "Wi-Fi bars";
+"Restore original status bar" = "Ibalik ang orihinal na status bar";
+"Writes /var/mobile/Library/SpringBoard/statusBarOverrides, which SpringBoard reads directly. Refresh SpringBoard after applying. The original is backed up before the first change." = "Sumusulat sa /var/mobile/Library/SpringBoard/statusBarOverrides, na direktang binabasa ng SpringBoard. I-refresh ang SpringBoard pagkatapos mag-apply. Naka-backup ang orihinal bago ang unang pagbabago.";
+"Later" = "Mamaya";
+"Status bar overrides written. Refresh SpringBoard to apply." = "Naisulat ang mga status bar override. I-refresh ang SpringBoard para i-apply.";
+"Status bar restored. Refresh SpringBoard to apply." = "Naibalik ang status bar. I-refresh ang SpringBoard para i-apply.";
+"Carrier" = "Carrier";
+"Second SIM name" = "Pangalan ng pangalawang SIM";
+"Second SIM bars" = "Bars ng pangalawang SIM";
+"Override the cellular name shown in the status bar. The second SIM only appears on a dual-SIM device." = "I-override ang cellular name na ipinapakita sa status bar. Lumalabas lang ang pangalawang SIM sa dual-SIM na device.";
+"Carrier, battery and bars (dual-SIM)" = "Carrier, baterya at bars (dual-SIM)";
+"Hidden preference toggles" = "Mga nakatagong preference toggle";
+"did not stick in cfprefsd" = "ay hindi natuloy sa cfprefsd";
+"This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.hitori.samae." = "Naka-sign ang build na ito gamit ang application-identifier na pag-aari ng ibang app, kaya tinatanggihan ng helper service ang koneksyon. I-re-sign gamit ang wildcard profile o isa na may app id na tumutugma sa com.hitori.samae.";
+"iOS 27 only supports the carrier name and signal bars; battery, clock and Wi-Fi have no equivalent. Set a carrier name first." = "Sinusuportahan lang ng iOS 27 ang carrier name at signal bars; walang katumbas ang baterya, orasan at Wi-Fi. Magtakda muna ng carrier name.";
+"could not build StatusBarOverrides.archive" = "hindi mabuo ang StatusBarOverrides.archive";
+"verification failed: StatusBarOverrides.archive" = "Nabigo ang pag-verify: StatusBarOverrides.archive";
+"iOS 27 reads StatusBarOverrides.archive: only the carrier name and signal bars have an equivalent. Battery, clock and Wi-Fi are hidden here. Refresh SpringBoard after applying." = "Binabasa ng iOS 27 ang StatusBarOverrides.archive: carrier name at signal bars lang ang may katumbas. Nakatago dito ang baterya, orasan at Wi-Fi. I-refresh ang SpringBoard pagkatapos mag-apply.";
+"Carrier override written to StatusBarOverrides.archive. iOS 27 replaces the whole cellular entry, so the signal bars may read 0 until a reboot restores the stock entry. Refresh SpringBoard to apply." = "Naisulat ang carrier override sa StatusBarOverrides.archive. Pinapalitan ng iOS 27 ang buong cellular entry, kaya maaaring 0 ang basa ng signal bars hanggang maibalik ng reboot ang stock entry. I-refresh ang SpringBoard para i-apply.";
+"iOS 27 reads StatusBarOverrides.archive: only the carrier name and signal bars have an equivalent. Battery, clock and Wi-Fi are hidden here. Applying replaces the whole cellular entry, so signal bars can read 0; a reboot restores the stock entry." = "Binabasa ng iOS 27 ang StatusBarOverrides.archive: carrier name at signal bars lang ang may katumbas. Nakatago dito ang baterya, orasan at Wi-Fi. Ang pag-apply ay pumapalit sa buong cellular entry, kaya maaaring 0 ang basa ng signal bars; ibinabalik ng reboot ang stock entry.";
+"iOS 27 can only override the carrier name: turn on “Carrier name”, type a name, then apply." = "Maaari lang i-override ng iOS 27 ang carrier name: i-on ang “Carrier name”, mag-type ng pangalan, tapos i-apply.";
+"Carrier name written. Refresh SpringBoard to apply. After restoring, reboot immediately or SpringBoard may write the old name back." = "Naisulat ang carrier name. I-refresh ang SpringBoard para i-apply. Pagkatapos i-restore, agad na mag-reboot o maaaring isulat muli ng SpringBoard ang lumang pangalan.";
+"Status bar restored. Refreshing SpringBoard now." = "Naibalik ang status bar. Nirerefresh na ang SpringBoard ngayon.";
+"Enable at least one status bar override before applying." = "Mag-enable ng kahit isang status bar override bago mag-apply.";
+"Status bar overrides written. Refresh SpringBoard to apply. When restoring later, reboot immediately without respringing." = "Naisulat ang mga status bar override. I-refresh ang SpringBoard para i-apply. Kapag nag-restore mamaya, agad na mag-reboot nang hindi nagre-respring.";
+"Original status bar restored. Restart your device without refreshing SpringBoard." = "Naibalik ang orihinal na status bar. I-restart ang device nang hindi nirerefresh ang SpringBoard.";
+"Status bar archive removed. Reboot your device immediately without respringing — respringing causes SpringBoard to write the old override back from systemstatusd." = "Naalis ang status bar archive. Agad na i-reboot ang device nang hindi nagre-respring — ang pag-respring ay nagdudulot na isulat muli ng SpringBoard ang lumang override mula sa systemstatusd.";
+"Changes written. Refresh SpringBoard to apply them." = "Naisulat ang mga pagbabago. I-refresh ang SpringBoard para i-apply.";
+"Original preferences restored. Refresh SpringBoard to apply." = "Naibalik ang orihinal na mga preference. I-refresh ang SpringBoard para i-apply.";
+"iOS 27 gates this key to internal builds; customer builds may ignore it." = "Nililimita ng iOS 27 ang key na ito sa internal builds; maaaring balewalain ito ng customer builds.";
+"Change Card Face" = "Palitan ang Card Face";
+"Restore Original Card Face" = "Ibalik ang Orihinal na Card Face";
+"Card Info" = "Impormasyon ng Card";
+"Name" = "Pangalan";
+"Subtitle" = "Subtitle";
+"Type" = "Uri";
+"Backup History" = "Kasaysayan ng Backup";
+"Card" = "Card";
+"Crop & Preview" = "Crop at Preview";
+"Drag to reposition and pinch to zoom." = "I-drag para ilipat at i-pinch para mag-zoom.";
+"Zoom" = "Zoom";
+"Reset Crop" = "I-reset ang Crop";
+"Custom App Icons" = "Mga Custom App Icon";
+"Replace icons & auto-hide originals" = "Palitan ang mga icon at awtomatikong itago ang orihinal";
+"Add Custom Icon" = "Magdagdag ng Custom Icon";
+"Themed Icons" = "Mga Themed Icon";
+"Restore All & Original Layout" = "Ibalik Lahat at Orihinal na Layout";
+"Restore all custom icons?" = "Ibalik lahat ng custom icon?";
+"This removes all Samae WebClips and restores your original Home Screen layout." = "Inaalis nito lahat ng Samae WebClip at ibinabalik ang orihinal mong Home Screen layout.";
+"Target App" = "Target App";
+"Choose from Home Screen" = "Pumili mula sa Home Screen";
+"Bundle ID (e.g. com.tencent.xin)" = "Bundle ID (hal. com.tencent.xin)";
+"Display Name" = "Display Name";
+"Icon Image" = "Icon Image";
+"Choose Icon Image" = "Pumili ng Icon Image";
+"Change Icon Image" = "Palitan ang Icon Image";
+"Auto-hide original app & replace in place" = "Awtomatikong itago ang orihinal na app at palitan sa lugar nito";
+"Moves the original app icon into the App Library and places the custom icon in its exact Home Screen spot after a SpringBoard refresh." = "Inililipat ang orihinal na app icon sa App Library at inilalagay ang custom icon sa eksaktong lugar nito sa Home Screen pagkatapos ng SpringBoard refresh.";
+"New Custom Icon" = "Bagong Custom Icon";
+"Home Screen Apps" = "Mga App sa Home Screen";
+"Search apps or Bundle ID" = "Maghanap ng app o Bundle ID";
+"Enter a valid Bundle ID (for example com.tencent.xin)." = "Maglagay ng valid na Bundle ID (halimbawa com.tencent.xin).";
+"Enter a display name for the icon." = "Maglagay ng display name para sa icon.";
+"Applying custom icon…" = "Inilalapat ang custom icon…";
+"Custom icon applied. Refresh SpringBoard to see it on your Home Screen." = "Nailapat ang custom icon. I-refresh ang SpringBoard para makita ito sa iyong Home Screen.";
+"Original app icon restored. Refresh SpringBoard to apply." = "Naibalik ang orihinal na app icon. I-refresh ang SpringBoard para i-apply.";
+"All custom icons removed and original layout restored. Refresh SpringBoard to apply." = "Naalis lahat ng custom icon at naibalik ang orihinal na layout. I-refresh ang SpringBoard para i-apply.";
+"Hide Icons" = "Itago ang mga Icon";
+"Hide VPN" = "Itago ang VPN";
+"Hide Location" = "Itago ang Location";
+"Hide Rotation Lock" = "Itago ang Rotation Lock";
+"Hide Alarm" = "Itago ang Alarm";
+"Hide Silent Bell" = "Itago ang Silent Bell";
+"Hide Focus" = "Itago ang Focus";
+
+"Cannot read PNG" = "Hindi mabasa ang PNG";
+"Custom icons removed. Refresh SpringBoard to apply." = "Naalis ang mga custom icon. I-refresh ang SpringBoard para i-apply.";
+"Done" = "Tapos na";
+"Drafts loaded. Review Status Bar and SpringBoard Tweaks, then tap Apply in each tool." = "Na-load ang mga draft. Suriin ang Status Bar at SpringBoard Tweaks, tapos i-tap ang Apply sa bawat tool.";
+"Export settings" = "I-export ang mga setting";
+"Import icon theme" = "Mag-import ng icon theme";
+"Import or export settings and presets" = "Mag-import o mag-export ng mga setting at preset";
+"Import settings" = "Mag-import ng mga setting";
+"Invalid or duplicate Bundle ID" = "Invalid o duplicate na Bundle ID";
+"JSON includes status bar settings, presets and supported preference switches. It excludes images, certificates and system backups." = "Kasama sa JSON ang mga status bar setting, preset at suportadong preference switch. Hindi kasama ang mga larawan, certificate at system backup.";
+"Load settings" = "Mag-load ng mga setting";
+"Preset name" = "Pangalan ng preset";
+"Preview unavailable" = "Hindi available ang preview";
+"Remove custom icons and keep current layout" = "Alisin ang mga custom icon at panatilihin ang kasalukuyang layout";
+"Remove only custom icons and keep your current Home Screen layout?" = "Alisin lang ang mga custom icon at panatilihin ang kasalukuyang Home Screen layout?";
+"Reset one item" = "I-reset ang isang item";
+"Restore the first layout backup? Later Home Screen changes will be lost." = "Ibalik ang unang layout backup? Mawawala ang mga susunod na pagbabago sa Home Screen.";
+"Save" = "I-save";
+"Save current preset" = "I-save ang kasalukuyang preset";
+"Select PNG files" = "Pumili ng mga PNG file";
+"Select PNGs named by Bundle ID, for example com.apple.Maps.png. Review titles before applying." = "Pumili ng mga PNG na pinangalanan ayon sa Bundle ID, halimbawa com.apple.Maps.png. Suriin ang mga pamagat bago mag-apply.";
+"Select a preset or reset an item, then tap Apply." = "Pumili ng preset o mag-reset ng item, tapos i-tap ang Apply.";
+"Status bar presets" = "Mga status bar preset";
+"This replaces drafts and saved presets. Review each tool and tap Apply before leaving the app." = "Pinapalitan nito ang mga draft at naka-save na preset. Suriin ang bawat tool at i-tap ang Apply bago lumabas sa app.";
+"Title" = "Pamagat";
+"Transfer settings" = "Ilipat ang mga setting";
+"Use a unique name of up to 48 characters." = "Gumamit ng natatanging pangalan na hanggang 48 character.";
+"Back up your device before making changes. Modifying system files carries a risk of SpringBoard crashes, Recovery Mode, or data loss." = "I-back up ang iyong device bago gumawa ng pagbabago. May panganib ng SpringBoard crash, Recovery Mode, o pagkawala ng data ang pagbabago sa mga system file.";
+"These are unofficial changes to system files. Use only on a device you own, and you assume all risk. The developer is not responsible for bootloops or data loss." = "Mga hindi opisyal na pagbabago ito sa mga system file. Gamitin lang sa device na pagmamay-ari mo, at ikaw ang may pananagutan sa lahat ng panganib. Hindi responsable ang developer sa bootloop o pagkawala ng data.";
+"This software is provided as-is without warranty, under the GNU GPL v3." = "Ibinibigay ang software na ito nang as-is nang walang warranty, sa ilalim ng GNU GPL v3.";
+"Network type" = "Uri ng network";
+"Satellite" = "Satellite";
+"Hide Bluetooth" = "Itago ang Bluetooth";
+"Show seconds in system time (HH:mm:ss)" = "Ipakita ang segundo sa system time (HH:mm:ss)";
+"Sets AppleICUTimeFormatStrings so system time displays seconds. Force-restart after applying." = "Nagpapakita ng segundo sa system at app timestamps (hindi nakakaapekto sa status bar).";
+"Date & Time" = "Petsa at Oras";
+"Camera" = "Camera";
+"Live histogram" = "Live histogram";
+"Shows a real-time luminance/color histogram in the Camera viewfinder." = "Nagpapakita ng real-time na luminance/color histogram sa Camera viewfinder.";
+"Telephoto zoom PIP" = "Telephoto zoom PIP";
+"Shows a corner framing preview window when zoomed in." = "Nagpapakita ng corner framing preview window kapag naka-zoom in.";
+"Lock button as shutter" = "Lock button bilang shutter";
+"Press the Side button to take a photo in Camera." = "Pindutin ang Side button para kumuha ng larawan sa Camera.";
+"Viewfinder pro indicators" = "Viewfinder pro indicators";
+"Enables top-bar capture indicators in the Camera viewfinder." = "Pinapagana ang top-bar capture indicators sa Camera viewfinder.";
+"Always show shutter speed" = "Palaging ipakita ang shutter speed";
+"Keeps the live exposure duration visible in the viewfinder." = "Pinananatiling nakikita ang live exposure duration sa viewfinder.";
+"Always show white balance" = "Palaging ipakita ang white balance";
+"Keeps the live white balance visible in the viewfinder." = "Pinananatiling nakikita ang live white balance sa viewfinder.";
+"Dual front & rear video" = "Dual front at rear video";
+"Enables simultaneous front and rear video recording in Camera." = "Pinapagana ang sabayang front at rear video recording sa Camera.";
+"System Tweaks" = "Mga System Tweak";
+"Hidden camera switches" = "Live histogram, zoom PIP at pro indicators";
+"App Badges" = "Mga App Badge";
+"Customize or clear Home Screen red badges" = "I-customize o i-clear ang mga pulang badge sa Home Screen";
+"Clear All App Badges" = "I-clear Lahat ng App Badge";
+"Clear all app badges?" = "I-clear lahat ng app badge?";
+"Clear All" = "I-clear Lahat";
+"Apps" = "Mga App";
+"Number or text (empty to clear)" = "Numero o teksto (iwang blangko para i-clear)";
+"Loading app badges…" = "Nilo-load ang mga app badge…";
+"Updating badge…" = "Ina-update ang badge…";
+"Clearing all badges…" = "Kini-clear ang lahat ng badge…";
+"applicationState.db not found." = "Hindi nakita ang app badge database.";
+"Badge updated. Refresh SpringBoard to apply (or force-restart if it doesn't update)." = "Na-update ang badge. I-refresh ang SpringBoard para i-apply (o force-restart kung hindi nag-update).";
+"All badges cleared. Refresh SpringBoard to apply (or force-restart if they don't clear)." = "Na-clear lahat ng badge. I-refresh ang SpringBoard para i-apply (o force-restart kung hindi na-clear).";
+"Clears all Home Screen red notification badges." = "Kini-clear lahat ng pulang notification badge sa Home Screen.";
+"Clear App Badge" = "I-clear ang App Badge";
+"Clears the Home Screen red notification badge for a single app." = "Kini-clear ang pulang notification badge sa Home Screen para sa isang app.";
+"App" = "App";
+"Clear badge for ${app}" = "I-clear ang badge para sa ${app}";
+"Clear Badges & Respring" = "I-clear ang mga Badge at Mag-respring";
+"Clears all Home Screen red badges and refreshes SpringBoard." = "Kini-clear lahat ng pulang badge sa Home Screen at nirerefresh ang SpringBoard.";
+"Clears all badges or a single app's badge, then refreshes SpringBoard." = "Kini-clear lahat ng badge o badge ng isang app, tapos nirerefresh ang SpringBoard.";
+"Leave empty to clear all apps." = "Iwang blangko para i-clear lahat ng app.";
+"Clear badge for ${app} and respring" = "I-clear ang badge para sa ${app} at mag-respring";
+"Set Up Access" = "I-set Up ang Access";
+"Carrier Folder" = "Carrier Folder";
+"Test Access" = "Subukan ang Access";
+"Pick any folder under On My iPhone" = "Pumili ng kahit anong folder sa ilalim ng On My iPhone";
+"Check the exploit against system folders" = "Suriin ang exploit laban sa mga system folder";
+"Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read." = "Pumili ng kahit anong folder sa ilalim ng On My iPhone. Ginagamit lang ng Samae ang FileProvider identifier nito; hindi kailanman binabasa ang laman nito.";
+"That folder is not a Files provider folder. Pick a folder under On My iPhone." = "Ang folder na iyon ay hindi Files provider folder. Pumili ng folder sa ilalim ng On My iPhone.";
+"Set up a carrier folder under On My iPhone in Tools → Access." = "Mag-set up ng carrier folder sa ilalim ng On My iPhone sa Tools → Access.";
+"The carrier folder could not be saved: " = "Hindi ma-save ang carrier folder: ";
+
+
+/* PosterBoard (Wallpapers) */
+"Could not find the PosterBoard container. Set up access first." = "Hindi mahanap ang PosterBoard container. I-set up muna ang access.";
+"%@ is not a valid .tendies archive." = "Ang %@ ay hindi valid na .tendies archive.";
+"%@ is an invalid .tendies archive: %@" = "Ang %@ ay invalid na .tendies archive: %@";
+"No wallpaper descriptors were found in %@." = "Walang wallpaper descriptor na nakita sa %@.";
+"Apply Wallpapers" = "I-apply ang mga Wallpaper";
+"Writes the imported wallpaper packs into PosterBoard. Open PosterBoard afterwards and close it from the App Switcher to apply." = "Isinusulat ang mga na-import na wallpaper pack sa PosterBoard. Buksan ang PosterBoard pagkatapos at isara ito mula sa App Switcher para i-apply.";
+"Import .tendies" = "Mag-import ng .tendies";
+"Browse Wallpapers" = "Mag-browse ng mga Wallpaper";
+"Import up to about 5 wallpaper packs at a time. Importing many at once is not recommended." = "Mag-import ng hanggang mga 5 wallpaper pack sa isang pagkakataon. Hindi inirerekomenda ang pag-import ng marami nang sabay-sabay.";
+"Imported" = "Na-import";
+"Applying…" = "Inilalapat…";
+"Open PosterBoard" = "Buksan ang PosterBoard";
+"Applied %d descriptor(s). Open PosterBoard, then close it from the App Switcher to finish." = "Nailapat ang %d descriptor. Buksan ang PosterBoard, tapos isara ito mula sa App Switcher para matapos.";
+"Loading wallpapers…" = "Nilo-load ang mga wallpaper…";
+"Couldn't load wallpapers" = "Hindi ma-load ang mga wallpaper";
+"Search wallpapers" = "Maghanap ng wallpaper";
+"Import Failed" = "Nabigo ang Pag-import";
+"Add to Imported" = "Idagdag sa Na-import";
+"Wallpapers" = "Mga Wallpaper";
+"Apply PosterBoard .tendies packs" = "I-apply ang mga PosterBoard .tendies pack";
+"Try Again" = "Subukang Muli";
+"No results" = "Walang resulta";
+
+
+/* SpringBoard: AirDrop + Writing Direction */
+"AirDrop" = "AirDrop";
+"Writing Direction" = "Direksyon ng Pagsulat";
+"Keep AirDrop on Everyone" = "Panatilihin ang AirDrop sa Everyone";
+"Overrides the 10-minute limit so AirDrop stays on “Everyone” instead of reverting to Contacts Only." = "Ini-override ang 10-minutong limitasyon para manatili ang AirDrop sa “Everyone” sa halip na bumalik sa Contacts Only.";
+"Force right-to-left layout" = "Pilitin ang right-to-left na layout";
+"Forces the whole system UI into right-to-left writing direction, regardless of language. Force-restart after applying." = "Pinipilit ang buong system UI sa right-to-left na direksyon ng pagsulat, anuman ang wika. Mag-force-restart pagkatapos mag-apply.";
+"Force left-to-right layout" = "Pilitin ang left-to-right na layout";
+"Forces the whole system UI into left-to-right writing direction, regardless of language. Force-restart after applying." = "Pinipilit ang buong system UI sa left-to-right na direksyon ng pagsulat, anuman ang wika. Mag-force-restart pagkatapos mag-apply.";
+"iOS 27 may ignore SpringBoard writes from a sandboxed app — test and verify it sticks." = "Maaaring balewalain ng iOS 27 ang mga SpringBoard write mula sa sandboxed na app — subukan at i-verify na natuloy ito.";
+
+
+/* SpringBoard: idle slider, Liquid Glass, Reduce Motion */
+"Minimum Lock Screen idle time" = "Minimum na Lock Screen idle time";
+"Disable the glass dock" = "I-disable ang glass dock";
+"Turns off the Liquid Glass dock background and uses the legacy opaque dock." = "Ina-off ang Liquid Glass dock background at ginagamit ang legacy opaque dock.";
+"Force Liquid Glass fallback" = "Pilitin ang Liquid Glass fallback";
+"Forces the Solarium (Liquid Glass) fallback appearance, reverting newer glass surfaces to the legacy look." = "Pinipilit ang Solarium (Liquid Glass) fallback appearance, ibinabalik ang mga mas bagong glass surface sa legacy na hitsura.";
+"Liquid Glass" = "Liquid Glass";
+"Open Reduce Motion settings" = "Buksan ang Reduce Motion settings";
+"If a tweak doesn’t take effect after Apply: apply it, open Reduce Motion, turn it on then off, and reboot your device." = "Kung hindi nagkakabisa ang tweak pagkatapos ng Apply: i-apply ito, buksan ang Reduce Motion, i-on tapos i-off, at i-reboot ang iyong device.";
+
+
+/* Icon theme repo + folder import */
+"Invalid repository URL." = "Invalid na repository URL.";
+"Could not load the repository." = "Hindi ma-load ang repository.";
+"Could not download the theme." = "Hindi ma-download ang theme.";
+"The theme archive could not be opened." = "Hindi mabuksan ang theme archive.";
+"No icons named by Bundle ID were found." = "Walang icon na pinangalanan ayon sa Bundle ID ang nakita.";
+"The folder could not be read." = "Hindi mabasa ang folder.";
+"Repository JSON URL" = "Repository JSON URL";
+"Load" = "I-load";
+"Use default repo" = "Gamitin ang default repo";
+"Paste any Cowabunga-format icon-themes.json URL, or use the built-in repo." = "I-paste ang anumang Cowabunga-format na icon-themes.json URL, o gamitin ang built-in na repo.";
+"Loading themes…" = "Nilo-load ang mga theme…";
+"Downloading" = "Dina-download";
+"This theme has no valid download URL." = "Walang valid na download URL ang theme na ito.";
+"Browse Theme Repo" = "Mag-browse ng Theme Repo";
+"Import Theme Folder" = "Mag-import ng Theme Folder";
+"Pick an online theme, a theme folder (files named by Bundle ID such as com.apple.Maps-large.png), or individual PNGs. Review titles before applying." = "Pumili ng online theme, theme folder (mga file na pinangalanan ayon sa Bundle ID gaya ng com.apple.Maps-large.png), o indibidwal na PNG. Suriin ang mga pamagat bago mag-apply.";
+
+
+/* Liquid Glass extra keys */
+"Disable glass specular highlights" = "I-disable ang glass specular highlights";
+"Removes the Liquid Glass specular/shine highlights across system surfaces." = "Inaalis ang Liquid Glass specular/shine highlights sa mga system surface.";
+"Disallow glass Lock Screen clock" = "Huwag payagan ang glass Lock Screen clock";
+"Stops the Lock Screen time from using the Liquid Glass treatment." = "Pinipigilan ang Lock Screen time na gamitin ang Liquid Glass treatment.";
+"Icon visibility override" = "Icon visibility override";
+"Toggles the SBIconVisibility override. Test the effect on your build." = "Ini-toggle ang SBIconVisibility override. Subukan ang epekto sa iyong build.";
+
+
+/* Icon ownership filter */
+"None of the theme's icons match apps installed on this device." = "Walang icon ng theme na tumutugma sa mga app na naka-install sa device na ito.";
+"Applied %d icon(s); skipped %d not installed. " = "Nailapat ang %d icon; nilaktawan ang %d na hindi naka-install. ";
+
+
+/* Settings tab */
+"Glass tool icons" = "Glass tool icons";
+"Use Liquid Glass icon badges instead of the colored ones." = "Gamitin ang Liquid Glass icon badges sa halip na ang mga makukulay.";
+"Appearance" = "Hitsura";
+"Glass badges use native Liquid Glass on iOS 26+, with a translucent fallback on earlier versions." = "Gumagamit ang glass badges ng native Liquid Glass sa iOS 26+, na may translucent na fallback sa mga naunang bersyon.";
+"Settings" = "Mga Setting";
+
+
+/* Icon force-restore */
+"No IconState backup to restore." = "Walang IconState backup na maibabalik.";
+"Icon layout restored from backup. Refresh SpringBoard or reboot to apply." = "Naibalik ang icon layout mula sa backup. I-refresh ang SpringBoard o i-reboot para i-apply.";
+"Restore icon layout from backup" = "Ibalik ang icon layout mula sa backup";
+
+
+/* Language picker */
+"Language" = "Wika";
+"System Default" = "System Default";
+"Choose the app language. Restart the app to apply." = "Piliin ang wika ng app. I-restart ang app para i-apply.";
+"Restart required" = "Kailangang i-restart";
+"Change the language, then quit and reopen the app." = "Palitan ang wika, tapos isara at buksang muli ang app.";
+
+
+/* Theme browser */
+"Saved" = "Na-save";
+"Online" = "Online";
+"Paste any Cowabunga-format themes JSON URL, or use the built-in repo." = "I-paste ang anumang Cowabunga-format na themes JSON URL, o gamitin ang built-in na repo.";
+"Browse Passcode Themes" = "Mag-browse ng Passcode Themes";
+
+
+/* Home Screen presets + theme browser */
+"Save current Home Screen" = "I-save ang kasalukuyang Home Screen";
+"Home Screen Presets" = "Mga Home Screen Preset";
+"Save the whole Home Screen — including the current theme — then switch back anytime." = "I-save ang buong Home Screen — kasama ang kasalukuyang theme — tapos bumalik anumang oras.";
+"Save Home Screen" = "I-save ang Home Screen";
+"Save the current Home Screen layout and applied theme under a name." = "I-save ang kasalukuyang Home Screen layout at inilapat na theme sa ilalim ng isang pangalan.";
+"Home Screen" = "Home Screen";
+"Saving Home Screen…" = "Sine-save ang Home Screen…";
+"Restoring Home Screen…" = "Ibinabalik ang Home Screen…";
+"Home Screen saved." = "Na-save ang Home Screen.";
+"Home Screen restored. Refresh SpringBoard to see it." = "Naibalik ang Home Screen. I-refresh ang SpringBoard para makita ito.";
+"Couldn’t save: " = "Hindi ma-save: ";
+"Couldn’t restore: " = "Hindi maibalik: ";
+"Enter a name for this Home Screen." = "Maglagay ng pangalan para sa Home Screen na ito.";
+"Could not read the current Home Screen state." = "Hindi mabasa ang kasalukuyang state ng Home Screen.";
+"That Home Screen backup is missing." = "Nawawala ang Home Screen backup na iyon.";
+"That Home Screen backup is empty." = "Walang laman ang Home Screen backup na iyon.";
+"Loading" = "Nilo-load";
+
+/* view toggle */
+"View" = "View";
+"Grid" = "Grid";
+"List" = "Listahan";
+
+/* System tweaks: Display/Safari/Clipboard/Accessibility + tone */
+"Display" = "Display";
+"Safari" = "Safari";
+"Clipboard" = "Clipboard";
+"Accessibility" = "Accessibility";
+"External display high refresh rate & VRR" = "Mataas na refresh rate at VRR ng external display";
+"Unlimited Safari tabs" = "Walang limitasyong Safari tab";
+"Safari automatic dark mode for web pages" = "Awtomatikong dark mode ng Safari para sa mga web page";
+"Disable Universal Clipboard only" = "I-disable ang Universal Clipboard lang";
+"Announce all silent pastes" = "Ipaalam lahat ng silent paste";
+"Play sound on paste" = "Magpatugtog ng tunog sa pag-paste";
+"Hide Back Tap confirmation banner" = "Itago ang Back Tap confirmation banner";
+"Music Haptics enhanced percussion" = "Pinahusay na percussion ng Music Haptics";
+"Music Haptics enhanced vocals" = "Pinahusay na vocals ng Music Haptics";
+"AssistiveTouch bubble mode" = "AssistiveTouch bubble mode";
+"Unlocks high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays." = "Bina-unlock ang mataas na refresh rate at Variable Refresh Rate (VRR) sa mga external na USB-C display.";
+"Removes Safari’s 500-tab limit." = "Inaalis ang 500-tab na limitasyon ng Safari.";
+"Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+)." = "Pinapagana ang built-in na automatic dark appearance ng Safari para sa mga maliwanag na website (iOS 27+).";
+"Stops cross-device clipboard sync while keeping Handoff enabled." = "Pinipigilan ang cross-device clipboard sync habang pinananatiling naka-enable ang Handoff.";
+"Forces the top paste banner even for silently allowed background reads." = "Pinipilit ang top paste banner kahit para sa tahimik na pinapayagang background read.";
+"Plays a system alert sound whenever an app reads or pastes from the clipboard." = "Nagpapatugtog ng system alert sound tuwing nagbabasa o nag-paste ang isang app mula sa clipboard.";
+"Suppresses the top notification banner when triggering Back Tap." = "Pinipigil ang top notification banner kapag nag-trigger ng Back Tap.";
+"Boosts drum and percussion tactile feedback in Music Haptics." = "Pinapalakas ang tactile feedback ng drum at percussion sa Music Haptics.";
+"Boosts vocal tactile feedback in Music Haptics." = "Pinapalakas ang tactile feedback ng vocals sa Music Haptics.";
+"Enables the floating bubble interaction style for AssistiveTouch." = "Pinapagana ang floating bubble interaction style para sa AssistiveTouch.";
+"No modifiable disclosure tone files were found." = "Walang nakitang mababagong disclosure tone file.";
+
+/* Support links */
+"Support" = "Suporta";
+"Donate via PayPal" = "Mag-donate sa pamamagitan ng PayPal";
+"Report an issue on GitHub" = "Mag-report ng isyu sa GitHub";
+"Join the Discord" = "Sumali sa Discord";
+"Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates." = "Opsyonal ang mga donasyon at laging pinapahalagahan. Gamitin ang GitHub para mag-report ng bug, o ang Discord para sa tulong at mga update.";
+
+/* Icon Themes redesign */
+"Icon Themes" = "Mga Icon Theme";
+"Browse icon themes" = "Mag-browse ng icon theme";
+"Online themes and your saved ones, in one place" = "Mga online theme at ang mga naka-save mo, sa isang lugar";
+"Import theme from a folder" = "Mag-import ng theme mula sa folder";
+"Set one app’s icon" = "Magtakda ng icon ng isang app";
+"Advanced: pick PNG files" = "Advanced: pumili ng mga PNG file";
+"Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first." = "I-tap ang theme para i-apply. Mga app lang na naka-install sa iyo ang ihe-theme, at naka-backup muna ang iyong layout.";
+
+/* Wallpapers redesign */
+"Animated previews, sorted by category and awards" = "Mga animated na preview, inayos ayon sa kategorya at mga award";
+"Get Wallpapers" = "Kumuha ng mga Wallpaper";
+"Nothing added yet. Browse or import a wallpaper to get started." = "Wala pang naidagdag. Mag-browse o mag-import ng wallpaper para magsimula.";
+"Remove All" = "Alisin Lahat";
+"Ready to Apply" = "Handang i-apply";
+"More than 5 packs at once is not recommended — apply in smaller batches." = "Hindi inirerekomenda ang higit sa 5 pack nang sabay — mag-apply nang mas maliliit na batch.";
+"Remove all added wallpapers?" = "Alisin lahat ng naidagdag na wallpaper?";
+"Animate previews" = "I-animate ang mga preview";
+"Reload" = "I-reload";
+"Wallpaper Source…" = "Pinagmulan ng Wallpaper…";
+"Wallpaper Source" = "Pinagmulan ng Wallpaper";
+"Paste a JSON feed in the Nugget-Wallpapers format, or use the built-in repo." = "Mag-paste ng JSON feed sa Nugget-Wallpapers na format, o gamitin ang built-in na repo.";
+"Category" = "Kategorya";
+"%d wallpapers" = "%d na wallpaper";
+"Sort" = "Ayusin";
+"Remove from Ready to Apply" = "Alisin mula sa Handang i-apply";
+"Add to Ready to Apply" = "Idagdag sa Handang i-apply";
+"Apple" = "Apple";
+"Community" = "Komunidad";
+"%d ready to apply" = "%d na handang i-apply";
+"More than 5 at once is not recommended" = "Hindi inirerekomenda ang higit sa 5 nang sabay";
+"All" = "Lahat";
+"Featured" = "Itinatampok";
+"Name (A–Z)" = "Pangalan (A–Z)";
+"Newest first" = "Pinakabago muna";
+"Contest winners first" = "Mga nanalo sa paligsahan muna";
+"Contest winners" = "Mga nanalo sa paligsahan";
+"Everything else" = "Lahat ng iba pa";
+
+/* Glass + animation tweaks */
+"Animations" = "Mga Animation";
+"Disallow glass buttons" = "Huwag payagan ang glass button";
+"Stops SpringBoard buttons from using the Liquid Glass material." = "Pinipigilan ang mga SpringBoard button na gamitin ang Liquid Glass material.";
+"Disallow glass on the Lock Screen" = "Huwag payagan ang glass sa Lock Screen";
+"Turns off the Liquid Glass treatment across the Lock Screen." = "Ina-off ang Liquid Glass treatment sa buong Lock Screen.";
+"Disable icon fly-in animation" = "I-disable ang icon fly-in animation";
+"Skips the animation of Home Screen icons flying in after unlocking or closing an app." = "Nilalaktawan ang animation ng mga Home Screen icon na lumilipad papasok pagkatapos mag-unlock o magsara ng app.";
+
+/* Skip apps + Configuration Profiles */
+"Skip Clock" = "Laktawan ang Clock";
+"Skip Calendar" = "Laktawan ang Calendar";
+"Leave These Apps Alone" = "Huwag Galawin ang mga App na Ito";
+"Clock and Calendar animate their icons (seconds hand, today’s date). Theming them freezes that, so they are skipped by default." = "Nag-a-animate ang Clock at Calendar ng kanilang mga icon (second hand, petsa ngayon). Na-freeze ito kapag na-theme, kaya nilalaktawan ang mga ito bilang default.";
+"Configuration Profiles" = "Mga Configuration Profile";
+"Edit restriction & supervision switches" = "I-edit ang mga restriction at supervision switch";
+"Edit the restriction and supervision switches stored in the device configuration profiles. Originals are backed up before the first change." = "I-edit ang mga restriction at supervision switch na naka-store sa device configuration profiles. Naka-backup ang mga orihinal bago ang unang pagbabago.";
+"Restrictions (UserSettings)" = "Mga Restriction (UserSettings)";
+"Supervision (CloudConfigurationDetails)" = "Supervision (CloudConfigurationDetails)";
+"Changes here take effect after you reboot the device." = "Nagkakabisa ang mga pagbabago dito pagkatapos mong i-reboot ang device.";
+"Loading…" = "Nilo-load…";
+"No editable switches were found." = "Walang nakitang mae-edit na switch.";
+"%d switches" = "%d na switch";
+"Search switches" = "Maghanap ng switch";
+"Restore original" = "Ibalik ang orihinal";
+"Restore original profile?" = "Ibalik ang orihinal na profile?";
+"Writes the backed-up copy from before your first edit." = "Isinusulat ang naka-backup na kopya mula bago ang iyong unang edit.";
+"Reboot to apply." = "I-reboot para i-apply.";
+"Saved." = "Na-save.";
+"Saved. Reboot your device to apply the changes." = "Na-save. I-reboot ang iyong device para i-apply ang mga pagbabago.";
+"%@ was not found on this device." = "Hindi nakita ang %@ sa device na ito.";
+"%@ could not be read." = "Hindi mabasa ang %@.";
+
+/* Experimental iOS 27.3 tweaks */
+"These keys are from iOS 27.3. They are unlocked here for every user to try, but may have no effect on earlier versions." = "Mula sa iOS 27.3 ang mga key na ito. Naka-unlock ang mga ito dito para subukan ng bawat user, ngunit maaaring walang epekto sa mga naunang bersyon.";
+"Force all apps to support limited resizing" = "Pilitin lahat ng app na suportahan ang limitadong pag-resize";
+"Lets every app be resized into the new limited window sizes, even apps that do not opt in." = "Pinapayagan ang bawat app na ma-resize sa mga bagong limitadong window size, kahit ang mga app na hindi nag-opt in.";
+"Force Butterfly" = "Pilitin ang Butterfly";
+"Forces the internal “Butterfly” layout mode on." = "Pinipilit na i-on ang internal na “Butterfly” layout mode.";
+"Show Home Screen search button" = "Ipakita ang search button sa Home Screen";
+"Shows the Search button above the dock on the Home Screen." = "Ipinapakita ang Search button sa itaas ng dock sa Home Screen.";
+"Horizontal Reachability" = "Horizontal Reachability";
+"Enables horizontal Reachability on devices that support it." = "Pinapagana ang horizontal Reachability sa mga device na sumusuporta rito.";
+"Require fresh touch" = "Mangailangan ng fresh touch";
+"Requires a new, fresh touch before certain gestures are recognized." = "Nangangailangan ng bago, sariwang touch bago makilala ang ilang gesture.";
+"Support vertical bars" = "Suportahan ang vertical bars";
+"Enables the vertical status-bar layout where supported." = "Pinapagana ang vertical status-bar layout kung saan suportado.";
+"Show hinge angle HUD" = "Ipakita ang hinge angle HUD";
+"Shows a developer overlay with the device hinge angle (foldable hardware)." = "Nagpapakita ng developer overlay na may hinge angle ng device (foldable hardware).";
+"Single-tap status bar opens Control Center" = "Binubuksan ng single-tap sa status bar ang Control Center";
+"Opens Control Center with a single tap on the status bar instead of a swipe." = "Binubuksan ang Control Center sa isang tap sa status bar sa halip na swipe.";
+
+/* Dialer Theme */
+"Dialer Theme" = "Dialer Theme";
+"Replace the Phone dialpad key artwork" = "Palitan ang artwork ng Phone dialpad key";
+"Could not find the Phone app's dialer cache. Open the Phone app once, then try again." = "Hindi mahanap ang dialer cache ng Phone app. Buksan ang Phone app minsan, tapos subukang muli.";
+"No dialer key images were found to theme." = "Walang nakitang dialer key image na ihe-theme.";
+"No dialer backup is available." = "Walang available na dialer backup.";
+"Discard changes" = "Itapon ang mga pagbabago";
+"Reload current keys" = "I-reload ang kasalukuyang mga key";
+"Restore original dialer keys" = "Ibalik ang orihinal na mga dialer key";
+"Restore original dialer keys?" = "Ibalik ang orihinal na mga dialer key?";
+"Writes the backed-up original key images. Open the Phone app and switch appearance afterwards." = "Isinusulat ang mga naka-backup na orihinal na key image. Buksan ang Phone app at magpalit ng appearance pagkatapos.";
+"Tap a key to pick an image, then Apply. Images are resized to the original key size." = "I-tap ang key para pumili ng larawan, tapos i-apply. Nire-resize ang mga larawan sa orihinal na laki ng key.";
+"Done. Open the Phone app and switch its appearance (or restart) until the new keys appear. Do not force-quit the Phone app." = "Tapos na. Buksan ang Phone app at magpalit ng appearance (o i-restart) hanggang lumabas ang mga bagong key. Huwag i-force-quit ang Phone app.";
+
+/* Change Resolution + passcode-to-dialer */
+"Change Resolution" = "Palitan ang Resolution";
+"Set a custom render resolution" = "Magtakda ng custom render resolution";
+"Resolution" = "Resolution";
+"This device" = "Device na ito";
+"Current override" = "Kasalukuyang override";
+"New resolution" = "Bagong resolution";
+"Choose a preset" = "Pumili ng preset";
+"Width" = "Lapad";
+"Height" = "Taas";
+"Apply resolution" = "I-apply ang resolution";
+"Apply this resolution?" = "I-apply ang resolution na ito?";
+"Restore original resolution" = "Ibalik ang orihinal na resolution";
+"Restore original resolution?" = "Ibalik ang orihinal na resolution?";
+"Width 320–4096, height 480–4096. Portrait pixel values (e.g. 1179 × 2556)." = "Lapad 320–4096, taas 480–4096. Portrait pixel values (hal. 1179 × 2556).";
+"Changing the resolution can make the UI blurry or unusable. Respring or reboot to apply, and use Restore if anything looks wrong." = "Maaaring maging malabo o hindi magamit ang UI kapag binago ang resolution. Mag-respring o mag-reboot para i-apply, at gamitin ang Restore kung may mukhang mali.";
+"The original plist is backed up first. Respring or reboot to see the change." = "Naka-backup muna ang orihinal na plist. Mag-respring o mag-reboot para makita ang pagbabago.";
+"Writes back the original plist (or removes it if it did not exist). Respring or reboot to apply." = "Isinusulat muli ang orihinal na plist (o inaalis kung wala ito dati). Mag-respring o mag-reboot para i-apply.";
+"Resolution set to " = "Naitakda ang resolution sa ";
+"Respring or reboot to apply." = "Mag-respring o mag-reboot para i-apply.";
+"Original resolution restored. Respring or reboot to apply." = "Naibalik ang orihinal na resolution. Mag-respring o mag-reboot para i-apply.";
+"Presets" = "Mga Preset";
+"Model or dimensions" = "Model o dimensyon";
+"Similar aspect ratio" = "Magkatulad na aspect ratio";
+"Other iPhones" = "Ibang mga iPhone";
+"iPads" = "Mga iPad";
+"Custom dimensions" = "Custom na dimensyon";
+"Resolution is out of the safe range (320×480 to 4096×4096)." = "Wala sa safe range (320×480 hanggang 4096×4096) ang resolution.";
+"The resolution override could not be verified after writing." = "Hindi ma-verify ang resolution override pagkatapos isulat.";
+"No resolution backup is available." = "Walang available na resolution backup.";
+"Use a passcode theme" = "Gumamit ng passcode theme";
+"Passcode Themes" = "Mga Passcode Theme";
+"No saved passcode themes. Create one in Passcode Theme first." = "Walang naka-save na passcode theme. Gumawa muna ng isa sa Passcode Theme.";
+
+/* Update notification */
+"Update available: %@" = "May available na update: %@";
+"You have %@. Tap to view the release." = "Mayroon kang %@. I-tap para tingnan ang release.";
+"Get update" = "Kunin ang update";
+"Dismiss" = "I-dismiss";
+"Check for updates" = "Mag-check ng update";
+"You’re up to date." = "Updated ka na.";
+"Current version: %@" = "Kasalukuyang bersyon: %@";
+
+/* Solarium / explicit-bool tweaks */
+
+/* Glass specular/shadow toggles + notification idle timer */
+"sec" = "seg";
+"Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in seconds below." = "Minimum na oras na nananatiling idle ang Lock Screen bago ito mag-dim/mag-lock. Naka-store sa segundo; itakda ito sa segundo sa ibaba.";
+
+/* Internet Sharing + icon visibility + snapshots/auto-dim */
+"Value" = "Halaga";
+"Disable app snapshots" = "I-disable ang app snapshots";
+"Stops SpringBoard from taking the App Switcher preview snapshots when you leave an app." = "Pinipigilan ang SpringBoard na kumuha ng App Switcher preview snapshot kapag umalis ka sa isang app.";
+"Disable auto-dim" = "I-disable ang auto-dim";
+"Stops the screen from automatically dimming before it locks." = "Pinipigilan ang screen na awtomatikong mag-dim bago ito mag-lock.";
+
+/* Internet sharing detail (mirrored) */
+
+/* Internet sharing detail (GlobalPreferences) */
+
+/* Sandbox token (blobswap) */
+"Paste Token from Clipboard" = "I-paste ang Token mula sa Clipboard";
+"Clear Imported Tokens" = "I-clear ang mga Na-import na Token";
+"Imported tokens cleared." = "Na-clear ang mga na-import na token.";
+"Activation Helper" = "Activation Helper";
+"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "I-paste ang sandbox token na kinopya mula sa blobswap hotd0g helper para makapagpatakbo ang Samae gamit ang anumang Bundle ID nang hindi kailangan ang eksaktong profile App ID.";
+"Active Token Paths" = "Mga Active na Token Path";
+"Sandbox Token (blobswap)" = "Sandbox Token (blobswap)";
+"Clipboard is empty." = "Walang laman ang clipboard.";
+"Token imported and activated." = "Na-import at na-activate ang token.";
+"Invalid or expired sandbox token." = "Invalid o expired na sandbox token.";
+"Sandbox Token" = "Sandbox Token";
+"Run under any Bundle ID with a blobswap token" = "Magpatakbo sa ilalim ng anumang Bundle ID gamit ang blobswap token";
+
+/* SBDisableProximity + System Actions */
+"Disable proximity sensor" = "I-disable ang proximity sensor";
+"Screen Time" = "Screen Time";
+"Neutralize Screen Time Agent" = "I-neutralize ang Screen Time Agent";
+"Screen Time Agent neutralized." = "Na-neutralize ang Screen Time Agent.";
+"Restore Screen Time Agent" = "Ibalik ang Screen Time Agent";
+"Screen Time Agent restored." = "Naibalik ang Screen Time Agent.";
+"watchOS Compatibility" = "watchOS Compatibility";
+"Enable watchOS Compatibility" = "Paganahin ang watchOS Compatibility";
+"watchOS compatibility keys written." = "Naisulat ang mga watchOS compatibility key.";
+"Restore NanoRegistry" = "Ibalik ang NanoRegistry";
+"NanoRegistry restored." = "Naibalik ang NanoRegistry.";
+"Writes the NanoRegistry pairing keys to com.apple.NanoRegistry.plist, creating the file if it is missing. A reboot is required." = "Isinusulat ang mga NanoRegistry pairing key sa com.apple.NanoRegistry.plist, gumagawa ng file kung wala ito. Kailangan ng reboot.";
+"System Actions" = "Mga System Action";
+"Screen Time & watchOS compatibility" = "Screen Time at watchOS compatibility";
+"The file could not be verified after writing." = "Hindi ma-verify ang file pagkatapos isulat.";
+
+/* Lock Screen footnote */
+"Lock Screen Footnote" = "Lock Screen Footnote";
+"Set the text shown at the bottom of the Lock Screen (LockScreenFootnote)." = "Itakda ang tekstong ipinapakita sa ibaba ng Lock Screen (LockScreenFootnote).";
+"Footnote text" = "Teksto ng footnote";
+"Leave empty to remove the footnote. Changes take effect after you reboot." = "Iwang blangko para alisin ang footnote. Nagkakabisa ang mga pagbabago pagkatapos mong mag-reboot.";
+
+/* Gestures / Diagnostics / Developer keys */
+"Gestures" = "Mga Gesture";
+"Enable gestures" = "Paganahin ang mga gesture";
+"Writes the GesturesEnabled preference." = "Isinusulat ang GesturesEnabled preference.";
+"Wake gesture haptic" = "Wake gesture haptic";
+"Plays a haptic tap when the raise-to-wake gesture fires (CoreMotion)." = "Nagpapatugtog ng haptic tap kapag nag-fire ang raise-to-wake gesture (CoreMotion).";
+"App Store debug gesture" = "App Store debug gesture";
+"Enables the hidden debug gesture in the App Store app." = "Pinapagana ang nakatagong debug gesture sa App Store app.";
+"iMessage diagnostics" = "iMessage diagnostics";
+"Enables the iMessage diagnostics logging preference." = "Pinapagana ang iMessage diagnostics logging preference.";
+"IDS diagnostics" = "IDS diagnostics";
+"Enables the Identity Services (IDS) diagnostics logging preference." = "Pinapagana ang Identity Services (IDS) diagnostics logging preference.";
+"VC diagnostics" = "VC diagnostics";
+"Enables the FaceTime/VideoConference diagnostics logging preference." = "Pinapagana ang FaceTime/VideoConference diagnostics logging preference.";
+"Visualize touches" = "I-visualize ang mga touch";
+"Shows on-screen touch points system-wide (backboardd)." = "Ipinapakita ang on-screen touch points sa buong system (backboardd).";
+"Hide Apple logo on launch" = "Itago ang Apple logo sa paglulunsad";
+"Hides the Apple logo shown during boot/launch (backboardd)." = "Itinatago ang Apple logo na ipinapakita habang nagbu-boot/naglu-launch (backboardd).";
+
+/* System aperture + RSSI */
+"Always render aperture fill on GPU" = "Palaging i-render ang aperture fill sa GPU";
+"Forces the system aperture (Dynamic Island) fill to always render on the GPU." = "Pinipilit ang system aperture (Dynamic Island) fill na palaging i-render sa GPU.";
+"Never render aperture fill on GPU" = "Huwag kailanman i-render ang aperture fill sa GPU";
+"Forces the system aperture (Dynamic Island) fill to never render on the GPU." = "Pinipilit ang system aperture (Dynamic Island) fill na huwag kailanman i-render sa GPU.";
+"Show aperture on cloned displays" = "Ipakita ang aperture sa mga cloned display";
+"Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned." = "Pinananatiling nakikita ang system aperture (Dynamic Island) kapag naka-mirror/clone ang display.";
+"Show signal RSSI" = "Ipakita ang signal RSSI";
+"Replaces the signal bars with the numeric RSSI (dBm) value in the status bar." = "Pinapalitan ang signal bars ng numeric na RSSI (dBm) value sa status bar.";
+
+/* SBDisableProximity detail */
+
+/* WebClip removal */
+"Couldn't remove the WebClip. Reboot the device and try the restore again." = "Hindi maalis ang WebClip. I-reboot ang device at subukang muli ang restore.";
+
+/* SBDisableProximity tri-state */
+"Controls SBDisableProximity. Starts unset (nothing written) — tap the button to pick true or false, or back to unset to remove it." = "Kinokontrol ang SBDisableProximity. Nagsisimulang unset (walang isinusulat) — i-tap ang button para pumili ng true o false, o bumalik sa unset para alisin ito.";
+
+/* Cleaner */
+"App Caches" = "Mga App Cache";
+"Free cached data per app" = "Magbakante ng cached data bawat app";
+"Logs" = "Mga Log";
+"Scan Logs" = "I-scan ang mga Log";
+"Clean Logs" = "Linisin ang mga Log";
+"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "Kini-clear ang /var/mobile/Library/Logs (crash, diagnostic at system logs). Ligtas alisin.";
+"Cleaner" = "Cleaner";
+"Free app caches and logs" = "Magbakante ng app caches at logs";
+"No app caches found. Tap Scan." = "Walang nakitang app cache. I-tap ang Scan.";
+"Clean all (%@)" = "Linisin lahat (%@)";
+"%d apps" = "%d na app";
+"Scan" = "I-scan";
+"Scanning…" = "Nag-ii-scan…";
+"Cleaning…" = "Nililinis…";
+"Freed %@." = "Nagbakante ng %@.";
+
+/* Dialer reset */
+"Reset keys (delete cache)" = "I-reset ang mga key (burahin ang cache)";
+"Reset dialer keys?" = "I-reset ang mga dialer key?";
+"Reset" = "I-reset";
+"Deletes the TelephonyUI-10 cache folder and restarts SpringBoard. iOS rebuilds the stock keys the next time you open the dialer." = "Binubura ang TelephonyUI-10 cache folder at nire-restart ang SpringBoard. Muling binubuo ng iOS ang mga stock key sa susunod mong pagbukas ng dialer.";
+
+/* GlobalPreferences wait message + clock icon */
+"Stops the live second hand on the Home Screen Clock app icon." = "Pinipigil ang live na second hand sa Clock app icon sa Home Screen.";
+"Saved to GlobalPreferences and verified on disk. Wait 1–2 minutes for the change to settle, then force-restart your device (don’t respring) to apply it." = "Na-save sa GlobalPreferences at na-verify sa disk. Maghintay ng 1–2 minuto para tumalab ang pagbabago, tapos i-force-restart ang iyong device (huwag mag-respring) para i-apply.";
+"Original GlobalPreferences restored and verified on disk. Wait 1–2 minutes, then force-restart your device (don’t respring) to apply it." = "Naibalik ang orihinal na GlobalPreferences at na-verify sa disk. Maghintay ng 1–2 minuto, tapos i-force-restart ang iyong device (huwag mag-respring) para i-apply.";
+
+/* Hide themed icon labels */
+"Hide labels on themed apps" = "Itago ang mga label sa mga themed app";
+"Removes the name under each themed icon. Applies to icons you theme from now on; re-apply a theme to update existing ones." = "Inaalis ang pangalan sa ilalim ng bawat themed icon. Nalalapat sa mga icon na ihe-theme mo mula ngayon; i-apply muli ang theme para i-update ang mga umiiral na.";
+
+/* Cleaner cache kinds */
+"App Data" = "App Data";
+"App Groups" = "Mga App Group";
+"Extensions" = "Mga Extension";
+
+/* CarPlay Wallpaper */
+"CarPlay Wallpaper" = "CarPlay Wallpaper";
+"Replace the CarPlay wallpapers" = "Palitan ang mga CarPlay wallpaper";
+"Quick Start" = "Quick Start";
+"Pick a photo for a wallpaper slot, then Apply. Your image is rendered into the slot's exact size. Reconnect CarPlay to see it." = "Pumili ng larawan para sa isang wallpaper slot, tapos i-apply. Nire-render ang iyong larawan sa eksaktong laki ng slot. Ikonekta muli ang CarPlay para makita ito.";
+"No CarPlay wallpaper cache was found yet. Connect to CarPlay once so it generates the wallpapers." = "Wala pang nakitang CarPlay wallpaper cache. Kumonekta sa CarPlay minsan para makabuo ito ng mga wallpaper.";
+"Wallpaper slots" = "Mga wallpaper slot";
+"Dark and Light are the two CarPlay appearances. Each slot keeps a backup you can restore." = "Ang Dark at Light ang dalawang CarPlay appearance. Nagtatago ang bawat slot ng backup na maibabalik mo.";
+"Channel order" = "Pagkakasunod ng channel";
+"If the applied wallpaper's colors look swapped (red/blue), switch the channel order and apply again." = "Kung mukhang nagkapalit ang mga kulay ng na-apply na wallpaper (pula/asul), palitan ang pagkakasunod ng channel at i-apply muli.";
+"Pick" = "Pumili";
+"Applied. Reconnect CarPlay to see the new wallpaper." = "Na-apply. Ikonekta muli ang CarPlay para makita ang bagong wallpaper.";
+"Restored. Reconnect CarPlay to see the original." = "Naibalik. Ikonekta muli ang CarPlay para makita ang orihinal.";
+"Connect to CarPlay once" = "Kumonekta sa CarPlay minsan";
+"Plug into your car (or wireless CarPlay) so iOS generates the wallpaper cache. Then come back here." = "Iksaksak sa iyong sasakyan (o wireless CarPlay) para makabuo ang iOS ng wallpaper cache. Tapos bumalik dito.";
+"Pick your images" = "Pumili ng iyong mga larawan";
+"Tap Pick next to the Dark and/or Light slot and choose a photo. It's cropped to fill the slot's exact size." = "I-tap ang Pick sa tabi ng Dark at/o Light na slot at pumili ng larawan. Kini-crop ito para mapuno ang eksaktong laki ng slot.";
+"Your photo overwrites that wallpaper's cache file. The original is backed up so you can restore it any time." = "Ino-overwrite ng iyong larawan ang cache file ng wallpaper na iyon. Naka-backup ang orihinal kaya maibabalik mo ito anumang oras.";
+"Reconnect CarPlay" = "Ikonekta muli ang CarPlay";
+"Disconnect and reconnect CarPlay (or restart the head unit) to see the new wallpaper." = "Idiskonekta at ikonekta muli ang CarPlay (o i-restart ang head unit) para makita ang bagong wallpaper.";
+
+/* Appearance labels */
+"Dark" = "Dark";
+"Light" = "Light";
+
+
+/* PosterBoard — remove installed wallpapers */
+"Remove installed wallpapers" = "Alisin ang mga naka-install na wallpaper";
+"Remove installed wallpapers?" = "Alisin ang mga naka-install na wallpaper?";
+"Remove" = "Alisin";
+"This clears the wallpaper descriptors on the device. Open PosterBoard afterwards and close it from the App Switcher to finish." = "Kini-clear nito ang mga wallpaper descriptor sa device. Buksan ang PosterBoard pagkatapos at isara ito mula sa App Switcher para matapos.";
+"Removed installed wallpapers. Open PosterBoard, then close it from the App Switcher to finish." = "Naalis ang mga naka-install na wallpaper. Buksan ang PosterBoard, tapos isara ito mula sa App Switcher para matapos.";
+"Deletes every wallpaper descriptor this app wrote to PosterBoard. Use this to clear duplicates from applying a pack more than once." = "Binubura ang bawat wallpaper descriptor na isinulat ng app na ito sa PosterBoard. Gamitin ito para i-clear ang mga duplicate mula sa pag-apply ng pack nang higit sa isang beses.";
+
+/* PosterBoard — per-item delete */
+"Remove all wallpapers" = "Alisin lahat ng wallpaper";
+"Installed wallpapers" = "Mga naka-install na wallpaper";
+"Swipe a wallpaper to delete just that one, or remove all at once. Open PosterBoard and close it from the App Switcher afterwards." = "Mag-swipe ng wallpaper para burahin iyon lang, o alisin lahat nang sabay. Buksan ang PosterBoard at isara ito mula sa App Switcher pagkatapos.";
+
+/* Resolution — Mac/QuickTime recovery warning */
+"Before applying, connect your device to your Mac and tap Trust. If the screen ever goes black, open QuickTime Player on the Mac (File ▸ New Movie Recording, then pick your device) to see the screen so you can restore the resolution — or at least back up your files." = "Bago mag-apply, ikonekta ang iyong device sa Mac at i-tap ang Trust. Kung mag-black ang screen, buksan ang QuickTime Player sa Mac (File ▸ New Movie Recording, tapos piliin ang device mo) para makita ang screen at maibalik ang resolution — o kahit i-back up man lang ang iyong mga file.";
+
+/* SpringBoard — status bar / display / developer keys */
+"Show recording status bar override" = "Ipakita ang recording status bar override";
+"Shows the status bar override indicator while the screen is being recorded." = "Ipinapakita ang status bar override indicator habang nire-record ang screen.";
+"Hide screen-sharing status bar override" = "Itago ang screen-sharing status bar override";
+"Suppresses the status bar override that appears on this device during screen sharing." = "Pinipigil ang status bar override na lumalabas sa device na ito habang nag-share ng screen.";
+"Force landscape override" = "Pilitin ang landscape override";
+"Forces SpringBoard to allow landscape orientation on devices that normally stay portrait." = "Pinipilit ang SpringBoard na payagan ang landscape orientation sa mga device na karaniwang nananatiling portrait.";
+"Visualize hit-test regions" = "I-visualize ang mga hit-test region";
+"Outlines touch hit-test regions on screen system-wide (backboardd)." = "Ini-outline ang mga touch hit-test region sa screen sa buong system (backboardd).";
+"Visualize mouse pointer" = "I-visualize ang mouse pointer";
+"Shows a debug overlay for the mouse/trackpad pointer (backboardd)." = "Nagpapakita ng debug overlay para sa mouse/trackpad pointer (backboardd).";
+"Show build number" = "Ipakita ang build number";
+"Shows the iOS build number overlaid on screen (backboardd)." = "Ipinapakita ang iOS build number na naka-overlay sa screen (backboardd).";
+
+/* SpringBoard — Wi-Fi UI keys */
+"Wi-Fi" = "Wi-Fi";
+"Show Wi-Fi Aware UI" = "Ipakita ang Wi-Fi Aware UI";
+"Reveals the hidden Wi-Fi Aware interface in Settings." = "Inilalantad ang nakatagong Wi-Fi Aware interface sa Settings.";
+"Show Wi-Fi UI" = "Ipakita ang Wi-Fi UI";
+"Reveals additional hidden Wi-Fi interface options in Settings." = "Inilalantad ang karagdagang nakatagong Wi-Fi interface options sa Settings.";
+
+/* PosterBoard — video wallpaper import */
+"The video is too long. Use a clip up to %d seconds." = "Masyadong mahaba ang video. Gumamit ng clip na hanggang %d segundo.";
+"Could not read a video track from that file." = "Hindi mabasa ang video track mula sa file na iyon.";
+"The video wallpaper template is missing from the app bundle." = "Nawawala ang video wallpaper template sa app bundle.";
+"Loop back and forth" = "Mag-loop paroo't parito";
+"Import a video" = "Mag-import ng video";
+"Video wallpaper" = "Video wallpaper";
+"Turns a short video (up to 12 seconds) into a PosterBoard wallpaper. The template is iPad-oriented (810 × 1080); it still installs on iPhone but may be cropped." = "Ginagawang PosterBoard wallpaper ang isang maikling video (hanggang 12 segundo). Ang template ay para sa iPad (810 × 1080); nai-install pa rin ito sa iPhone ngunit maaaring ma-crop.";
+"Could not load that video." = "Hindi ma-load ang video na iyon.";
+"Video wallpaper added. Open PosterBoard, then close it from the App Switcher to finish." = "Naidagdag ang video wallpaper. Buksan ang PosterBoard, tapos isara ito mula sa App Switcher para matapos.";
+
+/* Status bar reset + What's New */
+"could not delete " = "hindi mabura ";
+"Resetting…" = "Nire-reset…";
+"Status bar override deleted. Reboot your device without respringing to apply." = "Nabura ang status bar override. I-reboot ang iyong device nang hindi nagre-respring para i-apply.";
+"Status bar override deleted. Refresh SpringBoard to apply." = "Nabura ang status bar override. I-refresh ang SpringBoard para i-apply.";
+"Reset status bar" = "I-reset ang status bar";
+"Reset fully deletes the status bar override file so iOS falls back to the real status bar." = "Ganap na binubura ng Reset ang status bar override file para bumalik ang iOS sa totoong status bar.";
+"What’s New" = "Ano ang Bago";
+"Version %@" = "Bersyon %@";
+"Video wallpapers" = "Mga video wallpaper";
+"Import a short video and turn it into a PosterBoard wallpaper." = "Mag-import ng maikling video at gawing PosterBoard wallpaper.";
+"Manage installed wallpapers" = "Pamahalaan ang mga naka-install na wallpaper";
+"Delete wallpapers one at a time or clear them all, with duplicates prevented." = "Magbura ng wallpaper nang isa-isa o i-clear lahat, na may pag-iwas sa duplicate.";
+"Fully delete the status bar override in one tap." = "Ganap na burahin ang status bar override sa isang tap.";
+"New Wi-Fi & SpringBoard keys" = "Bagong Wi-Fi at SpringBoard keys";
+"Added Wi-Fi UI options and more status bar, display and developer toggles." = "Nagdagdag ng Wi-Fi UI options at mas marami pang status bar, display at developer toggle.";
+"Glass icons by default" = "Glass icons bilang default";
+"Tool icons now use Liquid Glass out of the box." = "Gumagamit na ngayon ang tool icons ng Liquid Glass bilang default.";
+
+/* Cleaner — scan progress */
+"Scanning… %d of %d" = "Nag-ii-scan… %d ng %d";
+
+/* Resolution — reset (delete plist) */
+"Reset resolution" = "I-reset ang resolution";
+"Reset resolution?" = "I-reset ang resolution?";
+"Reset fully deletes the resolution plist so iOS falls back to the device's native resolution." = "Ganap na binubura ng Reset ang resolution plist para bumalik ang iOS sa native resolution ng device.";
+"Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "Binubura nang buo ang resolution plist at kini-clear ang backup nito. Mag-respring o mag-reboot para i-apply.";
+"Resolution plist deleted. Respring or reboot to apply." = "Nabura ang resolution plist. Mag-respring o mag-reboot para i-apply.";
+"could not delete the resolution plist" = "hindi mabura ang resolution plist";
+
+/* SpringBoard — turned-off restart guidance */
+"Turned options off and verified on disk. Force-restart your device now — don’t respring and don’t wait, or iOS may write the old values back." = "Na-off ang mga opsyon at na-verify sa disk. I-force-restart ang iyong device ngayon — huwag mag-respring at huwag maghintay, o maaaring isulat muli ng iOS ang mga lumang value.";
+
+/* Settings — re-assert writes option + revert alert */
+"Re-assert tweak changes" = "I-re-assert ang mga pagbabago sa tweak";
+"Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower — turn on only if changes don't stick." = "Isinusulat ang mga GlobalPreferences tweak nang maraming beses para hindi ma-revert ng iOS, at binabalaan ka kung isinusulat itong muli ng system. Mas mabagal — i-on lang kung hindi natutuloy ang mga pagbabago.";
+"iOS wrote the old values back right after saving — the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more." = "Isinulat muli ng iOS ang mga lumang value pagkatapos mag-save — ni-revert ng system ang pagbabago. I-force-restart ang iyong device ngayon; kung patuloy itong nagre-revert, mag-apply muli.";
+
+// Liquid Glass
+"Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "Glass redesign para sa WeChat, QQ, X, Weibo, Taobao, RED";
+"Checking installed apps…" = "Sinusuri ang mga naka-install na app…";
+"File access isn't set up yet." = "Hindi pa naka-set up ang file access.";
+"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Buksan ang Tools → Set Up Access at pumili ng kahit anong folder sa ilalim ng On My iPhone, o mag-import ng Sandbox Token. Sinusubukan muna ng Samae na makahanap ng isa nang awtomatiko.";
+"The helper service is unavailable right now." = "Hindi available ang helper service sa ngayon.";
+"Try again" = "Subukang muli";
+"Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "Ganap na isara ang app bago mag-toggle, tapos i-force-restart ang iyong device para hindi isulat muli ng system ang mga lumang value.";
+"WeChat not found, or never signed in." = "Hindi nakita ang WeChat, o hindi pa kailanman nag-sign in.";
+"QQ not detected, or never signed in." = "Hindi na-detect ang QQ, o hindi pa kailanman nag-sign in.";
+"Account" = "Account";
+"Other apps" = "Ibang mga app";
+"Not installed" = "Hindi naka-install";
+"%@ turned on. Fully quit the app, then force-restart your device." = "Na-on ang %@. Ganap na isara ang app, tapos i-force-restart ang iyong device.";
+"%@ turned off. Fully quit the app, then force-restart your device." = "Na-off ang %@. Ganap na isara ang app, tapos i-force-restart ang iyong device.";
+"Couldn't apply the change. Make sure the app is fully closed and try again." = "Hindi mailapat ang pagbabago. Tiyaking ganap na nakasara ang app at subukang muli.";
+"Full file access (unsandboxed)." = "Buong file access (unsandboxed).";
+"File access via imported token." = "File access sa pamamagitan ng na-import na token.";
+"File access via carrier folder." = "File access sa pamamagitan ng carrier folder.";
+"No file-access route yet." = "Wala pang file-access route.";
+
+// Liquid Glass (X)
+"Enable the X (Twitter) glass redesign" = "Paganahin ang X (Twitter) glass redesign";
+"X not found, or never signed in." = "Hindi nakita ang X, o hindi pa kailanman nag-sign in.";
+"X turned on. Fully quit X, then force-restart your device." = "Na-on ang X. Ganap na isara ang X, tapos i-force-restart ang iyong device.";
+"X turned off. Fully quit X, then force-restart your device." = "Na-off ang X. Ganap na isara ang X, tapos i-force-restart ang iyong device.";
+"Couldn't apply the change. Make sure X is fully closed and try again." = "Hindi mailapat ang pagbabago. Tiyaking ganap na nakasara ang X at subukang muli.";
+
+// Access status
+"Automatic (On My iPhone)" = "Awtomatiko (On My iPhone)";
+"Full access — no sandbox" = "Buong access — walang sandbox";
+"Connected via sandbox token" = "Konektado sa pamamagitan ng sandbox token";
+"Connected automatically" = "Konektado nang awtomatiko";
+"Access Connected" = "Nakakonekta ang Access";
+
+// Icon Themes
+"Theme your app icons & auto-hide originals" = "I-theme ang iyong app icons at awtomatikong itago ang orihinal";
+"Paste" = "I-paste";
+"Default" = "Default";
+"Theme source" = "Pinagmulan ng theme";
+
+// Liquid Glass (system)
+"System glass" = "System glass";
+"Native iOS Liquid Glass switches. Tap Apply, then force-restart your device." = "Mga native iOS Liquid Glass switch. I-tap ang Apply, tapos i-force-restart ang iyong device.";
+"Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Buksan ang Settings → Set Up Access at pumili ng kahit anong folder sa ilalim ng On My iPhone, o mag-import ng Sandbox Token. Sinusubukan muna ng Samae na makahanap ng isa nang awtomatiko.";
+
+/* Session additions: themes, Control Center, floating tab bar */
+"Theme" = "Theme";
+"Automatic" = "Awtomatiko";
+"Glass switches for the system and X" = "Glass switches para sa system at X";
+"Accent color for Samae, with presets drawn from the app icon. Light/Dark applies to Samae only." = "Accent color para sa Samae, na may mga preset na kinuha mula sa app icon. Nalalapat ang Light/Dark sa Samae lang.";
+"Default Blue" = "Default Blue";
+"Glass Blue" = "Glass Blue";
+"Glass Lavender" = "Glass Lavender";
+"Glass Pink" = "Glass Pink";
+"Glass Peach" = "Glass Peach";
+"Glass Mint" = "Glass Mint";
+"Control Center" = "Control Center";
+"Icon font size" = "Laki ng icon font";
+"Point size of the Control Center icon glyphs." = "Point size ng mga Control Center icon glyph.";
+"Icon font weight" = "Timbang ng icon font";
+"Glyph weight, 0 (light) to 1 (bold)." = "Timbang ng glyph, 0 (light) hanggang 1 (bold).";
+"Icon vertical offset" = "Vertical offset ng icon";
+"Moves the glyph up (negative) or down (positive)." = "Inilalipat ang glyph pataas (negative) o pababa (positive).";
+"Icon image scale" = "Scale ng icon image";
+"Scale factor for the glyph image." = "Scale factor para sa glyph image.";
+"Text line alignment" = "Alignment ng text line";
+"Baseline alignment" = "Baseline alignment";
+"left, center or right." = "kaliwa, gitna o kanan.";
+"pt" = "pt";
+"x" = "×";
+"Floating tab bar" = "Floating tab bar";
+"Uses the floating Liquid Glass tab bar in apps that support it. Force-restart after applying." = "Gumagamit ng floating Liquid Glass tab bar sa mga app na sumusuporta rito. Mag-force-restart pagkatapos mag-apply.";
+"Experimental — these Control Center icon-layout values may have no effect on some builds. Enable a key, adjust it, then Apply and force-restart." = "Eksperimental — maaaring walang epekto ang mga Control Center icon-layout value na ito sa ilang build. Mag-enable ng key, i-adjust ito, tapos mag-Apply at mag-force-restart.";
+
+/* 2.2 What's New */
+"Real app names everywhere" = "Totoong app names kahit saan";
+"App icons in Badges & Cleaner" = "App icons sa Badges at Cleaner";
+"App themes" = "Mga app theme";
+"Control Center layout" = "Control Center layout";
+"More translations" = "Mas maraming pagsasalin";
+"App names now come from the LaunchServices store, so Badges and Cleaner show the right names on iOS 27." = "Nagmumula na ngayon ang mga app name sa LaunchServices store, kaya ipinapakita ng Badges at Cleaner ang tamang pangalan sa iOS 27.";
+"Each app now shows its real icon next to its name." = "Ipinapakita na ngayon ng bawat app ang totoong icon nito sa tabi ng pangalan.";
+"Pick an accent color with presets matched to the app icon, plus Light or Dark." = "Pumili ng accent color na may mga preset na tumutugma sa app icon, kasama ang Light o Dark.";
+"Toggle the Liquid Glass floating tab bar from the Liquid Glass page." = "I-toggle ang Liquid Glass floating tab bar mula sa Liquid Glass page.";
+"New Control Center group: tweak icon size, weight, offset, scale and alignment." = "Bagong Control Center group: i-tweak ang laki, timbang, offset, scale at alignment ng icon.";
+"Every new option is translated across all supported languages." = "Isinalin ang bawat bagong opsyon sa lahat ng suportadong wika.";
+
+/* Theme: card & background */
+"Card color" = "Kulay ng card";
+"Card opacity" = "Opacity ng card";
+"Reset card style" = "I-reset ang istilo ng card";
+"Choose background photo" = "Pumili ng background photo";
+"Change background photo" = "Palitan ang background photo";
+"Remove background photo" = "Alisin ang background photo";
+
+/* Control Center alignment picker */
+"Left" = "Kaliwa";
+"Center" = "Gitna";
+"Right" = "Kanan";
+"How the icon label lines are aligned." = "Kung paano naka-align ang mga linya ng icon label.";
+"How the glyph sits on its baseline." = "Kung paano nakaupo ang glyph sa baseline nito.";
+
+/* 2.4 What's New */
+"Accent presets matched to the icon, Light/Dark, a custom card color and transparency, and a photo background." = "Mga accent preset na tumutugma sa icon, Light/Dark, custom na kulay at transparency ng card, at photo background.";
+"Status bar carrier fix" = "Ayos sa carrier ng status bar";
+"Renaming the carrier no longer forces the 5G indicator." = "Ang pagpapalit ng pangalan ng carrier ay hindi na pinipilit ang 5G indicator.";
+
+/* MobileGestalt */
+"Always-On Display" = "Always-On Display";
+"AOD Vibrancy" = "AOD Vibrancy";
+"Boot Chime" = "Boot Chime";
+"SRD UI" = "SRD UI";
+"Apple Intelligence" = "Apple Intelligence";
+"Pulse Width Modulation" = "Pulse Width Modulation";
+"Apple Pencil" = "Apple Pencil";
+"Camera Control" = "Camera Control";
+"Action Button" = "Action Button";
+"Stage Manager" = "Stage Manager";
+"MobileGestalt" = "MobileGestalt";
+"Spoof ProductType" = "I-spoof ang ProductType";
+"iPadOS" = "iPadOS";
+"Hardware" = "Hardware";
+"Internal" = "Internal";
+"Eligibility" = "Eligibility";
+"Preferences" = "Mga Preference";
+"Region" = "Rehiyon";
+"80% Charge Limit" = "80% Charge Limit";
+"Internal Install" = "Internal Install";
+"Internal Storage" = "Internal Storage";
+"Crash Detection" = "Crash Detection";
+"Tap to Wake" = "Tap to Wake";
+"Model identifier" = "Model identifier";
+"Enable the Dynamic Island UI." = "Paganahin ang Dynamic Island UI.";
+"Enable Always-On Display." = "Paganahin ang Always-On Display.";
+"Enable Always-On Display vibrancy." = "Paganahin ang Always-On Display vibrancy.";
+"Expose the 80% charge limit option." = "Ilantad ang 80% charge limit na opsyon.";
+"Enable the startup chime." = "Paganahin ang startup chime.";
+"Mark the device as an internal install." = "Markahan ang device bilang internal install.";
+"Mark the build as internal." = "Markahan ang build bilang internal.";
+"Expose Security Research Device UI." = "Ilantad ang Security Research Device UI.";
+"Enable Apple Intelligence (also sets the internal flags)." = "Paganahin ang Apple Intelligence (itinatakda rin ang mga internal flag).";
+"Enable Crash Detection (Collision SOS)." = "Paganahin ang Crash Detection (Collision SOS).";
+"Enable pulse-width maximization." = "Paganahin ang pulse-width maximization.";
+"Enable Apple Pencil support." = "Paganahin ang suporta sa Apple Pencil.";
+"Enable the Camera Control button." = "Paganahin ang Camera Control button.";
+"Enable the Action Button." = "Paganahin ang Action Button.";
+"Enable tap to wake." = "Paganahin ang tap to wake.";
+"Enable Stage Manager (enhanced multitasking)." = "Paganahin ang Stage Manager (pinahusay na multitasking).";
+"Unlock region restrictions" = "I-unlock ang mga paghihigpit sa rehiyon";
+"Sets RegionCode to LL (US), lifting region limits." = "Itinatakda ang RegionCode sa LL (US), inaalis ang mga limitasyon sa rehiyon.";
+"Reports a different device model identifier. Use with care." = "Nag-uulat ng ibang device model identifier. Gamitin nang may ingat.";
+"Edits the device capability cache (MobileGestalt). Changes need a full power-off restart, not a respring. Spoofing values your device doesn't really support may cause glitches." = "Ine-edit ang device capability cache (MobileGestalt). Kailangan ng ganap na power-off restart ang mga pagbabago, hindi respring. Maaaring magdulot ng glitch ang pag-spoof ng mga value na hindi talaga sinusuportahan ng iyong device.";
+"Applied. Power your device fully off and on to load the change — a respring is not enough." = "Na-apply. Patayin nang buo at buksan muli ang iyong device para i-load ang pagbabago — hindi sapat ang respring.";
+"The change didn't stick. This build (likely iOS 27.3 beta 2 or later) no longer allows MobileGestalt edits." = "Hindi natuloy ang pagbabago. Ang build na ito (malamang iOS 27.3 beta 2 o mas bago) ay hindi na pumapayag ng MobileGestalt edits.";
+"Couldn't apply: " = "Hindi mailapat: ";
+"MobileGestalt cache not found." = "Hindi nakita ang MobileGestalt cache.";
+"MobileGestalt cache could not be parsed." = "Hindi ma-parse ang MobileGestalt cache.";
+"Device capability flags (iOS 26 – 27.3 b1)" = "Mga device capability flag (iOS 26 – 27.3 b1)";
+
+/* MobileGestalt iPadOS */
+"Enable iPadOS UI" = "Paganahin ang iPadOS UI";
+"Switch the interface toward iPadOS (Medusa capabilities)." = "Ilipat ang interface patungong iPadOS (Medusa capabilities).";
+
+/* MG backup/restore + status bar v2 */
+"Restore original values" = "Ibalik ang orihinal na mga value";
+"No backup yet" = "Wala pang backup";
+"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "Awtomatikong nase-save ang backup ng iyong orihinal na mga MobileGestalt value bago ang unang pagbabago. Ibinabalik ito ng Restore.";
+"Restore original values?" = "Ibalik ang orihinal na mga value?";
+"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "Ibinabalik nito ang bawat MobileGestalt na pagbabago sa kung paano ang device mo bago ito i-edit ng Samae. Kailangan ng power-off restart.";
+"Restored to the original values. Power your device fully off and on to load the change." = "Naibalik sa orihinal na mga value. Patayin nang buo at buksan muli ang iyong device para i-load ang pagbabago.";
+"Restore didn't stick. This build no longer allows MobileGestalt edits." = "Hindi natuloy ang restore. Ang build na ito ay hindi na pumapayag ng MobileGestalt edits.";
+"Couldn't restore: " = "Hindi maibalik: ";
+"No MobileGestalt backup found." = "Walang nakitang MobileGestalt backup.";
+"Override network type" = "I-override ang uri ng network";
+
+/* MG expansion (GestaltX keys) */
+"Device" = "Device";
+"Intelligence" = "Intelligence";
+"Advanced" = "Advanced";
+"High-Luminance Always-On Display" = "High-Luminance Always-On Display";
+"Always-On Display Flipbook" = "Always-On Display Flipbook";
+"AOD Flipbook Count" = "AOD Flipbook Count";
+"HDR Photo Display" = "HDR Photo Display";
+"DisplayPort Output" = "DisplayPort Output";
+"Liquid Glass Low-Power Rendering" = "Liquid Glass Low-Power Rendering";
+"Boot & Shutdown Chime" = "Boot at Shutdown Chime";
+"Crash Detection (Collision SOS)" = "Crash Detection (Collision SOS)";
+"Audio Mix" = "Audio Mix";
+"Spatial FaceTime Audio" = "Spatial FaceTime Audio";
+"Siri AI Mode" = "Siri AI Mode";
+"On-Device Siri" = "On-Device Siri";
+"Audio Intelligence" = "Audio Intelligence";
+"Personal Translator" = "Personal Translator";
+"Photos Clean Up" = "Photos Clean Up";
+"Handwriting Synthesis" = "Handwriting Synthesis";
+"Always-Listening Hey Siri" = "Always-Listening Hey Siri";
+"iPad App Compatibility" = "iPad App Compatibility";
+"Apple Internal Features" = "Apple Internal Features";
+"Internal Build" = "Internal Build";
+"Security Research Device" = "Security Research Device";
+"Internal Settings Bundle" = "Internal Settings Bundle";
+"Model number" = "Model number";
+"Enable Always-On Display. May increase power use." = "Paganahin ang Always-On Display. Maaaring tumaas ang paggamit ng kuryente.";
+"Adjust Always-On rendering capabilities." = "I-adjust ang mga Always-On rendering capability.";
+"Allow Always-On Display to reach a higher brightness level." = "Payagan ang Always-On Display na umabot sa mas mataas na antas ng liwanag.";
+"Enable AOD flipbook widgets on the Lock Screen." = "Paganahin ang mga AOD flipbook widget sa Lock Screen.";
+"Set how many AOD flipbook entries are allowed. Experimental." = "Itakda kung ilang AOD flipbook entry ang pinapayagan. Eksperimental.";
+"Disable Wallpaper Parallax" = "I-disable ang Wallpaper Parallax";
+"Stop the wallpaper from moving with device motion." = "Pigilan ang wallpaper na gumalaw kasabay ng paggalaw ng device.";
+"Enable true HDR rendering for photos." = "Paganahin ang tunay na HDR rendering para sa mga larawan.";
+"Advertise PWM display support. Behavior depends on the panel." = "I-advertise ang PWM display support. Depende sa panel ang kilos.";
+"Advertise DisplayPort output. Compatible hardware still required." = "I-advertise ang DisplayPort output. Kailangan pa rin ng compatible na hardware.";
+"Use the low-performance rendering capability on iOS 26 and later." = "Gamitin ang low-performance rendering capability sa iOS 26 pataas.";
+"Expose the startup and shutdown sound capability." = "Ilantad ang startup at shutdown sound capability.";
+"Expose tap-to-wake on devices where it is hidden." = "Ilantad ang tap-to-wake sa mga device kung saan ito nakatago.";
+"Show Camera Control settings. Does not add a physical button." = "Ipakita ang Camera Control settings. Hindi ito nagdadagdag ng pisikal na button.";
+"Show the Action Button settings page." = "Ipakita ang Action Button settings page.";
+"Show collision detection in Emergency SOS. Hardware support still required." = "Ipakita ang collision detection sa Emergency SOS. Kailangan pa rin ng suporta ng hardware.";
+"Enable the audio mix capability for supported media." = "Paganahin ang audio mix capability para sa suportadong media.";
+"Enable spatial audio playback for FaceTime." = "Paganahin ang spatial audio playback para sa FaceTime.";
+"Enable Apple Intelligence. Needs supported hardware and region." = "Paganahin ang Apple Intelligence. Kailangan ng suportadong hardware at rehiyon.";
+"Set SiriMode to 2. Experimental; downloads and availability not guaranteed." = "Itakda ang SiriMode sa 2. Eksperimental; hindi garantisado ang mga download at availability.";
+"Changing this may affect the Apple Intelligence Siri interface." = "Maaaring maapektuhan nito ang Apple Intelligence Siri interface.";
+"Advertise the iOS 27 audio intelligence capability." = "I-advertise ang iOS 27 audio intelligence capability.";
+"Advertise the personal translator capability." = "I-advertise ang personal translator capability.";
+"Advertise the photos inpainting (Clean Up) capability." = "I-advertise ang photos inpainting (Clean Up) capability.";
+"Advertise the handwriting synthesis model capability." = "I-advertise ang handwriting synthesis model capability.";
+"Advertise always-listening Hey Siri support." = "I-advertise ang always-listening Hey Siri support.";
+"Expose Apple Pencil settings. Hardware support still required." = "Ilantad ang Apple Pencil settings. Kailangan pa rin ng suporta ng hardware.";
+"Expose Stage Manager support. Layout varies by device." = "Ilantad ang Stage Manager support. Nag-iiba ang layout ayon sa device.";
+"Allow iPad app compatibility types on iPhone." = "Payagan ang mga iPad app compatibility type sa iPhone.";
+"Expose internal menus. Some services may behave differently." = "Ilantad ang mga internal menu. Maaaring iba ang kilos ng ilang serbisyo.";
+"Changes the system-wide InternalBuild flag. Services may behave differently." = "Binabago ang system-wide na InternalBuild flag. Maaaring iba ang kilos ng mga serbisyo.";
+"Change the SRD capability flag. Does not turn the device into an Apple SRD." = "Baguhin ang SRD capability flag. Hindi nito ginagawang Apple SRD ang device.";
+"Expose Apple's internal settings bundle." = "Ilantad ang internal settings bundle ng Apple.";
+"Keep Current" = "Panatilihin ang Kasalukuyan";
+"United States" = "Estados Unidos";
+"Hong Kong" = "Hong Kong";
+"Japan" = "Hapon";
+"China (Mainland)" = "Tsina (Mainland)";
+"Taiwan" = "Taiwan";
+"United Kingdom" = "United Kingdom";
+"Canada" = "Canada";
+"Switches RegionCode and RegionInfo. Keep Current leaves it alone." = "Nagpapalit ng RegionCode at RegionInfo. Hinahayaan ito ng Keep Current.";
+"Reports a different device model identifier and model A-number. Use with care." = "Nag-uulat ng ibang device model identifier at model A-number. Gamitin nang may ingat.";
+"Important - read before editing" = "Mahalaga - basahin bago mag-edit";
+"Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. A full power-off restart is required for any change to apply - a respring is not enough. Spoofing capabilities your device does not really have may cause instability; if that happens, use Restore and restart." = "Awtomatikong nagse-save ang Samae ng backup ng iyong orihinal na mga value bago ang kauna-unahang pagbabago, para maaari kang mag-tap ng Restore anumang oras. Kailangan ng ganap na power-off restart para matuloy ang anumang pagbabago - hindi sapat ang respring. Maaaring maging unstable kung magse-spoof ka ng mga capability na wala talaga sa device mo; kung mangyari iyon, gamitin ang Restore at mag-restart.";
+"Backup saved - Restore is available." = "Na-save ang backup - available ang Restore.";
+"No backup yet - one will be created automatically on your first Apply." = "Wala pang backup - awtomatikong gagawa ng isa sa unang Apply mo.";
+
+/* OTA Update */
+"OTA Update" = "OTA Update";
+"Block or restore iOS software updates" = "I-block o ibalik ang mga iOS software update";
+"Block OTA software updates" = "I-block ang mga OTA software update";
+"Block OTA updates" = "I-block ang mga OTA update";
+"Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "Pinipigilan ang iOS na mag-alok ng over-the-air na update. Isinusulat ang SUQueryCustomerBuilds sa dalawang Software Update preference plist, at (sa suportadong iOS) itinatakda ang tatlong MobileGestalt internal flag para mag-query ang iOS ng internal Apple catalog na walang signed OTA. Hindi nito pinipigilan ang pag-update sa pamamagitan ng iTunes/Finder o IPSW — OTA lang.";
+"Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "Nakakaapekto sa com.apple.softwareupdateservicesd.plist at com.apple.MobileSoftwareUpdate.plist.";
+"Also use MobileGestalt" = "Gamitin din ang MobileGestalt";
+"MobileGestalt layer" = "MobileGestalt layer";
+"MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1." = "MobileGestalt layer: suportado lang sa iOS 26.0 – 27.3 beta 1.";
+"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "Itinatakda ang InternalBuild, InternalInstall at InternalSettings flag sa device-capability cache. Kailangan ng ganap na power-off restart para matuloy ang layer na ito. Awtomatikong kinukuha ang backup bago ang unang pagbabago — gamitin ang Restore ng MobileGestalt tool kung may mali.";
+"Preference plists" = "Mga preference plist";
+"Current status" = "Kasalukuyang status";
+"OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply." = "Naka-block na ngayon ang mga OTA update. Naitakda ang mga preference plist at MobileGestalt flag. Mag-respring para i-apply.";
+"OTA preference plists are set. Respring to apply." = "Naitakda ang mga OTA preference plist. Mag-respring para i-apply.";
+"OTA block cleared. Respring to apply." = "Na-clear ang OTA block. Mag-respring para i-apply.";
+"The change didn't stick. Nothing was saved." = "Hindi natuloy ang pagbabago. Walang na-save.";
+
+/* Liquid Glass extra */
+"App Notification" = "App Notification";
+"This is a notification!" = "Ito ay isang notification!";
+"Some Liquid Glass keys don't take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying." = "May mga Liquid Glass key na hindi nagkakabisa sa iOS 27. Ang Disable Liquid Glass at Solarium Fallback ang dalawang pinaka-maaasahang switch; maaaring balewalain ang Solarium HDR, outer refraction, build-check at specular toggle depende sa iyong build. I-force-restart ang iyong device pagkatapos mag-apply.";
+"Disable Liquid Glass" = "I-disable ang Liquid Glass";
+"Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center." = "Ibinabalik ang UI sa iOS 18 non-glass style. Sa iOS 27+ maaari itong magdulot ng visual bug, lalo na sa Control Center.";
+"Enable Solarium Fallback" = "Paganahin ang Solarium Fallback";
+"Gives every Liquid Glass element a gray background instead of the glass material." = "Binibigyan ang bawat Liquid Glass element ng kulay-abong background sa halip na glass material.";
+"Disable Outer Refraction" = "I-disable ang Outer Refraction";
+"Removes the outer refraction/edge bending on Liquid Glass surfaces." = "Inaalis ang outer refraction/edge bending sa mga Liquid Glass surface.";
+"Disable Solarium HDR" = "I-disable ang Solarium HDR";
+"Disables Liquid Glass HDR rendering." = "Dina-disable ang Liquid Glass HDR rendering.";
+"Ignore Liquid Glass app build check" = "Balewalain ang Liquid Glass app build check";
+"Applies Liquid Glass to apps that were not built against the iOS 26+ SDK." = "Inilalapat ang Liquid Glass sa mga app na hindi binuo gamit ang iOS 26+ SDK.";
+
+/* Screen Time rename to .bak */
+"Moves ScreenTimeAgent.plist aside to ScreenTimeAgent.plist.bak so Screen Time cannot load. A full power-off restart is required for it to take effect. Restore puts the original file back." = "Inililipat ang ScreenTimeAgent.plist sa ScreenTimeAgent.plist.bak para hindi ma-load ang Screen Time. Kailangan ng ganap na power-off restart para matuloy ito. Ibinabalik ng Restore ang orihinal na file.";
+
+/* Demo Mode */
+"Demo Mode" = "Demo Mode";
+"Store demo app lock" = "Store demo app lock";
+"Locks the device to the demo app. Combine with other demo flags for full store-demo behaviour." = "Nila-lock ang device sa demo app. Isama sa ibang demo flag para sa buong store-demo na kilos.";
+"Allow testing store demo mode" = "Payagan ang pagsubok ng store demo mode";
+"Permits SpringBoard's store-demo code paths to run." = "Pinapayagan ang store-demo code paths ng SpringBoard na tumakbo.";
+"Menu bar demo mode" = "Menu bar demo mode";
+"Enables a menu-bar demo mode (iPad). Numeric value." = "Pinapagana ang menu-bar demo mode (iPad). Numeric value.";
+"Store demo mode" = "Store demo mode";
+"Turns Apple Store demo mode on. May lock the Home Screen and delete web clips on reboot." = "Bina-on ang Apple Store demo mode. Maaaring i-lock ang Home Screen at burahin ang mga web clip sa reboot.";
+"Lock Home Screen icons" = "I-lock ang mga Home Screen icon";
+"While demo mode is on, prevents rearranging or editing Home Screen icons." = "Habang naka-on ang demo mode, pinipigilan ang pag-aayos o pag-edit ng mga Home Screen icon.";
+"Demo program number" = "Demo program number";
+"Demo program ID (numeric)." = "Demo program ID (numeric).";
+"Nano press demo mode" = "Nano press demo mode";
+"Apple Watch press/demo mode. iOS 27 only." = "Apple Watch press/demo mode. iOS 27 lang.";
+"Dangerous — Apple Store demo-mode flags. They can lock your Home Screen, block Control Center and delete web clips on reboot. Only enable if you know what you are doing. To undo, turn every demo key off, Apply, then force-restart." = "Mapanganib — mga Apple Store demo-mode flag. Maaari nitong i-lock ang iyong Home Screen, i-block ang Control Center at burahin ang mga web clip sa reboot. I-enable lang kung alam mo ang ginagawa mo. Para i-undo, i-off ang bawat demo key, mag-Apply, tapos mag-force-restart.";
+"Store Demo Mode" = "Store Demo Mode";
+"Reports the device as an Apple Store demo unit. May lock Home Screen and delete web clips. Pair with demo-settings keys for full effect." = "Nag-uulat ng device bilang Apple Store demo unit. Maaaring i-lock ang Home Screen at burahin ang mga web clip. Isama sa demo-settings key para sa buong epekto.";
+
+/* Theme source redesign */
+"Reset to default source" = "I-reset sa default source";
+
+/* MG persistent intent */
+"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "Na-save ang iyong mga pinili, ngunit tinanggihan ng system ang pagsulat. Malamang iOS 27.3 beta 2 o mas bago na hindi na pumapayag ng MobileGestalt edits. Ipinapakita pa rin ng mga toggle ang iyong pinili.";
+"Your choices are still saved and will be re-attempted next time you tap Apply." = "Naka-save pa rin ang iyong mga pinili at susubukang muli sa susunod mong pag-tap ng Apply.";
+
+/* Test Access v2 */
+"Signing" = "Pagpirma";
+"Carrier (blobswap)" = "Carrier (blobswap)";
+"Bookmark saved" = "Na-save ang bookmark";
+"FileProvider identifier present" = "May FileProvider identifier";
+"MCM class-7 token" = "MCM class-7 token";
+"Token minted and consumed" = "Na-mint at na-consume ang token";
+"App Group" = "App Group";
+"XPC connect" = "XPC connect";
+"Refused" = "Tinanggihan";
+"Representative paths" = "Mga representative na path";
+"MobileGestalt cache" = "MobileGestalt cache";
+"Readable (%@)" = "Nababasa (%@)";
+"Unreadable" = "Hindi nababasa";
+
+/* Launch Images + App Sound Files tool rows */
+"App Launch Images" = "Mga App Launch Image";
+"Replace per-app launch artwork" = "Palitan ang launch artwork bawat app";
+"App Sound Files" = "Mga App Sound File";
+"Replace per-app bundled sounds" = "Palitan ang mga bundled sound bawat app";
+
+/* Launch Images + App Sound Files feature strings */
+"Audio files" = "Mga audio file";
+"Could not read that photo." = "Hindi mabasa ang larawang iyon.";
+"No audio files found in this app." = "Walang audio file sa app na ito.";
+"No launch images found. Open the app once, then come back here." = "Walang launch image na nakita. Buksan ang app minsan, tapos bumalik dito.";
+"No launch snapshots found. Open the app once, then come back here." = "Walang launch snapshot na nakita. Buksan ang app minsan, tapos bumalik dito.";
+"No user apps found." = "Walang user app na nakita.";
+"Reading installed apps…" = "Binabasa ang mga naka-install na app…";
+"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Palitan ang launch snapshot ng app ng kahit anong larawan. Iniingatan ng Samae ang orihinal para maibabalik mo mamaya.";
+"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Palitan ang anumang audio file ng app ng sarili mong tunog. Iniingatan ng Samae ang orihinal para maibabalik mo mamaya.";
+"Replace with file" = "Palitan ng file";
+"Replace with photo" = "Palitan ng larawan";
+"Replaced." = "Napalitan.";
+"Restored." = "Naibalik.";
+"Scanning bundle…" = "Sine-scan ang bundle…";
+"Scanning launch snapshots…" = "Sine-scan ang mga launch snapshot…";
+"Search apps" = "Maghanap ng app";
+"Snapshots" = "Mga Snapshot";
+"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Mga suportadong format: caf, aif, m4a, m4r, wav, mp3, aac.";
+"Tap a snapshot to replace it with a photo. The original is kept." = "I-tap ang snapshot para palitan ng larawan. Mananatili ang orihinal.";
+"That audio file is too large." = "Napakalaki ng audio file na iyon.";
+"That audio file no longer exists." = "Wala na ang audio file na iyon.";
+"That file is not a supported audio format." = "Hindi suportadong audio format ang file na iyon.";
+"That launch snapshot no longer exists." = "Wala na ang launch snapshot na iyon.";
+"The app's bundle could not be located." = "Hindi mahanap ang bundle ng app.";
+"The device container could not be reached." = "Hindi maabot ang device container.";
+"The image is too large to replace this launch snapshot." = "Masyadong malaki ang larawan para palitan ang launch snapshot na ito.";
+"This image could not be used. Choose another image." = "Hindi magamit ang larawang ito. Pumili ng iba.";

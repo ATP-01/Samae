@@ -1,0 +1,1256 @@
+// Samae localization
+"%d files" = "%d개 파일";
+"A toolbox for your iPhone" = "iPhone을 위한 도구 상자";
+"About" = "정보";
+"Access" = "접근";
+"Access uses the hotd0g sandbox escape: it forges a FileProvider bookmark that siriactionsd resolves, which issues a sandbox extension for the Wallet, preference and tone files. No App Group, no pairing file, no jailbreak." = "접근은 hotd0g 샌드박스 탈출을 사용합니다: siriactionsd가 해석하는 FileProvider 북마크를 위조하여 Wallet, 환경설정, 알림음 파일에 대한 샌드박스 확장 권한을 발급받습니다. App Group도, 페어링 파일도, 탈옥도 필요 없습니다.";
+"After writing, swipe up to force-quit Wallet and reopen it, or the cached artwork will not refresh. The original is backed up automatically." = "쓴 후에는 위로 쓸어올려 Wallet을 강제 종료한 다음 다시 여세요. 그렇지 않으면 캐시된 아트워크가 새로 고쳐지지 않습니다. 원본은 자동으로 백업됩니다.";
+"Apple Card and Apple Cash render in real time with Metal and have no static artwork, so a replacement will not show." = "Apple Card와 Apple Cash는 Metal로 실시간 렌더링되며 정적 아트워크가 없으므로 교체해도 표시되지 않습니다.";
+"Apply" = "적용";
+"Applying changes…" = "변경 사항 적용 중…";
+"Backup" = "백업";
+"Backups" = "백업";
+"Before you start" = "시작하기 전에";
+"Call Recording Tones" = "통화 녹음 알림음";
+"Cancel" = "취소";
+"Cards" = "카드";
+"Changes written. Restart the device (or respring) to apply." = "변경 사항이 기록되었습니다. 적용하려면 기기를 재시동(또는 리스프링)하세요.";
+"Channel" = "채널";
+"Compatibility" = "호환성";
+"Continue" = "계속";
+"Copied" = "복사됨";
+"Copy" = "복사";
+"Could not list cards: " = "카드를 나열할 수 없습니다: ";
+"Could not obtain a lease: " = "리스를 획득할 수 없습니다: ";
+"Could not obtain access: " = "접근 권한을 획득할 수 없습니다: ";
+"Credits & Licenses" = "제작진 및 라이선스";
+"Delete" = "삭제";
+"Diagnostics" = "진단";
+"Every change backs up the original file first, and can be restored from the Backups tab." = "모든 변경은 원본 파일을 먼저 백업하며, 백업 탭에서 복원할 수 있습니다.";
+"Every change backs up the original file here first." = "모든 변경은 원본 파일을 여기에 먼저 백업합니다.";
+"Experimental" = "실험적";
+"Failed: " = "실패: ";
+"Flip hidden SpringBoard preferences, such as always showing the Dynamic Island in screenshots." = "스크린샷에 항상 다이나믹 아일랜드를 표시하는 등 숨겨진 SpringBoard 환경설정을 전환합니다.";
+"For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk." = "학습 및 연구용입니다. 시스템 파일을 다시 쓰는 것은 비공식적이며 Wallet, SpringBoard 또는 통화 녹음이 예기치 않게 작동할 수 있습니다. 원본은 먼저 백업되지만 사용에 따른 책임은 본인에게 있습니다.";
+"GitHub Repository" = "GitHub 저장소";
+"Hidden SpringBoard preferences" = "숨겨진 SpringBoard 환경설정";
+"Lock tone files" = "알림음 파일 잠금";
+"Locking files…" = "파일 잠그는 중…";
+"Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "파일을 변경 불가로 표시하여 시스템이 현재 알림음을 유지하도록 합니다. 잠겨 있는 동안에는 무음 설정과 복원이 차단됩니다.";
+"No .pkpass found in the Passes directory" = "Passes 디렉터리에서 .pkpass를 찾을 수 없습니다";
+"No backups yet" = "아직 백업이 없습니다";
+"No original tone backup is available." = "사용 가능한 원본 알림음 백업이 없습니다.";
+"No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "페어링 파일도, 컴퓨터도, 탈옥도 필요 없습니다. Siri 권한이 있는 자체 서명 인증서만 있으면 됩니다. 사용 가능한 기능은 iOS 버전, 기기, 서명에 따라 다릅니다.";
+"None" = "없음";
+"Not connected" = "연결되지 않음";
+"OK" = "확인";
+"Original" = "원본";
+"Original preferences restored. Restart the device to apply." = "원본 환경설정이 복원되었습니다. 적용하려면 기기를 재시동하세요.";
+"Output" = "출력";
+"Preview" = "미리보기";
+"Puts the original pre-write artwork files back." = "쓰기 전의 원본 아트워크 파일을 되돌립니다.";
+"Read/write failed: " = "읽기/쓰기 실패: ";
+"Ready" = "준비됨";
+"Replace" = "교체";
+"Replace pass artwork" = "패스 아트워크 교체";
+"Replace the artwork on your Wallet passes with your own image." = "Wallet 패스의 아트워크를 직접 만든 이미지로 교체합니다.";
+"Replaces the three call-recording disclosure tones with silence. The originals are backed up before the first change and can be restored any time." = "세 가지 통화 녹음 고지음을 무음으로 교체합니다. 원본은 첫 변경 전에 백업되며 언제든지 복원할 수 있습니다.";
+"Restore" = "복원";
+"Restore failed: " = "복원 실패: ";
+"Restore original preferences" = "원본 환경설정 복원";
+"Restore original tones" = "원본 알림음 복원";
+"Restore this card?" = "이 카드를 복원하시겠습니까?";
+"Restored %d files. Force-quit Wallet and reopen it to apply." = "%d개 파일을 복원했습니다. 적용하려면 Wallet을 강제 종료한 후 다시 여세요.";
+"Restoring" = "복원 중";
+"Restoring tones…" = "알림음 복원 중…";
+"Restoring…" = "복원 중…";
+"Retry" = "다시 시도";
+"Run diagnostics" = "진단 실행";
+"Running diagnostics…" = "진단 실행 중…";
+"Scanning Wallet…" = "Wallet 스캔 중…";
+"Silence the call-recording disclosure tones, with a one-tap restore." = "통화 녹음 고지음을 무음으로 만들고, 한 번 탭하여 복원할 수 있습니다.";
+"Silence the disclosure beeps" = "고지 알림음 무음 처리";
+"Silence tones" = "알림음 무음";
+"Silenced" = "무음 처리됨";
+"Silencing tones…" = "알림음 무음 처리 중…";
+"Some changes only take effect after you force-quit the affected app or restart the device." = "일부 변경 사항은 해당 앱을 강제 종료하거나 기기를 재시동한 후에만 적용됩니다.";
+"SpringBoard Tweaks" = "SpringBoard 조정";
+"Status" = "상태";
+"Supported" = "지원됨";
+"Supported OS" = "지원 OS";
+"System" = "시스템";
+"Target" = "대상";
+"The bundled silent tones are missing." = "번들로 포함된 무음 알림음이 없습니다.";
+"The original recording tones were restored." = "원본 녹음 알림음이 복원되었습니다.";
+"The recording tones are now silent." = "이제 녹음 알림음이 무음입니다.";
+"The tone files are locked. Unlock them first." = "알림음 파일이 잠겨 있습니다. 먼저 잠금을 해제하세요.";
+"These are unofficial changes to system files. Use only a device you own, and accept the risk yourself." = "이는 시스템 파일에 대한 비공식적인 변경입니다. 본인 소유의 기기에서만 사용하고, 위험은 본인이 감수하세요.";
+"These write to the user preference domain under Library/Preferences. A reboot is usually needed before SpringBoard picks them up, and whether a key is honored depends on the iOS version. The original plist is backed up before the first change." = "이들은 Library/Preferences 아래의 사용자 환경설정 도메인에 기록됩니다. SpringBoard가 인식하려면 보통 재부팅이 필요하며, 키가 적용될지는 iOS 버전에 따라 다릅니다. 원본 plist는 첫 변경 전에 백업됩니다.";
+"This software is provided without warranty, under the GNU GPL v3." = "이 소프트웨어는 GNU GPL v3에 따라 어떠한 보증도 없이 제공됩니다.";
+"Tone files locked." = "알림음 파일이 잠겼습니다.";
+"Tone files unlocked." = "알림음 파일 잠금이 해제되었습니다.";
+"Tools" = "도구";
+"Unknown" = "알 수 없음";
+"Unlocking files…" = "파일 잠금 해제 중…";
+"Version" = "버전";
+"Wallet" = "Wallet";
+"Wallet Card Face" = "Wallet 카드 페이스";
+"Welcome" = "환영합니다";
+"Welcome to Samae" = "Samae에 오신 것을 환영합니다";
+"What it does" = "기능 설명";
+"Write" = "쓰기";
+"Writing" = "쓰는 중";
+"Wrote %d files (sha256 %@…). Force-quit Wallet and reopen it to refresh the artwork." = "%d개 파일을 썼습니다 (sha256 %@…). 아트워크를 새로 고치려면 Wallet을 강제 종료한 후 다시 여세요.";
+"is missing" = "이(가) 없습니다";
+"verification failed: " = "검증 실패: ";
+"Dynamic Island" = "다이나믹 아일랜드";
+"Lock Screen" = "잠금 화면";
+"Power" = "전원";
+"Status Bar" = "상태 표시줄";
+"Developer" = "개발자";
+"Show Dynamic Island in screenshots" = "스크린샷에 다이나믹 아일랜드 표시";
+"On a device with a Dynamic Island, screenshots keep showing it even with no Live Activity." = "다이나믹 아일랜드가 있는 기기에서는 Live Activity가 없어도 스크린샷에 계속 표시됩니다.";
+"Hide the Dynamic Island UI" = "다이나믹 아일랜드 UI 숨기기";
+"Suppresses the software Dynamic Island while using the device. The physical cutout stays." = "기기 사용 중 소프트웨어 다이나믹 아일랜드를 숨깁니다. 물리적 컷아웃은 그대로 유지됩니다.";
+"Show authentication debug lines" = "인증 디버그 라인 표시";
+"Draws the red/green engineering indicators during Lock Screen authentication." = "잠금 화면 인증 중 빨강/초록 엔지니어링 표시기를 그립니다.";
+"Hide the back-to-app breadcrumb" = "앱으로 돌아가기 breadcrumb 숨기기";
+"Removes the top-left “back to …” chip after following a link into another app." = "다른 앱으로 링크를 따라간 후 왼쪽 상단의 “… 으로 돌아가기” 칩을 제거합니다.";
+"Show supervision text on Lock Screen" = "잠금 화면에 감독 텍스트 표시";
+"Shows the device-supervision line on the Lock Screen." = "잠금 화면에 기기 감독 문구를 표시합니다.";
+"Don’t lock after a crash" = "충돌 후 잠그지 않기";
+"Keeps the device unlocked after a SpringBoard crash instead of returning to the Lock Screen." = "SpringBoard 충돌 후 잠금 화면으로 돌아가지 않고 기기를 잠금 해제 상태로 유지합니다.";
+"Hide the charging banner" = "충전 배너 숨기기";
+"Hides the on-screen charging notice. Charging itself is unchanged." = "화면의 충전 알림을 숨깁니다. 충전 자체는 변경되지 않습니다.";
+"Stay awake while charging" = "충전 중 화면 켜짐 유지";
+"Keeps the screen from auto-dimming and locking while connected to power." = "전원에 연결된 동안 화면이 자동으로 어두워지거나 잠기지 않도록 합니다.";
+"Hide low power alerts" = "저전력 경고 숨기기";
+"Hides the low-battery prompts. It does not turn on Low Power Mode." = "배터리 부족 알림을 숨깁니다. 저전력 모드를 켜지는 않습니다.";
+"Show build number in the status bar" = "상태 표시줄에 빌드 번호 표시";
+"Replaces the status-bar clock area with the system build number." = "상태 표시줄의 시계 영역을 시스템 빌드 번호로 교체합니다.";
+"Freeze the Clock icon second hand" = "시계 아이콘 초침 멈추기";
+"Metal performance HUD" = "Metal 성능 HUD";
+"Forces the Metal performance overlay on apps that render with Metal." = "Metal로 렌더링하는 앱에 Metal 성능 오버레이를 강제로 표시합니다.";
+"Accessory developer mode" = "액세서리 개발자 모드";
+"Enables the accessory developer options." = "액세서리 개발자 옵션을 활성화합니다.";
+"No activity yet." = "아직 활동이 없습니다.";
+"Session Log" = "세션 로그";
+"Clear" = "지우기";
+"What each operation did" = "각 작업이 수행한 내용";
+
+/* v0.3 — respring + structured log */
+"Refresh SpringBoard" = "SpringBoard 새로 고침";
+"Reload the home screen to apply system changes" = "시스템 변경 사항을 적용하려면 홈 화면을 다시 로드하세요";
+"Respring now" = "지금 리스프링";
+"Changes written. Respring or restart the device to apply them." = "변경 사항이 기록되었습니다. 적용하려면 리스프링하거나 기기를 재시동하세요.";
+"Original preferences restored. Respring or restart the device to apply them." = "원본 환경설정이 복원되었습니다. 적용하려면 리스프링하거나 기기를 재시동하세요.";
+"These are written through cfprefsd, the same domain SpringBoard reads. SpringBoard usually picks them up after a respring; whether a key is honored depends on the iOS version. The original plist is backed up before the first change." = "이들은 SpringBoard가 읽는 것과 동일한 도메인인 cfprefsd를 통해 기록됩니다. SpringBoard는 보통 리스프링 후에 인식하며, 키가 적용될지는 iOS 버전에 따라 다릅니다. 원본 plist는 첫 변경 전에 백업됩니다.";
+"Info" = "정보";
+"Success" = "성공";
+"Warning" = "경고";
+"Error" = "오류";
+"All Levels" = "모든 수준";
+"Search log" = "로그 검색";
+"Filter by level" = "수준별 필터";
+"No entries match this filter." = "이 필터와 일치하는 항목이 없습니다.";
+"Share Log" = "로그 공유";
+"Samae is released under the GNU GPL v3. Source is available in the repository above." = "Samae는 GNU GPL v3에 따라 배포됩니다. 소스는 위 저장소에서 확인할 수 있습니다.";
+"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "NeoSpring 리스프링은 WebKit 기반 기법입니다. 탈옥이 아니며 시스템 바이너리를 수정하지 않습니다.";
+"Silence recording tones" = "녹음 알림음 무음 처리";
+"Original tones backed up" = "원본 알림음 백업됨";
+"Tones silenced" = "알림음 무음 처리됨";
+"Original tones" = "원본 알림음";
+"Checking…" = "확인 중…";
+"Recording beeps are off" = "녹음 알림음이 꺼져 있습니다";
+"Default disclosure beeps play" = "기본 고지 알림음이 재생됩니다";
+"Reading current state…" = "현재 상태 읽는 중…";
+"Override carrier, time, battery and bars" = "통신사, 시간, 배터리, 신호 막대 재정의";
+"Carrier name" = "통신사 이름";
+"Carrier text" = "통신사 텍스트";
+"The primary cellular name shown in the status bar." = "상태 표시줄에 표시되는 기본 셀룰러 이름입니다.";
+"Clock text" = "시계 텍스트";
+"Battery percentage" = "배터리 백분율";
+"Shown value" = "표시 값";
+"Cellular bars" = "셀룰러 신호 막대";
+"Bars" = "신호 막대";
+"Wi-Fi bars" = "Wi-Fi 신호 막대";
+"Restore original status bar" = "원본 상태 표시줄 복원";
+"Writes /var/mobile/Library/SpringBoard/statusBarOverrides, which SpringBoard reads directly. Refresh SpringBoard after applying. The original is backed up before the first change." = "SpringBoard가 직접 읽는 /var/mobile/Library/SpringBoard/statusBarOverrides에 기록합니다. 적용 후 SpringBoard를 새로 고치세요. 원본은 첫 변경 전에 백업됩니다.";
+"Later" = "나중에";
+"Status bar overrides written. Refresh SpringBoard to apply." = "상태 표시줄 재정의가 기록되었습니다. 적용하려면 SpringBoard를 새로 고치세요.";
+"Status bar restored. Refresh SpringBoard to apply." = "상태 표시줄이 복원되었습니다. 적용하려면 SpringBoard를 새로 고치세요.";
+"Carrier" = "통신사";
+"Second SIM name" = "두 번째 SIM 이름";
+"Second SIM bars" = "두 번째 SIM 신호 막대";
+"Override the cellular name shown in the status bar. The second SIM only appears on a dual-SIM device." = "상태 표시줄에 표시되는 셀룰러 이름을 재정의합니다. 두 번째 SIM은 듀얼 SIM 기기에서만 표시됩니다.";
+"Carrier, battery and bars (dual-SIM)" = "통신사, 배터리, 신호 막대 (듀얼 SIM)";
+"Hidden preference toggles" = "숨겨진 환경설정 전환";
+"did not stick in cfprefsd" = "이(가) cfprefsd에 적용되지 않았습니다";
+"This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.hitori.samae." = "이 빌드는 다른 앱에 속한 application-identifier로 서명되어 있어 헬퍼 서비스가 연결을 거부합니다. 와일드카드 프로파일이나 앱 ID가 com.hitori.samae와 일치하는 프로파일로 다시 서명하세요.";
+"iOS 27 only supports the carrier name and signal bars; battery, clock and Wi-Fi have no equivalent. Set a carrier name first." = "iOS 27은 통신사 이름과 신호 막대만 지원하며 배터리, 시계, Wi-Fi에는 대응되는 항목이 없습니다. 먼저 통신사 이름을 설정하세요.";
+"could not build StatusBarOverrides.archive" = "StatusBarOverrides.archive를 생성할 수 없습니다";
+"verification failed: StatusBarOverrides.archive" = "검증 실패: StatusBarOverrides.archive";
+"iOS 27 reads StatusBarOverrides.archive: only the carrier name and signal bars have an equivalent. Battery, clock and Wi-Fi are hidden here. Refresh SpringBoard after applying." = "iOS 27은 StatusBarOverrides.archive를 읽습니다: 통신사 이름과 신호 막대만 대응됩니다. 배터리, 시계, Wi-Fi는 여기서 숨겨집니다. 적용 후 SpringBoard를 새로 고치세요.";
+"Carrier override written to StatusBarOverrides.archive. iOS 27 replaces the whole cellular entry, so the signal bars may read 0 until a reboot restores the stock entry. Refresh SpringBoard to apply." = "통신사 재정의가 StatusBarOverrides.archive에 기록되었습니다. iOS 27은 셀룰러 항목 전체를 교체하므로 재부팅이 기본 항목을 복원하기 전까지 신호 막대가 0으로 표시될 수 있습니다. 적용하려면 SpringBoard를 새로 고치세요.";
+"iOS 27 reads StatusBarOverrides.archive: only the carrier name and signal bars have an equivalent. Battery, clock and Wi-Fi are hidden here. Applying replaces the whole cellular entry, so signal bars can read 0; a reboot restores the stock entry." = "iOS 27은 StatusBarOverrides.archive를 읽습니다: 통신사 이름과 신호 막대만 대응됩니다. 배터리, 시계, Wi-Fi는 여기서 숨겨집니다. 적용하면 셀룰러 항목 전체가 교체되므로 신호 막대가 0으로 표시될 수 있으며, 재부팅하면 기본 항목이 복원됩니다.";
+"iOS 27 can only override the carrier name: turn on “Carrier name”, type a name, then apply." = "iOS 27은 통신사 이름만 재정의할 수 있습니다: “통신사 이름”을 켜고 이름을 입력한 다음 적용하세요.";
+"Carrier name written. Refresh SpringBoard to apply. After restoring, reboot immediately or SpringBoard may write the old name back." = "통신사 이름이 기록되었습니다. 적용하려면 SpringBoard를 새로 고치세요. 복원 후에는 즉시 재부팅하지 않으면 SpringBoard가 이전 이름을 다시 기록할 수 있습니다.";
+"Status bar restored. Refreshing SpringBoard now." = "상태 표시줄이 복원되었습니다. 지금 SpringBoard를 새로 고치는 중입니다.";
+"Enable at least one status bar override before applying." = "적용하기 전에 상태 표시줄 재정의를 하나 이상 활성화하세요.";
+"Status bar overrides written. Refresh SpringBoard to apply. When restoring later, reboot immediately without respringing." = "상태 표시줄 재정의가 기록되었습니다. 적용하려면 SpringBoard를 새로 고치세요. 나중에 복원할 때는 리스프링 없이 즉시 재부팅하세요.";
+"Original status bar restored. Restart your device without refreshing SpringBoard." = "원본 상태 표시줄이 복원되었습니다. SpringBoard를 새로 고치지 말고 기기를 재시동하세요.";
+"Status bar archive removed. Reboot your device immediately without respringing — respringing causes SpringBoard to write the old override back from systemstatusd." = "상태 표시줄 아카이브가 제거되었습니다. 리스프링하지 말고 기기를 즉시 재부팅하세요 — 리스프링하면 SpringBoard가 systemstatusd에서 이전 재정의를 다시 기록합니다.";
+"Changes written. Refresh SpringBoard to apply them." = "변경 사항이 기록되었습니다. 적용하려면 SpringBoard를 새로 고치세요.";
+"Original preferences restored. Refresh SpringBoard to apply." = "원본 환경설정이 복원되었습니다. 적용하려면 SpringBoard를 새로 고치세요.";
+"iOS 27 gates this key to internal builds; customer builds may ignore it." = "iOS 27은 이 키를 내부 빌드로 제한합니다. 고객용 빌드는 이를 무시할 수 있습니다.";
+"Change Card Face" = "카드 페이스 변경";
+"Restore Original Card Face" = "원본 카드 페이스 복원";
+"Card Info" = "카드 정보";
+"Name" = "이름";
+"Subtitle" = "부제";
+"Type" = "유형";
+"Backup History" = "백업 기록";
+"Card" = "카드";
+"Crop & Preview" = "자르기 및 미리보기";
+"Drag to reposition and pinch to zoom." = "드래그하여 위치를 조정하고 핀치하여 확대/축소하세요.";
+"Zoom" = "확대/축소";
+"Reset Crop" = "자르기 재설정";
+"Custom App Icons" = "사용자 지정 앱 아이콘";
+"Replace icons & auto-hide originals" = "아이콘 교체 및 원본 자동 숨김";
+"Add Custom Icon" = "사용자 지정 아이콘 추가";
+"Themed Icons" = "테마 아이콘";
+"Restore All & Original Layout" = "전체 및 원본 레이아웃 복원";
+"Restore all custom icons?" = "모든 사용자 지정 아이콘을 복원하시겠습니까?";
+"This removes all Samae WebClips and restores your original Home Screen layout." = "이 작업은 모든 Samae WebClip을 제거하고 원본 홈 화면 레이아웃을 복원합니다.";
+"Target App" = "대상 앱";
+"Choose from Home Screen" = "홈 화면에서 선택";
+"Bundle ID (e.g. com.tencent.xin)" = "번들 ID (예: com.tencent.xin)";
+"Display Name" = "표시 이름";
+"Icon Image" = "아이콘 이미지";
+"Choose Icon Image" = "아이콘 이미지 선택";
+"Change Icon Image" = "아이콘 이미지 변경";
+"Auto-hide original app & replace in place" = "원본 앱 자동 숨김 및 제자리 교체";
+"Moves the original app icon into the App Library and places the custom icon in its exact Home Screen spot after a SpringBoard refresh." = "원본 앱 아이콘을 App 보관함으로 옮기고 SpringBoard를 새로 고친 후 사용자 지정 아이콘을 정확히 같은 홈 화면 위치에 배치합니다.";
+"New Custom Icon" = "새 사용자 지정 아이콘";
+"Home Screen Apps" = "홈 화면 앱";
+"Search apps or Bundle ID" = "앱 또는 번들 ID 검색";
+"Enter a valid Bundle ID (for example com.tencent.xin)." = "유효한 번들 ID를 입력하세요 (예: com.tencent.xin).";
+"Enter a display name for the icon." = "아이콘의 표시 이름을 입력하세요.";
+"Applying custom icon…" = "사용자 지정 아이콘 적용 중…";
+"Custom icon applied. Refresh SpringBoard to see it on your Home Screen." = "사용자 지정 아이콘이 적용되었습니다. 홈 화면에서 보려면 SpringBoard를 새로 고치세요.";
+"Original app icon restored. Refresh SpringBoard to apply." = "원본 앱 아이콘이 복원되었습니다. 적용하려면 SpringBoard를 새로 고치세요.";
+"All custom icons removed and original layout restored. Refresh SpringBoard to apply." = "모든 사용자 지정 아이콘이 제거되고 원본 레이아웃이 복원되었습니다. 적용하려면 SpringBoard를 새로 고치세요.";
+"Hide Icons" = "아이콘 숨기기";
+"Hide VPN" = "VPN 숨기기";
+"Hide Location" = "위치 숨기기";
+"Hide Rotation Lock" = "회전 잠금 숨기기";
+"Hide Alarm" = "알람 숨기기";
+"Hide Silent Bell" = "무음 벨 숨기기";
+"Hide Focus" = "집중 모드 숨기기";
+
+"Cannot read PNG" = "PNG를 읽을 수 없습니다";
+"Custom icons removed. Refresh SpringBoard to apply." = "사용자 지정 아이콘이 제거되었습니다. 적용하려면 SpringBoard를 새로 고치세요.";
+"Done" = "완료";
+"Drafts loaded. Review Status Bar and SpringBoard Tweaks, then tap Apply in each tool." = "초안이 로드되었습니다. 상태 표시줄과 SpringBoard 조정을 검토한 다음 각 도구에서 적용을 탭하세요.";
+"Export settings" = "설정 내보내기";
+"Import icon theme" = "아이콘 테마 가져오기";
+"Import or export settings and presets" = "설정과 프리셋 가져오기 또는 내보내기";
+"Import settings" = "설정 가져오기";
+"Invalid or duplicate Bundle ID" = "유효하지 않거나 중복된 번들 ID";
+"JSON includes status bar settings, presets and supported preference switches. It excludes images, certificates and system backups." = "JSON에는 상태 표시줄 설정, 프리셋, 지원되는 환경설정 스위치가 포함됩니다. 이미지, 인증서, 시스템 백업은 제외됩니다.";
+"Load settings" = "설정 불러오기";
+"Preset name" = "프리셋 이름";
+"Preview unavailable" = "미리보기를 사용할 수 없음";
+"Remove custom icons and keep current layout" = "사용자 지정 아이콘 제거 및 현재 레이아웃 유지";
+"Remove only custom icons and keep your current Home Screen layout?" = "사용자 지정 아이콘만 제거하고 현재 홈 화면 레이아웃을 유지하시겠습니까?";
+"Reset one item" = "항목 하나 재설정";
+"Restore the first layout backup? Later Home Screen changes will be lost." = "첫 번째 레이아웃 백업을 복원하시겠습니까? 이후의 홈 화면 변경 사항은 손실됩니다.";
+"Save" = "저장";
+"Save current preset" = "현재 프리셋 저장";
+"Select PNG files" = "PNG 파일 선택";
+"Select PNGs named by Bundle ID, for example com.apple.Maps.png. Review titles before applying." = "번들 ID로 이름이 지정된 PNG를 선택하세요 (예: com.apple.Maps.png). 적용하기 전에 제목을 검토하세요.";
+"Select a preset or reset an item, then tap Apply." = "프리셋을 선택하거나 항목을 재설정한 다음 적용을 탭하세요.";
+"Status bar presets" = "상태 표시줄 프리셋";
+"This replaces drafts and saved presets. Review each tool and tap Apply before leaving the app." = "이 작업은 초안과 저장된 프리셋을 대체합니다. 앱을 나가기 전에 각 도구를 검토하고 적용을 탭하세요.";
+"Title" = "제목";
+"Transfer settings" = "설정 전송";
+"Use a unique name of up to 48 characters." = "최대 48자의 고유한 이름을 사용하세요.";
+"Back up your device before making changes. Modifying system files carries a risk of SpringBoard crashes, Recovery Mode, or data loss." = "변경하기 전에 기기를 백업하세요. 시스템 파일을 수정하면 SpringBoard 충돌, 복구 모드, 데이터 손실의 위험이 있습니다.";
+"These are unofficial changes to system files. Use only on a device you own, and you assume all risk. The developer is not responsible for bootloops or data loss." = "이는 시스템 파일에 대한 비공식적인 변경입니다. 본인 소유의 기기에서만 사용하며, 모든 위험은 본인이 감수합니다. 개발자는 부트루프나 데이터 손실에 대해 책임지지 않습니다.";
+"This software is provided as-is without warranty, under the GNU GPL v3." = "이 소프트웨어는 GNU GPL v3에 따라 있는 그대로 어떠한 보증도 없이 제공됩니다.";
+"Network type" = "네트워크 종류";
+"Satellite" = "위성";
+"Hide Bluetooth" = "Bluetooth 숨기기";
+"Show seconds in system time (HH:mm:ss)" = "시스템 시간에 초 표시 (HH:mm:ss)";
+"Sets AppleICUTimeFormatStrings so system time displays seconds. Force-restart after applying." = "시스템 및 앱 시간 표시에 초를 표시합니다 (상태 표시줄에는 영향을 주지 않음).";
+"Date & Time" = "날짜 및 시간";
+"Camera" = "카메라";
+"Live histogram" = "실시간 히스토그램";
+"Shows a real-time luminance/color histogram in the Camera viewfinder." = "카메라 뷰파인더에 실시간 밝기/색상 히스토그램을 표시합니다.";
+"Telephoto zoom PIP" = "망원 줌 PIP";
+"Shows a corner framing preview window when zoomed in." = "확대 시 모서리에 프레이밍 미리보기 창을 표시합니다.";
+"Lock button as shutter" = "잠금 버튼을 셔터로 사용";
+"Press the Side button to take a photo in Camera." = "측면 버튼을 눌러 카메라에서 사진을 촬영합니다.";
+"Viewfinder pro indicators" = "뷰파인더 프로 표시기";
+"Enables top-bar capture indicators in the Camera viewfinder." = "카메라 뷰파인더의 상단 바 캡처 표시기를 활성화합니다.";
+"Always show shutter speed" = "셔터 속도 항상 표시";
+"Keeps the live exposure duration visible in the viewfinder." = "뷰파인더에 실시간 노출 시간을 계속 표시합니다.";
+"Always show white balance" = "화이트 밸런스 항상 표시";
+"Keeps the live white balance visible in the viewfinder." = "뷰파인더에 실시간 화이트 밸런스를 계속 표시합니다.";
+"Dual front & rear video" = "전면 및 후면 동시 비디오";
+"Enables simultaneous front and rear video recording in Camera." = "카메라에서 전면과 후면 비디오를 동시에 녹화할 수 있게 합니다.";
+"System Tweaks" = "시스템 조정";
+"Hidden camera switches" = "실시간 히스토그램, 줌 PIP, 프로 표시기";
+"App Badges" = "앱 배지";
+"Customize or clear Home Screen red badges" = "홈 화면의 빨간 배지를 사용자 지정하거나 지우기";
+"Clear All App Badges" = "모든 앱 배지 지우기";
+"Clear all app badges?" = "모든 앱 배지를 지우시겠습니까?";
+"Clear All" = "모두 지우기";
+"Apps" = "앱";
+"Number or text (empty to clear)" = "숫자 또는 텍스트 (비우면 지워짐)";
+"Loading app badges…" = "앱 배지 로드 중…";
+"Updating badge…" = "배지 업데이트 중…";
+"Clearing all badges…" = "모든 배지 지우는 중…";
+"applicationState.db not found." = "앱 배지 데이터베이스를 찾을 수 없습니다.";
+"Badge updated. Refresh SpringBoard to apply (or force-restart if it doesn't update)." = "배지가 업데이트되었습니다. 적용하려면 SpringBoard를 새로 고치세요 (업데이트되지 않으면 강제 재시동).";
+"All badges cleared. Refresh SpringBoard to apply (or force-restart if they don't clear)." = "모든 배지가 지워졌습니다. 적용하려면 SpringBoard를 새로 고치세요 (지워지지 않으면 강제 재시동).";
+"Clears all Home Screen red notification badges." = "홈 화면의 모든 빨간 알림 배지를 지웁니다.";
+"Clear App Badge" = "앱 배지 지우기";
+"Clears the Home Screen red notification badge for a single app." = "단일 앱의 홈 화면 빨간 알림 배지를 지웁니다.";
+"App" = "앱";
+"Clear badge for ${app}" = "${app}의 배지 지우기";
+"Clear Badges & Respring" = "배지 지우기 및 리스프링";
+"Clears all Home Screen red badges and refreshes SpringBoard." = "홈 화면의 모든 빨간 배지를 지우고 SpringBoard를 새로 고칩니다.";
+"Clears all badges or a single app's badge, then refreshes SpringBoard." = "모든 배지 또는 단일 앱의 배지를 지운 다음 SpringBoard를 새로 고칩니다.";
+"Leave empty to clear all apps." = "모든 앱을 지우려면 비워 두세요.";
+"Clear badge for ${app} and respring" = "${app}의 배지를 지우고 리스프링";
+"Set Up Access" = "접근 설정";
+"Carrier Folder" = "캐리어 폴더";
+"Test Access" = "접근 테스트";
+"Pick any folder under On My iPhone" = "내 iPhone 내의 아무 폴더나 선택";
+"Check the exploit against system folders" = "시스템 폴더에 대해 익스플로잇을 확인";
+"Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read." = "내 iPhone 내의 아무 폴더나 선택하세요. Samae는 해당 폴더의 FileProvider 식별자만 사용하며 내용은 절대 읽지 않습니다.";
+"That folder is not a Files provider folder. Pick a folder under On My iPhone." = "해당 폴더는 파일 제공자 폴더가 아닙니다. 내 iPhone 내의 폴더를 선택하세요.";
+"Set up a carrier folder under On My iPhone in Tools → Access." = "도구 → 접근에서 내 iPhone 내에 캐리어 폴더를 설정하세요.";
+"The carrier folder could not be saved: " = "캐리어 폴더를 저장할 수 없습니다: ";
+
+
+/* PosterBoard (Wallpapers) */
+"Could not find the PosterBoard container. Set up access first." = "PosterBoard 컨테이너를 찾을 수 없습니다. 먼저 접근을 설정하세요.";
+"%@ is not a valid .tendies archive." = "%@은(는) 유효한 .tendies 아카이브가 아닙니다.";
+"%@ is an invalid .tendies archive: %@" = "%@은(는) 유효하지 않은 .tendies 아카이브입니다: %@";
+"No wallpaper descriptors were found in %@." = "%@에서 배경화면 디스크립터를 찾을 수 없습니다.";
+"Apply Wallpapers" = "배경화면 적용";
+"Writes the imported wallpaper packs into PosterBoard. Open PosterBoard afterwards and close it from the App Switcher to apply." = "가져온 배경화면 팩을 PosterBoard에 기록합니다. 그 후 PosterBoard를 열고 App 전환기에서 닫아 적용하세요.";
+"Import .tendies" = ".tendies 가져오기";
+"Browse Wallpapers" = "배경화면 둘러보기";
+"Import up to about 5 wallpaper packs at a time. Importing many at once is not recommended." = "한 번에 약 5개까지의 배경화면 팩을 가져오세요. 한 번에 많이 가져오는 것은 권장되지 않습니다.";
+"Imported" = "가져옴";
+"Applying…" = "적용 중…";
+"Open PosterBoard" = "PosterBoard 열기";
+"Applied %d descriptor(s). Open PosterBoard, then close it from the App Switcher to finish." = "%d개의 디스크립터를 적용했습니다. PosterBoard를 연 다음 App 전환기에서 닫아 완료하세요.";
+"Loading wallpapers…" = "배경화면 로드 중…";
+"Couldn't load wallpapers" = "배경화면을 로드할 수 없습니다";
+"Search wallpapers" = "배경화면 검색";
+"Import Failed" = "가져오기 실패";
+"Add to Imported" = "가져온 항목에 추가";
+"Wallpapers" = "배경화면";
+"Apply PosterBoard .tendies packs" = "PosterBoard .tendies 팩 적용";
+"Try Again" = "다시 시도";
+"No results" = "결과 없음";
+
+
+/* SpringBoard: AirDrop + Writing Direction */
+"AirDrop" = "AirDrop";
+"Writing Direction" = "쓰기 방향";
+"Keep AirDrop on Everyone" = "AirDrop을 모든 사람으로 유지";
+"Overrides the 10-minute limit so AirDrop stays on “Everyone” instead of reverting to Contacts Only." = "10분 제한을 재정의하여 AirDrop이 연락처만으로 되돌아가지 않고 “모든 사람”으로 유지되도록 합니다.";
+"Force right-to-left layout" = "오른쪽에서 왼쪽 레이아웃 강제";
+"Forces the whole system UI into right-to-left writing direction, regardless of language. Force-restart after applying." = "언어와 관계없이 전체 시스템 UI를 오른쪽에서 왼쪽 쓰기 방향으로 강제합니다. 적용 후 강제 재시동하세요.";
+"Force left-to-right layout" = "왼쪽에서 오른쪽 레이아웃 강제";
+"Forces the whole system UI into left-to-right writing direction, regardless of language. Force-restart after applying." = "언어와 관계없이 전체 시스템 UI를 왼쪽에서 오른쪽 쓰기 방향으로 강제합니다. 적용 후 강제 재시동하세요.";
+"iOS 27 may ignore SpringBoard writes from a sandboxed app — test and verify it sticks." = "iOS 27은 샌드박스 앱의 SpringBoard 쓰기를 무시할 수 있습니다 — 테스트하여 적용되는지 확인하세요.";
+
+
+/* SpringBoard: idle slider, Liquid Glass, Reduce Motion */
+"Minimum Lock Screen idle time" = "최소 잠금 화면 유휴 시간";
+"Disable the glass dock" = "유리 Dock 비활성화";
+"Turns off the Liquid Glass dock background and uses the legacy opaque dock." = "Liquid Glass Dock 배경을 끄고 기존의 불투명 Dock을 사용합니다.";
+"Force Liquid Glass fallback" = "Liquid Glass 대체 강제";
+"Forces the Solarium (Liquid Glass) fallback appearance, reverting newer glass surfaces to the legacy look." = "Solarium (Liquid Glass) 대체 모양을 강제하여 최신 유리 표면을 기존 모양으로 되돌립니다.";
+"Liquid Glass" = "Liquid Glass";
+"Open Reduce Motion settings" = "동작 줄이기 설정 열기";
+"If a tweak doesn’t take effect after Apply: apply it, open Reduce Motion, turn it on then off, and reboot your device." = "적용 후에도 조정이 적용되지 않으면: 적용한 다음 동작 줄이기를 열고 켰다 끈 후 기기를 재부팅하세요.";
+
+
+/* Icon theme repo + folder import */
+"Invalid repository URL." = "유효하지 않은 저장소 URL입니다.";
+"Could not load the repository." = "저장소를 로드할 수 없습니다.";
+"Could not download the theme." = "테마를 다운로드할 수 없습니다.";
+"The theme archive could not be opened." = "테마 아카이브를 열 수 없습니다.";
+"No icons named by Bundle ID were found." = "번들 ID로 이름이 지정된 아이콘을 찾을 수 없습니다.";
+"The folder could not be read." = "폴더를 읽을 수 없습니다.";
+"Repository JSON URL" = "저장소 JSON URL";
+"Load" = "불러오기";
+"Use default repo" = "기본 저장소 사용";
+"Paste any Cowabunga-format icon-themes.json URL, or use the built-in repo." = "Cowabunga 형식의 icon-themes.json URL을 붙여넣거나 내장 저장소를 사용하세요.";
+"Loading themes…" = "테마 로드 중…";
+"Downloading" = "다운로드 중";
+"This theme has no valid download URL." = "이 테마에는 유효한 다운로드 URL이 없습니다.";
+"Browse Theme Repo" = "테마 저장소 둘러보기";
+"Import Theme Folder" = "테마 폴더 가져오기";
+"Pick an online theme, a theme folder (files named by Bundle ID such as com.apple.Maps-large.png), or individual PNGs. Review titles before applying." = "온라인 테마, 테마 폴더(com.apple.Maps-large.png처럼 번들 ID로 이름이 지정된 파일) 또는 개별 PNG를 선택하세요. 적용하기 전에 제목을 검토하세요.";
+
+
+/* Liquid Glass extra keys */
+"Disable glass specular highlights" = "유리 반사 하이라이트 비활성화";
+"Removes the Liquid Glass specular/shine highlights across system surfaces." = "시스템 표면 전반의 Liquid Glass 반사/광택 하이라이트를 제거합니다.";
+"Disallow glass Lock Screen clock" = "유리 잠금 화면 시계 비허용";
+"Stops the Lock Screen time from using the Liquid Glass treatment." = "잠금 화면 시간이 Liquid Glass 처리를 사용하지 않도록 합니다.";
+"Icon visibility override" = "아이콘 표시 재정의";
+"Toggles the SBIconVisibility override. Test the effect on your build." = "SBIconVisibility 재정의를 전환합니다. 빌드에서 효과를 테스트하세요.";
+
+
+/* Icon ownership filter */
+"None of the theme's icons match apps installed on this device." = "이 기기에 설치된 앱과 일치하는 테마 아이콘이 없습니다.";
+"Applied %d icon(s); skipped %d not installed. " = "%d개의 아이콘을 적용했습니다. 설치되지 않은 %d개는 건너뛰었습니다. ";
+
+
+/* Settings tab */
+"Glass tool icons" = "유리 도구 아이콘";
+"Use Liquid Glass icon badges instead of the colored ones." = "색상 아이콘 배지 대신 Liquid Glass 아이콘 배지를 사용합니다.";
+"Appearance" = "모양";
+"Glass badges use native Liquid Glass on iOS 26+, with a translucent fallback on earlier versions." = "유리 배지는 iOS 26 이상에서 네이티브 Liquid Glass를 사용하며, 이전 버전에서는 반투명 대체를 사용합니다.";
+"Settings" = "설정";
+
+
+/* Icon force-restore */
+"No IconState backup to restore." = "복원할 IconState 백업이 없습니다.";
+"Icon layout restored from backup. Refresh SpringBoard or reboot to apply." = "아이콘 레이아웃이 백업에서 복원되었습니다. 적용하려면 SpringBoard를 새로 고치거나 재부팅하세요.";
+"Restore icon layout from backup" = "백업에서 아이콘 레이아웃 복원";
+
+
+/* Language picker */
+"Language" = "언어";
+"System Default" = "시스템 기본값";
+"Choose the app language. Restart the app to apply." = "앱 언어를 선택하세요. 적용하려면 앱을 재시동하세요.";
+"Restart required" = "재시동 필요";
+"Change the language, then quit and reopen the app." = "언어를 변경한 다음 앱을 종료하고 다시 여세요.";
+
+
+/* Theme browser */
+"Saved" = "저장됨";
+"Online" = "온라인";
+"Paste any Cowabunga-format themes JSON URL, or use the built-in repo." = "Cowabunga 형식의 테마 JSON URL을 붙여넣거나 내장 저장소를 사용하세요.";
+"Browse Passcode Themes" = "암호 테마 둘러보기";
+
+
+/* Home Screen presets + theme browser */
+"Save current Home Screen" = "현재 홈 화면 저장";
+"Home Screen Presets" = "홈 화면 프리셋";
+"Save the whole Home Screen — including the current theme — then switch back anytime." = "현재 테마를 포함한 전체 홈 화면을 저장한 다음 언제든지 다시 전환하세요.";
+"Save Home Screen" = "홈 화면 저장";
+"Save the current Home Screen layout and applied theme under a name." = "현재 홈 화면 레이아웃과 적용된 테마를 이름으로 저장합니다.";
+"Home Screen" = "홈 화면";
+"Saving Home Screen…" = "홈 화면 저장 중…";
+"Restoring Home Screen…" = "홈 화면 복원 중…";
+"Home Screen saved." = "홈 화면이 저장되었습니다.";
+"Home Screen restored. Refresh SpringBoard to see it." = "홈 화면이 복원되었습니다. 보려면 SpringBoard를 새로 고치세요.";
+"Couldn’t save: " = "저장할 수 없습니다: ";
+"Couldn’t restore: " = "복원할 수 없습니다: ";
+"Enter a name for this Home Screen." = "이 홈 화면의 이름을 입력하세요.";
+"Could not read the current Home Screen state." = "현재 홈 화면 상태를 읽을 수 없습니다.";
+"That Home Screen backup is missing." = "해당 홈 화면 백업이 없습니다.";
+"That Home Screen backup is empty." = "해당 홈 화면 백업이 비어 있습니다.";
+"Loading" = "로드 중";
+
+/* view toggle */
+"View" = "보기";
+"Grid" = "격자";
+"List" = "목록";
+
+/* System tweaks: Display/Safari/Clipboard/Accessibility + tone */
+"Display" = "디스플레이";
+"Safari" = "Safari";
+"Clipboard" = "클립보드";
+"Accessibility" = "손쉬운 사용";
+"External display high refresh rate & VRR" = "외부 디스플레이 고주사율 및 VRR";
+"Unlimited Safari tabs" = "무제한 Safari 탭";
+"Safari automatic dark mode for web pages" = "웹 페이지용 Safari 자동 다크 모드";
+"Disable Universal Clipboard only" = "범용 클립보드만 비활성화";
+"Announce all silent pastes" = "모든 무음 붙여넣기 알림";
+"Play sound on paste" = "붙여넣기 시 소리 재생";
+"Hide Back Tap confirmation banner" = "백 탭 확인 배너 숨기기";
+"Music Haptics enhanced percussion" = "음악 햅틱 향상된 타악기";
+"Music Haptics enhanced vocals" = "음악 햅틱 향상된 보컬";
+"AssistiveTouch bubble mode" = "AssistiveTouch 버블 모드";
+"Unlocks high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays." = "외부 USB-C 디스플레이에서 고주사율과 가변 주사율(VRR)을 잠금 해제합니다.";
+"Removes Safari’s 500-tab limit." = "Safari의 500개 탭 제한을 제거합니다.";
+"Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+)." = "밝은 웹사이트에 대한 Safari 내장 자동 다크 모양을 활성화합니다 (iOS 27 이상).";
+"Stops cross-device clipboard sync while keeping Handoff enabled." = "Handoff을 유지하면서 기기 간 클립보드 동기화를 중단합니다.";
+"Forces the top paste banner even for silently allowed background reads." = "자동 허용된 백그라운드 읽기에 대해서도 상단 붙여넣기 배너를 강제로 표시합니다.";
+"Plays a system alert sound whenever an app reads or pastes from the clipboard." = "앱이 클립보드에서 읽거나 붙여넣을 때마다 시스템 경고음을 재생합니다.";
+"Suppresses the top notification banner when triggering Back Tap." = "백 탭을 실행할 때 상단 알림 배너를 숨깁니다.";
+"Boosts drum and percussion tactile feedback in Music Haptics." = "음악 햅틱에서 드럼과 타악기의 촉각 피드백을 강화합니다.";
+"Boosts vocal tactile feedback in Music Haptics." = "음악 햅틱에서 보컬의 촉각 피드백을 강화합니다.";
+"Enables the floating bubble interaction style for AssistiveTouch." = "AssistiveTouch의 플로팅 버블 상호작용 스타일을 활성화합니다.";
+"No modifiable disclosure tone files were found." = "수정 가능한 고지음 파일을 찾을 수 없습니다.";
+
+/* Support links */
+"Support" = "지원";
+"Donate via PayPal" = "PayPal로 후원";
+"Report an issue on GitHub" = "GitHub에 문제 신고";
+"Join the Discord" = "Discord 참여";
+"Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates." = "후원은 선택 사항이며 언제나 감사드립니다. 버그 신고는 GitHub, 도움말과 업데이트는 Discord를 이용하세요.";
+
+/* Icon Themes redesign */
+"Icon Themes" = "아이콘 테마";
+"Browse icon themes" = "아이콘 테마 둘러보기";
+"Online themes and your saved ones, in one place" = "온라인 테마와 저장한 테마를 한곳에서";
+"Import theme from a folder" = "폴더에서 테마 가져오기";
+"Set one app’s icon" = "앱 하나의 아이콘 설정";
+"Advanced: pick PNG files" = "고급: PNG 파일 선택";
+"Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first." = "테마를 탭하여 적용하세요. 설치된 앱만 테마가 적용되며, 레이아웃이 먼저 백업됩니다.";
+
+/* Wallpapers redesign */
+"Animated previews, sorted by category and awards" = "카테고리와 수상 내역별로 정렬된 애니메이션 미리보기";
+"Get Wallpapers" = "배경화면 받기";
+"Nothing added yet. Browse or import a wallpaper to get started." = "아직 추가된 항목이 없습니다. 배경화면을 둘러보거나 가져와서 시작하세요.";
+"Remove All" = "모두 제거";
+"Ready to Apply" = "적용 준비됨";
+"More than 5 packs at once is not recommended — apply in smaller batches." = "한 번에 5개 이상의 팩은 권장되지 않습니다 — 더 작은 배치로 적용하세요.";
+"Remove all added wallpapers?" = "추가된 모든 배경화면을 제거하시겠습니까?";
+"Animate previews" = "미리보기 애니메이션";
+"Reload" = "다시 로드";
+"Wallpaper Source…" = "배경화면 소스…";
+"Wallpaper Source" = "배경화면 소스";
+"Paste a JSON feed in the Nugget-Wallpapers format, or use the built-in repo." = "Nugget-Wallpapers 형식의 JSON 피드를 붙여넣거나 내장 저장소를 사용하세요.";
+"Category" = "카테고리";
+"%d wallpapers" = "배경화면 %d개";
+"Sort" = "정렬";
+"Remove from Ready to Apply" = "적용 준비 목록에서 제거";
+"Add to Ready to Apply" = "적용 준비 목록에 추가";
+"Apple" = "Apple";
+"Community" = "커뮤니티";
+"%d ready to apply" = "%d개 적용 준비됨";
+"More than 5 at once is not recommended" = "한 번에 5개 이상은 권장되지 않습니다";
+"All" = "전체";
+"Featured" = "추천";
+"Name (A–Z)" = "이름 (A–Z)";
+"Newest first" = "최신순";
+"Contest winners first" = "콘테스트 수상작 먼저";
+"Contest winners" = "콘테스트 수상작";
+"Everything else" = "그 외 전체";
+
+/* Glass + animation tweaks */
+"Animations" = "애니메이션";
+"Disallow glass buttons" = "유리 버튼 비허용";
+"Stops SpringBoard buttons from using the Liquid Glass material." = "SpringBoard 버튼이 Liquid Glass 재질을 사용하지 않도록 합니다.";
+"Disallow glass on the Lock Screen" = "잠금 화면에서 유리 비허용";
+"Turns off the Liquid Glass treatment across the Lock Screen." = "잠금 화면 전반의 Liquid Glass 처리를 끕니다.";
+"Disable icon fly-in animation" = "아이콘 플라이인 애니메이션 비활성화";
+"Skips the animation of Home Screen icons flying in after unlocking or closing an app." = "잠금 해제하거나 앱을 닫은 후 홈 화면 아이콘이 날아 들어오는 애니메이션을 건너뜁니다.";
+
+/* Skip apps + Configuration Profiles */
+"Skip Clock" = "시계 건너뛰기";
+"Skip Calendar" = "캘린더 건너뛰기";
+"Leave These Apps Alone" = "이 앱은 그대로 두기";
+"Clock and Calendar animate their icons (seconds hand, today’s date). Theming them freezes that, so they are skipped by default." = "시계와 캘린더는 아이콘에 애니메이션을 적용합니다 (초침, 오늘 날짜). 테마를 적용하면 이것이 멈추므로 기본적으로 건너뜁니다.";
+"Configuration Profiles" = "구성 프로파일";
+"Edit restriction & supervision switches" = "제한 및 감독 스위치 편집";
+"Edit the restriction and supervision switches stored in the device configuration profiles. Originals are backed up before the first change." = "기기 구성 프로파일에 저장된 제한 및 감독 스위치를 편집합니다. 원본은 첫 변경 전에 백업됩니다.";
+"Restrictions (UserSettings)" = "제한 (UserSettings)";
+"Supervision (CloudConfigurationDetails)" = "감독 (CloudConfigurationDetails)";
+"Changes here take effect after you reboot the device." = "여기서의 변경 사항은 기기를 재부팅한 후 적용됩니다.";
+"Loading…" = "로드 중…";
+"No editable switches were found." = "편집 가능한 스위치를 찾을 수 없습니다.";
+"%d switches" = "스위치 %d개";
+"Search switches" = "스위치 검색";
+"Restore original" = "원본 복원";
+"Restore original profile?" = "원본 프로파일을 복원하시겠습니까?";
+"Writes the backed-up copy from before your first edit." = "첫 편집 전의 백업된 복사본을 기록합니다.";
+"Reboot to apply." = "적용하려면 재부팅하세요.";
+"Saved." = "저장되었습니다.";
+"Saved. Reboot your device to apply the changes." = "저장되었습니다. 변경 사항을 적용하려면 기기를 재부팅하세요.";
+"%@ was not found on this device." = "%@을(를) 이 기기에서 찾을 수 없습니다.";
+"%@ could not be read." = "%@을(를) 읽을 수 없습니다.";
+
+/* Experimental iOS 27.3 tweaks */
+"These keys are from iOS 27.3. They are unlocked here for every user to try, but may have no effect on earlier versions." = "이 키들은 iOS 27.3의 것입니다. 모든 사용자가 시도할 수 있도록 여기서 잠금 해제되어 있지만, 이전 버전에서는 효과가 없을 수 있습니다.";
+"Force all apps to support limited resizing" = "모든 앱이 제한된 크기 조정을 지원하도록 강제";
+"Lets every app be resized into the new limited window sizes, even apps that do not opt in." = "옵트인하지 않은 앱을 포함하여 모든 앱을 새로운 제한된 창 크기로 조정할 수 있게 합니다.";
+"Force Butterfly" = "Butterfly 강제";
+"Forces the internal “Butterfly” layout mode on." = "내부 “Butterfly” 레이아웃 모드를 강제로 켭니다.";
+"Show Home Screen search button" = "홈 화면 검색 버튼 표시";
+"Shows the Search button above the dock on the Home Screen." = "홈 화면의 Dock 위에 검색 버튼을 표시합니다.";
+"Horizontal Reachability" = "수평 접근성";
+"Enables horizontal Reachability on devices that support it." = "이를 지원하는 기기에서 수평 접근성을 활성화합니다.";
+"Require fresh touch" = "새 터치 필요";
+"Requires a new, fresh touch before certain gestures are recognized." = "특정 제스처가 인식되기 전에 새로운 터치를 요구합니다.";
+"Support vertical bars" = "세로 막대 지원";
+"Enables the vertical status-bar layout where supported." = "지원되는 곳에서 세로 상태 표시줄 레이아웃을 활성화합니다.";
+"Show hinge angle HUD" = "힌지 각도 HUD 표시";
+"Shows a developer overlay with the device hinge angle (foldable hardware)." = "기기 힌지 각도를 표시하는 개발자 오버레이를 표시합니다 (폴더블 하드웨어).";
+"Single-tap status bar opens Control Center" = "상태 표시줄 한 번 탭으로 제어 센터 열기";
+"Opens Control Center with a single tap on the status bar instead of a swipe." = "쓸어내리는 대신 상태 표시줄을 한 번 탭하여 제어 센터를 엽니다.";
+
+/* Dialer Theme */
+"Dialer Theme" = "다이얼러 테마";
+"Replace the Phone dialpad key artwork" = "전화 다이얼패드 키 아트워크 교체";
+"Could not find the Phone app's dialer cache. Open the Phone app once, then try again." = "전화 앱의 다이얼러 캐시를 찾을 수 없습니다. 전화 앱을 한 번 연 다음 다시 시도하세요.";
+"No dialer key images were found to theme." = "테마를 적용할 다이얼러 키 이미지를 찾을 수 없습니다.";
+"No dialer backup is available." = "사용 가능한 다이얼러 백업이 없습니다.";
+"Discard changes" = "변경 사항 취소";
+"Reload current keys" = "현재 키 다시 로드";
+"Restore original dialer keys" = "원본 다이얼러 키 복원";
+"Restore original dialer keys?" = "원본 다이얼러 키를 복원하시겠습니까?";
+"Writes the backed-up original key images. Open the Phone app and switch appearance afterwards." = "백업된 원본 키 이미지를 기록합니다. 그 후 전화 앱을 열고 모양을 전환하세요.";
+"Tap a key to pick an image, then Apply. Images are resized to the original key size." = "키를 탭하여 이미지를 선택한 다음 적용하세요. 이미지는 원본 키 크기로 조정됩니다.";
+"Done. Open the Phone app and switch its appearance (or restart) until the new keys appear. Do not force-quit the Phone app." = "완료되었습니다. 새 키가 나타날 때까지 전화 앱을 열고 모양을 전환(또는 재시동)하세요. 전화 앱을 강제 종료하지 마세요.";
+
+/* Change Resolution + passcode-to-dialer */
+"Change Resolution" = "해상도 변경";
+"Set a custom render resolution" = "사용자 지정 렌더 해상도 설정";
+"Resolution" = "해상도";
+"This device" = "이 기기";
+"Current override" = "현재 재정의";
+"New resolution" = "새 해상도";
+"Choose a preset" = "프리셋 선택";
+"Width" = "너비";
+"Height" = "높이";
+"Apply resolution" = "해상도 적용";
+"Apply this resolution?" = "이 해상도를 적용하시겠습니까?";
+"Restore original resolution" = "원본 해상도 복원";
+"Restore original resolution?" = "원본 해상도를 복원하시겠습니까?";
+"Width 320–4096, height 480–4096. Portrait pixel values (e.g. 1179 × 2556)." = "너비 320–4096, 높이 480–4096. 세로 픽셀 값 (예: 1179 × 2556).";
+"Changing the resolution can make the UI blurry or unusable. Respring or reboot to apply, and use Restore if anything looks wrong." = "해상도를 변경하면 UI가 흐려지거나 사용할 수 없게 될 수 있습니다. 적용하려면 리스프링하거나 재부팅하고, 문제가 있으면 복원을 사용하세요.";
+"The original plist is backed up first. Respring or reboot to see the change." = "원본 plist가 먼저 백업됩니다. 변경 사항을 보려면 리스프링하거나 재부팅하세요.";
+"Writes back the original plist (or removes it if it did not exist). Respring or reboot to apply." = "원본 plist를 다시 기록합니다 (존재하지 않았으면 제거). 적용하려면 리스프링하거나 재부팅하세요.";
+"Resolution set to " = "해상도가 다음으로 설정됨: ";
+"Respring or reboot to apply." = "적용하려면 리스프링하거나 재부팅하세요.";
+"Original resolution restored. Respring or reboot to apply." = "원본 해상도가 복원되었습니다. 적용하려면 리스프링하거나 재부팅하세요.";
+"Presets" = "프리셋";
+"Model or dimensions" = "모델 또는 크기";
+"Similar aspect ratio" = "유사한 화면 비율";
+"Other iPhones" = "다른 iPhone";
+"iPads" = "iPad";
+"Custom dimensions" = "사용자 지정 크기";
+"Resolution is out of the safe range (320×480 to 4096×4096)." = "해상도가 안전 범위(320×480 ~ 4096×4096)를 벗어났습니다.";
+"The resolution override could not be verified after writing." = "쓰기 후 해상도 재정의를 확인할 수 없습니다.";
+"No resolution backup is available." = "사용 가능한 해상도 백업이 없습니다.";
+"Use a passcode theme" = "암호 테마 사용";
+"Passcode Themes" = "암호 테마";
+"No saved passcode themes. Create one in Passcode Theme first." = "저장된 암호 테마가 없습니다. 먼저 암호 테마에서 하나 만드세요.";
+
+/* Update notification */
+"Update available: %@" = "업데이트 사용 가능: %@";
+"You have %@. Tap to view the release." = "현재 %@을(를) 사용 중입니다. 릴리스를 보려면 탭하세요.";
+"Get update" = "업데이트 받기";
+"Dismiss" = "닫기";
+"Check for updates" = "업데이트 확인";
+"You’re up to date." = "최신 버전입니다.";
+"Current version: %@" = "현재 버전: %@";
+
+/* Solarium / explicit-bool tweaks */
+
+/* Glass specular/shadow toggles + notification idle timer */
+"sec" = "초";
+"Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in seconds below." = "잠금 화면이 어두워지거나 잠기기 전에 유휴 상태로 유지되는 최소 시간입니다. 초 단위로 저장되며, 아래에서 초 단위로 설정하세요.";
+
+/* Internet Sharing + icon visibility + snapshots/auto-dim */
+"Value" = "값";
+"Disable app snapshots" = "앱 스냅샷 비활성화";
+"Stops SpringBoard from taking the App Switcher preview snapshots when you leave an app." = "앱을 나갈 때 SpringBoard가 App 전환기 미리보기 스냅샷을 찍지 않도록 합니다.";
+"Disable auto-dim" = "자동 어두워짐 비활성화";
+"Stops the screen from automatically dimming before it locks." = "화면이 잠기기 전에 자동으로 어두워지지 않도록 합니다.";
+
+/* Internet sharing detail (mirrored) */
+
+/* Internet sharing detail (GlobalPreferences) */
+
+/* Sandbox token (blobswap) */
+"Paste Token from Clipboard" = "클립보드에서 토큰 붙여넣기";
+"Clear Imported Tokens" = "가져온 토큰 지우기";
+"Imported tokens cleared." = "가져온 토큰이 지워졌습니다.";
+"Activation Helper" = "활성화 도우미";
+"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "blobswap hotd0g 도우미에서 복사한 샌드박스 토큰을 붙여넣으면 정확한 프로파일 App ID 없이도 Samae를 어떤 번들 ID로든 실행할 수 있습니다.";
+"Active Token Paths" = "활성 토큰 경로";
+"Sandbox Token (blobswap)" = "샌드박스 토큰 (blobswap)";
+"Clipboard is empty." = "클립보드가 비어 있습니다.";
+"Token imported and activated." = "토큰을 가져와서 활성화했습니다.";
+"Invalid or expired sandbox token." = "유효하지 않거나 만료된 샌드박스 토큰입니다.";
+"Sandbox Token" = "샌드박스 토큰";
+"Run under any Bundle ID with a blobswap token" = "blobswap 토큰으로 어떤 번들 ID로든 실행";
+
+/* SBDisableProximity + System Actions */
+"Disable proximity sensor" = "근접 센서 비활성화";
+"Screen Time" = "스크린 타임";
+"Neutralize Screen Time Agent" = "스크린 타임 에이전트 무력화";
+"Screen Time Agent neutralized." = "스크린 타임 에이전트가 무력화되었습니다.";
+"Restore Screen Time Agent" = "스크린 타임 에이전트 복원";
+"Screen Time Agent restored." = "스크린 타임 에이전트가 복원되었습니다.";
+"watchOS Compatibility" = "watchOS 호환성";
+"Enable watchOS Compatibility" = "watchOS 호환성 활성화";
+"watchOS compatibility keys written." = "watchOS 호환성 키가 기록되었습니다.";
+"Restore NanoRegistry" = "NanoRegistry 복원";
+"NanoRegistry restored." = "NanoRegistry가 복원되었습니다.";
+"Writes the NanoRegistry pairing keys to com.apple.NanoRegistry.plist, creating the file if it is missing. A reboot is required." = "NanoRegistry 페어링 키를 com.apple.NanoRegistry.plist에 기록하며, 파일이 없으면 생성합니다. 재부팅이 필요합니다.";
+"System Actions" = "시스템 작업";
+"Screen Time & watchOS compatibility" = "스크린 타임 및 watchOS 호환성";
+"The file could not be verified after writing." = "쓰기 후 파일을 확인할 수 없습니다.";
+
+/* Lock Screen footnote */
+"Lock Screen Footnote" = "잠금 화면 각주";
+"Set the text shown at the bottom of the Lock Screen (LockScreenFootnote)." = "잠금 화면 하단에 표시되는 텍스트를 설정합니다 (LockScreenFootnote).";
+"Footnote text" = "각주 텍스트";
+"Leave empty to remove the footnote. Changes take effect after you reboot." = "각주를 제거하려면 비워 두세요. 변경 사항은 재부팅 후 적용됩니다.";
+
+/* Gestures / Diagnostics / Developer keys */
+"Gestures" = "제스처";
+"Enable gestures" = "제스처 활성화";
+"Writes the GesturesEnabled preference." = "GesturesEnabled 환경설정을 기록합니다.";
+"Wake gesture haptic" = "기상 제스처 햅틱";
+"Plays a haptic tap when the raise-to-wake gesture fires (CoreMotion)." = "들어서 깨우기 제스처가 작동할 때 햅틱 탭을 재생합니다 (CoreMotion).";
+"App Store debug gesture" = "App Store 디버그 제스처";
+"Enables the hidden debug gesture in the App Store app." = "App Store 앱의 숨겨진 디버그 제스처를 활성화합니다.";
+"iMessage diagnostics" = "iMessage 진단";
+"Enables the iMessage diagnostics logging preference." = "iMessage 진단 로깅 환경설정을 활성화합니다.";
+"IDS diagnostics" = "IDS 진단";
+"Enables the Identity Services (IDS) diagnostics logging preference." = "Identity Services(IDS) 진단 로깅 환경설정을 활성화합니다.";
+"VC diagnostics" = "VC 진단";
+"Enables the FaceTime/VideoConference diagnostics logging preference." = "FaceTime/VideoConference 진단 로깅 환경설정을 활성화합니다.";
+"Visualize touches" = "터치 시각화";
+"Shows on-screen touch points system-wide (backboardd)." = "시스템 전체에서 화면의 터치 지점을 표시합니다 (backboardd).";
+"Hide Apple logo on launch" = "실행 시 Apple 로고 숨기기";
+"Hides the Apple logo shown during boot/launch (backboardd)." = "부팅/실행 중 표시되는 Apple 로고를 숨깁니다 (backboardd).";
+
+/* System aperture + RSSI */
+"Always render aperture fill on GPU" = "조리개 채움을 항상 GPU에서 렌더링";
+"Forces the system aperture (Dynamic Island) fill to always render on the GPU." = "시스템 조리개(다이나믹 아일랜드) 채움을 항상 GPU에서 렌더링하도록 강제합니다.";
+"Never render aperture fill on GPU" = "조리개 채움을 GPU에서 렌더링하지 않음";
+"Forces the system aperture (Dynamic Island) fill to never render on the GPU." = "시스템 조리개(다이나믹 아일랜드) 채움을 GPU에서 렌더링하지 않도록 강제합니다.";
+"Show aperture on cloned displays" = "복제된 디스플레이에 조리개 표시";
+"Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned." = "디스플레이가 미러링/복제될 때 시스템 조리개(다이나믹 아일랜드)를 계속 표시합니다.";
+"Show signal RSSI" = "신호 RSSI 표시";
+"Replaces the signal bars with the numeric RSSI (dBm) value in the status bar." = "상태 표시줄의 신호 막대를 숫자 RSSI(dBm) 값으로 교체합니다.";
+
+/* SBDisableProximity detail */
+
+/* WebClip removal */
+"Couldn't remove the WebClip. Reboot the device and try the restore again." = "WebClip을 제거할 수 없습니다. 기기를 재부팅한 후 복원을 다시 시도하세요.";
+
+/* SBDisableProximity tri-state */
+"Controls SBDisableProximity. Starts unset (nothing written) — tap the button to pick true or false, or back to unset to remove it." = "SBDisableProximity를 제어합니다. 설정되지 않은 상태로 시작합니다 (아무것도 기록되지 않음) — 버튼을 탭하여 true 또는 false를 선택하거나, 설정되지 않음으로 되돌려 제거하세요.";
+
+/* Cleaner */
+"App Caches" = "앱 캐시";
+"Free cached data per app" = "앱별 캐시 데이터 확보";
+"Logs" = "로그";
+"Scan Logs" = "로그 스캔";
+"Clean Logs" = "로그 정리";
+"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "/var/mobile/Library/Logs(충돌, 진단, 시스템 로그)를 지웁니다. 제거해도 안전합니다.";
+"Cleaner" = "정리 도구";
+"Free app caches and logs" = "앱 캐시와 로그 확보";
+"No app caches found. Tap Scan." = "앱 캐시를 찾을 수 없습니다. 스캔을 탭하세요.";
+"Clean all (%@)" = "모두 정리 (%@)";
+"%d apps" = "앱 %d개";
+"Scan" = "스캔";
+"Scanning…" = "스캔 중…";
+"Cleaning…" = "정리 중…";
+"Freed %@." = "%@을(를) 확보했습니다.";
+
+/* Dialer reset */
+"Reset keys (delete cache)" = "키 재설정 (캐시 삭제)";
+"Reset dialer keys?" = "다이얼러 키를 재설정하시겠습니까?";
+"Reset" = "재설정";
+"Deletes the TelephonyUI-10 cache folder and restarts SpringBoard. iOS rebuilds the stock keys the next time you open the dialer." = "TelephonyUI-10 캐시 폴더를 삭제하고 SpringBoard를 다시 시작합니다. 다음에 다이얼러를 열면 iOS가 기본 키를 다시 생성합니다.";
+
+/* GlobalPreferences wait message + clock icon */
+"Stops the live second hand on the Home Screen Clock app icon." = "홈 화면 시계 앱 아이콘의 실시간 초침을 멈춥니다.";
+"Saved to GlobalPreferences and verified on disk. Wait 1–2 minutes for the change to settle, then force-restart your device (don’t respring) to apply it." = "GlobalPreferences에 저장되고 디스크에서 확인되었습니다. 변경 사항이 적용되도록 1–2분 기다린 다음 기기를 강제 재시동하세요 (리스프링하지 마세요).";
+"Original GlobalPreferences restored and verified on disk. Wait 1–2 minutes, then force-restart your device (don’t respring) to apply it." = "원본 GlobalPreferences가 복원되고 디스크에서 확인되었습니다. 1–2분 기다린 다음 기기를 강제 재시동하세요 (리스프링하지 마세요).";
+
+/* Hide themed icon labels */
+"Hide labels on themed apps" = "테마 적용된 앱의 레이블 숨기기";
+"Removes the name under each themed icon. Applies to icons you theme from now on; re-apply a theme to update existing ones." = "테마가 적용된 각 아이콘 아래의 이름을 제거합니다. 지금부터 테마를 적용하는 아이콘에 적용되며, 기존 아이콘을 업데이트하려면 테마를 다시 적용하세요.";
+
+/* Cleaner cache kinds */
+"App Data" = "앱 데이터";
+"App Groups" = "앱 그룹";
+"Extensions" = "확장 프로그램";
+
+/* CarPlay Wallpaper */
+"CarPlay Wallpaper" = "CarPlay 배경화면";
+"Replace the CarPlay wallpapers" = "CarPlay 배경화면 교체";
+"Quick Start" = "빠른 시작";
+"Pick a photo for a wallpaper slot, then Apply. Your image is rendered into the slot's exact size. Reconnect CarPlay to see it." = "배경화면 슬롯에 사진을 선택한 다음 적용하세요. 이미지는 슬롯의 정확한 크기로 렌더링됩니다. 확인하려면 CarPlay를 다시 연결하세요.";
+"No CarPlay wallpaper cache was found yet. Connect to CarPlay once so it generates the wallpapers." = "아직 CarPlay 배경화면 캐시를 찾을 수 없습니다. 배경화면이 생성되도록 CarPlay에 한 번 연결하세요.";
+"Wallpaper slots" = "배경화면 슬롯";
+"Dark and Light are the two CarPlay appearances. Each slot keeps a backup you can restore." = "Dark와 Light는 두 가지 CarPlay 모양입니다. 각 슬롯은 복원할 수 있는 백업을 유지합니다.";
+"Channel order" = "채널 순서";
+"If the applied wallpaper's colors look swapped (red/blue), switch the channel order and apply again." = "적용된 배경화면의 색상이 바뀐 것처럼 보이면(빨강/파랑) 채널 순서를 전환하고 다시 적용하세요.";
+"Pick" = "선택";
+"Applied. Reconnect CarPlay to see the new wallpaper." = "적용되었습니다. 새 배경화면을 보려면 CarPlay를 다시 연결하세요.";
+"Restored. Reconnect CarPlay to see the original." = "복원되었습니다. 원본을 보려면 CarPlay를 다시 연결하세요.";
+"Connect to CarPlay once" = "CarPlay에 한 번 연결";
+"Plug into your car (or wireless CarPlay) so iOS generates the wallpaper cache. Then come back here." = "iOS가 배경화면 캐시를 생성하도록 차량(또는 무선 CarPlay)에 연결하세요. 그런 다음 여기로 돌아오세요.";
+"Pick your images" = "이미지 선택";
+"Tap Pick next to the Dark and/or Light slot and choose a photo. It's cropped to fill the slot's exact size." = "Dark 및/또는 Light 슬롯 옆의 선택을 탭하여 사진을 고르세요. 슬롯의 정확한 크기에 맞게 잘립니다.";
+"Your photo overwrites that wallpaper's cache file. The original is backed up so you can restore it any time." = "사진이 해당 배경화면의 캐시 파일을 덮어씁니다. 원본은 백업되므로 언제든지 복원할 수 있습니다.";
+"Reconnect CarPlay" = "CarPlay 다시 연결";
+"Disconnect and reconnect CarPlay (or restart the head unit) to see the new wallpaper." = "새 배경화면을 보려면 CarPlay 연결을 해제한 후 다시 연결(또는 헤드 유닛 재시작)하세요.";
+
+/* Appearance labels */
+"Dark" = "다크";
+"Light" = "라이트";
+
+
+/* PosterBoard — remove installed wallpapers */
+"Remove installed wallpapers" = "설치된 배경화면 제거";
+"Remove installed wallpapers?" = "설치된 배경화면을 제거하시겠습니까?";
+"Remove" = "제거";
+"This clears the wallpaper descriptors on the device. Open PosterBoard afterwards and close it from the App Switcher to finish." = "이 작업은 기기의 배경화면 디스크립터를 지웁니다. 그 후 PosterBoard를 열고 App 전환기에서 닫아 완료하세요.";
+"Removed installed wallpapers. Open PosterBoard, then close it from the App Switcher to finish." = "설치된 배경화면을 제거했습니다. PosterBoard를 연 다음 App 전환기에서 닫아 완료하세요.";
+"Deletes every wallpaper descriptor this app wrote to PosterBoard. Use this to clear duplicates from applying a pack more than once." = "이 앱이 PosterBoard에 기록한 모든 배경화면 디스크립터를 삭제합니다. 팩을 두 번 이상 적용하여 생긴 중복을 지우는 데 사용하세요.";
+
+/* PosterBoard — per-item delete */
+"Remove all wallpapers" = "모든 배경화면 제거";
+"Installed wallpapers" = "설치된 배경화면";
+"Swipe a wallpaper to delete just that one, or remove all at once. Open PosterBoard and close it from the App Switcher afterwards." = "배경화면을 쓸어넘겨 해당 항목만 삭제하거나 한 번에 모두 제거하세요. 그 후 PosterBoard를 열고 App 전환기에서 닫으세요.";
+
+/* Resolution — Mac/QuickTime recovery warning */
+"Before applying, connect your device to your Mac and tap Trust. If the screen ever goes black, open QuickTime Player on the Mac (File ▸ New Movie Recording, then pick your device) to see the screen so you can restore the resolution — or at least back up your files." = "적용하기 전에 기기를 Mac에 연결하고 신뢰를 탭하세요. 화면이 검게 변하면 Mac에서 QuickTime Player를 열어(파일 ▸ 새 동영상 녹화, 그런 다음 기기 선택) 화면을 보고 해상도를 복원하거나 최소한 파일을 백업하세요.";
+
+/* SpringBoard — status bar / display / developer keys */
+"Show recording status bar override" = "녹화 상태 표시줄 재정의 표시";
+"Shows the status bar override indicator while the screen is being recorded." = "화면 녹화 중에 상태 표시줄 재정의 표시기를 표시합니다.";
+"Hide screen-sharing status bar override" = "화면 공유 상태 표시줄 재정의 숨기기";
+"Suppresses the status bar override that appears on this device during screen sharing." = "화면 공유 중 이 기기에 표시되는 상태 표시줄 재정의를 숨깁니다.";
+"Force landscape override" = "가로 모드 재정의 강제";
+"Forces SpringBoard to allow landscape orientation on devices that normally stay portrait." = "일반적으로 세로 모드를 유지하는 기기에서 SpringBoard가 가로 방향을 허용하도록 강제합니다.";
+"Visualize hit-test regions" = "히트 테스트 영역 시각화";
+"Outlines touch hit-test regions on screen system-wide (backboardd)." = "시스템 전체에서 화면의 터치 히트 테스트 영역을 윤곽으로 표시합니다 (backboardd).";
+"Visualize mouse pointer" = "마우스 포인터 시각화";
+"Shows a debug overlay for the mouse/trackpad pointer (backboardd)." = "마우스/트랙패드 포인터에 대한 디버그 오버레이를 표시합니다 (backboardd).";
+"Show build number" = "빌드 번호 표시";
+"Shows the iOS build number overlaid on screen (backboardd)." = "iOS 빌드 번호를 화면에 오버레이로 표시합니다 (backboardd).";
+
+/* SpringBoard — Wi-Fi UI keys */
+"Wi-Fi" = "Wi-Fi";
+"Show Wi-Fi Aware UI" = "Wi-Fi Aware UI 표시";
+"Reveals the hidden Wi-Fi Aware interface in Settings." = "설정의 숨겨진 Wi-Fi Aware 인터페이스를 표시합니다.";
+"Show Wi-Fi UI" = "Wi-Fi UI 표시";
+"Reveals additional hidden Wi-Fi interface options in Settings." = "설정의 추가 숨겨진 Wi-Fi 인터페이스 옵션을 표시합니다.";
+
+/* PosterBoard — video wallpaper import */
+"The video is too long. Use a clip up to %d seconds." = "동영상이 너무 깁니다. 최대 %d초 길이의 클립을 사용하세요.";
+"Could not read a video track from that file." = "해당 파일에서 비디오 트랙을 읽을 수 없습니다.";
+"The video wallpaper template is missing from the app bundle." = "앱 번들에 동영상 배경화면 템플릿이 없습니다.";
+"Loop back and forth" = "앞뒤로 반복";
+"Import a video" = "동영상 가져오기";
+"Video wallpaper" = "동영상 배경화면";
+"Turns a short video (up to 12 seconds) into a PosterBoard wallpaper. The template is iPad-oriented (810 × 1080); it still installs on iPhone but may be cropped." = "짧은 동영상(최대 12초)을 PosterBoard 배경화면으로 만듭니다. 템플릿은 iPad용(810 × 1080)이며, iPhone에도 설치되지만 잘릴 수 있습니다.";
+"Could not load that video." = "해당 동영상을 로드할 수 없습니다.";
+"Video wallpaper added. Open PosterBoard, then close it from the App Switcher to finish." = "동영상 배경화면이 추가되었습니다. PosterBoard를 연 다음 App 전환기에서 닫아 완료하세요.";
+
+/* Status bar reset + What's New */
+"could not delete " = "삭제할 수 없습니다 ";
+"Resetting…" = "재설정 중…";
+"Status bar override deleted. Reboot your device without respringing to apply." = "상태 표시줄 재정의가 삭제되었습니다. 적용하려면 리스프링하지 말고 기기를 재부팅하세요.";
+"Status bar override deleted. Refresh SpringBoard to apply." = "상태 표시줄 재정의가 삭제되었습니다. 적용하려면 SpringBoard를 새로 고치세요.";
+"Reset status bar" = "상태 표시줄 재설정";
+"Reset fully deletes the status bar override file so iOS falls back to the real status bar." = "재설정은 상태 표시줄 재정의 파일을 완전히 삭제하여 iOS가 실제 상태 표시줄로 되돌아가도록 합니다.";
+"What’s New" = "새로운 기능";
+"Version %@" = "버전 %@";
+"Video wallpapers" = "동영상 배경화면";
+"Import a short video and turn it into a PosterBoard wallpaper." = "짧은 동영상을 가져와 PosterBoard 배경화면으로 만듭니다.";
+"Manage installed wallpapers" = "설치된 배경화면 관리";
+"Delete wallpapers one at a time or clear them all, with duplicates prevented." = "배경화면을 하나씩 삭제하거나 모두 지우며, 중복이 방지됩니다.";
+"Fully delete the status bar override in one tap." = "한 번의 탭으로 상태 표시줄 재정의를 완전히 삭제합니다.";
+"New Wi-Fi & SpringBoard keys" = "새로운 Wi-Fi 및 SpringBoard 키";
+"Added Wi-Fi UI options and more status bar, display and developer toggles." = "Wi-Fi UI 옵션과 추가 상태 표시줄, 디스플레이, 개발자 전환을 추가했습니다.";
+"Glass icons by default" = "기본 유리 아이콘";
+"Tool icons now use Liquid Glass out of the box." = "도구 아이콘이 이제 기본적으로 Liquid Glass를 사용합니다.";
+
+/* Cleaner — scan progress */
+"Scanning… %d of %d" = "스캔 중… %d / %d";
+
+/* Resolution — reset (delete plist) */
+"Reset resolution" = "해상도 재설정";
+"Reset resolution?" = "해상도를 재설정하시겠습니까?";
+"Reset fully deletes the resolution plist so iOS falls back to the device's native resolution." = "재설정은 해상도 plist를 완전히 삭제하여 iOS가 기기의 기본 해상도로 되돌아가도록 합니다.";
+"Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "해상도 plist를 완전히 삭제하고 백업을 지웁니다. 적용하려면 리스프링하거나 재부팅하세요.";
+"Resolution plist deleted. Respring or reboot to apply." = "해상도 plist가 삭제되었습니다. 적용하려면 리스프링하거나 재부팅하세요.";
+"could not delete the resolution plist" = "해상도 plist를 삭제할 수 없습니다";
+
+/* SpringBoard — turned-off restart guidance */
+"Turned options off and verified on disk. Force-restart your device now — don’t respring and don’t wait, or iOS may write the old values back." = "옵션을 끄고 디스크에서 확인했습니다. 지금 기기를 강제 재시동하세요 — 리스프링하거나 기다리지 마세요. 그렇지 않으면 iOS가 이전 값을 다시 기록할 수 있습니다.";
+
+/* Settings — re-assert writes option + revert alert */
+"Re-assert tweak changes" = "조정 변경 사항 재적용";
+"Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower — turn on only if changes don't stick." = "iOS가 되돌리지 못하도록 GlobalPreferences 조정을 여러 번 기록하며, 시스템이 다시 기록하면 경고합니다. 더 느립니다 — 변경 사항이 적용되지 않을 때만 켜세요.";
+"iOS wrote the old values back right after saving — the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more." = "저장 직후 iOS가 이전 값을 다시 기록했습니다 — 시스템이 변경 사항을 되돌렸습니다. 지금 기기를 강제 재시동하세요. 계속 되돌아가면 한 번 더 적용하세요.";
+
+// Liquid Glass
+"Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "WeChat, QQ, X, Weibo, Taobao, RED용 유리 리디자인";
+"Checking installed apps…" = "설치된 앱 확인 중…";
+"File access isn't set up yet." = "파일 접근이 아직 설정되지 않았습니다.";
+"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "도구 → 접근 설정을 열고 내 iPhone 내의 아무 폴더나 선택하거나 샌드박스 토큰을 가져오세요. Samae는 먼저 자동으로 찾으려고 시도합니다.";
+"The helper service is unavailable right now." = "헬퍼 서비스를 지금 사용할 수 없습니다.";
+"Try again" = "다시 시도";
+"Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "전환하기 전에 앱을 완전히 종료한 다음 기기를 강제 재시동하여 시스템이 이전 값을 다시 기록하지 않도록 하세요.";
+"WeChat not found, or never signed in." = "WeChat을 찾을 수 없거나 로그인한 적이 없습니다.";
+"QQ not detected, or never signed in." = "QQ가 감지되지 않거나 로그인한 적이 없습니다.";
+"Account" = "계정";
+"Other apps" = "다른 앱";
+"Not installed" = "설치되지 않음";
+"%@ turned on. Fully quit the app, then force-restart your device." = "%@이(가) 켜졌습니다. 앱을 완전히 종료한 다음 기기를 강제 재시동하세요.";
+"%@ turned off. Fully quit the app, then force-restart your device." = "%@이(가) 꺼졌습니다. 앱을 완전히 종료한 다음 기기를 강제 재시동하세요.";
+"Couldn't apply the change. Make sure the app is fully closed and try again." = "변경 사항을 적용할 수 없습니다. 앱이 완전히 닫혔는지 확인한 후 다시 시도하세요.";
+"Full file access (unsandboxed)." = "전체 파일 접근 (샌드박스 해제됨).";
+"File access via imported token." = "가져온 토큰을 통한 파일 접근.";
+"File access via carrier folder." = "캐리어 폴더를 통한 파일 접근.";
+"No file-access route yet." = "아직 파일 접근 경로가 없습니다.";
+
+// Liquid Glass (X)
+"Enable the X (Twitter) glass redesign" = "X (Twitter) 유리 리디자인 활성화";
+"X not found, or never signed in." = "X를 찾을 수 없거나 로그인한 적이 없습니다.";
+"X turned on. Fully quit X, then force-restart your device." = "X가 켜졌습니다. X를 완전히 종료한 다음 기기를 강제 재시동하세요.";
+"X turned off. Fully quit X, then force-restart your device." = "X가 꺼졌습니다. X를 완전히 종료한 다음 기기를 강제 재시동하세요.";
+"Couldn't apply the change. Make sure X is fully closed and try again." = "변경 사항을 적용할 수 없습니다. X가 완전히 닫혔는지 확인한 후 다시 시도하세요.";
+
+// Access status
+"Automatic (On My iPhone)" = "자동 (내 iPhone)";
+"Full access — no sandbox" = "전체 접근 — 샌드박스 없음";
+"Connected via sandbox token" = "샌드박스 토큰을 통해 연결됨";
+"Connected automatically" = "자동으로 연결됨";
+"Access Connected" = "접근 연결됨";
+
+// Icon Themes
+"Theme your app icons & auto-hide originals" = "앱 아이콘에 테마 적용 및 원본 자동 숨김";
+"Paste" = "붙여넣기";
+"Default" = "기본값";
+"Theme source" = "테마 소스";
+
+// Liquid Glass (system)
+"System glass" = "시스템 유리";
+"Native iOS Liquid Glass switches. Tap Apply, then force-restart your device." = "네이티브 iOS Liquid Glass 스위치입니다. 적용을 탭한 다음 기기를 강제 재시동하세요.";
+"Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "설정 → 접근 설정을 열고 내 iPhone 내의 아무 폴더나 선택하거나 샌드박스 토큰을 가져오세요. Samae는 먼저 자동으로 찾으려고 시도합니다.";
+
+/* Session additions: themes, Control Center, floating tab bar */
+"Theme" = "테마";
+"Automatic" = "자동";
+"Glass switches for the system and X" = "시스템과 X용 유리 스위치";
+"Accent color for Samae, with presets drawn from the app icon. Light/Dark applies to Samae only." = "앱 아이콘에서 가져온 프리셋이 있는 Samae의 강조 색상입니다. 라이트/다크는 Samae에만 적용됩니다.";
+"Default Blue" = "기본 블루";
+"Glass Blue" = "글래스 블루";
+"Glass Lavender" = "글래스 라벤더";
+"Glass Pink" = "글래스 핑크";
+"Glass Peach" = "글래스 피치";
+"Glass Mint" = "글래스 민트";
+"Control Center" = "제어 센터";
+"Icon font size" = "아이콘 글꼴 크기";
+"Point size of the Control Center icon glyphs." = "제어 센터 아이콘 글리프의 포인트 크기입니다.";
+"Icon font weight" = "아이콘 글꼴 두께";
+"Glyph weight, 0 (light) to 1 (bold)." = "글리프 두께, 0(가늘게)에서 1(굵게).";
+"Icon vertical offset" = "아이콘 수직 오프셋";
+"Moves the glyph up (negative) or down (positive)." = "글리프를 위(음수) 또는 아래(양수)로 이동합니다.";
+"Icon image scale" = "아이콘 이미지 배율";
+"Scale factor for the glyph image." = "글리프 이미지의 배율 계수입니다.";
+"Text line alignment" = "텍스트 줄 정렬";
+"Baseline alignment" = "기준선 정렬";
+"left, center or right." = "왼쪽, 가운데 또는 오른쪽.";
+"pt" = "pt";
+"x" = "×";
+"Floating tab bar" = "플로팅 탭 바";
+"Uses the floating Liquid Glass tab bar in apps that support it. Force-restart after applying." = "이를 지원하는 앱에서 플로팅 Liquid Glass 탭 바를 사용합니다. 적용 후 강제 재시동하세요.";
+"Experimental — these Control Center icon-layout values may have no effect on some builds. Enable a key, adjust it, then Apply and force-restart." = "실험적 — 이 제어 센터 아이콘 레이아웃 값은 일부 빌드에서 효과가 없을 수 있습니다. 키를 활성화하고 조정한 다음 적용하고 강제 재시동하세요.";
+
+/* 2.2 What's New */
+"Real app names everywhere" = "모든 곳에서 실제 앱 이름";
+"App icons in Badges & Cleaner" = "배지 및 정리 도구의 앱 아이콘";
+"App themes" = "앱 테마";
+"Control Center layout" = "제어 센터 레이아웃";
+"More translations" = "더 많은 번역";
+"App names now come from the LaunchServices store, so Badges and Cleaner show the right names on iOS 27." = "이제 앱 이름이 LaunchServices 저장소에서 제공되므로 배지와 정리 도구가 iOS 27에서 올바른 이름을 표시합니다.";
+"Each app now shows its real icon next to its name." = "이제 각 앱이 이름 옆에 실제 아이콘을 표시합니다.";
+"Pick an accent color with presets matched to the app icon, plus Light or Dark." = "앱 아이콘에 맞춘 프리셋과 함께 강조 색상을 선택하고, 라이트 또는 다크를 고르세요.";
+"Toggle the Liquid Glass floating tab bar from the Liquid Glass page." = "Liquid Glass 페이지에서 Liquid Glass 플로팅 탭 바를 전환하세요.";
+"New Control Center group: tweak icon size, weight, offset, scale and alignment." = "새 제어 센터 그룹: 아이콘 크기, 두께, 오프셋, 배율, 정렬을 조정하세요.";
+"Every new option is translated across all supported languages." = "모든 새 옵션이 지원되는 모든 언어로 번역되었습니다.";
+
+/* Theme: card & background */
+"Card color" = "카드 색상";
+"Card opacity" = "카드 불투명도";
+"Reset card style" = "카드 스타일 재설정";
+"Choose background photo" = "배경 사진 선택";
+"Change background photo" = "배경 사진 변경";
+"Remove background photo" = "배경 사진 제거";
+
+/* Control Center alignment picker */
+"Left" = "왼쪽";
+"Center" = "가운데";
+"Right" = "오른쪽";
+"How the icon label lines are aligned." = "아이콘 레이블 줄이 정렬되는 방식입니다.";
+"How the glyph sits on its baseline." = "글리프가 기준선에 놓이는 방식입니다.";
+
+/* 2.4 What's New */
+"Accent presets matched to the icon, Light/Dark, a custom card color and transparency, and a photo background." = "아이콘에 맞춘 강조 프리셋, 라이트/다크, 사용자 지정 카드 색상과 투명도, 사진 배경.";
+"Status bar carrier fix" = "상태 표시줄 통신사 수정";
+"Renaming the carrier no longer forces the 5G indicator." = "통신사 이름을 변경해도 더 이상 5G 표시기가 강제되지 않습니다.";
+
+/* MobileGestalt */
+"Always-On Display" = "상시 표시 디스플레이";
+"AOD Vibrancy" = "AOD 생동감";
+"Boot Chime" = "부팅 차임";
+"SRD UI" = "SRD UI";
+"Apple Intelligence" = "Apple 지능";
+"Pulse Width Modulation" = "펄스 폭 변조";
+"Apple Pencil" = "Apple Pencil";
+"Camera Control" = "카메라 제어";
+"Action Button" = "동작 버튼";
+"Stage Manager" = "스테이지 매니저";
+"MobileGestalt" = "MobileGestalt";
+"Spoof ProductType" = "ProductType 위조";
+"iPadOS" = "iPadOS";
+"Hardware" = "하드웨어";
+"Internal" = "내부";
+"Eligibility" = "자격";
+"Preferences" = "환경설정";
+"Region" = "지역";
+"80% Charge Limit" = "80% 충전 제한";
+"Internal Install" = "내부 설치";
+"Internal Storage" = "내부 저장 공간";
+"Crash Detection" = "충돌 감지";
+"Tap to Wake" = "탭하여 깨우기";
+"Model identifier" = "모델 식별자";
+"Enable the Dynamic Island UI." = "다이나믹 아일랜드 UI를 활성화합니다.";
+"Enable Always-On Display." = "상시 표시 디스플레이를 활성화합니다.";
+"Enable Always-On Display vibrancy." = "상시 표시 디스플레이 생동감을 활성화합니다.";
+"Expose the 80% charge limit option." = "80% 충전 제한 옵션을 노출합니다.";
+"Enable the startup chime." = "시작 차임을 활성화합니다.";
+"Mark the device as an internal install." = "기기를 내부 설치로 표시합니다.";
+"Mark the build as internal." = "빌드를 내부용으로 표시합니다.";
+"Expose Security Research Device UI." = "보안 연구 기기(SRD) UI를 노출합니다.";
+"Enable Apple Intelligence (also sets the internal flags)." = "Apple 지능을 활성화합니다 (내부 플래그도 설정).";
+"Enable Crash Detection (Collision SOS)." = "충돌 감지(충돌 SOS)를 활성화합니다.";
+"Enable pulse-width maximization." = "펄스 폭 최대화를 활성화합니다.";
+"Enable Apple Pencil support." = "Apple Pencil 지원을 활성화합니다.";
+"Enable the Camera Control button." = "카메라 제어 버튼을 활성화합니다.";
+"Enable the Action Button." = "동작 버튼을 활성화합니다.";
+"Enable tap to wake." = "탭하여 깨우기를 활성화합니다.";
+"Enable Stage Manager (enhanced multitasking)." = "스테이지 매니저(향상된 멀티태스킹)를 활성화합니다.";
+"Unlock region restrictions" = "지역 제한 잠금 해제";
+"Sets RegionCode to LL (US), lifting region limits." = "RegionCode를 LL(미국)로 설정하여 지역 제한을 해제합니다.";
+"Reports a different device model identifier. Use with care." = "다른 기기 모델 식별자를 보고합니다. 주의해서 사용하세요.";
+"Edits the device capability cache (MobileGestalt). Changes need a full power-off restart, not a respring. Spoofing values your device doesn't really support may cause glitches." = "기기 기능 캐시(MobileGestalt)를 편집합니다. 변경 사항은 리스프링이 아닌 완전 전원 종료 후 재시동이 필요합니다. 기기가 실제로 지원하지 않는 값을 위조하면 결함이 발생할 수 있습니다.";
+"Applied. Power your device fully off and on to load the change — a respring is not enough." = "적용되었습니다. 변경 사항을 로드하려면 기기를 완전히 껐다 켜세요 — 리스프링만으로는 충분하지 않습니다.";
+"The change didn't stick. This build (likely iOS 27.3 beta 2 or later) no longer allows MobileGestalt edits." = "변경 사항이 적용되지 않았습니다. 이 빌드(아마도 iOS 27.3 베타 2 이상)는 더 이상 MobileGestalt 편집을 허용하지 않습니다.";
+"Couldn't apply: " = "적용할 수 없습니다: ";
+"MobileGestalt cache not found." = "MobileGestalt 캐시를 찾을 수 없습니다.";
+"MobileGestalt cache could not be parsed." = "MobileGestalt 캐시를 파싱할 수 없습니다.";
+"Device capability flags (iOS 26 – 27.3 b1)" = "기기 기능 플래그 (iOS 26 – 27.3 b1)";
+
+/* MobileGestalt iPadOS */
+"Enable iPadOS UI" = "iPadOS UI 활성화";
+"Switch the interface toward iPadOS (Medusa capabilities)." = "인터페이스를 iPadOS로 전환합니다 (Medusa 기능).";
+
+/* MG backup/restore + status bar v2 */
+"Restore original values" = "원본 값 복원";
+"No backup yet" = "아직 백업 없음";
+"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "원본 MobileGestalt 값의 백업이 첫 변경 전에 자동으로 저장됩니다. 복원하면 다시 되돌아옵니다.";
+"Restore original values?" = "원본 값을 복원하시겠습니까?";
+"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "이 작업은 모든 MobileGestalt 변경을 Samae가 편집하기 전의 기기 상태로 되돌립니다. 전원 종료 후 재시동이 필요합니다.";
+"Restored to the original values. Power your device fully off and on to load the change." = "원본 값으로 복원되었습니다. 변경 사항을 로드하려면 기기를 완전히 껐다 켜세요.";
+"Restore didn't stick. This build no longer allows MobileGestalt edits." = "복원이 적용되지 않았습니다. 이 빌드는 더 이상 MobileGestalt 편집을 허용하지 않습니다.";
+"Couldn't restore: " = "복원할 수 없습니다: ";
+"No MobileGestalt backup found." = "MobileGestalt 백업을 찾을 수 없습니다.";
+"Override network type" = "네트워크 종류 재정의";
+
+/* MG expansion (GestaltX keys) */
+"Device" = "기기";
+"Intelligence" = "인텔리전스";
+"Advanced" = "고급";
+"High-Luminance Always-On Display" = "고휘도 상시 표시 디스플레이";
+"Always-On Display Flipbook" = "상시 표시 디스플레이 플립북";
+"AOD Flipbook Count" = "AOD 플립북 개수";
+"HDR Photo Display" = "HDR 사진 표시";
+"DisplayPort Output" = "DisplayPort 출력";
+"Liquid Glass Low-Power Rendering" = "Liquid Glass 저전력 렌더링";
+"Boot & Shutdown Chime" = "부팅 및 종료 차임";
+"Crash Detection (Collision SOS)" = "충돌 감지 (충돌 SOS)";
+"Audio Mix" = "오디오 믹스";
+"Spatial FaceTime Audio" = "공간 음향 FaceTime 오디오";
+"Siri AI Mode" = "Siri AI 모드";
+"On-Device Siri" = "온디바이스 Siri";
+"Audio Intelligence" = "오디오 인텔리전스";
+"Personal Translator" = "개인 번역기";
+"Photos Clean Up" = "사진 정리하기";
+"Handwriting Synthesis" = "손글씨 합성";
+"Always-Listening Hey Siri" = "항상 대기 중인 Hey Siri";
+"iPad App Compatibility" = "iPad 앱 호환성";
+"Apple Internal Features" = "Apple 내부 기능";
+"Internal Build" = "내부 빌드";
+"Security Research Device" = "보안 연구 기기";
+"Internal Settings Bundle" = "내부 설정 번들";
+"Model number" = "모델 번호";
+"Enable Always-On Display. May increase power use." = "상시 표시 디스플레이를 활성화합니다. 전력 사용량이 늘어날 수 있습니다.";
+"Adjust Always-On rendering capabilities." = "상시 표시 렌더링 기능을 조정합니다.";
+"Allow Always-On Display to reach a higher brightness level." = "상시 표시 디스플레이가 더 높은 밝기 수준에 도달하도록 허용합니다.";
+"Enable AOD flipbook widgets on the Lock Screen." = "잠금 화면에서 AOD 플립북 위젯을 활성화합니다.";
+"Set how many AOD flipbook entries are allowed. Experimental." = "허용되는 AOD 플립북 항목 수를 설정합니다. 실험적.";
+"Disable Wallpaper Parallax" = "배경화면 시차 효과 비활성화";
+"Stop the wallpaper from moving with device motion." = "기기 움직임에 따라 배경화면이 움직이지 않도록 합니다.";
+"Enable true HDR rendering for photos." = "사진에 대한 진정한 HDR 렌더링을 활성화합니다.";
+"Advertise PWM display support. Behavior depends on the panel." = "PWM 디스플레이 지원을 알립니다. 동작은 패널에 따라 다릅니다.";
+"Advertise DisplayPort output. Compatible hardware still required." = "DisplayPort 출력을 알립니다. 호환 하드웨어가 여전히 필요합니다.";
+"Use the low-performance rendering capability on iOS 26 and later." = "iOS 26 이상에서 저성능 렌더링 기능을 사용합니다.";
+"Expose the startup and shutdown sound capability." = "시작 및 종료 사운드 기능을 노출합니다.";
+"Expose tap-to-wake on devices where it is hidden." = "숨겨진 기기에서 탭하여 깨우기를 노출합니다.";
+"Show Camera Control settings. Does not add a physical button." = "카메라 제어 설정을 표시합니다. 물리 버튼을 추가하지는 않습니다.";
+"Show the Action Button settings page." = "동작 버튼 설정 페이지를 표시합니다.";
+"Show collision detection in Emergency SOS. Hardware support still required." = "긴급 SOS에서 충돌 감지를 표시합니다. 하드웨어 지원이 여전히 필요합니다.";
+"Enable the audio mix capability for supported media." = "지원되는 미디어에 대한 오디오 믹스 기능을 활성화합니다.";
+"Enable spatial audio playback for FaceTime." = "FaceTime의 공간 음향 재생을 활성화합니다.";
+"Enable Apple Intelligence. Needs supported hardware and region." = "Apple 지능을 활성화합니다. 지원되는 하드웨어와 지역이 필요합니다.";
+"Set SiriMode to 2. Experimental; downloads and availability not guaranteed." = "SiriMode를 2로 설정합니다. 실험적이며, 다운로드와 사용 가능 여부는 보장되지 않습니다.";
+"Changing this may affect the Apple Intelligence Siri interface." = "이를 변경하면 Apple 지능 Siri 인터페이스에 영향을 줄 수 있습니다.";
+"Advertise the iOS 27 audio intelligence capability." = "iOS 27 오디오 인텔리전스 기능을 알립니다.";
+"Advertise the personal translator capability." = "개인 번역기 기능을 알립니다.";
+"Advertise the photos inpainting (Clean Up) capability." = "사진 인페인팅(정리하기) 기능을 알립니다.";
+"Advertise the handwriting synthesis model capability." = "손글씨 합성 모델 기능을 알립니다.";
+"Advertise always-listening Hey Siri support." = "항상 대기 중인 Hey Siri 지원을 알립니다.";
+"Expose Apple Pencil settings. Hardware support still required." = "Apple Pencil 설정을 노출합니다. 하드웨어 지원이 여전히 필요합니다.";
+"Expose Stage Manager support. Layout varies by device." = "스테이지 매니저 지원을 노출합니다. 레이아웃은 기기에 따라 다릅니다.";
+"Allow iPad app compatibility types on iPhone." = "iPhone에서 iPad 앱 호환성 유형을 허용합니다.";
+"Expose internal menus. Some services may behave differently." = "내부 메뉴를 노출합니다. 일부 서비스가 다르게 작동할 수 있습니다.";
+"Changes the system-wide InternalBuild flag. Services may behave differently." = "시스템 전체의 InternalBuild 플래그를 변경합니다. 서비스가 다르게 작동할 수 있습니다.";
+"Change the SRD capability flag. Does not turn the device into an Apple SRD." = "SRD 기능 플래그를 변경합니다. 기기를 Apple SRD로 바꾸지는 않습니다.";
+"Expose Apple's internal settings bundle." = "Apple의 내부 설정 번들을 노출합니다.";
+"Keep Current" = "현재 유지";
+"United States" = "미국";
+"Hong Kong" = "홍콩";
+"Japan" = "일본";
+"China (Mainland)" = "중국 (본토)";
+"Taiwan" = "대만";
+"United Kingdom" = "영국";
+"Canada" = "캐나다";
+"Switches RegionCode and RegionInfo. Keep Current leaves it alone." = "RegionCode와 RegionInfo를 전환합니다. 현재 유지를 선택하면 그대로 둡니다.";
+"Reports a different device model identifier and model A-number. Use with care." = "다른 기기 모델 식별자와 모델 A-번호를 보고합니다. 주의해서 사용하세요.";
+"Important - read before editing" = "중요 - 편집하기 전에 읽으세요";
+"Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. A full power-off restart is required for any change to apply - a respring is not enough. Spoofing capabilities your device does not really have may cause instability; if that happens, use Restore and restart." = "Samae는 맨 처음 변경하기 전에 원본 값의 백업을 자동으로 저장하므로 언제든지 복원을 탭할 수 있습니다. 어떤 변경이든 적용하려면 완전 전원 종료 후 재시동이 필요합니다 - 리스프링만으로는 충분하지 않습니다. 기기가 실제로 갖추지 않은 기능을 위조하면 불안정해질 수 있으며, 그런 경우 복원을 사용하고 재시동하세요.";
+"Backup saved - Restore is available." = "백업이 저장되었습니다 - 복원을 사용할 수 있습니다.";
+"No backup yet - one will be created automatically on your first Apply." = "아직 백업이 없습니다 - 처음 적용할 때 자동으로 생성됩니다.";
+
+/* OTA Update */
+"OTA Update" = "OTA 업데이트";
+"Block or restore iOS software updates" = "iOS 소프트웨어 업데이트 차단 또는 복원";
+"Block OTA software updates" = "OTA 소프트웨어 업데이트 차단";
+"Block OTA updates" = "OTA 업데이트 차단";
+"Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "iOS가 무선(OTA) 업데이트를 제공하지 못하도록 합니다. 두 개의 소프트웨어 업데이트 환경설정 plist에 SUQueryCustomerBuilds를 기록하고, (지원되는 iOS에서는) 세 개의 MobileGestalt 내부 플래그를 설정하여 iOS가 서명된 OTA를 제공하지 않는 Apple 내부 카탈로그를 조회하도록 합니다. iTunes/Finder 또는 IPSW를 통한 업데이트는 막지 않습니다 — OTA만 해당됩니다.";
+"Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "com.apple.softwareupdateservicesd.plist와 com.apple.MobileSoftwareUpdate.plist에 영향을 줍니다.";
+"Also use MobileGestalt" = "MobileGestalt도 사용";
+"MobileGestalt layer" = "MobileGestalt 레이어";
+"MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1." = "MobileGestalt 레이어: iOS 26.0 – 27.3 베타 1에서만 지원됩니다.";
+"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "기기 기능 캐시에 InternalBuild, InternalInstall, InternalSettings 플래그를 설정합니다. 이 레이어가 적용되려면 완전 전원 종료 후 재시동이 필요합니다. 첫 변경 전에 백업이 자동으로 캡처되며 — 문제가 생기면 MobileGestalt 도구의 복원을 사용하세요.";
+"Preference plists" = "환경설정 plist";
+"Current status" = "현재 상태";
+"OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply." = "이제 OTA 업데이트가 차단되었습니다. 환경설정 plist와 MobileGestalt 플래그가 설정되었습니다. 적용하려면 리스프링하세요.";
+"OTA preference plists are set. Respring to apply." = "OTA 환경설정 plist가 설정되었습니다. 적용하려면 리스프링하세요.";
+"OTA block cleared. Respring to apply." = "OTA 차단이 해제되었습니다. 적용하려면 리스프링하세요.";
+"The change didn't stick. Nothing was saved." = "변경 사항이 적용되지 않았습니다. 아무것도 저장되지 않았습니다.";
+
+/* Liquid Glass extra */
+"App Notification" = "앱 알림";
+"This is a notification!" = "알림입니다!";
+"Some Liquid Glass keys don't take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying." = "일부 Liquid Glass 키는 iOS 27에서 적용되지 않습니다. Liquid Glass 비활성화와 Solarium 대체가 가장 신뢰할 수 있는 두 가지 스위치이며, Solarium HDR, 외부 굴절, 빌드 확인, 반사 전환은 빌드에 따라 무시될 수 있습니다. 적용 후 기기를 강제 재시동하세요.";
+"Disable Liquid Glass" = "Liquid Glass 비활성화";
+"Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center." = "UI를 iOS 18의 비유리 스타일로 되돌립니다. iOS 27 이상에서는 특히 제어 센터에서 시각적 버그가 발생할 수 있습니다.";
+"Enable Solarium Fallback" = "Solarium 대체 활성화";
+"Gives every Liquid Glass element a gray background instead of the glass material." = "모든 Liquid Glass 요소에 유리 재질 대신 회색 배경을 적용합니다.";
+"Disable Outer Refraction" = "외부 굴절 비활성화";
+"Removes the outer refraction/edge bending on Liquid Glass surfaces." = "Liquid Glass 표면의 외부 굴절/가장자리 휘어짐을 제거합니다.";
+"Disable Solarium HDR" = "Solarium HDR 비활성화";
+"Disables Liquid Glass HDR rendering." = "Liquid Glass HDR 렌더링을 비활성화합니다.";
+"Ignore Liquid Glass app build check" = "Liquid Glass 앱 빌드 확인 무시";
+"Applies Liquid Glass to apps that were not built against the iOS 26+ SDK." = "iOS 26 이상 SDK로 빌드되지 않은 앱에도 Liquid Glass를 적용합니다.";
+
+/* Screen Time rename to .bak */
+"Moves ScreenTimeAgent.plist aside to ScreenTimeAgent.plist.bak so Screen Time cannot load. A full power-off restart is required for it to take effect. Restore puts the original file back." = "ScreenTimeAgent.plist를 ScreenTimeAgent.plist.bak으로 옮겨 스크린 타임이 로드되지 않도록 합니다. 적용되려면 완전 전원 종료 후 재시동이 필요합니다. 복원하면 원본 파일이 되돌아옵니다.";
+
+/* Demo Mode */
+"Demo Mode" = "데모 모드";
+"Store demo app lock" = "매장 데모 앱 잠금";
+"Locks the device to the demo app. Combine with other demo flags for full store-demo behaviour." = "기기를 데모 앱으로 잠급니다. 완전한 매장 데모 동작을 위해 다른 데모 플래그와 함께 사용하세요.";
+"Allow testing store demo mode" = "매장 데모 모드 테스트 허용";
+"Permits SpringBoard's store-demo code paths to run." = "SpringBoard의 매장 데모 코드 경로가 실행되도록 허용합니다.";
+"Menu bar demo mode" = "메뉴 바 데모 모드";
+"Enables a menu-bar demo mode (iPad). Numeric value." = "메뉴 바 데모 모드를 활성화합니다 (iPad). 숫자 값.";
+"Store demo mode" = "매장 데모 모드";
+"Turns Apple Store demo mode on. May lock the Home Screen and delete web clips on reboot." = "Apple Store 데모 모드를 켭니다. 재부팅 시 홈 화면을 잠그고 웹 클립을 삭제할 수 있습니다.";
+"Lock Home Screen icons" = "홈 화면 아이콘 잠금";
+"While demo mode is on, prevents rearranging or editing Home Screen icons." = "데모 모드가 켜져 있는 동안 홈 화면 아이콘의 재배치나 편집을 방지합니다.";
+"Demo program number" = "데모 프로그램 번호";
+"Demo program ID (numeric)." = "데모 프로그램 ID (숫자).";
+"Nano press demo mode" = "Nano 프레스 데모 모드";
+"Apple Watch press/demo mode. iOS 27 only." = "Apple Watch 프레스/데모 모드. iOS 27 전용.";
+"Dangerous — Apple Store demo-mode flags. They can lock your Home Screen, block Control Center and delete web clips on reboot. Only enable if you know what you are doing. To undo, turn every demo key off, Apply, then force-restart." = "위험 — Apple Store 데모 모드 플래그입니다. 재부팅 시 홈 화면을 잠그고, 제어 센터를 차단하고, 웹 클립을 삭제할 수 있습니다. 무엇을 하는지 아는 경우에만 활성화하세요. 되돌리려면 모든 데모 키를 끄고 적용한 다음 강제 재시동하세요.";
+"Store Demo Mode" = "매장 데모 모드";
+"Reports the device as an Apple Store demo unit. May lock Home Screen and delete web clips. Pair with demo-settings keys for full effect." = "기기를 Apple Store 데모 장치로 보고합니다. 홈 화면을 잠그고 웹 클립을 삭제할 수 있습니다. 완전한 효과를 위해 데모 설정 키와 함께 사용하세요.";
+
+/* Theme source redesign */
+"Reset to default source" = "기본 소스로 재설정";
+
+/* MG persistent intent */
+"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "선택 사항은 저장되었지만 시스템이 쓰기를 거부했습니다. 아마도 더 이상 MobileGestalt 편집을 허용하지 않는 iOS 27.3 베타 2 이상일 것입니다. 전환은 여전히 선택을 반영합니다.";
+"Your choices are still saved and will be re-attempted next time you tap Apply." = "선택 사항은 여전히 저장되어 있으며 다음에 적용을 탭할 때 다시 시도됩니다.";
+
+/* Test Access v2 */
+"Signing" = "서명";
+"Carrier (blobswap)" = "캐리어 (blobswap)";
+"Bookmark saved" = "북마크 저장됨";
+"FileProvider identifier present" = "FileProvider 식별자 있음";
+"MCM class-7 token" = "MCM class-7 토큰";
+"Token minted and consumed" = "토큰이 발급되고 소비됨";
+"App Group" = "앱 그룹";
+"XPC connect" = "XPC 연결";
+"Refused" = "거부됨";
+"Representative paths" = "대표 경로";
+"MobileGestalt cache" = "MobileGestalt 캐시";
+"Readable (%@)" = "읽기 가능 (%@)";
+"Unreadable" = "읽을 수 없음";
+
+/* Launch Images + App Sound Files tool rows */
+"App Launch Images" = "앱 실행 이미지";
+"Replace per-app launch artwork" = "앱별 실행 화면 교체";
+"App Sound Files" = "앱 사운드 파일";
+"Replace per-app bundled sounds" = "앱별 번들 사운드 교체";
+
+/* Launch Images + App Sound Files feature strings */
+"Audio files" = "오디오 파일";
+"Could not read that photo." = "해당 사진을 읽을 수 없습니다.";
+"No audio files found in this app." = "이 앱에서 오디오 파일을 찾을 수 없습니다.";
+"No launch images found. Open the app once, then come back here." = "실행 이미지를 찾을 수 없습니다. 앱을 한 번 연 뒤 다시 돌아오세요.";
+"No launch snapshots found. Open the app once, then come back here." = "실행 스냅샷을 찾을 수 없습니다. 앱을 한 번 연 뒤 다시 돌아오세요.";
+"No user apps found." = "사용자 앱을 찾을 수 없습니다.";
+"Reading installed apps…" = "설치된 앱을 읽는 중…";
+"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "앱의 실행 스냅샷을 원하는 사진으로 바꾸세요. 원본은 Samae가 보관하므로 나중에 복원할 수 있습니다.";
+"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "앱이 포함한 오디오 파일을 원하는 소리로 바꾸세요. 원본은 Samae가 보관하므로 나중에 복원할 수 있습니다.";
+"Replace with file" = "파일로 바꾸기";
+"Replace with photo" = "사진으로 바꾸기";
+"Replaced." = "교체되었습니다.";
+"Restored." = "복원되었습니다.";
+"Scanning bundle…" = "번들 스캔 중…";
+"Scanning launch snapshots…" = "실행 스냅샷 스캔 중…";
+"Search apps" = "앱 검색";
+"Snapshots" = "스냅샷";
+"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "지원되는 형식: caf, aif, m4a, m4r, wav, mp3, aac.";
+"Tap a snapshot to replace it with a photo. The original is kept." = "스냅샷을 눌러 사진으로 바꾸세요. 원본은 유지됩니다.";
+"That audio file is too large." = "해당 오디오 파일이 너무 큽니다.";
+"That audio file no longer exists." = "해당 오디오 파일이 더 이상 존재하지 않습니다.";
+"That file is not a supported audio format." = "해당 파일은 지원되지 않는 오디오 형식입니다.";
+"That launch snapshot no longer exists." = "해당 실행 스냅샷이 더 이상 존재하지 않습니다.";
+"The app's bundle could not be located." = "앱의 번들을 찾을 수 없습니다.";
+"The device container could not be reached." = "장치 컨테이너에 접근할 수 없습니다.";
+"The image is too large to replace this launch snapshot." = "이미지가 이 실행 스냅샷을 교체하기에 너무 큽니다.";
+"This image could not be used. Choose another image." = "이 이미지는 사용할 수 없습니다. 다른 이미지를 선택하세요.";

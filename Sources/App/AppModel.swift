@@ -132,32 +132,72 @@ final class AppModel: ObservableObject {
     /// Grants a few representative paths and reports each stage. Runs off the
     /// main thread because the shim blocks on XPC replies.
     func testAccess() {
-        let carrier = Hotd0g.carrierStatus()
         Task.detached(priority: .userInitiated) {
-            var lines: [String] = []
-            lines.append("carrier: \(carrier)")
-            lines.append("carrier fpid: \(Hotd0g.carrierHasFpid ? "yes" : "no")")
-            lines.append("signing: \(Hotd0g.signingSummary())")
-            lines.append("MCM status: \(MCMExploit.statusDetail)")
-            lines.append("MCM active: \(MCMExploit.isActive ? "yes" : "no")")
-            lines.append("connect: \(Hotd0g.connect() ? "ok" : "failed")")
+            func badge(_ ok: Bool) -> String { ok ? "\u{2705}" : "\u{274C}" }
+            var sections: [String] = []
+
+            // --- Signing & process context ---
+            let signing = Hotd0g.signingSummary()
+            sections.append("\u{1F527} " + L("Signing"))
+            sections.append("   " + signing)
+
+            // --- Carrier (blobswap) ---
+            let carrier = Hotd0g.carrierStatus()
+            let carrierSet = (carrier["set"] as? NSNumber)?.boolValue ?? false
+            let hasFpid = Hotd0g.carrierHasFpid
+            sections.append("")
+            sections.append("\u{1F4C1} " + L("Carrier (blobswap)"))
+            sections.append("   " + badge(carrierSet) + " " + L("Bookmark saved"))
+            sections.append("   " + badge(hasFpid) + " " + L("FileProvider identifier present"))
+
+            // --- MCM (class-7 token) ---
+            let mcmActive = MCMExploit.isActive
+            let mcmDetail = MCMExploit.statusDetail
+            sections.append("")
+            sections.append("\u{1F511} " + L("MCM class-7 token"))
+            sections.append("   " + badge(mcmActive) + " " + L("Token minted and consumed"))
+            if !mcmDetail.isEmpty { sections.append("   " + mcmDetail) }
+
+            // --- App Group ---
+            let hasGroup = Hotd0g.hasAppGroup
+            let groupID = Hotd0g.appGroupIdentifier ?? "-"
+            sections.append("")
+            sections.append("\u{1F4E6} " + L("App Group"))
+            sections.append("   " + badge(hasGroup) + " " + groupID)
+
+            // --- XPC connect ---
+            let connected = Hotd0g.connect()
+            sections.append("")
+            sections.append("\u{1F517} " + L("XPC connect"))
+            sections.append("   " + badge(connected) + " " + (connected ? L("Ready") : L("Refused")))
+
+            // --- Representative path grants ---
+            sections.append("")
+            sections.append("\u{1F4C2} " + L("Representative paths"))
             for path in ["/private/var/mobile/Library",
                          "/private/var/mobile/Library/FrontBoard",
                          "/private/var/mobile/Containers/Data/Application"] {
+                let short = (path as NSString).lastPathComponent
                 do {
                     try Hotd0g.grant(path)
                     let readable = FileManager.default.isReadableFile(atPath: path)
-                    lines.append("grant \(path): ok (readable: \(readable ? "yes" : "no"))")
+                    sections.append("   " + badge(readable) + " " + short + "  (" + path + ")")
                 } catch {
-                    lines.append("grant \(path): \(error.localizedDescription)")
+                    sections.append("   \u{274C} " + short + "  \u{2014}  " + error.localizedDescription)
                 }
             }
+
+            // --- MobileGestalt cache read ---
+            sections.append("")
+            sections.append("\u{1F4BE} " + L("MobileGestalt cache"))
             if let data = MCMExploit.readMobileGestalt() {
-                lines.append("MobileGestalt: \(data.count) bytes")
+                let kb = String(format: "%.1f KB", Double(data.count) / 1024.0)
+                sections.append("   \u{2705} " + String(format: L("Readable (%@)"), kb))
             } else {
-                lines.append("MobileGestalt: unreadable")
+                sections.append("   \u{274C} " + L("Unreadable"))
             }
-            let text = lines.joined(separator: "\n")
+
+            let text = sections.joined(separator: "\n")
             NSLog("[Samae] access-test\n%@", text)
             await MainActor.run { self.accessTestResult = text }
         }

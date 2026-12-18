@@ -1078,3 +1078,57 @@
 
 /* Theme source redesign */
 "Reset to default source" = "Réinitialiser à la source par défaut";
+
+/* MG persistent intent */
+"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "Vos choix sont enregistres, mais le systeme a refuse l'ecriture. Probablement iOS 27.3 beta 2 ou ulterieur qui n'autorise plus les modifications MobileGestalt. Les interrupteurs refletent toujours votre selection.";
+"Your choices are still saved and will be re-attempted next time you tap Apply." = "Vos choix sont toujours enregistres et seront reessayes la prochaine fois que vous appuierez sur Appliquer.";
+
+/* Test Access v2 */
+"Signing" = "Signature";
+"Carrier (blobswap)" = "Carrier (blobswap)";
+"Bookmark saved" = "Signet enregistre";
+"FileProvider identifier present" = "Identifiant FileProvider present";
+"MCM class-7 token" = "Jeton MCM classe 7";
+"Token minted and consumed" = "Jeton emis et consomme";
+"App Group" = "Groupe d'apps";
+"XPC connect" = "Connexion XPC";
+"Refused" = "Refuse";
+"Representative paths" = "Chemins representatifs";
+"MobileGestalt cache" = "Cache MobileGestalt";
+"Readable (%@)" = "Lisible (%@)";
+"Unreadable" = "Illisible";
+
+/* Launch Images + App Sound Files tool rows */
+"App Launch Images" = "Images de lancement d'apps";
+"Replace per-app launch artwork" = "Remplacer les visuels de lancement par app";
+"App Sound Files" = "Fichiers audio d'apps";
+"Replace per-app bundled sounds" = "Remplacer les sons intégrés par app";
+
+/* Launch Images + App Sound Files feature strings */
+"Audio files" = "Fichiers audio";
+"Could not read that photo." = "Impossible de lire cette photo.";
+"No audio files found in this app." = "Aucun fichier audio trouvé dans cette app.";
+"No launch images found. Open the app once, then come back here." = "No launch images found. Open the app once, then come back here.";
+"No launch snapshots found. Open the app once, then come back here." = "No launch snapshots found. Open the app once, then come back here.";
+"No user apps found." = "Aucune app utilisateur trouvée.";
+"Reading installed apps…" = "Lecture des apps installées…";
+"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later.";
+"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later.";
+"Replace with file" = "Remplacer par un fichier";
+"Replace with photo" = "Remplacer par une photo";
+"Replaced." = "Remplacé.";
+"Restored." = "Restauré.";
+"Scanning bundle…" = "Analyse du bundle…";
+"Scanning launch snapshots…" = "Analyse des snapshots de lancement…";
+"Search apps" = "Rechercher des apps";
+"Snapshots" = "Snapshots";
+"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Supported formats: caf, aif, m4a, m4r, wav, mp3, aac.";
+"Tap a snapshot to replace it with a photo. The original is kept." = "Tap a snapshot to replace it with a photo. The original is kept.";
+"That audio file is too large." = "That audio file is too large.";
+"That audio file no longer exists." = "That audio file no longer exists.";
+"That file is not a supported audio format." = "That file is not a supported audio format.";
+"That launch snapshot no longer exists." = "That launch snapshot no longer exists.";
+"The app's bundle could not be located." = "The app's bundle could not be located.";
+"The device container could not be reached." = "The device container could not be reached.";
+"The image is too large to replace this launch snapshot." = "The image is too large to replace this launch snapshot.";
+"This image could not be used. Choose another image." = "This image could not be used. Choose another image.";

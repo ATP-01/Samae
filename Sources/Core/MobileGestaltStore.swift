@@ -33,6 +33,15 @@ enum MobileGestaltStore {
 
     static var hasBackup: Bool { FileManager.default.fileExists(atPath: backupURL.path) }
 
+    /// The CacheExtra snapshot captured before Samae's first write.
+    static func originalCacheExtra() -> [String: Any]? {
+        guard let data = try? Data(contentsOf: backupURL),
+              let extra = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any] else {
+            return nil
+        }
+        return extra
+    }
+
     private static func readRoot() throws -> [String: Any] {
         _ = MCMExploit.acquireAutoToken()
         guard let data = try Hotd0g.readOptional(path) else { throw MobileGestaltError.notFound }
@@ -82,6 +91,10 @@ enum MobileGestaltStore {
         guard let back = try Hotd0g.readOptional(path),
               let rroot = try? PropertyListSerialization.propertyList(from: back, format: nil) as? [String: Any],
               let rextra = rroot[cacheExtraKey] as? [String: Any] else { return false }
+        // Compare the whole document, not just the keys we touched: if the
+        // system rewrites or drops unrelated fields, report it instead of
+        // claiming the change stuck.
+        guard (rroot as NSDictionary).isEqual(to: root) else { return false }
         for (k, v) in set where !plistEqual(rextra[k], v) { return false }
         for k in remove where rextra[k] != nil { return false }
         return true
@@ -104,7 +117,7 @@ enum MobileGestaltStore {
 
         guard let back = try Hotd0g.readOptional(path),
               let rroot = try? PropertyListSerialization.propertyList(from: back, format: nil) as? [String: Any],
-              let rextra = rroot[cacheExtraKey] as? [String: Any] else { return false }
-        return rextra.count == originalExtra.count
+              let _ = rroot[cacheExtraKey] as? [String: Any] else { return false }
+        return (rroot as NSDictionary).isEqual(to: root)
     }
 }

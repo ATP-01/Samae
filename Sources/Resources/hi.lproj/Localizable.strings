@@ -1078,3 +1078,57 @@
 
 /* Theme source redesign */
 "Reset to default source" = "डिफ़ॉल्ट स्रोत पर रीसेट करें";
+
+/* MG persistent intent */
+"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "आपके विकल्प सहेज लिए गए हैं, लेकिन सिस्टम ने लेखन अस्वीकार कर दिया। संभवतः iOS 27.3 बीटा 2 या बाद का जो अब MobileGestalt संपादन की अनुमति नहीं देता। टॉगल अभी भी आपकी पसंद दर्शाते हैं।";
+"Your choices are still saved and will be re-attempted next time you tap Apply." = "आपके विकल्प अभी भी सहेजे गए हैं और अगली बार Apply दबाने पर फिर से प्रयास किया जाएगा।";
+
+/* Test Access v2 */
+"Signing" = "हस्ताक्षर";
+"Carrier (blobswap)" = "कैरियर (blobswap)";
+"Bookmark saved" = "बुकमार्क सहेजा गया";
+"FileProvider identifier present" = "FileProvider पहचानकर्ता मौजूद";
+"MCM class-7 token" = "MCM class-7 टोकन";
+"Token minted and consumed" = "टोकन बनाया और उपभोग किया";
+"App Group" = "ऐप समूह";
+"XPC connect" = "XPC कनेक्ट";
+"Refused" = "अस्वीकृत";
+"Representative paths" = "प्रतिनिधि पथ";
+"MobileGestalt cache" = "MobileGestalt कैश";
+"Readable (%@)" = "पठनीय (%@)";
+"Unreadable" = "अपठनीय";
+
+/* Launch Images + App Sound Files tool rows */
+"App Launch Images" = "ऐप लॉन्च इमेज";
+"Replace per-app launch artwork" = "प्रति-ऐप लॉन्च आर्टवर्क बदलें";
+"App Sound Files" = "ऐप साउंड फ़ाइलें";
+"Replace per-app bundled sounds" = "प्रति-ऐप बंडल किए गए साउंड बदलें";
+
+/* Launch Images + App Sound Files feature strings */
+"Audio files" = "ऑडियो फ़ाइलें";
+"Could not read that photo." = "वह फ़ोटो पढ़ा नहीं जा सका।";
+"No audio files found in this app." = "इस ऐप में कोई ऑडियो फ़ाइल नहीं मिली।";
+"No launch images found. Open the app once, then come back here." = "No launch images found. Open the app once, then come back here.";
+"No launch snapshots found. Open the app once, then come back here." = "No launch snapshots found. Open the app once, then come back here.";
+"No user apps found." = "कोई उपयोगकर्ता ऐप नहीं मिला।";
+"Reading installed apps…" = "इंस्टॉल किए गए ऐप्स पढ़े जा रहे हैं…";
+"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later.";
+"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later.";
+"Replace with file" = "फ़ाइल से बदलें";
+"Replace with photo" = "फ़ोटो से बदलें";
+"Replaced." = "बदल दिया गया।";
+"Restored." = "पुनर्स्थापित।";
+"Scanning bundle…" = "बंडल स्कैन हो रहा है…";
+"Scanning launch snapshots…" = "लॉन्च स्नैपशॉट स्कैन हो रहे हैं…";
+"Search apps" = "ऐप्स खोजें";
+"Snapshots" = "स्नैपशॉट";
+"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Supported formats: caf, aif, m4a, m4r, wav, mp3, aac.";
+"Tap a snapshot to replace it with a photo. The original is kept." = "Tap a snapshot to replace it with a photo. The original is kept.";
+"That audio file is too large." = "That audio file is too large.";
+"That audio file no longer exists." = "That audio file no longer exists.";
+"That file is not a supported audio format." = "That file is not a supported audio format.";
+"That launch snapshot no longer exists." = "That launch snapshot no longer exists.";
+"The app's bundle could not be located." = "The app's bundle could not be located.";
+"The device container could not be reached." = "The device container could not be reached.";
+"The image is too large to replace this launch snapshot." = "The image is too large to replace this launch snapshot.";
+"This image could not be used. Choose another image." = "This image could not be used. Choose another image.";

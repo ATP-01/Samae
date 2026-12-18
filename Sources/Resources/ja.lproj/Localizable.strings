@@ -1078,3 +1078,57 @@
 
 /* Theme source redesign */
 "Reset to default source" = "デフォルトのソースにリセット";
+
+/* MG persistent intent */
+"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "選択内容は保存されましたが、システムが書き込みを拒否しました。おそらく iOS 27.3 beta 2 以降で、MobileGestalt の編集ができなくなっています。トグルは引き続き選択内容を反映します。";
+"Your choices are still saved and will be re-attempted next time you tap Apply." = "選択内容は保存されており、次回「適用」をタップしたときに再試行されます。";
+
+/* Test Access v2 */
+"Signing" = "署名";
+"Carrier (blobswap)" = "キャリア (blobswap)";
+"Bookmark saved" = "ブックマーク保存済み";
+"FileProvider identifier present" = "FileProvider の識別子あり";
+"MCM class-7 token" = "MCM class-7 トークン";
+"Token minted and consumed" = "トークン発行済み・消費済み";
+"App Group" = "App Group";
+"XPC connect" = "XPC 接続";
+"Refused" = "拒否";
+"Representative paths" = "代表的なパス";
+"MobileGestalt cache" = "MobileGestalt キャッシュ";
+"Readable (%@)" = "読み込み可能 (%@)";
+"Unreadable" = "読み込み不可";
+
+/* Launch Images + App Sound Files tool rows */
+"App Launch Images" = "App 起動画像";
+"Replace per-app launch artwork" = "アプリごとの起動アートワークを置換";
+"App Sound Files" = "App サウンドファイル";
+"Replace per-app bundled sounds" = "アプリごとの内蔵サウンドを置換";
+
+/* Launch Images + App Sound Files feature strings */
+"Audio files" = "オーディオファイル";
+"Could not read that photo." = "その写真を読み込めませんでした。";
+"No audio files found in this app." = "この App にはオーディオファイルがありません。";
+"No launch images found. Open the app once, then come back here." = "No launch images found. Open the app once, then come back here.";
+"No launch snapshots found. Open the app once, then come back here." = "No launch snapshots found. Open the app once, then come back here.";
+"No user apps found." = "ユーザ App が見つかりません。";
+"Reading installed apps…" = "インストール済み App を読み込み中…";
+"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later.";
+"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later.";
+"Replace with file" = "ファイルで置換";
+"Replace with photo" = "写真で置換";
+"Replaced." = "置換しました。";
+"Restored." = "復元しました。";
+"Scanning bundle…" = "バンドルをスキャン中…";
+"Scanning launch snapshots…" = "起動スナップショットをスキャン中…";
+"Search apps" = "App を検索";
+"Snapshots" = "スナップショット";
+"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Supported formats: caf, aif, m4a, m4r, wav, mp3, aac.";
+"Tap a snapshot to replace it with a photo. The original is kept." = "Tap a snapshot to replace it with a photo. The original is kept.";
+"That audio file is too large." = "That audio file is too large.";
+"That audio file no longer exists." = "That audio file no longer exists.";
+"That file is not a supported audio format." = "That file is not a supported audio format.";
+"That launch snapshot no longer exists." = "That launch snapshot no longer exists.";
+"The app's bundle could not be located." = "The app's bundle could not be located.";
+"The device container could not be reached." = "The device container could not be reached.";
+"The image is too large to replace this launch snapshot." = "The image is too large to replace this launch snapshot.";
+"This image could not be used. Choose another image." = "This image could not be used. Choose another image.";

@@ -144,6 +144,22 @@ struct ToolsView: View {
                             detail: L("Block or restore iOS software updates"))
                 }
                 .themedCard()
+                NavigationLink {
+                    LaunchImagesView()
+                } label: {
+                    ToolRow(icon: "photo.on.rectangle", tint: .pink,
+                            title: L("App Launch Images"),
+                            detail: L("Replace per-app launch artwork"))
+                }
+                .themedCard()
+                NavigationLink {
+                    AppSoundsView()
+                } label: {
+                    ToolRow(icon: "speaker.wave.2", tint: .teal,
+                            title: L("App Sound Files"),
+                            detail: L("Replace per-app bundled sounds"))
+                }
+                .themedCard()
                 if MGCompat.isSupported {
                     NavigationLink {
                         MobileGestaltTool()

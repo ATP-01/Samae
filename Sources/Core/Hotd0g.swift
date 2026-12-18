@@ -291,51 +291,11 @@ enum Hotd0g {
         if isUnsandboxed { return }
         if hasTokenCoverage(for: path) { return }
         // Paths this process can already write (its own container, the app
-        // group) need no escape; skipping MCM/XPC there avoids consuming a
-        // one-shot token or failing on a mismatched signature.
+        // group) need no escape — skip the XPC dance for them.
         if access(path, W_OK) == 0 { return }
-        // MCM-first, but only for MCM container paths. The class-7 token is
-        // issued for the resolved part path only when that path belongs to an
-        // MCM container; raw Library paths return no token (siriactionsd 4097 is
-        // unavoidable there and needs a matching signing profile).
-        // Only compiled into the main app — the widget extension doesn't
-        // need the MCM machinery (it reads from the app group directly).
-        #if !WIDGET_EXTENSION
-        if tryMCMGrant(for: path), hasTokenCoverage(for: path) { return }
-        #endif
         try withTransportLock { try check(dict(hd_grant_path(path))) }
     }
 
-    #if !WIDGET_EXTENSION
-    /// Attempt an MCM class-7 mint for `path` or its parent directory.
-    /// Returns true when the mint succeeded (Hotd0g.adoptTokenRoot was then
-    /// called by MCMExploit, so hasTokenCoverage will reflect it).
-    @discardableResult
-    private static func tryMCMGrant(for path: String) -> Bool {
-        guard hasAppGroup else { return false }
-        let normalized = normalizePath(path)
-        // containermanagerd expects a directory. If the caller gave a file,
-        // mint for its parent so sibling reads/writes are also covered.
-        var isDir: ObjCBool = false
-        let exists = FileManager.default.fileExists(atPath: normalized, isDirectory: &isDir)
-        let parent = (normalized as NSString).deletingLastPathComponent
-        let dirTarget: String
-        if exists && isDir.boolValue {
-            dirTarget = normalized
-        } else if exists && !isDir.boolValue {
-            dirTarget = parent
-        } else if isMCMContainerPath(normalized) {
-            // An inaccessible path inside an MCM container: the container
-            // itself may still be tokenizable even though we cannot stat it.
-            dirTarget = normalized
-        } else {
-            dirTarget = parent
-        }
-        guard !dirTarget.isEmpty, dirTarget != "/" else { return false }
-        guard isMCMContainerPath(dirTarget) else { return false }
-        return MCMExploit.acquireAutoToken(target: dirTarget)
-    }
-    #endif
 
     // MARK: - Carrier (blobswap route)
 

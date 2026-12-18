@@ -13,7 +13,7 @@ final class SamaeLog: ObservableObject {
     nonisolated static let shared = SamaeLog()
 
     @Published private(set) var lines: [String] = []
-    private let capacity = 1200
+    private let capacity = 6000
     nonisolated(unsafe) private var observer: NSObjectProtocol?
 
     nonisolated private init() {
@@ -38,10 +38,24 @@ final class SamaeLog: ObservableObject {
     }()
 
     /// Append one line from any thread.
+    @MainActor private var lastBody: String = ""
+    @MainActor private var repeatCount: Int = 0
+
     nonisolated func append(_ text: String) {
-        let line = "[\(Self.formatter.string(from: .now))] \(text)"
+        let stamp = Self.formatter.string(from: .now)
         Task { @MainActor in
-            self.lines.append(line)
+            // Collapse endless repetition (common for MCM retry spam) into a
+            // single line with a running count. This keeps the startup info
+            // visible in the exported log instead of being pushed out.
+            if !self.lines.isEmpty, self.lastBody == text {
+                self.repeatCount += 1
+                self.lines[self.lines.count - 1] =
+                    "[\(stamp)] \(text)   (\u{00D7}\(self.repeatCount + 1))"
+                return
+            }
+            self.repeatCount = 0
+            self.lastBody = text
+            self.lines.append("[\(stamp)] \(text)")
             if self.lines.count > self.capacity {
                 self.lines.removeFirst(self.lines.count - self.capacity)
             }

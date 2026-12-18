@@ -257,6 +257,33 @@ enum MobileGestalt {
         .init(id: "A3518", label: "A3518 — iPhone Air · China mainland"),
     ]
 
+    /// True when the stored value matches the tweak's enabled value. A bare
+    /// key-existence check treats a present 0/false as enabled and makes the
+    /// toggle disagree with the cache.
+    static func isEnabled(_ tweak: MGTweak, in extra: [String: Any]) -> Bool {
+        guard let value = extra[tweak.key] else { return false }
+        return valueMatches(value, tweak.value)
+    }
+
+    /// Compare plist values numerically/recursively, the way MobileGestalt
+    /// stores capability flags and arrays.
+    static func valueMatches(_ a: Any, _ b: Any) -> Bool {
+        if let na = a as? NSNumber, let nb = b as? NSNumber {
+            return na.compare(nb) == .orderedSame
+        }
+        if let aa = a as? [Any], let ba = b as? [Any] {
+            guard aa.count == ba.count else { return false }
+            return zip(aa, ba).allSatisfy { valueMatches($0.0, $0.1) }
+        }
+        if let da = a as? [String: Any], let db = b as? [String: Any] {
+            guard da.count == db.count else { return false }
+            return da.allSatisfy { key, value in
+                db[key].map { valueMatches(value, $0) } ?? false
+            }
+        }
+        return (a as AnyObject).isEqual(b)
+    }
+
     /// Every key this tool manages, so Apply can remove the ones left off.
     static let managedKeys: Set<String> = {
         var s = Set<String>()

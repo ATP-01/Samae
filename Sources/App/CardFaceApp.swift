@@ -18,6 +18,13 @@ struct SamaeApp: App {
     @StateObject private var updates = UpdateModel()
 
     init() {
+        // First-launch defaults: a lavender glass look at 20% card opacity.
+        // Users who've already set their own values keep them (register is
+        // only used for keys with no stored value).
+        UserDefaults.standard.register(defaults: [
+            AppThemeStore.key: "glassLavender",
+            ThemeStyle.cardOpacityKey: 0.2,
+        ])
         StorageMigration.run()
         Hotd0g.consumeSavedTokens()
         UIDocumentPickerViewController.samaeInstallFolderPickerFix()

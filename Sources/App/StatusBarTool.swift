@@ -25,9 +25,6 @@ struct StatusBarTool: View {
                         .textInputAutocapitalization(.never)
                 }
                 if model.usesArchive {
-                    Toggle(L("Override network type"), isOn: $model.config.cellularTypeOn)
-                }
-                if model.usesArchive && model.config.cellularTypeOn {
                     Picker(L("Network type"), selection: $model.config.cellularType) {
                         Text("5G").tag(10)
                         Text("5GA").tag(15)

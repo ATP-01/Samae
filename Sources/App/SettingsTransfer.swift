@@ -61,12 +61,12 @@ struct SettingsTransfer: View {
             if let settings = pending {
                 Section {
                     LabeledContent(L("Status bar presets"), value: "\(settings.presets.count)")
-                    ForEach(StatusBarConfig.items, id: \.0) { title, key in
+                    ForEach(StatusBarConfig.items.sorted(by: { L($0.0) < L($1.0) }), id: \.0) { title, key in
                         if settings.status[keyPath: key] {
                             Label(L(title), systemImage: "checkmark")
                         }
                     }
-                    ForEach(SBCatalog.availableTweaks) { tweak in
+                    ForEach(SBCatalog.availableTweaks.sorted(by: { L($0.titleKey) < L($1.titleKey) })) { tweak in
                         if let selected = settings.preferences[tweak.key] {
                             Label(L(tweak.titleKey), systemImage: selected ? "checkmark.circle" : "minus.circle")
                         }
@@ -89,8 +89,8 @@ struct SettingsTransfer: View {
                 Text(message)
             }
         }
-        .navigationTitle(L("Transfer settings")
-        .themedScreenBackground(themeID))
+        .navigationTitle(L("Transfer settings"))
+        .themedScreenBackground(themeID)
         .task {
             await springboard.load()
         }
