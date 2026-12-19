@@ -231,7 +231,7 @@ enum DialerThemeStore {
     /// image is resized to the existing file's pixel size so the dialpad layout
     /// is preserved. Originals are backed up before the first overwrite.
     @discardableResult
-    static func apply(images: [String: Data], log: (String) -> Void = { _ in }) throws -> Int {
+    static func apply(images: [String: Data], zoom: CGFloat = 1, log: (String) -> Void = { _ in }) throws -> Int {
         guard !images.isEmpty else { return 0 }
         let cache = try locateCache(log: log)
         let code = regCode(in: cache)
@@ -245,7 +245,7 @@ enum DialerThemeStore {
             for target in targets {
                 backupIfNeeded(target, log: log)
                 let size = pixelSize(of: target) ?? CGSize(width: 100, height: 100)
-                let data = Skins.png(from: picked, size: size) ?? raw
+                let data = Skins.png(from: picked, size: size, zoom: zoom) ?? raw
                 try Hotd0g.writeCreating(target.path, data)
                 written += 1
             }

@@ -1254,3 +1254,13 @@
 "The device container could not be reached." = "장치 컨테이너에 접근할 수 없습니다.";
 "The image is too large to replace this launch snapshot." = "이미지가 이 실행 스냅샷을 교체하기에 너무 큽니다.";
 "This image could not be used. Choose another image." = "이 이미지는 사용할 수 없습니다. 다른 이미지를 선택하세요.";
+
+/* Themed-icon zoom (Passcode Themes + Dialer) */
+"Icon zoom" = "아이콘 확대/축소";
+"Reset zoom" = "확대/축소 초기화";
+"Scale the themed image inside each key (0.1×–10×)." = "각 키 안의 테마 이미지 크기를 조절합니다 (0.1×–10×).";
+
+/* Passcode Lock Screen preview */
+"Lock Screen preview" = "잠금 화면 미리보기";
+"Enter Passcode" = "암호 입력";
+"Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "대략적인 모습입니다 — 실제 잠금 화면에서는 기기의 배경화면과 블러가 적용됩니다.";

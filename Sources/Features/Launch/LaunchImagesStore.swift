@@ -115,7 +115,7 @@ enum LaunchImagesStore {
     /// Reads a launch image for preview. AAPL/KTX files are decoded by UIImage;
     /// PNG/JPEG decode directly.
     static func previewImage(for slot: LaunchImageSlot) -> UIImage? {
-        guard let data = try? Hotd0g.readOptional(slot.path), let bytes = data else { return nil }
+        guard let bytes = try? Hotd0g.readOptional(slot.path) else { return nil }
         return UIImage(data: bytes)
     }
 

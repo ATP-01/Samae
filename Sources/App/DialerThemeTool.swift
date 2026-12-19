@@ -9,6 +9,7 @@ import PhotosUI
 
 struct DialerThemeTool: View {
     @AppStorage(AppThemeStore.key) private var themeID = "default"
+    @AppStorage("Samae.dialer.iconZoom") private var iconZoom = 1.0
     @EnvironmentObject private var app: AppModel
     @State private var snapshot: DialerThemeStore.Snapshot?
     @State private var current: [String: Data] = [:]   // current/applied preview per key
@@ -58,6 +59,22 @@ struct DialerThemeTool: View {
                     .padding(.vertical, 6)
                 } footer: {
                     Text(L("Tap a key to pick an image, then Apply. Images are resized to the original key size."))
+                }
+                .themedCard()
+
+                Section {
+                    HStack {
+                        Text(L("Icon zoom"))
+                        Spacer()
+                        Text(verbatim: String(format: "%.1f\u{00D7}", iconZoom))
+                            .foregroundStyle(.secondary).monospacedDigit()
+                    }
+                    Slider(value: $iconZoom, in: 0.1...10, step: 0.1)
+                    if iconZoom != 1 {
+                        Button(L("Reset zoom")) { iconZoom = 1 }
+                    }
+                } footer: {
+                    Text(L("Scale the themed image inside each key (0.1\u{00D7}\u{2013}10\u{00D7})."))
                 }
                 .themedCard()
 
@@ -164,6 +181,7 @@ struct DialerThemeTool: View {
                     Circle().fill(Color(.secondarySystemFill))
                     if let data, let image = UIImage(data: data) {
                         Image(uiImage: image).resizable().scaledToFit().padding(14)
+                            .scaleEffect(CGFloat(iconZoom))
                     } else {
                         VStack(spacing: 2) {
                             Text(verbatim: key.display).font(.title2.weight(.semibold))
@@ -173,6 +191,7 @@ struct DialerThemeTool: View {
                     }
                 }
                 .frame(width: 84, height: 84)
+                .clipShape(Circle())
                 .overlay(Circle().strokeBorder(changed ? Color.accentColor : .clear, lineWidth: 3))
 
                 if changed {
@@ -213,9 +232,10 @@ struct DialerThemeTool: View {
         guard !busy, hasChanges else { return }
         busy = true
         let images = pending
+        let zoom = CGFloat(iconZoom)
         Task {
             let result: Result<Int, Error> = await Task.detached(priority: .userInitiated) {
-                do { return .success(try DialerThemeStore.apply(images: images) { SamaeLog.shared.append("[dialer] \($0)") }) }
+                do { return .success(try DialerThemeStore.apply(images: images, zoom: zoom) { SamaeLog.shared.append("[dialer] \($0)") }) }
                 catch { return .failure(error) }
             }.value
             busy = false

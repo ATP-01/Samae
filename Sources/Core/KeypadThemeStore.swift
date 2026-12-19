@@ -141,7 +141,7 @@ final class KeypadThemeStore {
     }
 
     @discardableResult
-    func apply(digits: [Data], log: (String) -> Void = { _ in }) throws -> Report {
+    func apply(digits: [Data], zoom: CGFloat = 1, log: (String) -> Void = { _ in }) throws -> Report {
         operationLock.lock(); defer { operationLock.unlock() }
         guard digits.count == 10, digits.reduce(0, { $0 + $1.count }) <= 16 * 1_048_576
         else { throw KeypadThemeError.invalidImages }
@@ -153,7 +153,7 @@ final class KeypadThemeStore {
         var total = 0
         let changes = try scan.targets.map { target -> Change in
             let image = images[target.digit]
-            let output = try Self.render(image, width: target.width, height: target.height)
+            let output = try Self.render(image, width: target.width, height: target.height, zoom: zoom)
             total += output.count
             guard total <= Self.maxTotalBytes else { throw KeypadThemeError.limits }
             return Change(path: target.path, before: target.bytes, after: output)
@@ -448,7 +448,7 @@ final class KeypadThemeStore {
         return image
     }
 
-    private static func render(_ image: CGImage, width: Int, height: Int) throws -> Data {
+    private static func render(_ image: CGImage, width: Int, height: Int, zoom: CGFloat = 1) throws -> Data {
         guard let space = CGColorSpace(name: CGColorSpace.sRGB),
               let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
                                       bytesPerRow: width * 4, space: space,
@@ -456,7 +456,7 @@ final class KeypadThemeStore {
             throw KeypadThemeError.invalidImages
         }
         context.interpolationQuality = .high
-        let scale = min(CGFloat(width) / CGFloat(image.width), CGFloat(height) / CGFloat(image.height))
+        let scale = min(CGFloat(width) / CGFloat(image.width), CGFloat(height) / CGFloat(image.height)) * min(max(zoom, 0.1), 10)
         let drawnWidth = CGFloat(image.width) * scale, drawnHeight = CGFloat(image.height) * scale
         context.clear(CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)))
         context.draw(image, in: CGRect(x: (CGFloat(width) - drawnWidth) / 2,

@@ -1132,3 +1132,13 @@
 "The device container could not be reached." = "The device container could not be reached.";
 "The image is too large to replace this launch snapshot." = "The image is too large to replace this launch snapshot.";
 "This image could not be used. Choose another image." = "This image could not be used. Choose another image.";
+
+/* Themed-icon zoom (Passcode Themes + Dialer) */
+"Icon zoom" = "आइकन ज़ूम";
+"Reset zoom" = "ज़ूम रीसेट करें";
+"Scale the themed image inside each key (0.1×–10×)." = "प्रत्येक की के अंदर थीम इमेज का आकार बदलें (0.1×–10×)।";
+
+/* Passcode Lock Screen preview */
+"Lock Screen preview" = "लॉक स्क्रीन पूर्वावलोकन";
+"Enter Passcode" = "पासकोड दर्ज करें";
+"Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "अनुमानित — असली लॉक स्क्रीन पर आपके डिवाइस का अपना वॉलपेपर और ब्लर लागू होता है।";

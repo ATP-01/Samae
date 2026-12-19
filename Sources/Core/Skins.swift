@@ -28,22 +28,25 @@ enum Skins {
     }
 
     /// 等比填满目标尺寸（会裁切），输出不透明 PNG 图片。
-    static func pngImage(from image: UIImage, size: CGSize) -> UIImage {
+    static func pngImage(from image: UIImage, size: CGSize, zoom: CGFloat = 1) -> UIImage {
         guard image.size.width > 0, image.size.height > 0, size.width > 0, size.height > 0 else { return image }
-        let scale = max(size.width / image.size.width, size.height / image.size.height)
+        let z = min(max(zoom, 0.1), 10)
+        let scale = max(size.width / image.size.width, size.height / image.size.height) * z
         let scaled = CGSize(width: image.size.width * scale, height: image.size.height * scale)
         let origin = CGPoint(x: (size.width - scaled.width) / 2,
                              y: (size.height - scaled.height) / 2)
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
-        format.opaque = true
+        // Opaque fill at 1x and above; when shrinking, keep transparency so the
+        // padding around the smaller image shows through instead of going black.
+        format.opaque = z >= 1
         return UIGraphicsImageRenderer(size: size, format: format).image { _ in
             image.draw(in: CGRect(origin: origin, size: scaled))
         }
     }
 
-    static func png(from image: UIImage, size: CGSize) -> Data? {
-        pngImage(from: image, size: size).pngData()
+    static func png(from image: UIImage, size: CGSize, zoom: CGFloat = 1) -> Data? {
+        pngImage(from: image, size: size, zoom: zoom).pngData()
     }
 
     /// Renders the exact visible region from an interactive aspect-fill crop viewport.

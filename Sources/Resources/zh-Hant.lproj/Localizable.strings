@@ -1246,3 +1246,13 @@
 "The device container could not be reached." = "The device container could not be reached.";
 "The image is too large to replace this launch snapshot." = "The image is too large to replace this launch snapshot.";
 "This image could not be used. Choose another image." = "This image could not be used. Choose another image.";
+
+/* Themed-icon zoom (Passcode Themes + Dialer) */
+"Icon zoom" = "圖示縮放";
+"Reset zoom" = "重設縮放";
+"Scale the themed image inside each key (0.1×–10×)." = "縮放每個按鍵內的主題圖像（0.1×–10×）。";
+
+/* Passcode Lock Screen preview */
+"Lock Screen preview" = "鎖定畫面預覽";
+"Enter Passcode" = "輸入密碼";
+"Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "僅為近似效果 — 實際鎖定畫面會套用你裝置本身的桌布與模糊效果。";

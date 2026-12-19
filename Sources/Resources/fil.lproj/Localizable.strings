@@ -1254,3 +1254,13 @@
 "The device container could not be reached." = "Hindi maabot ang device container.";
 "The image is too large to replace this launch snapshot." = "Masyadong malaki ang larawan para palitan ang launch snapshot na ito.";
 "This image could not be used. Choose another image." = "Hindi magamit ang larawang ito. Pumili ng iba.";
+
+/* Themed-icon zoom (Passcode Themes + Dialer) */
+"Icon zoom" = "Zoom ng icon";
+"Reset zoom" = "I-reset ang zoom";
+"Scale the themed image inside each key (0.1×–10×)." = "I-scale ang themed na larawan sa loob ng bawat key (0.1×–10×).";
+
+/* Passcode Lock Screen preview */
+"Lock Screen preview" = "Preview ng Lock Screen";
+"Enter Passcode" = "Ilagay ang Passcode";
+"Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "Tinatantya lang — ang sariling wallpaper at blur ng device mo ang gagamitin sa totoong Lock Screen.";

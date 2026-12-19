@@ -31,6 +31,7 @@ struct LockScreenTool: View {
     @State private var showSaveEditor = false
     /// The library theme the user picked last; restored when the page opens.
     @AppStorage("Samae.passcodeSelectedThemeID") private var savedSelectionID = ""
+    @AppStorage("Samae.passcode.iconZoom") private var iconZoom = 1.0
     private let library = LockScreenLibrary()
     private let keypadStore: KeypadThemeStore
     private let refreshSpringBoard: @MainActor () -> Void
@@ -55,6 +56,8 @@ struct LockScreenTool: View {
         Form {
             importSection
             previewSection
+            if design.digits.count == 10 { lockPreviewSection }
+            if !design.digits.isEmpty { zoomSection }
             systemSection
             backupSection
             if systemKeypad != nil || systemKeypadCheckError != nil || !systemKeypadMessage.isEmpty {
@@ -154,6 +157,37 @@ struct LockScreenTool: View {
         }
     }
 
+    private var lockPreviewSection: some View {
+        Section {
+            PasscodeLockPreview(digits: design.digits, zoom: CGFloat(iconZoom))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
+        } header: {
+            Text(L("Lock Screen preview"))
+        } footer: {
+            Text(L("Approximate \u{2014} your device's own wallpaper and blur apply on the real Lock Screen."))
+        }
+        .themedCard()
+    }
+
+    private var zoomSection: some View {
+        Section {
+            HStack {
+                Text(L("Icon zoom"))
+                Spacer()
+                Text(verbatim: String(format: "%.1f\u{00D7}", iconZoom))
+                    .foregroundStyle(.secondary).monospacedDigit()
+            }
+            Slider(value: $iconZoom, in: 0.1...10, step: 0.1)
+            if iconZoom != 1 {
+                Button(L("Reset zoom")) { iconZoom = 1 }
+            }
+        } footer: {
+            Text(L("Scale the themed image inside each key (0.1\u{00D7}\u{2013}10\u{00D7})."))
+        }
+        .themedCard()
+    }
+
     private var importSection: some View {
         Section {
             Button {
@@ -197,7 +231,7 @@ struct LockScreenTool: View {
             if !design.digits.isEmpty {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 5), spacing: 12) {
                     ForEach(0..<min(design.digits.count, 10), id: \.self) { digit in
-                        PasscodeKeyThumbnail(data: design.digits[digit], digit: digit)
+                        PasscodeKeyThumbnail(data: design.digits[digit], digit: digit, zoom: CGFloat(iconZoom))
                     }
                 }
                 .frame(maxWidth: 360)
@@ -472,11 +506,11 @@ struct LockScreenTool: View {
 
     private func applySystemKeypad() {
         guard canApply, !isCheckingSystemKeypad else { return }
-        let digits = design.digits, store = keypadStore
+        let digits = design.digits, store = keypadStore, z = CGFloat(iconZoom)
         perform(title: "Applying passcode theme…") {
             systemKeypadMessage = ""
             do {
-                let report = try await Task.detached { try store.apply(digits: digits) }.value
+                let report = try await Task.detached { try store.apply(digits: digits, zoom: z) }.value
                 systemKeypadMessage = "Applied and verified \(report.fileCount) key images."
                 await refreshSystemKeypadAfterOperation()
                 offerOptionalRefresh()
@@ -725,9 +759,100 @@ struct LockScreenTool: View {
     }
 }
 
+private struct PasscodeLockPreview: View {
+    let digits: [Data]          // index == digit (0...9)
+    var zoom: CGFloat = 1
+
+    private let keySize: CGFloat = 68
+    private let letters: [Int: String] =
+        [2: "ABC", 3: "DEF", 4: "GHI", 5: "JKL", 6: "MNO", 7: "PQRS", 8: "TUV", 9: "WXYZ", 0: "+"]
+    private var rows: [[Int]] { [[1, 2, 3], [4, 5, 6], [7, 8, 9], [-1, 0, -2]] }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            VStack(spacing: 2) {
+                Image(systemName: "lock.fill")
+                    .font(.title3)
+                    .foregroundStyle(.white.opacity(0.9))
+                Text(verbatim: "9:41")
+                    .font(.system(size: 66, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white)
+            }
+            .padding(.top, 26)
+
+            Spacer(minLength: 18)
+
+            Text(L("Enter Passcode"))
+                .font(.callout)
+                .foregroundStyle(.white.opacity(0.9))
+            HStack(spacing: 18) {
+                ForEach(0..<6, id: \.self) { _ in
+                    Circle().strokeBorder(.white.opacity(0.85), lineWidth: 1.5)
+                        .frame(width: 13, height: 13)
+                }
+            }
+            .padding(.top, 14)
+
+            Spacer(minLength: 22)
+
+            VStack(spacing: 16) {
+                ForEach(rows, id: \.self) { row in
+                    HStack(spacing: 20) {
+                        ForEach(row, id: \.self) { d in
+                            if d < 0 {
+                                Color.clear.frame(width: keySize, height: keySize)
+                            } else {
+                                keyView(d)
+                            }
+                        }
+                    }
+                }
+            }
+            .padding(.bottom, 28)
+        }
+        .frame(maxWidth: .infinity)
+        .background(
+            LinearGradient(colors: [Color(red: 0.11, green: 0.12, blue: 0.17),
+                                    Color(red: 0.04, green: 0.05, blue: 0.09)],
+                           startPoint: .top, endPoint: .bottom)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 40, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 40, style: .continuous)
+            .strokeBorder(.white.opacity(0.08), lineWidth: 1))
+        .frame(maxWidth: 300)
+    }
+
+    @ViewBuilder private func keyView(_ d: Int) -> some View {
+        ZStack {
+            if digits.indices.contains(d), let image = UIImage(data: digits[d]) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .scaleEffect(zoom)
+            } else {
+                Circle().fill(.white.opacity(0.18))
+                VStack(spacing: 1) {
+                    Text(verbatim: String(d))
+                        .font(.system(size: 32, weight: .regular, design: .rounded))
+                        .foregroundStyle(.white)
+                    if d != 0, let l = letters[d] {
+                        Text(verbatim: l)
+                            .font(.system(size: 10, weight: .semibold))
+                            .tracking(1.5)
+                            .foregroundStyle(.white.opacity(0.9))
+                    }
+                }
+            }
+        }
+        .frame(width: keySize, height: keySize)
+        .clipShape(Circle())
+    }
+}
+
 private struct PasscodeKeyThumbnail: View {
     let data: Data
     let digit: Int
+    var zoom: CGFloat = 1
 
     var body: some View {
         VStack(spacing: 4) {
@@ -739,6 +864,7 @@ private struct PasscodeKeyThumbnail: View {
                     Image(uiImage: image)
                         .resizable()
                         .scaledToFit()
+                        .scaleEffect(zoom)
                 } else {
                     Image(systemName: "exclamationmark.triangle")
                         .foregroundStyle(.secondary)

@@ -1202,3 +1202,13 @@
 "The device container could not be reached." = "The device container could not be reached.";
 "The image is too large to replace this launch snapshot." = "The image is too large to replace this launch snapshot.";
 "This image could not be used. Choose another image." = "This image could not be used. Choose another image.";
+
+/* Themed-icon zoom (Passcode Themes + Dialer) */
+"Icon zoom" = "تكبير الأيقونة";
+"Reset zoom" = "إعادة تعيين التكبير";
+"Scale the themed image inside each key (0.1×–10×)." = "غيّر حجم الصورة المخصصة داخل كل مفتاح (0.1×–10×).";
+
+/* Passcode Lock Screen preview */
+"Lock Screen preview" = "معاينة شاشة القفل";
+"Enter Passcode" = "أدخل رمز الدخول";
+"Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "تقريبي — تُطبَّق خلفية جهازك وتأثير الضبابية على شاشة القفل الفعلية.";
