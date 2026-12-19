@@ -92,6 +92,13 @@ enum MobileGestalt {
     static let regionSysconfig = "yK+xavymRGZ3xWc1tb8XDg"
     static let prodType = "h9jDsbgj7xIVeIQ8S3/X3Q"
     static let modelNumber = "Yl2TeZFH5dpL5aQ91oCdSQ"
+    static let hwModel = "oYicEKzVTz4/CxxE05pEgQ"
+    static let cpuModel = "5pYKlGnYYBzGvAlIU8RjEQ"
+    static let regulatory = "97JDvERpVwO+GHtthIh7hA"
+    static let productVersion = "qNNddlUK+B/YlooNoymwgA"
+    static let buildVersion = "mZfUC7qo4pURNhyMHZ62RQ"
+    static let humanVersion = "ToLFRidm+eJGWnpw6W4Wwg"
+    static let genModel = "P5Go9WVVA604m7rKhbVndw"
 
     static func tweaks(in group: MGGroup) -> [MGTweak] {
         switch group {
@@ -170,6 +177,9 @@ enum MobileGestalt {
                         caution: true),
                 MGTweak(key: heySiriAL, titleKey: "Always-Listening Hey Siri",
                         detailKey: "Advertise always-listening Hey Siri support.",
+                        caution: true),
+                MGTweak(key: genModel, titleKey: "Generative Model Systems",
+                        detailKey: "Write DeviceSupportsGenerativeModelSystems for Apple Intelligence eligibility. iOS may still block AI on unsupported hardware.",
                         caution: true),
             ]
         case .ipad:
@@ -255,6 +265,25 @@ enum MobileGestalt {
         .init(id: "A3516", label: "A3516 — iPhone Air · Japan"),
         .init(id: "A3517", label: "A3517 — iPhone Air · Other regions"),
         .init(id: "A3518", label: "A3518 — iPhone Air · China mainland"),
+    ]
+
+    // MARK: - AI device spoof presets
+    // Each sets ProductType + HardwareModel + CPUModel + Regulatory together so
+    // Apple Intelligence / Siri hardware checks see a supported device.
+    struct AISpoofPreset: Identifiable, Hashable {
+        let id: String        // "" = Off
+        let label: String
+        let product: String
+        let hw: String
+        let cpu: String
+        let reg: String
+    }
+    static let aiSpoofPresets: [AISpoofPreset] = [
+        .init(id: "",               label: "Off",                 product: "",           hw: "",      cpu: "",      reg: ""),
+        .init(id: "iPhone15Pro",    label: "iPhone 15 Pro",       product: "iPhone16,1", hw: "D83AP", cpu: "t8130", reg: "A2848"),
+        .init(id: "iPhone15ProMax", label: "iPhone 15 Pro Max",   product: "iPhone16,2", hw: "D84AP", cpu: "t8130", reg: "A2849"),
+        .init(id: "iPhone16Pro",    label: "iPhone 16 Pro",       product: "iPhone17,1", hw: "D93AP", cpu: "t8140", reg: "A3083"),
+        .init(id: "iPhone16ProMax", label: "iPhone 16 Pro Max",   product: "iPhone17,2", hw: "D94AP", cpu: "t8140", reg: "A3084"),
     ]
 
     /// True when the stored value matches the tweak's enabled value. A bare

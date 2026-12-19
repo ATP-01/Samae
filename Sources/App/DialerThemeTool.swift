@@ -9,7 +9,10 @@ import PhotosUI
 
 struct DialerThemeTool: View {
     @AppStorage(AppThemeStore.key) private var themeID = "default"
-    @AppStorage("Samae.dialer.iconZoom") private var iconZoom = 1.0
+    // Persisted value is the *applied* zoom; the slider is session state,
+    // seeded from it in load() so an unapplied change does not stick.
+    @AppStorage("Samae.dialer.iconZoom") private var appliedZoom = 1.0
+    @State private var iconZoom = 1.0
     @EnvironmentObject private var app: AppModel
     @State private var snapshot: DialerThemeStore.Snapshot?
     @State private var current: [String: Data] = [:]   // current/applied preview per key
@@ -210,6 +213,7 @@ struct DialerThemeTool: View {
     // MARK: - Actions
 
     private func load(reset: Bool = false) async {
+        iconZoom = appliedZoom
         loading = true
         loadError = nil
         if reset { pending = [:] }
@@ -243,6 +247,7 @@ struct DialerThemeTool: View {
             case .success:
                 for (k, v) in images { current[k] = v }
                 pending = [:]
+                appliedZoom = iconZoom
                 hasBackup = DialerThemeStore.hasBackup
                 alert = .applied
             case .failure(let error):

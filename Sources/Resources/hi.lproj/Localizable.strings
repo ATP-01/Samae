@@ -1108,12 +1108,12 @@
 "Audio files" = "ऑडियो फ़ाइलें";
 "Could not read that photo." = "वह फ़ोटो पढ़ा नहीं जा सका।";
 "No audio files found in this app." = "इस ऐप में कोई ऑडियो फ़ाइल नहीं मिली।";
-"No launch images found. Open the app once, then come back here." = "No launch images found. Open the app once, then come back here.";
-"No launch snapshots found. Open the app once, then come back here." = "No launch snapshots found. Open the app once, then come back here.";
+"No launch images found. Open the app once, then come back here." = "कोई लॉन्च इमेज नहीं मिली। ऐप को एक बार खोलें, फिर यहाँ वापस आएँ।";
+"No launch snapshots found. Open the app once, then come back here." = "कोई लॉन्च स्नैपशॉट नहीं मिला। ऐप को एक बार खोलें, फिर यहाँ वापस आएँ।";
 "No user apps found." = "कोई उपयोगकर्ता ऐप नहीं मिला।";
 "Reading installed apps…" = "इंस्टॉल किए गए ऐप्स पढ़े जा रहे हैं…";
-"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later.";
-"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later.";
+"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "किसी ऐप के लॉन्च स्नैपशॉट को किसी भी फ़ोटो से बदलें। Samae मूल को रखता है ताकि आप इसे बाद में पुनर्स्थापित कर सकें।";
+"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "किसी ऐप के साथ आने वाली किसी भी ऑडियो फ़ाइल को अपनी आवाज़ से बदलें। Samae मूल को रखता है ताकि आप इसे बाद में पुनर्स्थापित कर सकें।";
 "Replace with file" = "फ़ाइल से बदलें";
 "Replace with photo" = "फ़ोटो से बदलें";
 "Replaced." = "बदल दिया गया।";
@@ -1122,16 +1122,16 @@
 "Scanning launch snapshots…" = "लॉन्च स्नैपशॉट स्कैन हो रहे हैं…";
 "Search apps" = "ऐप्स खोजें";
 "Snapshots" = "स्नैपशॉट";
-"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Supported formats: caf, aif, m4a, m4r, wav, mp3, aac.";
-"Tap a snapshot to replace it with a photo. The original is kept." = "Tap a snapshot to replace it with a photo. The original is kept.";
-"That audio file is too large." = "That audio file is too large.";
-"That audio file no longer exists." = "That audio file no longer exists.";
-"That file is not a supported audio format." = "That file is not a supported audio format.";
-"That launch snapshot no longer exists." = "That launch snapshot no longer exists.";
-"The app's bundle could not be located." = "The app's bundle could not be located.";
-"The device container could not be reached." = "The device container could not be reached.";
-"The image is too large to replace this launch snapshot." = "The image is too large to replace this launch snapshot.";
-"This image could not be used. Choose another image." = "This image could not be used. Choose another image.";
+"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "समर्थित फ़ॉर्मेट: caf, aif, m4a, m4r, wav, mp3, aac।";
+"Tap a snapshot to replace it with a photo. The original is kept." = "किसी स्नैपशॉट को फ़ोटो से बदलने के लिए उस पर टैप करें। मूल सुरक्षित रहता है।";
+"That audio file is too large." = "वह ऑडियो फ़ाइल बहुत बड़ी है।";
+"That audio file no longer exists." = "वह ऑडियो फ़ाइल अब मौजूद नहीं है।";
+"That file is not a supported audio format." = "वह फ़ाइल समर्थित ऑडियो फ़ॉर्मेट नहीं है।";
+"That launch snapshot no longer exists." = "वह लॉन्च स्नैपशॉट अब मौजूद नहीं है।";
+"The app's bundle could not be located." = "ऐप का बंडल नहीं मिल सका।";
+"The device container could not be reached." = "डिवाइस कंटेनर तक नहीं पहुँचा जा सका।";
+"The image is too large to replace this launch snapshot." = "इस लॉन्च स्नैपशॉट को बदलने के लिए इमेज बहुत बड़ी है।";
+"This image could not be used. Choose another image." = "इस इमेज का उपयोग नहीं किया जा सका। कोई दूसरी इमेज चुनें।";
 
 /* Themed-icon zoom (Passcode Themes + Dialer) */
 "Icon zoom" = "आइकन ज़ूम";

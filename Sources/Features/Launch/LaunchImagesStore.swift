@@ -116,14 +116,17 @@ enum LaunchImagesStore {
     /// size as PNG (iOS re-decodes it in place of the AAPL/KTX original). Keeps a
     /// one-time backup of the original under Samae's app support.
     static func apply(_ photo: UIImage, to slot: LaunchImageSlot, in app: LaunchImageApp) throws {
+        SamaeLog.shared.append("[launch] store.apply \(app.bundleID) \(slot.fileName) \(slot.width)x\(slot.height)")
         guard slot.width > 0, slot.height > 0 else { throw LaunchImagesError.notFound }
         guard let photoData = photo.pngData() ?? photo.jpegData(compressionQuality: 1) else {
             throw LaunchImagesError.encodeFailed
         }
         let encoded = try render(photoData, width: slot.width, height: slot.height)
+        SamaeLog.shared.append("[launch] rendered \(encoded.count) bytes (limit \(maxImageBytes))")
         guard encoded.count <= maxImageBytes else { throw LaunchImagesError.tooLarge }
         try backupIfNeeded(slot: slot, bundleID: app.bundleID)
         try Hotd0g.write(slot.path, encoded)
+        SamaeLog.shared.append("[launch] wrote \(encoded.count) bytes to \(slot.path)")
     }
 
     static func restore(_ slot: LaunchImageSlot, in app: LaunchImageApp) throws {
@@ -138,6 +141,28 @@ enum LaunchImagesStore {
 
     static func clearBackup(for slot: LaunchImageSlot, in app: LaunchImageApp) {
         try? FileManager.default.removeItem(at: backupURL(for: slot, bundleID: app.bundleID))
+    }
+
+    /// Deletes one launch-snapshot file. iOS recreates it on the app's next
+    /// launch. The kept backup for that slot is cleared too.
+    static func delete(_ slot: LaunchImageSlot, in app: LaunchImageApp) throws {
+        try? Hotd0g.grant((slot.path as NSString).deletingLastPathComponent)
+        try Hotd0g.remove(slot.path)
+        clearBackup(for: slot, in: app)
+    }
+
+    /// Deletes every launch-snapshot file for an app. Returns how many were
+    /// removed. iOS recreates them the next time the app launches.
+    @discardableResult
+    static func deleteAll(for app: LaunchImageApp) throws -> Int {
+        let found = try slots(for: app)
+        var count = 0
+        for slot in found {
+            try? Hotd0g.grant((slot.path as NSString).deletingLastPathComponent)
+            do { try Hotd0g.remove(slot.path); count += 1 } catch { continue }
+            clearBackup(for: slot, in: app)
+        }
+        return count
     }
 
     // MARK: - Backups

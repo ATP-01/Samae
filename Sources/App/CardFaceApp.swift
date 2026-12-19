@@ -16,6 +16,7 @@ struct SamaeApp: App {
     @StateObject private var iconTheme = IconThemeModel()
     @StateObject private var badges = BadgeModel()
     @StateObject private var updates = UpdateModel()
+    @StateObject private var localization = LocalizationManager.shared
 
     init() {
         // First-launch defaults: a lavender glass look at 20% card opacity.
@@ -40,6 +41,10 @@ struct SamaeApp: App {
                 .environmentObject(iconTheme)
                 .environmentObject(badges)
                 .environmentObject(updates)
+                .environment(\.locale, localization.code.isEmpty
+                             ? Locale.autoupdatingCurrent
+                             : Locale(identifier: localization.code))
+                .id(localization.code)
         }
     }
 }

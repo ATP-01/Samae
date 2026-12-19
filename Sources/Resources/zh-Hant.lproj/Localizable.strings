@@ -1222,12 +1222,12 @@
 "Audio files" = "音訊檔案";
 "Could not read that photo." = "無法讀取該照片。";
 "No audio files found in this app." = "此 App 中未找到音訊檔案。";
-"No launch images found. Open the app once, then come back here." = "No launch images found. Open the app once, then come back here.";
-"No launch snapshots found. Open the app once, then come back here." = "No launch snapshots found. Open the app once, then come back here.";
+"No launch images found. Open the app once, then come back here." = "找不到啟動圖像。請先開啟該應用程式一次，然後返回此處。";
+"No launch snapshots found. Open the app once, then come back here." = "找不到啟動快照。請先開啟該應用程式一次，然後返回此處。";
 "No user apps found." = "未找到使用者 App。";
 "Reading installed apps…" = "正在讀取已安裝的 App…";
-"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later.";
-"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later.";
+"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "用任意相片替換應用程式的啟動快照。Samae 會保留原始檔案，讓你日後可以還原。";
+"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "用你自己的聲音替換應用程式隨附的任意音訊檔案。Samae 會保留原始檔案，讓你日後可以還原。";
 "Replace with file" = "用檔案替換";
 "Replace with photo" = "用照片替換";
 "Replaced." = "已替換。";
@@ -1236,16 +1236,16 @@
 "Scanning launch snapshots…" = "正在掃描啟動快照…";
 "Search apps" = "搜尋 App";
 "Snapshots" = "快照";
-"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Supported formats: caf, aif, m4a, m4r, wav, mp3, aac.";
-"Tap a snapshot to replace it with a photo. The original is kept." = "Tap a snapshot to replace it with a photo. The original is kept.";
-"That audio file is too large." = "That audio file is too large.";
-"That audio file no longer exists." = "That audio file no longer exists.";
-"That file is not a supported audio format." = "That file is not a supported audio format.";
-"That launch snapshot no longer exists." = "That launch snapshot no longer exists.";
-"The app's bundle could not be located." = "The app's bundle could not be located.";
-"The device container could not be reached." = "The device container could not be reached.";
-"The image is too large to replace this launch snapshot." = "The image is too large to replace this launch snapshot.";
-"This image could not be used. Choose another image." = "This image could not be used. Choose another image.";
+"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "支援的格式：caf、aif、m4a、m4r、wav、mp3、aac。";
+"Tap a snapshot to replace it with a photo. The original is kept." = "點一下快照即可用相片替換它。原始檔案會保留。";
+"That audio file is too large." = "該音訊檔案太大。";
+"That audio file no longer exists." = "該音訊檔案已不存在。";
+"That file is not a supported audio format." = "該檔案不是支援的音訊格式。";
+"That launch snapshot no longer exists." = "該啟動快照已不存在。";
+"The app's bundle could not be located." = "無法找到應用程式的套件。";
+"The device container could not be reached." = "無法存取裝置容器。";
+"The image is too large to replace this launch snapshot." = "圖像太大，無法替換此啟動快照。";
+"This image could not be used. Choose another image." = "無法使用此圖像。請選擇其他圖像。";
 
 /* Themed-icon zoom (Passcode Themes + Dialer) */
 "Icon zoom" = "圖示縮放";

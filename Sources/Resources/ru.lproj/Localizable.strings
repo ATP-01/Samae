@@ -1108,12 +1108,12 @@
 "Audio files" = "Звуковые файлы";
 "Could not read that photo." = "Не удалось прочитать это фото.";
 "No audio files found in this app." = "В этом приложении нет звуковых файлов.";
-"No launch images found. Open the app once, then come back here." = "No launch images found. Open the app once, then come back here.";
-"No launch snapshots found. Open the app once, then come back here." = "No launch snapshots found. Open the app once, then come back here.";
+"No launch images found. Open the app once, then come back here." = "Загрузочные изображения не найдены. Откройте приложение один раз, затем вернитесь сюда.";
+"No launch snapshots found. Open the app once, then come back here." = "Загрузочные снимки не найдены. Откройте приложение один раз, затем вернитесь сюда.";
 "No user apps found." = "Пользовательские приложения не найдены.";
 "Reading installed apps…" = "Чтение установленных приложений…";
-"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later.";
-"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later.";
+"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Замените загрузочный снимок приложения любой фотографией. Samae сохраняет оригинал, чтобы вы могли восстановить его позже.";
+"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Замените любой аудиофайл, входящий в приложение, своим звуком. Samae сохраняет оригинал, чтобы вы могли восстановить его позже.";
 "Replace with file" = "Заменить файлом";
 "Replace with photo" = "Заменить фото";
 "Replaced." = "Заменено.";
@@ -1122,16 +1122,16 @@
 "Scanning launch snapshots…" = "Сканирование снимков запуска…";
 "Search apps" = "Поиск приложений";
 "Snapshots" = "Снимки";
-"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Supported formats: caf, aif, m4a, m4r, wav, mp3, aac.";
-"Tap a snapshot to replace it with a photo. The original is kept." = "Tap a snapshot to replace it with a photo. The original is kept.";
-"That audio file is too large." = "That audio file is too large.";
-"That audio file no longer exists." = "That audio file no longer exists.";
-"That file is not a supported audio format." = "That file is not a supported audio format.";
-"That launch snapshot no longer exists." = "That launch snapshot no longer exists.";
-"The app's bundle could not be located." = "The app's bundle could not be located.";
-"The device container could not be reached." = "The device container could not be reached.";
-"The image is too large to replace this launch snapshot." = "The image is too large to replace this launch snapshot.";
-"This image could not be used. Choose another image." = "This image could not be used. Choose another image.";
+"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Поддерживаемые форматы: caf, aif, m4a, m4r, wav, mp3, aac.";
+"Tap a snapshot to replace it with a photo. The original is kept." = "Коснитесь снимка, чтобы заменить его фотографией. Оригинал сохраняется.";
+"That audio file is too large." = "Этот аудиофайл слишком большой.";
+"That audio file no longer exists." = "Этот аудиофайл больше не существует.";
+"That file is not a supported audio format." = "Этот файл не является поддерживаемым аудиоформатом.";
+"That launch snapshot no longer exists." = "Этот загрузочный снимок больше не существует.";
+"The app's bundle could not be located." = "Не удалось найти бандл приложения.";
+"The device container could not be reached." = "Не удалось получить доступ к контейнеру устройства.";
+"The image is too large to replace this launch snapshot." = "Изображение слишком большое, чтобы заменить этот загрузочный снимок.";
+"This image could not be used. Choose another image." = "Не удалось использовать это изображение. Выберите другое изображение.";
 
 /* Themed-icon zoom (Passcode Themes + Dialer) */
 "Icon zoom" = "Масштаб значка";

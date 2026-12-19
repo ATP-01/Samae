@@ -144,7 +144,7 @@
 "Changes written. Respring or restart the device to apply them." = "Modifications écrites. Faites un respring ou redémarrez l’appareil pour les appliquer.";
 "Original preferences restored. Respring or restart the device to apply them." = "Préférences d’origine restaurées. Faites un respring ou redémarrez l’appareil pour les appliquer.";
 "These are written through cfprefsd, the same domain SpringBoard reads. SpringBoard usually picks them up after a respring; whether a key is honored depends on the iOS version. The original plist is backed up before the first change." = "Elles sont écrites via cfprefsd, le domaine même que SpringBoard lit. SpringBoard les prend généralement en compte après un respring ; le respect d’une clé dépend de la version d’iOS. Le plist d’origine est sauvegardé avant la première modification.";
-"Info" = "Info";
+"Info" = "Infos";
 "Success" = "Succès";
 "Warning" = "Avertissement";
 "Error" = "Erreur";
@@ -1010,7 +1010,7 @@
 "Hong Kong" = "Hong Kong";
 "Japan" = "Japon";
 "China (Mainland)" = "Chine (continentale)";
-"Taiwan" = "Taiwan";
+"Taiwan" = "Taïwan";
 "United Kingdom" = "Royaume-Uni";
 "Canada" = "Canada";
 "Switches RegionCode and RegionInfo. Keep Current leaves it alone." = "Change RegionCode et RegionInfo. Conserver actuel ne modifie rien.";
@@ -1108,12 +1108,12 @@
 "Audio files" = "Fichiers audio";
 "Could not read that photo." = "Impossible de lire cette photo.";
 "No audio files found in this app." = "Aucun fichier audio trouvé dans cette app.";
-"No launch images found. Open the app once, then come back here." = "No launch images found. Open the app once, then come back here.";
-"No launch snapshots found. Open the app once, then come back here." = "No launch snapshots found. Open the app once, then come back here.";
+"No launch images found. Open the app once, then come back here." = "Aucune image de lancement trouvée. Ouvrez l'app une fois, puis revenez ici.";
+"No launch snapshots found. Open the app once, then come back here." = "Aucun instantané de lancement trouvé. Ouvrez l'app une fois, puis revenez ici.";
 "No user apps found." = "Aucune app utilisateur trouvée.";
 "Reading installed apps…" = "Lecture des apps installées…";
-"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later.";
-"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later.";
+"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Remplacez l'instantané de lancement d'une app par n'importe quelle photo. Samae conserve l'original pour que vous puissiez le restaurer plus tard.";
+"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Remplacez n'importe quel fichier audio fourni par une app par votre propre son. Samae conserve l'original pour que vous puissiez le restaurer plus tard.";
 "Replace with file" = "Remplacer par un fichier";
 "Replace with photo" = "Remplacer par une photo";
 "Replaced." = "Remplacé.";
@@ -1121,17 +1121,17 @@
 "Scanning bundle…" = "Analyse du bundle…";
 "Scanning launch snapshots…" = "Analyse des snapshots de lancement…";
 "Search apps" = "Rechercher des apps";
-"Snapshots" = "Snapshots";
-"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Supported formats: caf, aif, m4a, m4r, wav, mp3, aac.";
-"Tap a snapshot to replace it with a photo. The original is kept." = "Tap a snapshot to replace it with a photo. The original is kept.";
-"That audio file is too large." = "That audio file is too large.";
-"That audio file no longer exists." = "That audio file no longer exists.";
-"That file is not a supported audio format." = "That file is not a supported audio format.";
-"That launch snapshot no longer exists." = "That launch snapshot no longer exists.";
-"The app's bundle could not be located." = "The app's bundle could not be located.";
-"The device container could not be reached." = "The device container could not be reached.";
-"The image is too large to replace this launch snapshot." = "The image is too large to replace this launch snapshot.";
-"This image could not be used. Choose another image." = "This image could not be used. Choose another image.";
+"Snapshots" = "Instantanés";
+"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Formats pris en charge : caf, aif, m4a, m4r, wav, mp3, aac.";
+"Tap a snapshot to replace it with a photo. The original is kept." = "Touchez un instantané pour le remplacer par une photo. L'original est conservé.";
+"That audio file is too large." = "Ce fichier audio est trop volumineux.";
+"That audio file no longer exists." = "Ce fichier audio n'existe plus.";
+"That file is not a supported audio format." = "Ce fichier n'est pas un format audio pris en charge.";
+"That launch snapshot no longer exists." = "Cet instantané de lancement n'existe plus.";
+"The app's bundle could not be located." = "Le bundle de l'app est introuvable.";
+"The device container could not be reached." = "Le conteneur de l'appareil est inaccessible.";
+"The image is too large to replace this launch snapshot." = "L'image est trop grande pour remplacer cet instantané de lancement.";
+"This image could not be used. Choose another image." = "Cette image n'a pas pu être utilisée. Choisissez une autre image.";
 
 /* Themed-icon zoom (Passcode Themes + Dialer) */
 "Icon zoom" = "Zoom de l'icône";

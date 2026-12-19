@@ -1108,12 +1108,12 @@
 "Audio files" = "Audiodateien";
 "Could not read that photo." = "Das Foto konnte nicht gelesen werden.";
 "No audio files found in this app." = "In dieser App wurden keine Audiodateien gefunden.";
-"No launch images found. Open the app once, then come back here." = "No launch images found. Open the app once, then come back here.";
-"No launch snapshots found. Open the app once, then come back here." = "No launch snapshots found. Open the app once, then come back here.";
+"No launch images found. Open the app once, then come back here." = "Keine Startbilder gefunden. Öffne die App einmal und komm dann hierher zurück.";
+"No launch snapshots found. Open the app once, then come back here." = "Keine Start-Snapshots gefunden. Öffne die App einmal und komm dann hierher zurück.";
 "No user apps found." = "Keine Benutzer-Apps gefunden.";
 "Reading installed apps…" = "Installierte Apps werden gelesen…";
-"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later.";
-"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later.";
+"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Ersetze den Start-Snapshot einer App durch ein beliebiges Foto. Samae behält das Original, damit du es später wiederherstellen kannst.";
+"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Ersetze eine von einer App mitgelieferte Audiodatei durch deinen eigenen Sound. Samae behält das Original, damit du es später wiederherstellen kannst.";
 "Replace with file" = "Durch Datei ersetzen";
 "Replace with photo" = "Durch Foto ersetzen";
 "Replaced." = "Ersetzt.";
@@ -1122,16 +1122,16 @@
 "Scanning launch snapshots…" = "Start-Snapshots werden gescannt…";
 "Search apps" = "Apps suchen";
 "Snapshots" = "Snapshots";
-"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Supported formats: caf, aif, m4a, m4r, wav, mp3, aac.";
-"Tap a snapshot to replace it with a photo. The original is kept." = "Tap a snapshot to replace it with a photo. The original is kept.";
-"That audio file is too large." = "That audio file is too large.";
-"That audio file no longer exists." = "That audio file no longer exists.";
-"That file is not a supported audio format." = "That file is not a supported audio format.";
-"That launch snapshot no longer exists." = "That launch snapshot no longer exists.";
-"The app's bundle could not be located." = "The app's bundle could not be located.";
-"The device container could not be reached." = "The device container could not be reached.";
-"The image is too large to replace this launch snapshot." = "The image is too large to replace this launch snapshot.";
-"This image could not be used. Choose another image." = "This image could not be used. Choose another image.";
+"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Unterstützte Formate: caf, aif, m4a, m4r, wav, mp3, aac.";
+"Tap a snapshot to replace it with a photo. The original is kept." = "Tippe auf einen Snapshot, um ihn durch ein Foto zu ersetzen. Das Original bleibt erhalten.";
+"That audio file is too large." = "Diese Audiodatei ist zu groß.";
+"That audio file no longer exists." = "Diese Audiodatei existiert nicht mehr.";
+"That file is not a supported audio format." = "Diese Datei hat kein unterstütztes Audioformat.";
+"That launch snapshot no longer exists." = "Dieser Start-Snapshot existiert nicht mehr.";
+"The app's bundle could not be located." = "Das App-Bundle konnte nicht gefunden werden.";
+"The device container could not be reached." = "Der Gerätecontainer konnte nicht erreicht werden.";
+"The image is too large to replace this launch snapshot." = "Das Bild ist zu groß, um diesen Start-Snapshot zu ersetzen.";
+"This image could not be used. Choose another image." = "Dieses Bild konnte nicht verwendet werden. Wähle ein anderes Bild.";
 
 /* Themed-icon zoom (Passcode Themes + Dialer) */
 "Icon zoom" = "Symbol-Zoom";

@@ -13,6 +13,9 @@ final class MGModel: ObservableObject {
     @Published var regionID = ""
     @Published var prodType = ""
     @Published var modelNumber = ""
+    @Published var aiSpoofID = ""
+    @Published var productVersion = ""
+    @Published var buildVersion = ""
     @Published var busy = false
     @Published var loaded = false
     @Published var log: [String] = []
@@ -44,6 +47,10 @@ final class MGModel: ObservableObject {
         regionID = MobileGestalt.regionPresets.first(where: { $0.code == code })?.id ?? ""
         prodType = extra[MobileGestalt.prodType] as? String ?? ""
         modelNumber = extra[MobileGestalt.modelNumber] as? String ?? ""
+        productVersion = extra[MobileGestalt.productVersion] as? String ?? ""
+        buildVersion = extra[MobileGestalt.buildVersion] as? String ?? ""
+        let hw = extra[MobileGestalt.hwModel] as? String ?? ""
+        aiSpoofID = MobileGestalt.aiSpoofPresets.first(where: { !$0.hw.isEmpty && $0.hw == hw })?.id ?? ""
         hasBackup = MobileGestaltStore.hasBackup
         loaded = true
     }
@@ -52,6 +59,7 @@ final class MGModel: ObservableObject {
         guard !busy else { return }
         busy = true; log = []
         let en = enabled, rid = regionID, pt = prodType, mn = modelNumber
+        let aiID = aiSpoofID, pvIn = productVersion, bvIn = buildVersion
         let loaded = loadedEnabled
         let original = originalExtra
         let result: Result<Bool, Error> = await Task.detached(priority: .userInitiated) {
@@ -103,6 +111,17 @@ final class MGModel: ObservableObject {
                 }
                 if !pt.isEmpty { set[MobileGestalt.prodType] = pt }
                 if !mn.isEmpty { set[MobileGestalt.modelNumber] = mn }
+                // AI device spoof overrides ProductType and adds Hardware/CPU/Regulatory.
+                if let ai = MobileGestalt.aiSpoofPresets.first(where: { $0.id == aiID }), !ai.product.isEmpty {
+                    set[MobileGestalt.prodType] = ai.product
+                    set[MobileGestalt.hwModel] = ai.hw
+                    set[MobileGestalt.cpuModel] = ai.cpu
+                    set[MobileGestalt.regulatory] = ai.reg
+                }
+                let pv = pvIn.trimmingCharacters(in: .whitespaces)
+                if !pv.isEmpty { set[MobileGestalt.productVersion] = pv; set[MobileGestalt.humanVersion] = pv }
+                let bv = bvIn.trimmingCharacters(in: .whitespaces)
+                if !bv.isEmpty { set[MobileGestalt.buildVersion] = bv }
                 let ok = try MobileGestaltStore.apply(set: set, remove: remove) { line in
                     SamaeLog.shared.append("[gestalt] " + line)
                 }
@@ -234,6 +253,36 @@ struct MobileGestaltTool: View {
                 Text(L("Spoof ProductType"))
             } footer: {
                 Text(L("Reports a different device model identifier and model A-number. Use with care."))
+                    .font(.footnote)
+            }
+            .themedCard()
+
+            Section {
+                Picker(L("AI device spoof"), selection: $model.aiSpoofID) {
+                    ForEach(MobileGestalt.aiSpoofPresets) { p in
+                        Text(p.id.isEmpty ? L("Off") : p.label).tag(p.id)
+                    }
+                }
+                .disabled(model.busy || !model.loaded)
+            } header: {
+                Text(L("AI device spoof"))
+            } footer: {
+                Text(L("Spoofs ProductType, HardwareModel and CPUModel together so Apple Intelligence and Siri checks see a supported device. Can temporarily break Face ID and stability — keep the backup."))
+                    .font(.footnote)
+            }
+            .themedCard()
+
+            Section {
+                TextField(L("Marketing version (e.g. 27.2)"), text: $model.productVersion)
+                    .disabled(model.busy || !model.loaded)
+                TextField(L("Build (e.g. 24B115)"), text: $model.buildVersion)
+                    .textInputAutocapitalization(.characters)
+                    .autocorrectionDisabled()
+                    .disabled(model.busy || !model.loaded)
+            } header: {
+                Text(L("Spoof iOS version"))
+            } footer: {
+                Text(L("Writes ProductVersion and BuildVersion into MobileGestalt. Apps and system components will see these values; OTA/update behavior may break. Leave empty to keep current."))
                     .font(.footnote)
             }
             .themedCard()

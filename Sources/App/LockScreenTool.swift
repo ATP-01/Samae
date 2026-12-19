@@ -32,7 +32,11 @@ struct LockScreenTool: View {
     @State private var showSaveEditor = false
     /// The library theme the user picked last; restored when the page opens.
     @AppStorage("Samae.passcodeSelectedThemeID") private var savedSelectionID = ""
-    @AppStorage("Samae.passcode.iconZoom") private var iconZoom = 1.0
+    // Persisted value is the *applied* zoom. The slider is session state,
+    // seeded from the applied value on appear, so an unapplied change does
+    // not stick — reopening shows what is actually applied.
+    @AppStorage("Samae.passcode.iconZoom") private var appliedZoom = 1.0
+    @State private var iconZoom = 1.0
     @State private var keyImages: [Int: Data] = [:]   // digit -> normalized PNG (editable per key)
     @State private var pickingDigit: Int?
     @State private var keyPickerItem: PhotosPickerItem?
@@ -102,6 +106,7 @@ struct LockScreenTool: View {
         .overlay { if busy { busyOverlay } }
         .animation(.easeInOut(duration: 0.18), value: busy)
         .task { await reload() }
+        .onAppear { iconZoom = appliedZoom }
         .task(id: systemKeypadCheckID) { [attempt = systemKeypadCheckID] in
             // A sheet dismissal may restart a view task. Only the initial
             // request or an explicit Retry starts a new inspection.
@@ -583,6 +588,7 @@ struct LockScreenTool: View {
             systemKeypadMessage = ""
             do {
                 let report = try await Task.detached { try store.apply(digits: digits, zoom: z) }.value
+                appliedZoom = iconZoom
                 systemKeypadMessage = "Applied and verified \(report.fileCount) key images."
                 await refreshSystemKeypadAfterOperation()
                 offerOptionalRefresh()

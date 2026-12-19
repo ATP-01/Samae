@@ -75,10 +75,10 @@
 "Silencing tones…" = "Sinasilence ang mga tono…";
 "Some changes only take effect after you force-quit the affected app or restart the device." = "May mga pagbabagong nagkakabisa lang pagkatapos mong i-force-quit ang apektadong app o i-restart ang device.";
 "SpringBoard Tweaks" = "Mga SpringBoard Tweak";
-"Status" = "Status";
+"Status" = "Katayuan";
 "Supported" = "Suportado";
 "Supported OS" = "Suportadong OS";
-"System" = "System";
+"System" = "Sistema";
 "Target" = "Target";
 "The bundled silent tones are missing." = "Nawawala ang mga bundled na silent tone.";
 "The original recording tones were restored." = "Naibalik ang mga orihinal na recording tone.";
@@ -145,7 +145,7 @@
 "Changes written. Respring or restart the device to apply them." = "Naisulat ang mga pagbabago. Mag-respring o i-restart ang device para i-apply.";
 "Original preferences restored. Respring or restart the device to apply them." = "Naibalik ang orihinal na mga preference. Mag-respring o i-restart ang device para i-apply.";
 "These are written through cfprefsd, the same domain SpringBoard reads. SpringBoard usually picks them up after a respring; whether a key is honored depends on the iOS version. The original plist is backed up before the first change." = "Isinusulat ang mga ito sa pamamagitan ng cfprefsd, ang parehong domain na binabasa ng SpringBoard. Karaniwang nakukuha ito ng SpringBoard pagkatapos ng respring; depende sa bersyon ng iOS kung igagalang ang isang key. Naka-backup ang orihinal na plist bago ang unang pagbabago.";
-"Info" = "Info";
+"Info" = "Impormasyon";
 "Success" = "Tagumpay";
 "Warning" = "Babala";
 "Error" = "Error";
@@ -465,7 +465,7 @@
 "Loading" = "Nilo-load";
 
 /* view toggle */
-"View" = "View";
+"View" = "Tingnan";
 "Grid" = "Grid";
 "List" = "Listahan";
 
@@ -938,7 +938,7 @@
 "Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Buksan ang Settings → Set Up Access at pumili ng kahit anong folder sa ilalim ng On My iPhone, o mag-import ng Sandbox Token. Sinusubukan muna ng Samae na makahanap ng isa nang awtomatiko.";
 
 /* Session additions: themes, Control Center, floating tab bar */
-"Theme" = "Theme";
+"Theme" = "Tema";
 "Automatic" = "Awtomatiko";
 "Glass switches for the system and X" = "Glass switches para sa system at X";
 "Accent color for Samae, with presets drawn from the app icon. Light/Dark applies to Samae only." = "Accent color para sa Samae, na may mga preset na kinuha mula sa app icon. Nalalapat ang Light/Dark sa Samae lang.";

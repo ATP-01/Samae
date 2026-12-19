@@ -64,7 +64,7 @@ struct LaunchImagesView: View {
         .navigationTitle(L("App Launch Images"))
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
-        .searchable(text: $query, prompt: L("Search apps"))
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L("Search apps"))
         .task { await reload() }
         .refreshable { await reload() }
     }
@@ -91,6 +91,8 @@ struct LaunchImagesDetailView: View {
     @State private var busySlot: String?
     @State private var toast: String?
     @State private var selectedSlot: LaunchImageSlot?
+    @State private var showPhotoPicker = false
+    @State private var confirmDeleteAll = false
 
     var body: some View {
         List {
@@ -115,7 +117,19 @@ struct LaunchImagesDetailView: View {
                 } header: {
                     Text(L("Snapshots"))
                 } footer: {
-                    Text(L("Tap a snapshot to replace it with a photo. The original is kept."))
+                    Text(L("Tap a snapshot to replace it with a photo. Swipe left on a snapshot to delete or restore it. The original is kept."))
+                }
+
+                Section {
+                    Button(role: .destructive) {
+                        confirmDeleteAll = true
+                    } label: {
+                        Label(L("Delete all snapshots"), systemImage: "trash")
+                    }
+                    .disabled(busySlot != nil)
+                    .themedCard()
+                } footer: {
+                    Text(L("Deletes this app's launch snapshot files. iOS recreates them the next time you open the app."))
                 }
             }
 
@@ -128,12 +142,16 @@ struct LaunchImagesDetailView: View {
         .themedScreenBackground(themeID)
         .task { await reload() }
         .refreshable { await reload() }
-        .photosPicker(isPresented: Binding(get: { selectedSlot != nil && pickerItem == nil },
-                                           set: { if !$0 { selectedSlot = nil } }),
-                      selection: $pickerItem, matching: .images)
+        .photosPicker(isPresented: $showPhotoPicker, selection: $pickerItem, matching: .images)
         .onChange(of: pickerItem) { _, item in
             guard let item, let slot = selectedSlot else { return }
             Task { await apply(item: item, to: slot) }
+        }
+        .alert(L("Delete all snapshots"), isPresented: $confirmDeleteAll) {
+            Button(L("Cancel"), role: .cancel) { }
+            Button(L("Delete"), role: .destructive) { Task { await deleteAllSnapshots() } }
+        } message: {
+            Text(L("Deletes this app's launch snapshot files. iOS recreates them the next time you open the app."))
         }
         .overlay(alignment: .bottom) {
             if let toast {
@@ -170,25 +188,37 @@ struct LaunchImagesDetailView: View {
             if busySlot == slot.id {
                 ProgressView()
             } else {
-                Menu {
-                    Button {
-                        selectedSlot = slot
-                    } label: {
-                        Label(L("Replace with photo"), systemImage: "photo.badge.arrow.down")
-                    }
-                    if LaunchImagesStore.hasBackup(for: slot, in: app) {
-                        Button(role: .destructive) {
-                            Task { await restore(slot) }
-                        } label: {
-                            Label(L("Restore original"), systemImage: "arrow.uturn.backward")
-                        }
-                    }
+                Button {
+                    selectedSlot = slot
+                    showPhotoPicker = true
                 } label: {
-                    Image(systemName: "ellipsis.circle")
+                    Label(L("Replace"), systemImage: "photo.badge.arrow.down")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 16).padding(.vertical, 10)
                 }
+                .buttonStyle(.borderedProminent)
+                .buttonBorderShape(.capsule)
+                .fixedSize()
             }
         }
         .padding(.vertical, 4)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            guard busySlot != slot.id else { return }
+            selectedSlot = slot
+            showPhotoPicker = true
+        }
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            Button(role: .destructive) {
+                Task { await deleteSnapshot(slot) }
+            } label: { Label(L("Delete"), systemImage: "trash") }
+            if LaunchImagesStore.hasBackup(for: slot, in: app) {
+                Button {
+                    Task { await restore(slot) }
+                } label: { Label(L("Restore"), systemImage: "arrow.uturn.backward") }
+                .tint(.blue)
+            }
+        }
     }
 
     private func reload() async {
@@ -208,18 +238,50 @@ struct LaunchImagesDetailView: View {
     private func apply(item: PhotosPickerItem, to slot: LaunchImageSlot) async {
         pickerItem = nil
         selectedSlot = nil
+        showPhotoPicker = false
         busySlot = slot.id
         defer { busySlot = nil }
         do {
             guard let data = try await item.loadTransferable(type: Data.self),
                   let image = UIImage(data: data) else {
+                SamaeLog.shared.append("[launch] picker returned no usable image data")
                 showToast(L("Could not read that photo."))
                 return
             }
+            SamaeLog.shared.append("[launch] picked \(data.count) bytes → \(slot.fileName) \(slot.width)x\(slot.height)")
             try await Task.detached(priority: .userInitiated) {
                 try LaunchImagesStore.apply(image, to: slot, in: app)
             }.value
             showToast(L("Replaced."))
+            await reload()
+        } catch {
+            SamaeLog.shared.append("[launch] apply error: \(error.localizedDescription)")
+            showToast(error.localizedDescription)
+        }
+    }
+
+    private func deleteSnapshot(_ slot: LaunchImageSlot) async {
+        busySlot = slot.id
+        defer { busySlot = nil }
+        do {
+            try await Task.detached(priority: .userInitiated) {
+                try LaunchImagesStore.delete(slot, in: app)
+            }.value
+            showToast(L("Deleted."))
+            await reload()
+        } catch {
+            showToast(error.localizedDescription)
+        }
+    }
+
+    private func deleteAllSnapshots() async {
+        busySlot = "all"
+        defer { busySlot = nil }
+        do {
+            let n = try await Task.detached(priority: .userInitiated) {
+                try LaunchImagesStore.deleteAll(for: app)
+            }.value
+            showToast(String(format: L("Deleted %d snapshots."), n))
             await reload()
         } catch {
             showToast(error.localizedDescription)

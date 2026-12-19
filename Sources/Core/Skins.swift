@@ -31,8 +31,8 @@ enum Skins {
     static func pngImage(from image: UIImage, size: CGSize, zoom: CGFloat = 1) -> UIImage {
         guard image.size.width > 0, image.size.height > 0, size.width > 0, size.height > 0 else { return image }
         let z = min(max(zoom, 0.1), 10)
-        // The whole key image grows with the zoom factor, so the written PNG is
-        // physically larger (bigger key), not the same size with a zoomed glyph.
+        // The written PNG grows with the zoom factor so the key is physically
+        // larger, rather than a zoomed glyph clipped to a fixed canvas.
         let out = CGSize(width: max(1, (size.width * z).rounded()),
                          height: max(1, (size.height * z).rounded()))
         let scale = max(out.width / image.size.width, out.height / image.size.height)

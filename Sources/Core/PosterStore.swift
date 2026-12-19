@@ -86,6 +86,9 @@ enum PosterStore {
 
     // PosterBoard provider extensions.
     static let collectionsExt = "com.apple.WallpaperKit.CollectionsPoster"
+    // Modern (iOS 26+) Posters app collections provider. Collections descriptors
+    // are installed here too so wallpapers also appear under the new Posters app.
+    static let collectionsModernExt = "com.apple.Posters.CollectionsPosterApp"
     static let photosExt = "com.apple.PhotosUIPrivate.PhotosPosterProvider"
     static let mercuryExt = "com.apple.MercuryPoster"
     static let extVersion = "61"
@@ -158,12 +161,17 @@ enum PosterStore {
                     // duplicate wallpaper. Computed before the id is randomized.
                     let name = ext == mercuryExt ? folder.lastPathComponent : stableName(for: folder)
                     if ext != mercuryExt { randomizeID(in: folder) }
-                    try writeDescriptor(at: folder, container: container, ext: ext, name: name)
+                    // Collections wallpapers go to the legacy provider and the
+                    // modern Posters app provider so they show on iOS 26+.
+                    let targets = ext == collectionsExt ? [collectionsExt, collectionsModernExt] : [ext]
+                    for target in targets {
+                        try writeDescriptor(at: folder, container: container, ext: target, name: name)
+                        log("wrote descriptor from \(folder.lastPathComponent) → \(target) [\(name)]")
+                    }
                     written += 1
                     let used = records.filter { $0.name.hasPrefix(packName) }.count
                     let label = used == 0 ? packName : "\(packName) (\(used + 1))"
                     records.append(InstalledWallpaper(id: name, ext: ext, name: label, date: Date()))
-                    log("wrote descriptor from \(folder.lastPathComponent) → \(ext) [\(name)]")
                 }
             }
         }

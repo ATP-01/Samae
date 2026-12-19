@@ -21,7 +21,6 @@ struct SettingsView: View {
     @AppStorage(ThemeStyle.cardOpacityKey) private var cardOpacity = 0.8
     @AppStorage(ThemeStyle.bgVersionKey) private var bgVersion = 0
     @State private var bgPick: PhotosPickerItem?
-    @State private var showRestart = false
     @State private var showCarrierPicker = false
     @State private var checkingUpdate = false
     @State private var upToDate = false
@@ -244,8 +243,8 @@ struct SettingsView: View {
                     Text(L("Language"))
                 }
                 .onChange(of: language) { _, newValue in
+                    LocalizationManager.shared.setLanguage(newValue)
                     applyLanguage(newValue)
-                    showRestart = true
                 }
             } header: {
                 Label(L("Language"), systemImage: "globe")
@@ -352,11 +351,6 @@ struct SettingsView: View {
         .alert(L("You’re up to date."), isPresented: $upToDate) {
             Button(L("OK"), role: .cancel) {}
         }
-        .alert(L("Restart required"), isPresented: $showRestart) {
-            Button(L("OK"), role: .cancel) {}
-        } message: {
-            Text(L("Change the language, then quit and reopen the app."))
-        }
     }
 
     private var aboutFooter: some View {
@@ -375,8 +369,8 @@ struct SettingsView: View {
         .padding(.vertical, 8)
     }
 
-    /// Overrides the app's localization by writing AppleLanguages. Takes effect
-    /// on the next launch. Empty code clears the override (follow the system).
+    /// Also writes AppleLanguages so normal (non-LiveContainer) installs localize
+    /// system-provided UI; the in-app strings are driven by LocalizationManager.
     private func applyLanguage(_ code: String) {
         if code.isEmpty {
             UserDefaults.standard.removeObject(forKey: "AppleLanguages")

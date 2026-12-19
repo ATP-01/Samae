@@ -1178,12 +1178,12 @@
 "Audio files" = "ملفات الصوت";
 "Could not read that photo." = "تعذر قراءة هذه الصورة.";
 "No audio files found in this app." = "لم يتم العثور على ملفات صوتية في هذا التطبيق.";
-"No launch images found. Open the app once, then come back here." = "No launch images found. Open the app once, then come back here.";
-"No launch snapshots found. Open the app once, then come back here." = "No launch snapshots found. Open the app once, then come back here.";
+"No launch images found. Open the app once, then come back here." = "لم يتم العثور على صور بدء التشغيل. افتح التطبيق مرة واحدة ثم عد إلى هنا.";
+"No launch snapshots found. Open the app once, then come back here." = "لم يتم العثور على لقطات بدء التشغيل. افتح التطبيق مرة واحدة ثم عد إلى هنا.";
 "No user apps found." = "لم يتم العثور على تطبيقات مستخدم.";
 "Reading installed apps…" = "قراءة التطبيقات المثبتة…";
-"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later.";
-"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later.";
+"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "استبدل لقطة بدء تشغيل التطبيق بأي صورة. يحتفظ Samae بالنسخة الأصلية حتى تتمكن من استعادتها لاحقًا.";
+"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "استبدل أي ملف صوتي يأتي مع التطبيق بصوتك الخاص. يحتفظ Samae بالنسخة الأصلية حتى تتمكن من استعادتها لاحقًا.";
 "Replace with file" = "استبدال بملف";
 "Replace with photo" = "استبدال بصورة";
 "Replaced." = "تم الاستبدال.";
@@ -1192,16 +1192,16 @@
 "Scanning launch snapshots…" = "مسح لقطات الإطلاق…";
 "Search apps" = "بحث عن تطبيق";
 "Snapshots" = "اللقطات";
-"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Supported formats: caf, aif, m4a, m4r, wav, mp3, aac.";
-"Tap a snapshot to replace it with a photo. The original is kept." = "Tap a snapshot to replace it with a photo. The original is kept.";
-"That audio file is too large." = "That audio file is too large.";
-"That audio file no longer exists." = "That audio file no longer exists.";
-"That file is not a supported audio format." = "That file is not a supported audio format.";
-"That launch snapshot no longer exists." = "That launch snapshot no longer exists.";
-"The app's bundle could not be located." = "The app's bundle could not be located.";
-"The device container could not be reached." = "The device container could not be reached.";
-"The image is too large to replace this launch snapshot." = "The image is too large to replace this launch snapshot.";
-"This image could not be used. Choose another image." = "This image could not be used. Choose another image.";
+"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "الصيغ المدعومة: caf، aif، m4a، m4r، wav، mp3، aac.";
+"Tap a snapshot to replace it with a photo. The original is kept." = "اضغط على لقطة لاستبدالها بصورة. يتم الاحتفاظ بالنسخة الأصلية.";
+"That audio file is too large." = "ملف الصوت هذا كبير جدًا.";
+"That audio file no longer exists." = "لم يعد ملف الصوت هذا موجودًا.";
+"That file is not a supported audio format." = "هذا الملف ليس بصيغة صوتية مدعومة.";
+"That launch snapshot no longer exists." = "لم تعد لقطة بدء التشغيل هذه موجودة.";
+"The app's bundle could not be located." = "تعذر تحديد موقع حزمة التطبيق.";
+"The device container could not be reached." = "تعذر الوصول إلى حاوية الجهاز.";
+"The image is too large to replace this launch snapshot." = "الصورة كبيرة جدًا بحيث لا يمكن استبدال لقطة بدء التشغيل هذه.";
+"This image could not be used. Choose another image." = "تعذر استخدام هذه الصورة. اختر صورة أخرى.";
 
 /* Themed-icon zoom (Passcode Themes + Dialer) */
 "Icon zoom" = "تكبير الأيقونة";

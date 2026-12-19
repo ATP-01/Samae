@@ -150,10 +150,22 @@ final class KeypadThemeStore {
         guard !scan.targets.isEmpty, scan.issues.isEmpty else {
             throw KeypadThemeError.unavailable(scan.issues.joined(separator: "\n"))
         }
+        // Native dimensions to render at: the saved backup's originals when a
+        // backup exists, so re-applying any zoom always produces native-size
+        // PNGs even if a previous build resized the live files.
+        var originalDims: [String: (Int, Int)] = [:]
+        if let existing = try? loadBackup() {
+            for record in existing.records {
+                if let img = try? Self.png(record.bytes, limit: Self.maxFileBytes) {
+                    originalDims[record.path] = (img.width, img.height)
+                }
+            }
+        }
         var total = 0
         let changes = try scan.targets.map { target -> Change in
             let image = images[target.digit]
-            let output = try Self.render(image, width: target.width, height: target.height, zoom: zoom)
+            let (w, h) = originalDims[target.path] ?? (target.width, target.height)
+            let output = try Self.render(image, width: w, height: h, zoom: zoom)
             total += output.count
             guard total <= Self.maxTotalBytes else { throw KeypadThemeError.limits }
             return Change(path: target.path, before: target.bytes, after: output)
@@ -329,16 +341,13 @@ final class KeypadThemeStore {
         var records = try loadBackup()?.records ?? []
         var existing = Dictionary(uniqueKeysWithValues: records.map { ($0.path, $0) })
         for target in targets {
-            if let original = existing[target.path] {
-                let image = try Self.png(original.bytes, limit: Self.maxFileBytes)
-                guard image.width == target.width, image.height == target.height else {
-                    throw KeypadThemeError.backup(target.path + ": " + "The native image dimensions no longer match the backup.")
-                }
-            } else {
-                let original = Original(path: target.path, bytes: target.bytes, sha256: Self.hash(target.bytes))
-                records.append(original)
-                existing[target.path] = original
-            }
+            // An existing record is the true pre-Samae original. Keep it as-is —
+            // the live file may legitimately differ from a previous Samae apply,
+            // which must not overwrite or invalidate the saved original.
+            if existing[target.path] != nil { continue }
+            let original = Original(path: target.path, bytes: target.bytes, sha256: Self.hash(target.bytes))
+            records.append(original)
+            existing[target.path] = original
         }
         let backup = Backup(version: 1, records: records.sorted { $0.path < $1.path })
         try validate(backup)
@@ -450,8 +459,11 @@ final class KeypadThemeStore {
 
     private static func render(_ image: CGImage, width: Int, height: Int, zoom: CGFloat = 1) throws -> Data {
         let z = min(max(zoom, 0.1), 10)
-        // The key image itself grows with the zoom factor so the written PNG is
-        // physically larger (bigger key), not the same size with a zoomed glyph.
+        // The written PNG grows with the zoom factor so the key is physically
+        // larger (not a zoomed glyph clipped to a fixed canvas, which would crop
+        // round keys). `width`/`height` are the saved backup's ORIGINAL native
+        // dimensions, so re-applying any zoom stays proportional to native and
+        // never compounds; the backup still holds the true native size.
         let outW = max(1, min(4096, Int((CGFloat(width) * z).rounded())))
         let outH = max(1, min(4096, Int((CGFloat(height) * z).rounded())))
         guard let space = CGColorSpace(name: CGColorSpace.sRGB),
