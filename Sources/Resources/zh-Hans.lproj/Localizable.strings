@@ -1256,3 +1256,7 @@
 "Lock Screen preview" = "锁定屏幕预览";
 "Enter Passcode" = "输入密码";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "仅为近似效果 — 实际锁定屏幕会使用你设备自己的墙纸和模糊效果。";
+
+/* Passcode per-key picker */
+"Tap a key to add or change its image. Fill all 10 to apply." = "点按某个按键以添加或更换其图像。填满全部 10 个才能应用。";
+"Could not use that image." = "无法使用该图像。";

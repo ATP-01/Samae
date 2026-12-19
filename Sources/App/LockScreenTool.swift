@@ -2,6 +2,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
 import UIKit
+import PhotosUI
 
 @MainActor
 struct LockScreenTool: View {
@@ -32,6 +33,9 @@ struct LockScreenTool: View {
     /// The library theme the user picked last; restored when the page opens.
     @AppStorage("Samae.passcodeSelectedThemeID") private var savedSelectionID = ""
     @AppStorage("Samae.passcode.iconZoom") private var iconZoom = 1.0
+    @State private var keyImages: [Int: Data] = [:]   // digit -> normalized PNG (editable per key)
+    @State private var pickingDigit: Int?
+    @State private var keyPickerItem: PhotosPickerItem?
     private let library = LockScreenLibrary()
     private let keypadStore: KeypadThemeStore
     private let refreshSpringBoard: @MainActor () -> Void
@@ -56,8 +60,8 @@ struct LockScreenTool: View {
         Form {
             importSection
             previewSection
-            if design.digits.count == 10 { lockPreviewSection }
-            if !design.digits.isEmpty { zoomSection }
+            if !keyImages.isEmpty { lockPreviewSection }
+            if !keyImages.isEmpty { zoomSection }
             systemSection
             backupSection
             if systemKeypad != nil || systemKeypadCheckError != nil || !systemKeypadMessage.isEmpty {
@@ -111,7 +115,20 @@ struct LockScreenTool: View {
             artworkName = output.filename
             systemKeypadMessage = ""
             selected = nil
+            seedKeys()
             autoSaveImported(title: output.title, filename: output.filename)
+        }
+        .photosPicker(isPresented: Binding(get: { pickingDigit != nil },
+                                           set: { if !$0 { pickingDigit = nil } }),
+                      selection: $keyPickerItem, matching: .images)
+        .onChange(of: keyPickerItem) { _, item in
+            guard let item, let digit = pickingDigit else { return }
+            Task {
+                let data = try? await item.loadTransferable(type: Data.self)
+                keyPickerItem = nil
+                pickingDigit = nil
+                if let data { setKey(digit, data) }
+            }
         }
         .sheet(isPresented: $showPasscodeRepo) {
             ThemeRepoBrowser(kind: .passcode, onPasscode: { url in
@@ -159,7 +176,7 @@ struct LockScreenTool: View {
 
     private var lockPreviewSection: some View {
         Section {
-            PasscodeLockPreview(digits: design.digits, zoom: CGFloat(iconZoom))
+            PasscodeLockPreview(images: keyImages, zoom: CGFloat(iconZoom))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
         } header: {
@@ -216,29 +233,30 @@ struct LockScreenTool: View {
     private var previewSection: some View {
         Section {
             VStack(alignment: .leading, spacing: 4) {
-                Text(verbatim: design.digits.isEmpty ? "No theme selected"
-                     : (artworkName.isEmpty ? "Imported theme" : artworkName))
+                Text(verbatim: keyImages.isEmpty ? "No keys yet"
+                     : (artworkName.isEmpty ? "Custom theme" : artworkName))
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("keypad-theme-title")
-                Text(verbatim: "\(design.digits.count) of 10 key images")
+                Text(verbatim: "\(keyImages.count) of 10 key images")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(Text(verbatim: "Key images"))
-                    .accessibilityValue(Text(verbatim: String(design.digits.count)))
+                    .accessibilityValue(Text(verbatim: String(keyImages.count)))
                     .accessibilityIdentifier("keypad-preview-count")
             }
-            if !design.digits.isEmpty {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 5), spacing: 12) {
-                    ForEach(0..<min(design.digits.count, 10), id: \.self) { digit in
-                        PasscodeKeyThumbnail(data: design.digits[digit], digit: digit, zoom: CGFloat(iconZoom))
-                    }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 5), spacing: 12) {
+                ForEach(0..<10, id: \.self) { digit in
+                    keyPickCell(digit)
                 }
-                .frame(maxWidth: 360)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 4)
+            }
+            .frame(maxWidth: 360)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 4)
 
+            if !keyImages.isEmpty {
                 Button(role: .destructive) {
+                    keyImages = [:]
                     design = LockScreenDesign()
                     name = ""
                     artworkName = ""
@@ -247,14 +265,43 @@ struct LockScreenTool: View {
                     systemKeypadMessage = ""
                     themeImport.clearFeedback()
                 } label: {
-                    actionLabel("Remove Imported Theme", systemImage: "xmark.circle")
+                    actionLabel("Remove all keys", systemImage: "xmark.circle")
                 }
                 .accessibilityIdentifier("keypad-remove-button")
             }
         } header: {
             Text(verbatim: "Current Theme")
+        } footer: {
+            Text(L("Tap a key to add or change its image. Fill all 10 to apply."))
         }
         .themedCard()
+    }
+
+    private func keyPickCell(_ digit: Int) -> some View {
+        Button {
+            feedback = nil
+            pickingDigit = digit
+        } label: {
+            VStack(spacing: 4) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color(white: 0.45))
+                    if let data = keyImages[digit], let img = UIImage(data: data) {
+                        Image(uiImage: img).resizable().scaledToFit().scaleEffect(CGFloat(iconZoom))
+                    } else {
+                        Image(systemName: "plus").font(.title3).foregroundStyle(.white.opacity(0.9))
+                    }
+                }
+                .aspectRatio(1, contentMode: .fit)
+                .frame(maxWidth: 56)
+                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .strokeBorder(keyImages[digit] != nil ? Color.accentColor.opacity(0.7) : .clear, lineWidth: 2))
+                Text(verbatim: String(digit)).font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.plain)
+        .disabled(busy)
     }
 
     @ViewBuilder private var importStatus: some View {
@@ -504,6 +551,31 @@ struct LockScreenTool: View {
         }
     }
 
+    /// Rebuilds the editable per-key buffer from the committed design.
+    private func seedKeys() {
+        keyImages = Dictionary(uniqueKeysWithValues:
+            design.digits.enumerated().map { ($0.offset, $0.element) })
+    }
+
+    /// The design holds the complete set only; a partial edit clears it so
+    /// Apply/Save stay gated until all ten keys exist.
+    private func commitKeys() {
+        design.digits = keyImages.count == 10 ? (0...9).compactMap { keyImages[$0] } : []
+    }
+
+    /// Normalizes a picked image to a passcode key PNG and assigns it to a digit.
+    private func setKey(_ digit: Int, _ raw: Data) {
+        guard let normalized = try? ThemeImages.thumbnail(raw) else {
+            feedback = OperationFeedback(message: L("Could not use that image."), offersRefresh: false)
+            return
+        }
+        keyImages[digit] = normalized
+        artworkName = ""          // a hand-edited set is no longer the imported/saved one
+        selected = nil
+        savedSelectionID = ""
+        commitKeys()
+    }
+
     private func applySystemKeypad() {
         guard canApply, !isCheckingSystemKeypad else { return }
         let digits = design.digits, store = keypadStore, z = CGFloat(iconZoom)
@@ -587,6 +659,7 @@ struct LockScreenTool: View {
                     let store = library
                     perform {
                         design = try await Task.detached { try store.load(item) }.value
+                        seedKeys()
                         name = item.name
                         artworkName = item.name
                         systemKeypadMessage = ""
@@ -699,6 +772,7 @@ struct LockScreenTool: View {
         guard let loaded = try? await Task.detached(operation: { try store.load(item) }).value,
               design.digits.isEmpty else { return }
         design = loaded
+        seedKeys()
         name = item.name
         artworkName = item.name
         selected = (item.id, loaded)
@@ -760,7 +834,7 @@ struct LockScreenTool: View {
 }
 
 private struct PasscodeLockPreview: View {
-    let digits: [Data]          // index == digit (0...9)
+    let images: [Int: Data]     // digit -> image data
     var zoom: CGFloat = 1
 
     private let keySize: CGFloat = 68
@@ -824,7 +898,7 @@ private struct PasscodeLockPreview: View {
 
     @ViewBuilder private func keyView(_ d: Int) -> some View {
         ZStack {
-            if digits.indices.contains(d), let image = UIImage(data: digits[d]) {
+            if let data = images[d], let image = UIImage(data: data) {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFit()
@@ -846,41 +920,6 @@ private struct PasscodeLockPreview: View {
         }
         .frame(width: keySize, height: keySize)
         .clipShape(Circle())
-    }
-}
-
-private struct PasscodeKeyThumbnail: View {
-    let data: Data
-    let digit: Int
-    var zoom: CGFloat = 1
-
-    var body: some View {
-        VStack(spacing: 4) {
-            ZStack {
-                // Native cache artwork can be white or black with transparent
-                // pixels. A neutral tile keeps either visible in both modes.
-                Color(white: 0.45)
-                if let image = UIImage(data: data) {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFit()
-                        .scaleEffect(zoom)
-                } else {
-                    Image(systemName: "exclamationmark.triangle")
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .aspectRatio(1, contentMode: .fit)
-            .frame(maxWidth: 56)
-            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-            Text(verbatim: String(digit))
-                .font(.caption2.monospacedDigit())
-                .foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: "Key \(digit)"))
-        .accessibilityIdentifier("keypad-image-\(digit)")
     }
 }
 

@@ -1264,3 +1264,7 @@
 "Lock Screen preview" = "Preview ng Lock Screen";
 "Enter Passcode" = "Ilagay ang Passcode";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "Tinatantya lang — ang sariling wallpaper at blur ng device mo ang gagamitin sa totoong Lock Screen.";
+
+/* Passcode per-key picker */
+"Tap a key to add or change its image. Fill all 10 to apply." = "I-tap ang isang key para magdagdag o magpalit ng larawan nito. Punan lahat ng 10 para i-apply.";
+"Could not use that image." = "Hindi magamit ang larawang iyon.";

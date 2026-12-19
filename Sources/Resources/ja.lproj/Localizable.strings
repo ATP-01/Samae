@@ -1142,3 +1142,7 @@
 "Lock Screen preview" = "ロック画面プレビュー";
 "Enter Passcode" = "パスコードを入力";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "参考表示です — 実際のロック画面ではお使いのデバイスの壁紙とぼかしが適用されます。";
+
+/* Passcode per-key picker */
+"Tap a key to add or change its image. Fill all 10 to apply." = "キーをタップして画像を追加・変更します。適用するには10個すべてを設定してください。";
+"Could not use that image." = "その画像は使用できませんでした。";

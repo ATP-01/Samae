@@ -1264,3 +1264,7 @@
 "Lock Screen preview" = "잠금 화면 미리보기";
 "Enter Passcode" = "암호 입력";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "대략적인 모습입니다 — 실제 잠금 화면에서는 기기의 배경화면과 블러가 적용됩니다.";
+
+/* Passcode per-key picker */
+"Tap a key to add or change its image. Fill all 10 to apply." = "키를 눌러 이미지를 추가하거나 변경하세요. 적용하려면 10개를 모두 채우세요.";
+"Could not use that image." = "해당 이미지를 사용할 수 없습니다.";

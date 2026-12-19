@@ -1142,3 +1142,7 @@
 "Lock Screen preview" = "Aperçu de l'écran verrouillé";
 "Enter Passcode" = "Saisir le code";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "Approximatif — le fond d'écran et le flou de votre appareil s'appliquent sur le vrai écran verrouillé.";
+
+/* Passcode per-key picker */
+"Tap a key to add or change its image. Fill all 10 to apply." = "Touchez une touche pour ajouter ou changer son image. Remplissez les 10 pour appliquer.";
+"Could not use that image." = "Impossible d'utiliser cette image.";

@@ -1212,3 +1212,7 @@
 "Lock Screen preview" = "معاينة شاشة القفل";
 "Enter Passcode" = "أدخل رمز الدخول";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "تقريبي — تُطبَّق خلفية جهازك وتأثير الضبابية على شاشة القفل الفعلية.";
+
+/* Passcode per-key picker */
+"Tap a key to add or change its image. Fill all 10 to apply." = "اضغط على مفتاح لإضافة صورته أو تغييرها. املأ المفاتيح العشرة كلها للتطبيق.";
+"Could not use that image." = "تعذر استخدام هذه الصورة.";

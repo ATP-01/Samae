@@ -38,9 +38,12 @@ struct AppSoundsView: View {
                         NavigationLink {
                             AppSoundsDetailView(app: app)
                         } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(app.name).font(.body)
-                                Text(app.bundleID).font(.caption).foregroundStyle(.secondary)
+                            HStack(spacing: 12) {
+                                AppIconView(bundleID: app.bundleID, name: app.name)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(app.name).font(.body)
+                                    Text(app.bundleID).font(.caption).foregroundStyle(.secondary)
+                                }
                             }
                             .padding(.vertical, 4)
                         }

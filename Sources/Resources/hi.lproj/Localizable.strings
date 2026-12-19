@@ -1142,3 +1142,7 @@
 "Lock Screen preview" = "लॉक स्क्रीन पूर्वावलोकन";
 "Enter Passcode" = "पासकोड दर्ज करें";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "अनुमानित — असली लॉक स्क्रीन पर आपके डिवाइस का अपना वॉलपेपर और ब्लर लागू होता है।";
+
+/* Passcode per-key picker */
+"Tap a key to add or change its image. Fill all 10 to apply." = "किसी की की इमेज जोड़ने या बदलने के लिए उसे टैप करें। लागू करने के लिए सभी 10 भरें।";
+"Could not use that image." = "वह इमेज उपयोग नहीं की जा सकी।";

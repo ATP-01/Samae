@@ -1264,3 +1264,7 @@
 "Lock Screen preview" = "Lock Screen preview";
 "Enter Passcode" = "Enter Passcode";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "Approximate — your device's own wallpaper and blur apply on the real Lock Screen.";
+
+/* Passcode per-key picker */
+"Tap a key to add or change its image. Fill all 10 to apply." = "Tap a key to add or change its image. Fill all 10 to apply.";
+"Could not use that image." = "Could not use that image.";

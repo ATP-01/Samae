@@ -1256,3 +1256,7 @@
 "Lock Screen preview" = "鎖定畫面預覽";
 "Enter Passcode" = "輸入密碼";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "僅為近似效果 — 實際鎖定畫面會套用你裝置本身的桌布與模糊效果。";
+
+/* Passcode per-key picker */
+"Tap a key to add or change its image. Fill all 10 to apply." = "點按某個按鍵以新增或更換其圖像。填滿全部 10 個才能套用。";
+"Could not use that image." = "無法使用該圖像。";

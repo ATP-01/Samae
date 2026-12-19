@@ -15,14 +15,7 @@ struct AppSoundApp: Identifiable, Hashable {
     let bundleID: String
     let name: String
     let containerUUID: String?
-    let bundleName: String?
     var id: String { bundleID }
-
-    /// `/private/var/containers/Bundle/Application/<uuid>/<bundleName>.app`
-    var bundlePath: String? {
-        guard let uuid = containerUUID, let bundle = bundleName else { return nil }
-        return "/private/var/containers/Bundle/Application/" + uuid + "/" + bundle + ".app"
-    }
 }
 
 struct AppSoundFile: Identifiable, Hashable {
@@ -71,56 +64,69 @@ enum AppSoundsStore {
 
     // MARK: - Discovery
 
-    /// Every installed user app with a resolvable bundle path, sorted by name.
+    /// Every installed user app, sorted by name. The bundle path is resolved
+    /// lazily at scan time (see `ContainerLookup`).
     static func applications() -> [AppSoundApp] {
         AppCatalog.entries()
             .filter { !$0.bundleID.isEmpty && $0.bundleID.contains(".") && !$0.bundleID.hasPrefix("com.apple.") }
             .map {
-                // AppCatalog.Entry exposes bundleID/name/containerUUID; bundleName
-                // comes from the same CSAppRecord but isn't on the Swift struct —
-                // we read it lazily from the first .app folder in the container.
                 AppSoundApp(bundleID: $0.bundleID,
                             name: $0.name.isEmpty ? $0.bundleID : $0.name,
-                            containerUUID: $0.containerUUID,
-                            bundleName: resolveBundleName(containerUUID: $0.containerUUID))
+                            containerUUID: $0.containerUUID)
             }
-            .filter { $0.bundlePath != nil }
             .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 
-    private static func resolveBundleName(containerUUID: String?) -> String? {
-        guard let uuid = containerUUID else { return nil }
-        let container = "/private/var/containers/Bundle/Application/" + uuid
-        try? Hotd0g.grant(container)
-        guard let entries = try? FileManager.default.contentsOfDirectory(atPath: container) else { return nil }
-        return entries.first(where: { $0.hasSuffix(".app") })
-            .map { ($0 as NSString).deletingPathExtension }
-    }
+    /// Replaceable sounds live in the app's writable DATA container and in any
+    /// App Group containers it shares — the directories iOS apps use for custom
+    /// notification tones — never in the code-signed, read-only app bundle.
+    /// Mirrors the GestaltX layout.
+    private static let soundDirectories = ["Library/Sounds", "Library/Sound", "Sounds", "Sound"]
 
     // MARK: - Scanning audio
 
-    /// Walks the app's bundle recursively and returns every audio file by
-    /// extension. Grants access to the bundle container first.
+    /// Returns the replaceable sound files for an app: the `Library/Sounds`,
+    /// `Library/Sound`, `Sounds` and `Sound` folders (one level each) in its own
+    /// data container and in every App Group container it is entitled to.
+    /// Container resolution is shared with the Cleaner via `ContainerLookup`.
+    /// The bundle itself is code-signed and read-only, so it is never scanned or
+    /// written. Most apps ship no custom sounds, so an empty result is normal.
     static func scan(_ app: AppSoundApp) throws -> [AppSoundFile] {
-        guard let root = app.bundlePath else { throw AppSoundsError.noBundle }
-        try? Hotd0g.grant(root)
-        let fm = FileManager.default
-        guard fm.fileExists(atPath: root) else { throw AppSoundsError.noBundle }
+        let dataContainer = ContainerLookup.dataContainer(forApp: app.bundleID)
+        let groups = ContainerLookup.appGroupContainers(forApp: app.bundleID, hintUUID: app.containerUUID)
+        guard dataContainer != nil || !groups.isEmpty else { throw AppSoundsError.accessDenied }
         var out: [AppSoundFile] = []
-        let enumerator = fm.enumerator(atPath: root)
-        while let rel = enumerator?.nextObject() as? String {
-            let ext = (rel as NSString).pathExtension.lowercased()
-            guard audioExtensions.contains(ext) else { continue }
-            let full = root + "/" + rel
-            var st = stat()
-            guard lstat(full, &st) == 0, (st.st_mode & S_IFMT) == S_IFREG else { continue }
-            out.append(AppSoundFile(path: full,
-                                    relativePath: rel,
-                                    fileName: (rel as NSString).lastPathComponent,
-                                    fileExtension: ext,
-                                    bytes: Int64(st.st_size)))
-        }
+        if let dataContainer { out += soundFiles(inContainer: dataContainer, groupLabel: nil) }
+        for group in groups { out += soundFiles(inContainer: group.path, groupLabel: group.group) }
         return out.sorted { $0.relativePath < $1.relativePath }
+    }
+
+    /// Lists audio files in one container's sound folders. `groupLabel`, when
+    /// set, prefixes the relative path so App Group sounds are distinguishable
+    /// from the app's own in the UI; the absolute `path` still drives
+    /// replace/restore, so either location works unchanged.
+    private static func soundFiles(inContainer container: String, groupLabel: String?) -> [AppSoundFile] {
+        let fm = FileManager.default
+        var out: [AppSoundFile] = []
+        for rel in soundDirectories {
+            let dir = container + "/" + rel
+            try? Hotd0g.grant(dir)
+            guard let names = try? fm.contentsOfDirectory(atPath: dir) else { continue }
+            for name in names where !name.hasPrefix(".") {
+                let ext = (name as NSString).pathExtension.lowercased()
+                guard audioExtensions.contains(ext) else { continue }
+                let full = dir + "/" + name
+                var st = stat()
+                guard lstat(full, &st) == 0, (st.st_mode & S_IFMT) == S_IFREG, st.st_size > 0 else { continue }
+                let relativePath = (groupLabel.map { $0 + "/" } ?? "") + rel + "/" + name
+                out.append(AppSoundFile(path: full,
+                                        relativePath: relativePath,
+                                        fileName: name,
+                                        fileExtension: ext,
+                                        bytes: Int64(st.st_size)))
+            }
+        }
+        return out
     }
 
     // MARK: - Replace

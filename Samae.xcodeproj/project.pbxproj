@@ -102,6 +102,7 @@
 		DFF939D26BB08934974D1976 /* CSStore.m in Sources */ = {isa = PBXBuildFile; fileRef = D77E700B160E4544F8E7820C /* CSStore.m */; };
 		E43EEB7B52268E890F960367 /* BackupsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E244F532513C452E019AC3 /* BackupsView.swift */; };
 		E5E682C5A57D29D0D5D3FDE8 /* BadgeIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74770ED0539BE1DB4833C190 /* BadgeIntents.swift */; };
+		E6EBC73B8CBDB0B7A23A498B /* ContainerLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CBFF0D92EA257295ED73F1C /* ContainerLookup.swift */; };
 		E71F4141B9DAC14E4F865569 /* CSSandbox.m in Sources */ = {isa = PBXBuildFile; fileRef = 691B490806BE2EE71111B831 /* CSSandbox.m */; };
 		E72A17B3E8D6360F84E9378A /* KeypadThemeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF1B8CD5838B7E876C876239 /* KeypadThemeStore.swift */; };
 		E7A0BF11F004AF15E129ACCE /* CleanerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CB4B7EDD992E2D7BEB9515 /* CleanerStore.swift */; };
@@ -202,6 +203,7 @@
 		691B490806BE2EE71111B831 /* CSSandbox.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CSSandbox.m; sourceTree = "<group>"; };
 		6A94A297AECF9EB9FA851649 /* CarPlayWallpaperTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlayWallpaperTool.swift; sourceTree = "<group>"; };
 		6BD9140B24A45B08BC949381 /* IconLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconLayout.swift; sourceTree = "<group>"; };
+		6CBFF0D92EA257295ED73F1C /* ContainerLookup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContainerLookup.swift; sourceTree = "<group>"; };
 		71CFB0334C6CEAD928D2D84A /* StatusBarTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarTool.swift; sourceTree = "<group>"; };
 		72D48BC2FD57E35866649474 /* AppIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconView.swift; sourceTree = "<group>"; };
 		74770ED0539BE1DB4833C190 /* BadgeIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeIntents.swift; sourceTree = "<group>"; };
@@ -311,6 +313,7 @@
 				D662767CB3C68210DE88D745 /* CardStore.swift */,
 				2C76A17F717D98AA1E5B70F4 /* CarPlayWallpaperStore.swift */,
 				18CB4B7EDD992E2D7BEB9515 /* CleanerStore.swift */,
+				6CBFF0D92EA257295ED73F1C /* ContainerLookup.swift */,
 				5F67E46D0E218C0A167719DE /* CPBitmapTemplate.swift */,
 				BF9D2D0B8061E9334869F01D /* CSLog.h */,
 				C9EA74EF8800064AB002BC8B /* CSSandbox.h */,
@@ -670,6 +673,7 @@
 				DA115A9D9EF714364E4E7434 /* CardStore.swift in Sources */,
 				E7A0BF11F004AF15E129ACCE /* CleanerStore.swift in Sources */,
 				8647693DB1E766FE180ED095 /* CleanerView.swift in Sources */,
+				E6EBC73B8CBDB0B7A23A498B /* ContainerLookup.swift in Sources */,
 				0A0C0179014076BB30B24E21 /* DialerThemeStore.swift in Sources */,
 				C1AF39F4D04E4B9841D919F2 /* DialerThemeTool.swift in Sources */,
 				D9E3DEC9E49B89F4A5CCD563 /* GlassStore.swift in Sources */,

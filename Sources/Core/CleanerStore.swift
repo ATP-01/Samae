@@ -89,41 +89,7 @@ enum CleanerStore {
     /// xattr. Both name the owning app directly, so a UUID-only container still
     /// resolves. Requires the container to have been granted already.
     private static func containerIdentity(_ path: String) -> String? {
-        let meta = path + "/.com.apple.mobile_container_manager.metadata.plist"
-        if let data = ((try? Hotd0g.readOptional(meta)) ?? nil),
-           let d = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
-           let bid = d["MCMMetadataIdentifier"] as? String, bid.contains(".") {
-            return bid
-        }
-        let attr = "com.apple.containermanager.identity"
-        let len = getxattr(path, attr, nil, 0, 0, 0)
-        guard len > 0 else { return nil }
-        var buf = [UInt8](repeating: 0, count: len)
-        guard getxattr(path, attr, &buf, len, 0, 0) == len else { return nil }
-        let data = Data(buf)
-        if let d = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
-           let bid = d["MCMMetadataIdentifier"] as? String, bid.contains(".") {
-            return bid
-        }
-        if let text = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .ascii) {
-            return firstReverseDNS(in: text)
-        }
-        return nil
-    }
-
-    /// First reverse-DNS identifier in a blob, skipping the container-manager\'s
-    /// own keys, so the xattr\'s embedded app id is what comes back.
-    private static func firstReverseDNS(in text: String) -> String? {
-        guard let re = try? NSRegularExpression(
-            pattern: "[A-Za-z][A-Za-z0-9-]*(?:[.][A-Za-z0-9_-]+)+") else { return nil }
-        let range = NSRange(text.startIndex..., in: text)
-        for m in re.matches(in: text, options: [], range: range) {
-            guard let r = Range(m.range, in: text) else { continue }
-            let tok = String(text[r])
-            if tok.hasPrefix("com.apple.containermanager") || tok.contains("mobile_container") { continue }
-            return tok
-        }
-        return nil
+        ContainerLookup.identity(of: path)
     }
 
     // MARK: - Scanning

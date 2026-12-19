@@ -48,7 +48,6 @@ enum LaunchImagesError: LocalizedError {
 
 enum LaunchImagesStore {
 
-    private static let appDataRoot = "/private/var/mobile/Containers/Data/Application"
     private static let maxImageBytes = 24 * 1024 * 1024
     private static let imageExtensions: Set<String> = ["ktx", "png", "jpg", "jpeg"]
 
@@ -92,23 +91,15 @@ enum LaunchImagesStore {
     }
 
     /// Locates `Library/SplashBoard/Snapshots/<bundleID> - {DEFAULT GROUP}/` by
-    /// scanning the app data containers for the one whose metadata names this
-    /// bundle ID. Grants access along the way.
+    /// resolving the app's data container with the shared App Caches lookup
+    /// (works even when the container metadata plist is unreadable), then
+    /// locating its SplashBoard snapshots folder.
     private static func launchDirectory(for bundleID: String) -> String? {
-        try? Hotd0g.grant(appDataRoot)
-        let fm = FileManager.default
-        let relative = "Library/SplashBoard/Snapshots/\(bundleID) - {DEFAULT GROUP}"
-        guard let uuids = try? fm.contentsOfDirectory(atPath: appDataRoot) else { return nil }
-        for uuid in uuids {
-            let container = appDataRoot + "/" + uuid
-            try? Hotd0g.grant(container)
-            guard containerIdentity(container) == bundleID else { continue }
-            let dir = container + "/" + relative
-            try? Hotd0g.grant(dir)
-            var st = stat()
-            if lstat(dir, &st) == 0, (st.st_mode & S_IFMT) == S_IFDIR { return dir }
-            return nil   // right container, no launch images yet
-        }
+        guard let container = ContainerLookup.dataContainer(forApp: bundleID) else { return nil }
+        let dir = container + "/Library/SplashBoard/Snapshots/\(bundleID) - {DEFAULT GROUP}"
+        try? Hotd0g.grant(dir)
+        var st = stat()
+        if lstat(dir, &st) == 0, (st.st_mode & S_IFMT) == S_IFDIR { return dir }
         return nil
     }
 
@@ -168,18 +159,6 @@ enum LaunchImagesStore {
         var hash: UInt64 = 1469598103934665603
         for b in s.utf8 { hash = (hash ^ UInt64(b)) &* 1099511628211 }
         return String(hash, radix: 16)
-    }
-
-    // MARK: - Container metadata
-
-    private static func containerIdentity(_ path: String) -> String? {
-        let meta = path + "/.com.apple.mobile_container_manager.metadata.plist"
-        if let data = ((try? Hotd0g.readOptional(meta)) ?? nil),
-           let d = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
-           let bid = d["MCMMetadataIdentifier"] as? String, bid.contains(".") {
-            return bid
-        }
-        return nil
     }
 
     // MARK: - Image dimensions & rendering (ports GestaltX's AAPL/KTX handling)

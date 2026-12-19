@@ -1142,3 +1142,7 @@
 "Lock Screen preview" = "Vista previa de la pantalla de bloqueo";
 "Enter Passcode" = "Introducir código";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "Aproximado — en la pantalla de bloqueo real se aplican el fondo y el desenfoque de tu dispositivo.";
+
+/* Passcode per-key picker */
+"Tap a key to add or change its image. Fill all 10 to apply." = "Toca una tecla para añadir o cambiar su imagen. Completa las 10 para aplicar.";
+"Could not use that image." = "No se pudo usar esa imagen.";

@@ -31,16 +31,18 @@ enum Skins {
     static func pngImage(from image: UIImage, size: CGSize, zoom: CGFloat = 1) -> UIImage {
         guard image.size.width > 0, image.size.height > 0, size.width > 0, size.height > 0 else { return image }
         let z = min(max(zoom, 0.1), 10)
-        let scale = max(size.width / image.size.width, size.height / image.size.height) * z
+        // The whole key image grows with the zoom factor, so the written PNG is
+        // physically larger (bigger key), not the same size with a zoomed glyph.
+        let out = CGSize(width: max(1, (size.width * z).rounded()),
+                         height: max(1, (size.height * z).rounded()))
+        let scale = max(out.width / image.size.width, out.height / image.size.height)
         let scaled = CGSize(width: image.size.width * scale, height: image.size.height * scale)
-        let origin = CGPoint(x: (size.width - scaled.width) / 2,
-                             y: (size.height - scaled.height) / 2)
+        let origin = CGPoint(x: (out.width - scaled.width) / 2,
+                             y: (out.height - scaled.height) / 2)
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
-        // Opaque fill at 1x and above; when shrinking, keep transparency so the
-        // padding around the smaller image shows through instead of going black.
-        format.opaque = z >= 1
-        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+        format.opaque = true
+        return UIGraphicsImageRenderer(size: out, format: format).image { _ in
             image.draw(in: CGRect(origin: origin, size: scaled))
         }
     }

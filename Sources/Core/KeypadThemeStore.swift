@@ -449,18 +449,23 @@ final class KeypadThemeStore {
     }
 
     private static func render(_ image: CGImage, width: Int, height: Int, zoom: CGFloat = 1) throws -> Data {
+        let z = min(max(zoom, 0.1), 10)
+        // The key image itself grows with the zoom factor so the written PNG is
+        // physically larger (bigger key), not the same size with a zoomed glyph.
+        let outW = max(1, min(4096, Int((CGFloat(width) * z).rounded())))
+        let outH = max(1, min(4096, Int((CGFloat(height) * z).rounded())))
         guard let space = CGColorSpace(name: CGColorSpace.sRGB),
-              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
-                                      bytesPerRow: width * 4, space: space,
+              let context = CGContext(data: nil, width: outW, height: outH, bitsPerComponent: 8,
+                                      bytesPerRow: outW * 4, space: space,
                                       bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else {
             throw KeypadThemeError.invalidImages
         }
         context.interpolationQuality = .high
-        let scale = min(CGFloat(width) / CGFloat(image.width), CGFloat(height) / CGFloat(image.height)) * min(max(zoom, 0.1), 10)
+        let scale = min(CGFloat(outW) / CGFloat(image.width), CGFloat(outH) / CGFloat(image.height))
         let drawnWidth = CGFloat(image.width) * scale, drawnHeight = CGFloat(image.height) * scale
-        context.clear(CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)))
-        context.draw(image, in: CGRect(x: (CGFloat(width) - drawnWidth) / 2,
-                                      y: (CGFloat(height) - drawnHeight) / 2,
+        context.clear(CGRect(x: 0, y: 0, width: CGFloat(outW), height: CGFloat(outH)))
+        context.draw(image, in: CGRect(x: (CGFloat(outW) - drawnWidth) / 2,
+                                      y: (CGFloat(outH) - drawnHeight) / 2,
                                       width: drawnWidth, height: drawnHeight))
         guard let output = context.makeImage() else { throw KeypadThemeError.invalidImages }
         let bytes = NSMutableData()
