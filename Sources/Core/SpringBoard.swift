@@ -83,7 +83,7 @@ enum SBCatalog {
     static let groups: [String] = [
         "Dynamic Island", "Lock Screen", "Power", "Date & Time", "Status Bar",
         "Control Center", "AirDrop", "Writing Direction", "Liquid Glass", "Animations", "Experimental", "Gestures", "Diagnostics", "Camera", "Demo Mode",
-        "Display", "Safari", "Clipboard", "Accessibility", "Wi-Fi", "Spotlight", "Alerts", "Developer", "Hidden Apps",
+        "Display", "Safari", "Clipboard", "Accessibility", "Wi-Fi", "Spotlight", "Alerts", "Hardware Buttons", "Notifications", "Home Screen", "Developer", "Hidden Apps",
     ] + SBProfileCatalog.groups + SUCatalog.groups
 
     static let tweaks: [SBTweak] = [
@@ -528,6 +528,31 @@ enum SBCatalog {
                 titleKey: "Suppress \u{201C}No SIM\u{201D} alert",
                 detailKey: "Stops the \u{201C}No SIM Card Installed\u{201D} alert from appearing.",
                 onValue: true),
+        // Writable SpringBoard feature flags read from standardUserDefaults
+        // (com.apple.springboard), from SBHardwareButtonHintDropletViewController /
+        // SBBannerAuthority / SBApplicationShortcutStore in SpringBoard 26.1.
+        SBTweak(key: "SBHardwareButtonHintDropletsEnabled", domain: .springboard, group: "Hardware Buttons",
+                titleKey: "Hardware button hint droplets",
+                detailKey: "Shows the hint droplets near the hardware buttons (e.g. Action button / Camera Control)."),
+        SBTweak(key: "SBHardwareButtonHintDropletsAlwaysVisibleInSnapshots", domain: .springboard, group: "Hardware Buttons",
+                titleKey: "Keep button hints in screenshots",
+                detailKey: "Keeps the hardware-button hint droplets visible in snapshots and screenshots."),
+        SBTweak(key: "SBAllowNotificationsDuringScreenSharing", domain: .springboard, group: "Notifications",
+                titleKey: "Allow notifications while screen sharing",
+                detailKey: "Shows notification banners even while the screen is being shared or recorded."),
+        SBTweak(key: "SBSuppressAppShortcutTruncation", domain: .springboard, group: "Home Screen",
+                titleKey: "Don\u{2019}t truncate Quick Action titles",
+                detailKey: "Stops SpringBoard from truncating long titles in the Home Screen Quick Actions menu."),
+        // From SpringBoardFoundation (SBLocalDefaults / SBFMobileKeyBag). SpringBoard
+        // migrates SBShowInternalWidgets into com.apple.chronod/showInternalWidgets on
+        // launch, so that durable key is targeted directly.
+        SBTweak(key: "showInternalWidgets", domain: .chronod, group: "Developer",
+                titleKey: "Show internal widgets",
+                detailKey: "Enables internal/debug widgets in the widget gallery (the durable com.apple.chronod key SpringBoard migrates SBShowInternalWidgets into)."),
+        SBTweak(key: "SBOnenessUnlockPrototyping", domain: .springboard, group: "Developer",
+                titleKey: "Oneness unlock prototyping",
+                detailKey: "Internal unlock-flow prototyping flag from SpringBoardFoundation; effect is gated to internal builds.",
+                internalOnly: true),
     ] + SBProfileCatalog.tweaks + SUCatalog.tweaks
 
     /// On iOS 27+, `/private/var/mobile/Library/Preferences/com.apple.springboard.plist`

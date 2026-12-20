@@ -15,6 +15,9 @@ enum UIKitValueKind {
     case bool
     case integer(range: ClosedRange<Int>, defaultValue: Int)
     case double(range: ClosedRange<Double>, defaultValue: Double)
+    /// A free-entry decimal value (for large/unbounded thresholds a slider can't
+    /// show well, e.g. a max-area of 985600).
+    case doubleField(defaultValue: Double)
 }
 
 struct UIKitKey: Identifiable {
@@ -24,6 +27,7 @@ struct UIKitKey: Identifiable {
     var kind: UIKitValueKind = .bool
     var isInteger: Bool { if case .integer = kind { return true }; return false }
     var isDouble: Bool { if case .double = kind { return true }; return false }
+    var isDoubleField: Bool { if case .doubleField = kind { return true }; return false }
     var id: String { key }
 }
 
@@ -104,6 +108,54 @@ enum UIKitCatalog {
                  title: "Glass transform mode",
                  detail: "Transform-scaling mode for Liquid Glass floating content (1\u{2013}3, default 3).",
                  kind: .integer(range: 1...3, defaultValue: 3)),
+        UIKitKey(key: "UISolariumFloatingContentViewOverrideRotationX",
+                 title: "Glass override rotation X",
+                 detail: "Forces the glass rotation X. \u{2212}1 (far left) = off / use the content\u{2019}s own value.",
+                 kind: .double(range: -1...1, defaultValue: -1)),
+        UIKitKey(key: "UISolariumFloatingContentViewOverrideRotationY",
+                 title: "Glass override rotation Y",
+                 detail: "Forces the glass rotation Y. \u{2212}1 (far left) = off / use the content\u{2019}s own value.",
+                 kind: .double(range: -1...1, defaultValue: -1)),
+        UIKitKey(key: "UISolariumFloatingContentViewOverrideTranslationX",
+                 title: "Glass override translation X",
+                 detail: "Forces the glass translation X. \u{2212}1 (far left) = off / use the content\u{2019}s own value.",
+                 kind: .double(range: -1...1, defaultValue: -1)),
+        UIKitKey(key: "UISolariumFloatingContentViewOverrideTranslationY",
+                 title: "Glass override translation Y",
+                 detail: "Forces the glass translation Y. \u{2212}1 (far left) = off / use the content\u{2019}s own value.",
+                 kind: .double(range: -1...1, defaultValue: -1)),
+        UIKitKey(key: "UISolariumFloatingContentViewModifyTransformMinWidth",
+                 title: "Glass transform min width",
+                 detail: "Lower width bound for the glass transform ramp (default 320).",
+                 kind: .doubleField(defaultValue: 320)),
+        UIKitKey(key: "UISolariumFloatingContentViewModifyTransformMaxWidth",
+                 title: "Glass transform max width",
+                 detail: "Upper width bound for the glass transform ramp (default 1760).",
+                 kind: .doubleField(defaultValue: 1760)),
+        UIKitKey(key: "UISolariumFloatingContentViewModifyTransformMinHeight",
+                 title: "Glass transform min height",
+                 detail: "Lower height bound for the glass transform ramp (default 190).",
+                 kind: .doubleField(defaultValue: 190)),
+        UIKitKey(key: "UISolariumFloatingContentViewModifyTransformMaxHeight",
+                 title: "Glass transform max height",
+                 detail: "Upper height bound for the glass transform ramp (default 680).",
+                 kind: .doubleField(defaultValue: 680)),
+        UIKitKey(key: "UISolariumFloatingContentViewModifyTransformMinSize",
+                 title: "Glass transform min size",
+                 detail: "Lower size bound for the glass transform ramp (default 320).",
+                 kind: .doubleField(defaultValue: 320)),
+        UIKitKey(key: "UISolariumFloatingContentViewModifyTransformMaxSize",
+                 title: "Glass transform max size",
+                 detail: "Upper size bound for the glass transform ramp (default 1760).",
+                 kind: .doubleField(defaultValue: 1760)),
+        UIKitKey(key: "UISolariumFloatingContentViewModifyTransformMinArea",
+                 title: "Glass transform min area",
+                 detail: "Lower area bound for the glass transform ramp (default 60800).",
+                 kind: .doubleField(defaultValue: 60800)),
+        UIKitKey(key: "UISolariumFloatingContentViewModifyTransformMaxArea",
+                 title: "Glass transform max area",
+                 detail: "Upper area bound for the glass transform ramp (default 985600).",
+                 kind: .doubleField(defaultValue: 985600)),
     ]
 }
 
@@ -238,6 +290,9 @@ final class UIKitDefaultsModel: ObservableObject {
             if case .double(_, let def) = k.kind {
                 dv[k.key] = (dict[k.key] as? NSNumber)?.doubleValue ?? def
             }
+            if case .doubleField(let def) = k.kind {
+                dv[k.key] = (dict[k.key] as? NSNumber)?.doubleValue ?? def
+            }
         }
         enabled = en
         loaded = en
@@ -276,6 +331,13 @@ final class UIKitDefaultsModel: ObservableObject {
                     case .double(let range, let def):
                         if want {
                             let v = min(max(dv[k.key] ?? def, range.lowerBound), range.upperBound)
+                            if !was || baseDv[k.key] != v { set[k.key] = NSNumber(value: v) }
+                        } else if was {
+                            remove.insert(k.key)
+                        }
+                    case .doubleField(let def):
+                        if want {
+                            let v = dv[k.key] ?? def
                             if !was || baseDv[k.key] != v { set[k.key] = NSNumber(value: v) }
                         } else if was {
                             remove.insert(k.key)
@@ -373,6 +435,19 @@ struct UIKitTool: View {
                                     get: { model.doubles[k.key] ?? def },
                                     set: { model.doubles[k.key] = $0 }
                                 ), in: range)
+                            }
+                        }
+                        if case .doubleField(let def) = k.kind, model.enabled[k.key] == true {
+                            HStack {
+                                Text(L("Value")).font(.caption).foregroundStyle(.secondary)
+                                Spacer()
+                                TextField(L("Number"), value: Binding(
+                                    get: { model.doubles[k.key] ?? def },
+                                    set: { model.doubles[k.key] = $0 }
+                                ), format: .number)
+                                .keyboardType(.decimalPad)
+                                .multilineTextAlignment(.trailing)
+                                .frame(maxWidth: 160)
                             }
                         }
                     }
