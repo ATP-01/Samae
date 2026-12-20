@@ -3,104 +3,47 @@
     {
       "version": "2.6",
       "date": "2026-12-20",
-      "notes": "# Samae 2.6\n\n## New tool — UIKit\n- Private UIKit preference keys, writable per-app or globally, with an app picker that shows real app icons.\n- Liquid Glass / Solarium tuning: background fills, specular-highlight and unfocused-border opacity, override sliders and min/max transform thresholds for the floating content view.\n- Every key has a human-readable name (no raw key strings), fully localized.\n\n## New tool — Software Updates\n- softwareupdateservicesd preference keys with clear named options instead of raw key names, fully localized.\n\n## System Tweaks — big expansion\n- Many new hidden SpringBoard toggles, reorganized into clear groups: Spotlight, Alerts, Hardware Buttons, Notifications, Home Screen, Developer and Hidden Apps.\n- Hidden Apps: hide individual system apps via SBIconVisibility.\n- New global keys surfaced and sorted into the right sections.\n\n## New iPhone preference flags (18)\n- Home Screen: flat icons everywhere, disable wallpaper parallax, disable parallax on page dots, disable dock / folder / widget specular highlights.\n- Hardware Buttons: disable Home button, disable Home double-press.\n- Gestures: enable system gestures. Lock Screen: hide notifications, show legal text.\n- Camera Control: simulate via the Action button, Camera Control pose.\n- Display: enable video rotation. Notifications: battery widget always available, use Duet. Developer: show internal apps. Experimental: play sound on wake.\n\n## Liquid Glass\n- 4 new keys: disable all specular highlights, remove clear-glass shadows, remove dock shadow, remove search-field shadow.\n- Honest in-app notes: not every key takes effect on iOS 27 — most glass opt-outs are kept just in case, as Apple makes Liquid Glass mandatory.\n- All SpringBoard keys now target the global preferences domain for better iOS 27 compatibility where the SpringBoard domain isn't writable.\n\n## Passcode Theme\n- Reworked live preview to match the real Lock Screen: glass keypad bubbles, Dynamic Island, Emergency / Cancel.\n\n## Configuration Profiles\n- Cleaner, human-readable option names (no .plist suffixes or raw key names) with icons, and glass-styled buttons.\n\n## App Launch Images & App Sound Files\n- Glass-styled buttons; restyled the snapshot import button to a cleaner, more transparent glass pill.\n- Fixed the search bar rendering unstyled on first open; App Sound Files search is now always visible.\n\n## Tools\n- Added a search bar to the Tools home to quickly find any tool.\n\n## Languages\n- Added Korean and Filipino — now 12 languages with full parity (English, Arabic, German, Spanish, French, Hindi, Japanese, Korean, Russian, Simplified & Traditional Chinese, Filipino).",
+      "notes": "# ✨ Samae 2.6\n\n## 🧩 New tool — UIKit\n- Private UIKit preference keys, writable per-app or globally, with an app picker that shows real app icons.\n- Liquid Glass / Solarium tuning: background fills, specular-highlight and unfocused-border opacity, override sliders and min/max transform thresholds.\n- Human-readable names for every key (no raw key strings), fully localized.\n\n## 🔄 New tool — Software Updates\n- softwareupdateservicesd keys grouped into Auto Update, Install & Delay, Version & MDM, Battery & Power, Space & Reserve, Splat & Rollback, SSO & Personalization and Advanced & Testing — with clear named options, fully localized.\n\n## 🧠 MobileGestalt — major expansion\n- New groups: Display, Device, Intelligence, Dynamic Island, Always-On Display (flipbook + vibrancy), Action Button, Camera Control, HDR Photo Display, Pulse Width Modulation, DisplayPort Output, Audio Mix, Apple Pencil, Advanced.\n- Apple Intelligence, Siri AI Mode, On-Device Siri, Audio Intelligence, Personal Translator, Photos Clean Up, Handwriting Synthesis, Generative Model Systems.\n- Apple Internal Features, Internal Build, Security Research Device, Internal Settings Bundle, Store Demo Mode.\n- Large raw MobileGestalt key reference added; routed through MCMExploit's class-7 token; automatic backup & restore of your original CacheExtra.\n\n## 🌐 Region & model spoofing\n- Region picker: Keep Current / US / Hong Kong / Japan / China / Taiwan / UK / Canada.\n- ProductType and A-number pickers for iPhone 18 Pro / Pro Max / Air.\n\n## 📶 New tool — OTA Update blocker\n- Sets SUQueryCustomerBuilds in softwareupdateservicesd and MobileSoftwareUpdate, and marks the device internal so iOS finds no signed OTAs — with a one-tap restore.\n\n## 🫧 Liquid Glass\n- New live preview with an iOS 27 compatibility warning.\n- Keys: Disable Liquid Glass, Solarium Fallback, Outer Refraction, Solarium HDR, build-check — plus 4 new ones: disable all specular highlights, remove clear-glass / dock / search-field shadows.\n- Honest in-app notes: not every key works on iOS 27. All SpringBoard keys now target the global preferences domain for better iOS 27 compatibility.\n\n## ⚙️ System Tweaks — expansion\n- Many new hidden SpringBoard toggles, reorganized into Spotlight, Alerts, Hardware Buttons, Notifications, Home Screen, Developer, Hidden Apps and Camera groups.\n- 18 new iPhone flags (flat icons, parallax/specular/shadow off, Home-button disables, system gestures, Lock Screen notifications/legal text, Camera Control via Action button + pose, video rotation, battery widget, Duet, internal apps, play sound on wake).\n- Demo Mode group; hide individual system apps via SBIconVisibility.\n\n## 🔢 Lock Screen & Camera\n- Passcode Theme live preview now matches the real Lock Screen: glass keypad, Dynamic Island, Emergency / Cancel.\n- Lock Screen zoom controls and hidden camera switches.\n\n## 📋 Configuration Profiles\n- Restriction & supervision switches with cleaner human-readable names, icons, and glass-styled buttons.\n\n## 🖼️ New tool — App Launch Images & 🔊 New tool — App Sound Files\n- Replace a per-app launch snapshot with any photo, or a per-app bundled sound with your own file — the original is always kept.\n- Glass-styled buttons and a cleaner, more transparent snapshot import button.\n- Fixed the search bar rendering unstyled on first open; App Sound Files search is now always visible.\n\n## 🎨 Theme & Tools\n- Custom card color / background now applies behind every row in the Tools list.\n- Added a search bar to the Tools home; the Welcome page was redesigned to the glass theme.\n\n## 🌍 Languages\n- Added Korean and Filipino — now 12 languages with full parity (English, Arabic, German, Spanish, French, Hindi, Japanese, Korean, Russian, Simplified & Traditional Chinese, Filipino).",
       "items": [
+        {
+          "icon": "cpu",
+          "title": "MobileGestalt — major expansion",
+          "detail": "New Display, Device, Intelligence, Dynamic Island and Camera Control groups, region & model spoofing, plus backup/restore."
+        },
         {
           "icon": "square.on.square.dashed",
           "title": "New: UIKit tool",
           "detail": "Private UIKit keys per-app or global, with an app picker and Liquid Glass / Solarium tuning."
         },
         {
-          "icon": "switch.2",
-          "title": "System Tweaks expanded",
-          "detail": "Many new hidden SpringBoard toggles, reorganized into Spotlight, Alerts, Hardware Buttons, Notifications, Home Screen, Developer and Hidden Apps."
-        },
-        {
-          "icon": "circle.hexagongrid.fill",
-          "title": "More Liquid Glass keys",
-          "detail": "Disable all specular highlights and remove clear-glass, dock and search-field shadows — with honest notes on what works on iOS 27."
-        },
-        {
           "icon": "arrow.triangle.2.circlepath.circle",
           "title": "New: Software Updates",
-          "detail": "softwareupdateservicesd keys with clear named options, fully localized."
-        },
-        {
-          "icon": "circle.grid.3x3.fill",
-          "title": "Passcode Theme preview",
-          "detail": "Live preview now matches the real Lock Screen: glass keypad, Dynamic Island, Emergency / Cancel."
-        },
-        {
-          "icon": "magnifyingglass",
-          "title": "Search everywhere",
-          "detail": "Added search to the Tools home; fixed and always-on search in App Launch Images and App Sound Files."
-        },
-        {
-          "icon": "globe",
-          "title": "Korean & Filipino added",
-          "detail": "Now 12 languages with full parity."
-        }
-      ]
-    },
-    {
-      "version": "2.5",
-      "date": "2026-12-18",
-      "notes": "# Samae 2.5\n\n## MobileGestalt — major expansion\n- New **Display**, **Device**, **Intelligence**, **iPadOS** and **Advanced** groups with 35 capability flags.\n- Dynamic Island, Always-On Display (incl. flipbook + high-luminance), Charge Limit, Boot Chime, Crash Detection, Camera Control, Action Button, HDR Photo Display, PWM, DisplayPort, Liquid Glass low-power rendering, Audio Mix, Spatial FaceTime Audio.\n- Apple Intelligence, Siri AI Mode, On-Device Siri, Audio Intelligence, Personal Translator, Photos Clean Up, Handwriting Synthesis, Always-Listening Hey Siri.\n- Apple Pencil, Stage Manager, iPad App Compatibility, **Enable iPadOS UI** (Medusa capabilities).\n- Apple Internal Features, Internal Build, SRD, Internal Settings Bundle, **Store Demo Mode** (MobileGestalt hash).\n- Routed through **MCMExploit**'s class-7 token for reliable access on supported iOS.\n\n## MobileGestalt — backup & restore\n- Automatic snapshot of your original CacheExtra before the very first change.\n- Restore button in the MobileGestalt tool brings everything back to how it was.\n- Prominent warning banner explains the risks and the reboot requirement.\n\n## Region & model spoofing\n- Region picker: Keep Current / US / Hong Kong / Japan / China / Taiwan / UK / Canada.\n- ProductType identifier picker and A-number picker for iPhone 18 Pro / Pro Max / Air variants.\n\n## OTA Update blocker (new tool)\n- Sets SUQueryCustomerBuilds in com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist.\n- Also marks the device as internal in MobileGestalt (iOS 26.0 – 27.3 b1) so iOS queries internal Apple catalogs with no signed OTAs.\n- Clear status section and a one-tap toggle to restore.\n\n## Liquid Glass\n- **Live preview** at the top: a sample notification and action buttons on a wallpaper so you can see what each toggle changes.\n- Visible **iOS 27 compatibility warning** — some Solarium keys don't take effect on all 27 builds.\n- 5 new keys: Disable Liquid Glass, Enable Solarium Fallback, Disable Outer Refraction, Disable Solarium HDR, Ignore Liquid Glass app build check.\n\n## Status bar fix\n- New **Override network type** toggle, separate from the carrier-rename toggle: renaming the carrier no longer replaces your real 5G/LTE indicator.\n- The cellular override is now live-passthrough when you only renamed, so real signal and real network type stay visible.\n\n## Screen Time\n- Now moves BOTH `ScreenTimeAgent.plist` AND `com.apple.ScreenTimeAgent.plist` to `.bak` so Screen Time cannot load on reboot.\n- Restore pulls the in-place .bak back; falls back to an app-Documents safety copy.\n- Idempotent: safely re-runnable even if one of the two files is missing on your build.\n\n## Demo Mode (new group in System Tweaks)\n- 7 Apple Store demo flags across `com.apple.springboard` and `com.apple.demo-settings` (StoreDemoMode, LockIcons, FProgramNumber, NanoPressDemoMode, SBStoreDemoAppLock, SBAllowsTestingStoreDemoMode, SBMenuBarDemoMode).\n- Plus the MobileGestalt `StoreDemoMode` capability flag in the Advanced group for devices that check both sources.\n- Red danger footer explaining the risks (can lock Home Screen, block Control Center, delete web clips).\n\n## Icon Themes browser\n- Theme source editor redesigned: prominent URL card, large **Load** capsule, compact clipboard-icon Paste pill, quiet \"Reset to default source\" link.\n- Removed the duplicated Grid/List picker (it already lives in the toolbar).\n\n## App theming — Tools view fix\n- The custom card color / opacity / background now applies behind every row in the Tools list, including every NavigationLink (previously hidden by iOS 26's row chrome).\n\n## Signing\n- App Group entitlement wired into both the main app and the SamaeWidgets extension for reliable MCM class-7 token minting.\n\n## Languages\n- Full parity across all 10 languages (English, Arabic, German, Spanish, French, Hindi, Japanese, Russian, Simplified & Traditional Chinese).\n",
-      "items": [
-        {
-          "icon": "cpu",
-          "title": "MobileGestalt expanded",
-          "detail": "35 capability flags across Display, Device, Intelligence, iPadOS and Advanced groups — plus Enable iPadOS UI and Store Demo Mode."
-        },
-        {
-          "icon": "arrow.uturn.backward",
-          "title": "MobileGestalt backup & restore",
-          "detail": "Automatic snapshot of your original values. Restore brings them back in one tap."
-        },
-        {
-          "icon": "globe",
-          "title": "Region & model spoofing",
-          "detail": "Switch region (US/HK/JP/CN/TW/UK/CA) and spoof model identifier + A-number."
+          "detail": "softwareupdateservicesd keys across 8 groups with clear named options, fully localized."
         },
         {
           "icon": "arrow.down.circle.dotted",
-          "title": "OTA Update blocker",
-          "detail": "Prevents iOS from offering OTA updates. Prefs plists + MobileGestalt internal flags."
+          "title": "New: OTA Update blocker",
+          "detail": "Block signed OTAs via softwareupdateservicesd and an internal-device mark, with one-tap restore."
         },
         {
-          "icon": "eye",
-          "title": "Liquid Glass preview",
-          "detail": "Live sample with notification and buttons so you can see what each toggle does. iOS 27 warning included."
+          "icon": "circle.hexagongrid.fill",
+          "title": "Liquid Glass",
+          "detail": "Live preview, 4 new specular/shadow keys, and global-domain writes for better iOS 27 support."
         },
         {
-          "icon": "drop",
-          "title": "5 new Liquid Glass keys",
-          "detail": "Disable Liquid Glass, Solarium Fallback, Outer Refraction, HDR, app build-check."
+          "icon": "photo.on.rectangle",
+          "title": "New: Launch Images & Sound Files",
+          "detail": "Replace per-app launch snapshots and bundled sounds with your own; the original is kept."
         },
         {
-          "icon": "antenna.radiowaves.left.and.right",
-          "title": "Status bar network-type fix",
-          "detail": "Renaming the carrier no longer hides your real 5G/LTE indicator."
+          "icon": "circle.grid.3x3.fill",
+          "title": "Lock Screen & Camera",
+          "detail": "Realistic passcode preview, Lock Screen zoom, and hidden camera switches."
         },
         {
-          "icon": "hourglass",
-          "title": "Screen Time — both plists",
-          "detail": "Moves ScreenTimeAgent.plist AND com.apple.ScreenTimeAgent.plist to .bak. Restore brings them back."
-        },
-        {
-          "icon": "storefront",
-          "title": "Demo Mode tweaks",
-          "detail": "7 Apple Store demo keys across SpringBoard and com.apple.demo-settings, plus the MobileGestalt flag. Visible danger warning."
-        },
-        {
-          "icon": "shippingbox",
-          "title": "Icon Themes source editor",
-          "detail": "Prominent URL card, big Load button, clipboard-pill Paste, quiet Reset link."
-        },
-        {
-          "icon": "paintpalette",
-          "title": "Tools view theming fix",
-          "detail": "Your custom card color and opacity now show behind every tool row on iOS 26+."
+          "icon": "magnifyingglass",
+          "title": "Search & theme polish",
+          "detail": "Search on the Tools home, fixed search bars, redesigned glass Welcome page, Korean & Filipino added."
         }
       ]
     },
