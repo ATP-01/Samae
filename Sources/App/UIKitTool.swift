@@ -14,6 +14,7 @@ import Foundation
 enum UIKitValueKind {
     case bool
     case integer(range: ClosedRange<Int>, defaultValue: Int)
+    case double(range: ClosedRange<Double>, defaultValue: Double)
 }
 
 struct UIKitKey: Identifiable {
@@ -22,6 +23,7 @@ struct UIKitKey: Identifiable {
     let detail: String
     var kind: UIKitValueKind = .bool
     var isInteger: Bool { if case .integer = kind { return true }; return false }
+    var isDouble: Bool { if case .double = kind { return true }; return false }
     var id: String { key }
 }
 
@@ -46,6 +48,40 @@ enum UIKitCatalog {
         UIKitKey(key: "UseDesktopNavigationBar",
                  title: "Desktop navigation bar",
                  detail: "Uses the desktop-style navigation bar in the selected app."),
+        UIKitKey(key: "UseFloatingTabBar",
+                 title: "Floating tab bar",
+                 detail: "Uses the floating Liquid Glass tab bar in apps that support it. Force-restart after applying."),
+        UIKitKey(key: "IgnoreFloatingTabBarLinkCheck",
+                 title: "Ignore floating tab bar link check",
+                 detail: "Skips the linked-SDK check so the floating tab bar applies even to apps not built for it."),
+        UIKitKey(key: "UIBackdropViewNoBlur",
+                 title: "Disable backdrop blur",
+                 detail: "Turns off the blur behind UIKit backdrop views (bars, panels) in the selected app."),
+        UIKitKey(key: "UIBackdropViewUsesLowQualityBlur",
+                 title: "Low-quality backdrop blur",
+                 detail: "Uses a cheaper, lower-quality blur for UIKit backdrop views in the selected app."),
+        UIKitKey(key: "ForceLargeTitlesOn",
+                 title: "Force large titles",
+                 detail: "Forces large navigation-bar titles in the selected app."),
+        UIKitKey(key: "RTL",
+                 title: "Force right-to-left (RTL)",
+                 detail: "Forces a right-to-left layout in the selected app."),
+        UIKitKey(key: "UISuspendedStatusBarHiddenKey",
+                 title: "Suspended status bar hidden",
+                 detail: "Status-bar hidden state while the app is suspended (integer).",
+                 kind: .integer(range: 0...1, defaultValue: 1)),
+        UIKitKey(key: "UISuspendedStatusBarStyleKey",
+                 title: "Suspended status bar style",
+                 detail: "Status-bar style while the app is suspended (integer).",
+                 kind: .integer(range: 0...3, defaultValue: 0)),
+        UIKitKey(key: "UISolariumFloatingContentViewUnfocusedBorderOpacity",
+                 title: "Glass unfocused border opacity",
+                 detail: "Border opacity of unfocused Liquid Glass floating content (default 0.05).",
+                 kind: .double(range: 0...1, defaultValue: 0.05)),
+        UIKitKey(key: "UISolariumFloatingContentViewSpecularHighlightOpacity",
+                 title: "Glass specular highlight opacity",
+                 detail: "Specular-highlight opacity of focused Liquid Glass floating content (default 0.1).",
+                 kind: .double(range: 0...1, defaultValue: 0.1)),
     ]
 }
 
@@ -71,9 +107,9 @@ enum UIKitDefaultsStore {
     static func read(_ bid: String) -> [String: Any] {
         let (path, grant) = resolve(bid)
         _ = try? Hotd0g.grant(grant)
-        guard let data = (try? Hotd0g.readOptional(path)) ?? nil,
-              let obj = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil),
-              let dict = obj as? [String: Any] else { return [:] }
+        let url = URL(fileURLWithPath: path)
+        guard let data = (try? StoredFile.readIfPresent(url)) ?? nil, !data.isEmpty,
+              let dict = try? StoredFile.dictionary(data, at: url) else { return [:] }
         return dict
     }
 
@@ -94,12 +130,14 @@ enum UIKitDefaultsStore {
         // what previously made the plist "empty with just the key".
         func mergedData() throws -> Data {
             var dict: [String: Any] = [:]
-            if let data = try Hotd0g.readOptional(path), !data.isEmpty {
+            // Read existing content exactly like System Tweaks (PlistStore): plain
+            // Foundation, riding the /Library sandbox extension the grant above
+            // established. readIfPresent returns nil only when the file is absent.
+            if let data = try StoredFile.readIfPresent(URL(fileURLWithPath: path)), !data.isEmpty {
                 // A 0-byte file (e.g. one a previous build truncated) is treated
-                // as fresh below. A non-empty file that we cannot parse is real
-                // data we must not clobber — abort instead of wiping it.
-                guard let obj = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil),
-                      let d = obj as? [String: Any] else {
+                // as fresh below. A non-empty file we cannot parse is real data we
+                // must not clobber — abort instead of wiping it.
+                guard let d = try? StoredFile.dictionary(data, at: URL(fileURLWithPath: path)) else {
                     throw Hotd0gError.io("existing preferences at \(path) are unreadable — not overwriting")
                 }
                 dict = d                    // keep every existing key; only touch ours
@@ -116,18 +154,23 @@ enum UIKitDefaultsStore {
         // reverted before the UI can even read it back (which is what produced
         // the "couldn't verify" alert). Re-assert the same change several rounds
         // so our bytes are the ones on disk; a restart/respring then loads them.
-        // Grant the broad Library root (not the narrow Preferences dir, which the
-        // system denies) and write atomically through Foundation — exactly the
-        // path PlistStore uses successfully. Atomic = temp-file-then-rename, so a
-        // failed write can never leave the plist truncated/empty.
+        // The grant above is the broad Library root (/private/var/mobile/Library),
+        // which establishes a process-wide sandbox extension over the whole
+        // subtree. We then write the exact nested path directly with Foundation —
+        // byte-for-byte the method PlistStore uses successfully for these same
+        // /Library/Preferences/*.plist files. We must NOT write atomically: an
+        // atomic write creates a random-named temp file (e.g. .XXXXXX) in the
+        // directory and renames it, and that temp path is not covered the way the
+        // exact granted file path is — which is why Apply kept failing. Writing
+        // the real path directly goes "through" the granted Library directory.
         let url = URL(fileURLWithPath: path)
         var landed = false
         for round in 0..<6 {
             let out = try mergedData()
-            try out.write(to: url, options: .atomic)
+            try out.write(to: url)              // non-atomic, exactly like PlistStore
             // Reading our own just-written file back is authoritative: if it
             // matches, the write reached disk this round.
-            if let back = (try? Hotd0g.readOptional(path)) ?? nil, back == out { landed = true }
+            if let back = try? Data(contentsOf: url), back == out { landed = true }
             if round == 0 { log("wrote +\(set.count)/-\(remove.count) key(s) to \(path)") }
             Thread.sleep(forTimeInterval: 0.35)
         }
@@ -141,11 +184,13 @@ final class UIKitDefaultsModel: ObservableObject {
     @Published var bundleID = ""        // "" == .GlobalPreferences
     @Published var enabled: [String: Bool] = [:]
     @Published var ints: [String: Int] = [:]
+    @Published var doubles: [String: Double] = [:]
     @Published var busy = false
     @Published var alert: String?
     @Published var apps: [AppCatalog.Entry] = []
     private var loaded: [String: Bool] = [:]
     private var loadedInts: [String: Int] = [:]
+    private var loadedDoubles: [String: Double] = [:]
 
     func loadApps() {
         apps = AppCatalog.entries()
@@ -162,16 +207,22 @@ final class UIKitDefaultsModel: ObservableObject {
         let dict = await Task.detached(priority: .userInitiated) { UIKitDefaultsStore.read(bid) }.value
         var en: [String: Bool] = [:]
         var iv: [String: Int] = [:]
+        var dv: [String: Double] = [:]
         for k in UIKitCatalog.keys {
             en[k.key] = dict[k.key] != nil
             if case .integer(_, let def) = k.kind {
                 iv[k.key] = (dict[k.key] as? NSNumber)?.intValue ?? def
+            }
+            if case .double(_, let def) = k.kind {
+                dv[k.key] = (dict[k.key] as? NSNumber)?.doubleValue ?? def
             }
         }
         enabled = en
         loaded = en
         ints = iv
         loadedInts = iv
+        doubles = dv
+        loadedDoubles = dv
     }
 
     func apply() async {
@@ -179,6 +230,7 @@ final class UIKitDefaultsModel: ObservableObject {
         busy = true
         let bid = bundleID, en = enabled, base = loaded
         let iv = ints, baseIv = loadedInts
+        let dv = doubles, baseDv = loadedDoubles
         let result: Result<Bool, Error> = await Task.detached(priority: .userInitiated) {
             do {
                 var set: [String: Any] = [:]
@@ -196,6 +248,13 @@ final class UIKitDefaultsModel: ObservableObject {
                             let v = min(max(iv[k.key] ?? def, range.lowerBound), range.upperBound)
                             // Write when newly enabled, or when the number changed.
                             if !was || baseIv[k.key] != v { set[k.key] = NSNumber(value: v) }
+                        } else if was {
+                            remove.insert(k.key)
+                        }
+                    case .double(let range, let def):
+                        if want {
+                            let v = min(max(dv[k.key] ?? def, range.lowerBound), range.upperBound)
+                            if !was || baseDv[k.key] != v { set[k.key] = NSNumber(value: v) }
                         } else if was {
                             remove.insert(k.key)
                         }
@@ -282,6 +341,16 @@ struct UIKitTool: View {
                             ), in: range) {
                                 Text(String(format: L("Value: %d"), Int32(model.ints[k.key] ?? def)))
                                     .font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                        if case .double(let range, let def) = k.kind, model.enabled[k.key] == true {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(String(format: L("Value: %.2f"), model.doubles[k.key] ?? def))
+                                    .font(.caption).foregroundStyle(.secondary)
+                                Slider(value: Binding(
+                                    get: { model.doubles[k.key] ?? def },
+                                    set: { model.doubles[k.key] = $0 }
+                                ), in: range)
                             }
                         }
                     }
@@ -401,9 +470,12 @@ struct UIKitAppPicker: View {
                 Section(L("System")) {
                     ForEach(filteredSystem, id: \.id) { a in
                         Button { onPick(a.id) } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(verbatim: a.name)
-                                Text(verbatim: a.id).font(.caption).foregroundStyle(.secondary)
+                            HStack(spacing: 12) {
+                                AppIconView(bundleID: a.id, name: a.name, size: 36)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(verbatim: a.name)
+                                    Text(verbatim: a.id).font(.caption).foregroundStyle(.secondary)
+                                }
                             }
                         }
                     }
@@ -411,9 +483,12 @@ struct UIKitAppPicker: View {
                 Section(L("Installed apps")) {
                     ForEach(filtered, id: \.bundleID) { a in
                         Button { onPick(a.bundleID) } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(a.name.isEmpty ? a.bundleID : a.name)
-                                Text(verbatim: a.bundleID).font(.caption).foregroundStyle(.secondary)
+                            HStack(spacing: 12) {
+                                AppIconView(bundleID: a.bundleID, name: a.name, size: 36)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(a.name.isEmpty ? a.bundleID : a.name)
+                                    Text(verbatim: a.bundleID).font(.caption).foregroundStyle(.secondary)
+                                }
                             }
                         }
                     }

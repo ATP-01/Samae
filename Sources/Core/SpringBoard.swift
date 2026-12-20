@@ -83,7 +83,7 @@ enum SBCatalog {
     static let groups: [String] = [
         "Dynamic Island", "Lock Screen", "Power", "Date & Time", "Status Bar",
         "Control Center", "AirDrop", "Writing Direction", "Liquid Glass", "Animations", "Experimental", "Gestures", "Diagnostics", "Camera", "Demo Mode",
-        "Display", "Safari", "Clipboard", "Accessibility", "Wi-Fi", "Spotlight", "Developer", "Hidden Apps",
+        "Display", "Safari", "Clipboard", "Accessibility", "Wi-Fi", "Spotlight", "Alerts", "Developer", "Hidden Apps",
     ] + SBProfileCatalog.groups + SUCatalog.groups
 
     static let tweaks: [SBTweak] = [
@@ -352,10 +352,6 @@ enum SBCatalog {
         SBTweak(key: "SBDisallowGlassTime", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disallow glass Lock Screen clock",
                 detailKey: "Stops the Lock Screen time from using the Liquid Glass treatment."),
-        SBTweak(key: "UseFloatingTabBar", domain: .uiKit, group: "Liquid Glass",
-                titleKey: "Floating tab bar",
-                detailKey: "Uses the floating Liquid Glass tab bar in apps that support it. Force-restart after applying.",
-                minOSMajor: 26, explicitTriState: true),
 
         // Control Center icon view layout (iOS 27.3)
         SBTweak(key: "ControlIconViewFontPointSize", domain: .globalPreferences, group: "Control Center",
@@ -522,6 +518,15 @@ enum SBCatalog {
         SBTweak(key: "SBEnableDynamicJetsamLimits", domain: .globalPreferences, group: "Developer",
                 titleKey: "Dynamic Jetsam memory limits",
                 detailKey: "Lets SpringBoard vary per-app memory (Jetsam) limits dynamically.",
+                onValue: true),
+        // Alerts — suppress specific system alerts (global flags; off removes the key).
+        SBTweak(key: "SBSupressAlertsForKeynote", domain: .globalPreferences, group: "Alerts",
+                titleKey: "Suppress alerts during Keynote",
+                detailKey: "Hides system alerts while a Keynote presentation is running.",
+                onValue: true),
+        SBTweak(key: "SBSuppressNoSimAlert", domain: .globalPreferences, group: "Alerts",
+                titleKey: "Suppress \u{201C}No SIM\u{201D} alert",
+                detailKey: "Stops the \u{201C}No SIM Card Installed\u{201D} alert from appearing.",
                 onValue: true),
     ] + SBProfileCatalog.tweaks + SUCatalog.tweaks
 

@@ -35,8 +35,23 @@ enum ProfileFile: String, CaseIterable, Identifiable {
     var needsReboot: Bool { self == .userSettings }
     var title: String {
         switch self {
-        case .userSettings: return L("Restrictions (UserSettings)")
-        case .cloudConfig: return L("Supervision (CloudConfigurationDetails)")
+        case .userSettings: return L("Restrictions")
+        case .cloudConfig: return L("Supervision")
+        }
+    }
+
+    /// Short description shown under the title in the list.
+    var subtitle: String {
+        switch self {
+        case .userSettings: return L("Device restriction switches")
+        case .cloudConfig: return L("Supervised-device switches")
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .userSettings: return "hand.raised"
+        case .cloudConfig: return "checkmark.shield"
         }
     }
 }

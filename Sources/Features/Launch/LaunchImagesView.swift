@@ -124,10 +124,35 @@ struct LaunchImagesDetailView: View {
                     Button(role: .destructive) {
                         confirmDeleteAll = true
                     } label: {
-                        Label(L("Delete all snapshots"), systemImage: "trash")
+                        HStack(spacing: 10) {
+                            Image(systemName: "trash.fill")
+                                .font(.system(size: 16, weight: .semibold))
+                            Text(L("Delete all snapshots"))
+                                .font(.body.weight(.semibold))
+                        }
+                        .foregroundStyle(.red)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 15)
+                        .background(
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                    .fill(.ultraThinMaterial)
+                                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                    .fill(Color.red.opacity(0.14))
+                                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                    .strokeBorder(
+                                        LinearGradient(colors: [.white.opacity(0.35), .red.opacity(0.28)],
+                                                       startPoint: .top, endPoint: .bottom),
+                                        lineWidth: 1)
+                            }
+                        )
+                        .shadow(color: .red.opacity(0.18), radius: 10, y: 4)
                     }
+                    .buttonStyle(.plain)
                     .disabled(busySlot != nil)
-                    .themedCard()
+                    .opacity(busySlot != nil ? 0.5 : 1)
+                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                    .listRowBackground(Color.clear)
                 } footer: {
                     Text(L("Deletes this app's launch snapshot files. iOS recreates them the next time you open the app."))
                 }
@@ -194,11 +219,23 @@ struct LaunchImagesDetailView: View {
                 } label: {
                     Label(L("Replace"), systemImage: "photo.badge.arrow.down")
                         .font(.subheadline.weight(.semibold))
-                        .padding(.horizontal, 16).padding(.vertical, 10)
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 16)
+                        .frame(height: 38)
+                        .background(
+                            ZStack {
+                                Capsule(style: .continuous).fill(.ultraThinMaterial)
+                                Capsule(style: .continuous).fill(Color.accentColor.opacity(0.55))
+                                Capsule(style: .continuous).strokeBorder(
+                                    LinearGradient(colors: [.white.opacity(0.5), .white.opacity(0.12)],
+                                                   startPoint: .top, endPoint: .bottom),
+                                    lineWidth: 1)
+                            }
+                        )
+                        .shadow(color: Color.accentColor.opacity(0.3), radius: 8, y: 3)
                 }
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.capsule)
-                .fixedSize()
+                .buttonStyle(.plain)
+                .fixedSize(horizontal: true, vertical: false)
             }
         }
         .padding(.vertical, 4)

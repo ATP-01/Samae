@@ -15,11 +15,14 @@ struct ProfilesTool: View {
                     NavigationLink {
                         ProfileEditor(file: file)
                     } label: {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(file.title)
-                            Text(verbatim: file.rawValue)
-                                .font(.caption.monospaced())
-                                .foregroundStyle(.secondary)
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(file.title)
+                                Text(file.subtitle)
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: file.icon)
                         }
                     }
                 }
@@ -32,11 +35,14 @@ struct ProfilesTool: View {
                 NavigationLink {
                     FootnoteEditor()
                 } label: {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(L("Lock Screen Footnote"))
-                        Text(verbatim: "SharedDeviceConfiguration.plist")
-                            .font(.caption.monospaced())
-                            .foregroundStyle(.secondary)
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L("Lock Screen Footnote"))
+                            Text(L("Text shown at the bottom of the Lock Screen"))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    } icon: {
+                        Image(systemName: "lock.rectangle")
                     }
                 }
             } footer: {
@@ -101,12 +107,7 @@ private struct ProfileEditor: View {
                 Section {
                     ForEach(filtered) { option in
                         Toggle(isOn: binding(for: option.key)) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(verbatim: Self.title(for: option.key))
-                                Text(verbatim: option.key)
-                                    .font(.caption2.monospaced())
-                                    .foregroundStyle(.secondary)
-                            }
+                            Text(verbatim: Self.title(for: option.key))
                         }
                     }
                 } header: {
@@ -126,7 +127,7 @@ private struct ProfileEditor: View {
             }
         }
         .searchable(text: $query, prompt: Text(L("Search switches")))
-        .navigationTitle(Text(verbatim: file.rawValue))
+        .navigationTitle(file.title)
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
         .toolbar {

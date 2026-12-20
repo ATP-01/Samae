@@ -218,6 +218,7 @@ struct SpringBoardTool: View {
         case "Location Logging": return "location"
         case "Thread Network": return "point.3.connected.trianglepath.dotted"
         case "Spotlight": return "magnifyingglass"
+        case "Alerts": return "bell.slash"
         case "Hidden Apps": return "eye.slash"
         default: return "gearshape"
         }
