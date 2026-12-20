@@ -121,11 +121,19 @@ struct ToolsView: View {
                 }
                 .themedCard()
                 NavigationLink {
-                    SpringBoardTool(domains: [.springboard, .globalPreferences, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd, .wifiUI], titleKey: "System Tweaks", hiddenGroups: ["Liquid Glass"])
+                    SpringBoardTool(domains: [.springboard, .globalPreferences, .sharingd, .coreAnimation, .safari, .pasteboard, .accessibility, .coreMotion, .appStore, .backboardd, .wifiUI], titleKey: "System Tweaks", hiddenGroups: SBProfileCatalog.experimentalGroups.union(["Liquid Glass"]))
                 } label: {
                     ToolRow(icon: "switch.2", tint: .indigo,
                             title: L("System Tweaks"),
                             detail: L("Hidden preference toggles"))
+                }
+                .themedCard()
+                NavigationLink {
+                    SpringBoardTool(domains: [.globalPreferences, .mobileBluetoothDebug, .coreCaptureBT, .apsd, .persistentConnection, .assistantLogging, .voiceTrigger, .voiceServicesLogging, .commcenter, .ccPerformanceTrace, .coreAudioCAReporting, .tailspin, .powerlogd, .locationd, .gpsd, .homed], titleKey: "Experimental", onlyGroups: SBProfileCatalog.experimentalGroups)
+                } label: {
+                    ToolRow(icon: "flask", tint: .orange,
+                            title: L("Experimental"),
+                            detail: L("Diagnostic profile keys & experimental toggles"))
                 }
                 .themedCard()
                 NavigationLink {

@@ -23,6 +23,22 @@ enum PlistDomain: String, CaseIterable {
     case softwareUpdateServices = "com.apple.softwareupdateservicesd"
     case mobileSoftwareUpdate = "com.apple.MobileSoftwareUpdate"
     case demoSettings = "com.apple.demo-settings"
+    // Diagnostic-profile managed-defaults domains (Experimental page).
+    case mobileBluetoothDebug = "com.apple.MobileBluetooth.debug"
+    case coreCaptureBT = "com.apple.corecapture.configure.bt"
+    case apsd = "com.apple.apsd"
+    case persistentConnection = "com.apple.persistentconnection"
+    case assistantLogging = "com.apple.assistant.logging"
+    case voiceTrigger = "com.apple.voicetrigger"
+    case voiceServicesLogging = "com.apple.voiceserviceslogging"
+    case commcenter = "com.apple.commcenter"
+    case ccPerformanceTrace = "com.apple.control-center.PerformanceTraceModule"
+    case coreAudioCAReporting = "com.apple.coreaudio.careporting"
+    case tailspin = "com.apple.tailspin"
+    case powerlogd = "com.apple.powerlogd"
+    case locationd = "com.apple.locationd"
+    case gpsd = "gpsd"
+    case homed = "com.apple.homed"
 
     var fileName: String { rawValue + ".plist" }
 }

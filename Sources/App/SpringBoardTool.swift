@@ -13,11 +13,13 @@ struct SpringBoardTool: View {
     var domains: Set<PlistDomain> = [.springboard, .globalPreferences]
     var titleKey: String = "System Tweaks"
     var hiddenGroups: Set<String> = []
+    /// When set, only these groups are shown (used by the Experimental page).
+    var onlyGroups: Set<String>? = nil
     @State private var expanded: Set<String> = []
 
     var body: some View {
         List {
-            ForEach(SBCatalog.availableGroups(for: domains).filter { !hiddenGroups.contains($0) }, id: \.self) { group in
+            ForEach(SBCatalog.availableGroups(for: domains).filter { !hiddenGroups.contains($0) && (onlyGroups?.contains($0) ?? true) }, id: \.self) { group in
                 Section {
                     DisclosureGroup(isExpanded: expandedBinding(for: group)) {
                         ForEach(SBCatalog.tweaks(in: group, domains: domains)) { tweak in
@@ -205,6 +207,16 @@ struct SpringBoardTool: View {
         case "Accessibility": return "accessibility"
         case "Developer": return "hammer"
         case "Wi-Fi": return "wifi"
+        case "Data Access": return "externaldrive"
+        case "Hang Tracer": return "hourglass"
+        case "Wallet & Identity": return "wallet.pass"
+        case "Bluetooth Logging": return "antenna.radiowaves.left.and.right"
+        case "Push & Connections": return "bell.badge"
+        case "Siri & Voice Logging": return "mic"
+        case "Telephony Logging": return "phone"
+        case "Performance & Power": return "gauge.with.dots.needle.67percent"
+        case "Location Logging": return "location"
+        case "Thread Network": return "point.3.connected.trianglepath.dotted"
         default: return "gearshape"
         }
     }

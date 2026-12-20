@@ -75,7 +75,7 @@ enum SBCatalog {
         "Dynamic Island", "Lock Screen", "Power", "Date & Time", "Status Bar",
         "Control Center", "AirDrop", "Writing Direction", "Liquid Glass", "Animations", "Experimental", "Gestures", "Diagnostics", "Camera", "Demo Mode",
         "Display", "Safari", "Clipboard", "Accessibility", "Wi-Fi", "Developer",
-    ]
+    ] + SBProfileCatalog.groups
 
     static let tweaks: [SBTweak] = [
         // Dynamic Island
@@ -246,9 +246,6 @@ enum SBCatalog {
         SBTweak(key: "SBDisallowGlassTime", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disallow glass Lock Screen clock",
                 detailKey: "Stops the Lock Screen time from using the Liquid Glass treatment."),
-        SBTweak(key: "SBIconVisibility", domain: .globalPreferences, group: "Experimental",
-                titleKey: "Icon visibility override",
-                detailKey: "Toggles the SBIconVisibility override. Test the effect on your build."),
         SBTweak(key: "UseFloatingTabBar", domain: .uiKit, group: "Liquid Glass",
                 titleKey: "Floating tab bar",
                 detailKey: "Uses the floating Liquid Glass tab bar in apps that support it. Force-restart after applying.",
@@ -359,7 +356,7 @@ enum SBCatalog {
         SBTweak(key: "SBStatusBarSingleTapOpensControlCenter", domain: .globalPreferences, group: "Experimental",
                 titleKey: "Single-tap status bar opens Control Center",
                 detailKey: "Opens Control Center with a single tap on the status bar instead of a swipe."),
-        SBTweak(key: "CornerPocket", domain: .springboard, group: "Experimental",
+        SBTweak(key: "CornerPocket", domain: .globalPreferences, group: "Experimental",
                 titleKey: "Corner Pocket",
                 detailKey: "Writes the undocumented CornerPocket flag to SpringBoard as a dictionary ({ Enabled = true }). Experimental — test whether it has any effect on your build. Force-restart after applying.",
                 onValue: ["Enabled": true]),
@@ -402,7 +399,7 @@ enum SBCatalog {
                 titleKey: "Show Wi-Fi UI",
                 detailKey: "Reveals additional hidden Wi-Fi interface options in Settings.",
                 onValue: "true"),
-    ]
+    ] + SBProfileCatalog.tweaks
 
     /// On iOS 27+, `/private/var/mobile/Library/Preferences/com.apple.springboard.plist`
     /// is unwritable from a sandboxed app and SpringBoard does not pick up its keys

@@ -16,6 +16,8 @@ final class MGModel: ObservableObject {
     @Published var aiSpoofID = ""
     @Published var productVersion = ""
     @Published var buildVersion = ""
+    @Published var expEnabled: [String: Bool] = [:]
+    @Published var search = ""
     @Published var busy = false
     @Published var loaded = false
     @Published var log: [String] = []
@@ -25,11 +27,17 @@ final class MGModel: ObservableObject {
     /// Toggles as loaded from the device and the pre-Samae CacheExtra, so Apply
     /// only changes capabilities the user actually flipped.
     private var loadedEnabled: [String: Bool] = [:]
+    private var loadedExp: [String: Bool] = [:]
     private var originalExtra: [String: Any] = [:]
 
     func binding(for key: String) -> Binding<Bool> {
         Binding(get: { self.enabled[key] ?? false },
                 set: { self.enabled[key] = $0 })
+    }
+
+    func expBinding(for key: String) -> Binding<Bool> {
+        Binding(get: { self.expEnabled[key] ?? false },
+                set: { self.expEnabled[key] = $0 })
     }
 
     func load() async {
@@ -43,6 +51,12 @@ final class MGModel: ObservableObject {
         }
         enabled = en
         loadedEnabled = en
+        var exp: [String: Bool] = [:]
+        for k in MGExperimental.keys {
+            exp[k.key] = ((extra[k.key] as? NSNumber)?.intValue == 1)
+        }
+        expEnabled = exp
+        loadedExp = exp
         let code = extra[MobileGestalt.regionCode] as? String ?? ""
         regionID = MobileGestalt.regionPresets.first(where: { $0.code == code })?.id ?? ""
         prodType = extra[MobileGestalt.prodType] as? String ?? ""
@@ -61,6 +75,8 @@ final class MGModel: ObservableObject {
         let en = enabled, rid = regionID, pt = prodType, mn = modelNumber
         let aiID = aiSpoofID, pvIn = productVersion, bvIn = buildVersion
         let loaded = loadedEnabled
+        let enExp = expEnabled
+        let loadedExpSnap = loadedExp
         let original = originalExtra
         let result: Result<Bool, Error> = await Task.detached(priority: .userInitiated) {
             do {
@@ -72,6 +88,7 @@ final class MGModel: ObservableObject {
                         needed.formUnion(t.companions)
                     }
                 }
+                for k in MGExperimental.keys where enExp[k.key] == true { needed.insert(k.key) }
 
                 var set: [String: Any] = [:]
                 var remove: Set<String> = []
@@ -98,6 +115,18 @@ final class MGModel: ObservableObject {
                     for t in MobileGestalt.tweaks(in: g) where en[t.key] == true && loaded[t.key] != true {
                         set[t.key] = t.value
                         for c in t.companions { set[c] = NSNumber(value: 1) }
+                    }
+                }
+                // Experimental raw keys: enable writes 1; disable restores the
+                // original value if the key existed, otherwise removes it.
+                for k in MGExperimental.keys {
+                    let want = enExp[k.key] == true
+                    let was = loadedExpSnap[k.key] == true
+                    if want && !was {
+                        set[k.key] = NSNumber(value: 1)
+                    } else if !want && was && !needed.contains(k.key) {
+                        if let orig = original[k.key] { set[k.key] = orig }
+                        else { remove.insert(k.key) }
                     }
                 }
                 remove.subtract(set.keys)
@@ -200,8 +229,10 @@ struct MobileGestaltTool: View {
             .themedCard()
 
             ForEach(MGGroup.allCases) { group in
+                let groupTweaks = filteredTweaks(group)
+                if !groupTweaks.isEmpty {
                 Section(L(group.rawValue)) {
-                    ForEach(MobileGestalt.tweaks(in: group)) { tweak in
+                    ForEach(groupTweaks) { tweak in
                         Toggle(isOn: model.binding(for: tweak.key)) {
                             VStack(alignment: .leading, spacing: 2) {
                                 HStack(spacing: 6) {
@@ -217,6 +248,29 @@ struct MobileGestaltTool: View {
                         }
                         .disabled(model.busy || !model.loaded)
                     }
+                }
+                .themedCard()
+                }
+            }
+
+            let expKeys = filteredExpKeys()
+            if !expKeys.isEmpty {
+                Section {
+                    ForEach(expKeys) { k in
+                        Toggle(isOn: model.expBinding(for: k.key)) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(k.name).font(.callout)
+                                Text(verbatim: "iOS \(k.ios) \u{00B7} \(k.key)")
+                                    .font(.caption2).foregroundStyle(.secondary)
+                            }
+                        }
+                        .disabled(model.busy || !model.loaded)
+                    }
+                } header: {
+                    Text(verbatim: "\(L("Experimental")) \u{00B7} \(MGExperimental.keys.count)")
+                } footer: {
+                    Text(L("Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags \u{2014} spoofing capabilities your device doesn\u{2019}t have can cause instability. Keep the backup and use Restore if needed."))
+                        .font(.footnote)
                 }
                 .themedCard()
             }
@@ -310,6 +364,9 @@ struct MobileGestaltTool: View {
         .navigationTitle(L("MobileGestalt"))
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
+        .searchable(text: $model.search,
+                    placement: .navigationBarDrawer(displayMode: .always),
+                    prompt: L("Search keys"))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Apply")) { Task { await model.apply() } }
@@ -331,6 +388,25 @@ struct MobileGestaltTool: View {
             Button(L("Restore"), role: .destructive) { Task { await model.restore() } }
         } message: {
             Text(L("This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required."))
+        }
+    }
+
+    private func filteredTweaks(_ group: MGGroup) -> [MGTweak] {
+        let q = model.search
+        return MobileGestalt.tweaks(in: group).filter {
+            q.isEmpty
+            || L($0.titleKey).localizedCaseInsensitiveContains(q)
+            || $0.key.localizedCaseInsensitiveContains(q)
+        }
+    }
+
+    private func filteredExpKeys() -> [MGExpKey] {
+        let q = model.search
+        guard !q.isEmpty else { return MGExperimental.keys }
+        return MGExperimental.keys.filter {
+            $0.name.localizedCaseInsensitiveContains(q)
+            || $0.key.localizedCaseInsensitiveContains(q)
+            || $0.ios.localizedCaseInsensitiveContains(q)
         }
     }
 }
