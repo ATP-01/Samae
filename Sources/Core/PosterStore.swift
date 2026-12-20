@@ -161,17 +161,20 @@ enum PosterStore {
                     // duplicate wallpaper. Computed before the id is randomized.
                     let name = ext == mercuryExt ? folder.lastPathComponent : stableName(for: folder)
                     if ext != mercuryExt { randomizeID(in: folder) }
-                    // Collections wallpapers go to the legacy provider and the
-                    // modern Posters app provider so they show on iOS 26+.
-                    let targets = ext == collectionsExt ? [collectionsExt, collectionsModernExt] : [ext]
-                    for target in targets {
-                        try writeDescriptor(at: folder, container: container, ext: target, name: name)
-                        log("wrote descriptor from \(folder.lastPathComponent) → \(target) [\(name)]")
-                    }
+                    // Collections wallpapers go to EXACTLY ONE provider: the
+                    // active one, identified by a ProviderInfo.plist in its
+                    // extension folder. Writing the same UUID to both the legacy
+                    // and the modern Posters extension makes PosterBoard trap in
+                    // +[PFPosterCollection postersByUUID:] and never open.
+                    let target = ext == collectionsExt
+                        ? collectionsTarget(container: container, log: log)
+                        : ext
+                    try writeDescriptor(at: folder, container: container, ext: target, name: name)
+                    log("wrote descriptor from \(folder.lastPathComponent) → \(target) [\(name)]")
                     written += 1
                     let used = records.filter { $0.name.hasPrefix(packName) }.count
                     let label = used == 0 ? packName : "\(packName) (\(used + 1))"
-                    records.append(InstalledWallpaper(id: name, ext: ext, name: label, date: Date()))
+                    records.append(InstalledWallpaper(id: name, ext: target, name: label, date: Date()))
                 }
             }
         }
@@ -200,11 +203,16 @@ enum PosterStore {
     static func installLocalDescriptor(at folder: URL, ext: String, label: String,
                                        log: (String) -> Void = { _ in }) throws -> String {
         let container = try findContainer(log: log)
+        // Collections wallpapers must target the single active provider (the one
+        // with ProviderInfo.plist); writing both crashes PosterBoard.
+        let target = ext == collectionsExt
+            ? collectionsTarget(container: container, log: log)
+            : ext
         let name = stableName(for: folder)
         randomizeID(in: folder)
-        try writeDescriptor(at: folder, container: container, ext: ext, name: name)
-        recordInstalled([InstalledWallpaper(id: name, ext: ext, name: label, date: Date())])
-        log("installed local descriptor \(label) → \(ext) [\(name)]")
+        try writeDescriptor(at: folder, container: container, ext: target, name: name)
+        recordInstalled([InstalledWallpaper(id: name, ext: target, name: label, date: Date())])
+        log("installed local descriptor \(label) → \(target) [\(name)]")
         return name
     }
 
@@ -403,6 +411,53 @@ enum PosterStore {
 
     /// Copies one descriptor folder into the container, writing every file via
     /// Hotd0g.writeCreating so the protected store accepts it.
+    private static let providerInfoName = "ProviderInfo.plist"
+
+    private static func hasProviderInfo(_ extDir: URL) -> Bool {
+        fm.fileExists(atPath: extDir.appendingPathComponent(providerInfoName).path)
+    }
+
+    /// Collections wallpapers must target exactly ONE provider extension — the
+    /// active one, whose extension folder carries ProviderInfo.plist. Writing
+    /// the same descriptor UUID to both the legacy WallpaperKit provider and the
+    /// modern Posters app provider makes PosterBoard trap in
+    /// +[PFPosterCollection postersByUUID:] while it loads its data store, so the
+    /// wallpaper picker never opens. Prefer the legacy provider when it has
+    /// ProviderInfo.plist; otherwise use the modern provider, ensuring it has one.
+    private static func collectionsTarget(container: URL, log: (String) -> Void) -> String {
+        let root = extensionsRoot(container: container)
+        let legacyDir = root.appendingPathComponent(collectionsExt)
+        try? Hotd0g.grant(legacyDir.path)
+        if hasProviderInfo(legacyDir) {
+            log("collections provider: \(collectionsExt) (has ProviderInfo.plist)")
+            return collectionsExt
+        }
+        let modernDir = root.appendingPathComponent(collectionsModernExt)
+        try? Hotd0g.grant(modernDir.path)
+        if !hasProviderInfo(modernDir) {
+            ensureProviderInfo(at: modernDir, copyingFrom: legacyDir, log: log)
+        }
+        log("collections provider: \(collectionsModernExt)")
+        return collectionsModernExt
+    }
+
+    /// Makes sure `extDir` has a ProviderInfo.plist: copies the legacy provider's
+    /// when present, otherwise writes a minimal valid keyed archive PosterBoard
+    /// repopulates on its next refresh.
+    private static func ensureProviderInfo(at extDir: URL, copyingFrom legacyDir: URL, log: (String) -> Void) {
+        let dest = extDir.appendingPathComponent(providerInfoName)
+        let legacy = legacyDir.appendingPathComponent(providerInfoName)
+        if let data = (try? Hotd0g.readOptional(legacy.path)) ?? nil, !data.isEmpty {
+            try? Hotd0g.writeCreating(dest.path, data)
+            log("copied ProviderInfo.plist into \(extDir.lastPathComponent)")
+            return
+        }
+        if let data = try? NSKeyedArchiver.archivedData(withRootObject: [String: String](), requiringSecureCoding: false) {
+            try? Hotd0g.writeCreating(dest.path, data)
+            log("created ProviderInfo.plist in \(extDir.lastPathComponent)")
+        }
+    }
+
     private static func writeDescriptor(at src: URL, container: URL, ext: String, name: String) throws {
         let destDir = descriptorsURL(container: container, ext: ext)
         let dest = destDir.appendingPathComponent(name)

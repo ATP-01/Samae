@@ -91,6 +91,23 @@ enum MobileGestalt {
     static let regionCode = "h63QSdBCiT/z0WU6rdQv6Q"
     static let regionSysconfig = "yK+xavymRGZ3xWc1tb8XDg"
     static let prodType = "h9jDsbgj7xIVeIQ8S3/X3Q"
+    static let artwork = "oPeik/9e8lQWMszEjbPzng"            // ArtworkTraits (nested dict)
+    static let deviceClass = "+3Uf0Pm5F8Xy7Onyvko0vA"       // DeviceClass (read-only gate)
+    static let artworkSubTypeKey = "ArtworkDeviceSubType"   // nested inside ArtworkTraits
+
+    /// Device "subtype" (ArtworkDeviceSubType — the screen's point height)
+    /// written into the ArtworkTraits dictionary to spoof the device's artwork,
+    /// e.g. to relocate the Dynamic Island. iPhone only.
+    struct SubtypePreset: Identifiable { let id: Int; let label: String; let minMajor: Int }
+    static let subtypePresets: [SubtypePreset] = [
+        SubtypePreset(id: 2436, label: "iPhone 14 Pro", minMajor: 0),
+        SubtypePreset(id: 2796, label: "iPhone 14 Pro Max", minMajor: 0),
+        SubtypePreset(id: 2976, label: "iPhone 15 Pro Max", minMajor: 0),
+        SubtypePreset(id: 2622, label: "iPhone 16 Pro", minMajor: 18),
+        SubtypePreset(id: 2868, label: "iPhone 16 Pro Max", minMajor: 18),
+        SubtypePreset(id: 2736, label: "iPhone Air", minMajor: 26),
+        SubtypePreset(id: 2670, label: "iPhone 18 Pro Max", minMajor: 27),
+    ]
     static let modelNumber = "D0cJ8r7U5zve6uA6QbOiLA"
     static let hwModel = "2/Q5f5zB6Zyq5NLRO8IZzA"
     static let cpuModel = "5pYKlGnYYBzGvAlIU8RjEQ"

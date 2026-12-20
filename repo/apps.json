@@ -20,10 +20,19 @@
       "screenshotURLs": [],
       "versions": [
         {
-          "version": "2.6.1",
+          "version": "2.6.2",
+          "date": "2026-12-20",
+          "localizedDescription": "• PosterBoard: fixed wallpapers getting stuck on apply — descriptors that ship Apple suggestion metadata are no longer re-randomized, so the modern Posters provider (com.apple.Posters.CollectionsPosterApp) can resolve them on iOS 26\n• Reset now also clears PosterBoard's render staging, so a device that was already stuck opens normally again after a reset\n• MobileGestalt: toggles now stay on after a reboot — the app reads the live value, so flags that are already active no longer show as off\n• MobileGestalt: fixed several mis-mapped keys (parallax, Siri mode, generative models, model & hardware identifiers)\n• MobileGestalt is now greyed out on iOS 26, where the override isn't reliable across reboots (still available on iOS 27 – 27.3 b1)\n• Liquid Glass: removed keys that did nothing (Outer Refraction, non-assertion disable-all-specular, clear-glass & dock shadow removers); kept the specular-highlight and search-field shadow toggles\n• Disable Liquid Glass and Solarium Fallback are now limited to iOS 26 and hidden on iOS 27, where they cause visual glitches\n• System Tweaks: every remaining toggle now writes to the global preferences domain (no SpringBoard-domain writes) for better iOS 27 compatibility\n• Trimmed the experimental Control Center icon-layout sliders (kept icon font size)\n• Added Armenian — now 13 languages with full parity",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/2.6.2/Samae-v2.6.2.ipa",
+          "size": 6802289,
+          "minOSVersion": "26.0",
+          "maxOSVersion": "27.9"
+        },
+        {
+          "version": "2.6",
           "date": "2026-12-18",
           "localizedDescription": "• OTA Update blocker: prevents iOS from offering OTA updates (prefs plists + MobileGestalt internal flags on supported iOS)\n• MobileGestalt — major expansion: 35 capability flags (Display, Device, Intelligence, iPadOS, Advanced) including Enable iPadOS UI, Store Demo Mode, Apple Intelligence, Photos Clean Up, Audio Intelligence, HDR Photo Display, Audio Mix, Spatial FaceTime Audio and more\n• MobileGestalt — automatic backup before the first change, with one-tap Restore\n• Region & model picker: switch RegionCode (US/HK/JP/CN/TW/UK/CA) and spoof model identifier + model A-number\n• Liquid Glass: new live preview, iOS 27 compatibility warning, and 5 extra Solarium switches (Disable Liquid Glass, Fallback, Outer Refraction, HDR, build-check)\n• Status bar: new 'Override network type' toggle so renaming the carrier no longer replaces your real 5G/LTE indicator\n• Screen Time: moves ScreenTimeAgent.plist AND com.apple.ScreenTimeAgent.plist aside to .bak, with in-place Restore\n• New Demo Mode group in System Tweaks (SpringBoard + com.apple.demo-settings keys + MobileGestalt flag) with a visible danger warning\n• Icon Themes: cleaner Theme source editor with a large Load button, pill paste, URL card and quiet 'Reset to default source' link\n• App theming: custom card color / opacity now shows behind every row in the Tools list on iOS 26+\n• App Group entitlement wired into both app and widget for reliable MCM class-7 token minting\n• Full parity across all 10 languages",
-          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/2.6.1/Samae-v2.6.1.ipa",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/2.6/Samae-v2.6.ipa",
           "size": 6802289,
           "minOSVersion": "26.0",
           "maxOSVersion": "27.9"
@@ -47,13 +56,23 @@
   "news": [
     {
       "appID": "com.hitori.samae",
-      "title": "Samae 2.6.1 is out ✨",
-      "identifier": "samae-2.6.1",
+      "title": "Samae 2.6.2 is out ✨",
+      "identifier": "samae-2.6.2",
+      "caption": "PosterBoard stuck-on-apply fix with reset recovery, MobileGestalt now persists across reboots and is greyed out on iOS 26, Liquid Glass cleanup with two keys limited to iOS 26, all System Tweaks moved to the global preferences domain, and Armenian added (13 languages).",
+      "date": "2026-12-20",
+      "tintColor": "C9A227",
+      "notify": true,
+      "url": "https://github.com/Mikasa-san/Samae/releases/tag/2.6.2"
+    },
+    {
+      "appID": "com.hitori.samae",
+      "title": "Samae 2.6 is out ✨",
+      "identifier": "samae-2.6",
       "caption": "OTA update blocker, MobileGestalt — 35 capability flags with backup/restore, Enable iPadOS UI and Store Demo Mode, Liquid Glass live preview + 5 new Solarium keys, status-bar network-type fix, Screen Time .bak for both plists, new Demo Mode group, Icon Themes source editor, and a Tools-view theming fix.",
       "date": "2026-12-18",
       "tintColor": "C9A227",
       "notify": true,
-      "url": "https://github.com/Mikasa-san/Samae/releases/tag/2.6.1"
+      "url": "https://github.com/Mikasa-san/Samae/releases/tag/2.6"
     },
     {
       "appID": "com.hitori.samae",

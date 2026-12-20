@@ -16,6 +16,12 @@ final class MGModel: ObservableObject {
     @Published var aiSpoofID = ""
     @Published var productVersion = ""
     @Published var buildVersion = ""
+    @Published var artworkSubtype = 0
+    @Published var currentSubtype = 0
+    @Published var originalSubtype = 0
+    @Published var hasArtwork = false
+    @Published var isiPhone = false
+    private var loadedArtwork: [String: Any] = [:]
     @Published var expEnabled: [String: Bool] = [:]
     @Published var search = ""
     @Published var busy = false
@@ -63,6 +69,19 @@ final class MGModel: ObservableObject {
         modelNumber = extra[MobileGestalt.modelNumber] as? String ?? ""
         productVersion = extra[MobileGestalt.productVersion] as? String ?? ""
         buildVersion = extra[MobileGestalt.buildVersion] as? String ?? ""
+        // Device artwork subtype (ArtworkDeviceSubType, nested in ArtworkTraits).
+        if let art = extra[MobileGestalt.artwork] as? [String: Any] {
+            loadedArtwork = art
+            currentSubtype = (art[MobileGestalt.artworkSubTypeKey] as? NSNumber)?.intValue ?? 0
+            hasArtwork = true
+        } else {
+            loadedArtwork = [:]
+            currentSubtype = 0
+            hasArtwork = false
+        }
+        artworkSubtype = currentSubtype
+        originalSubtype = ((originalExtra[MobileGestalt.artwork] as? [String: Any])?[MobileGestalt.artworkSubTypeKey] as? NSNumber)?.intValue ?? currentSubtype
+        isiPhone = (extra[MobileGestalt.deviceClass] as? String ?? "iPhone").contains("iPhone")
         let hw = extra[MobileGestalt.hwModel] as? String ?? ""
         aiSpoofID = MobileGestalt.aiSpoofPresets.first(where: { !$0.hw.isEmpty && $0.hw == hw })?.id ?? ""
         hasBackup = MobileGestaltStore.hasBackup
@@ -74,6 +93,8 @@ final class MGModel: ObservableObject {
         busy = true; log = []
         let en = enabled, rid = regionID, pt = prodType, mn = modelNumber
         let aiID = aiSpoofID, pvIn = productVersion, bvIn = buildVersion
+        let subtype = artworkSubtype, curSubtype = currentSubtype
+        let artBase = loadedArtwork, haveArt = hasArtwork
         let loaded = loadedEnabled
         let enExp = expEnabled
         let loadedExpSnap = loadedExp
@@ -140,6 +161,13 @@ final class MGModel: ObservableObject {
                 }
                 if !pt.isEmpty { set[MobileGestalt.prodType] = pt }
                 if !mn.isEmpty { set[MobileGestalt.modelNumber] = mn }
+                // Device artwork subtype: rewrite only ArtworkDeviceSubType inside
+                // the existing ArtworkTraits dictionary, preserving its other keys.
+                if haveArt, subtype != curSubtype {
+                    var art = artBase
+                    art[MobileGestalt.artworkSubTypeKey] = NSNumber(value: subtype)
+                    set[MobileGestalt.artwork] = art
+                }
                 // AI device spoof overrides ProductType and adds Hardware/CPU/Regulatory.
                 if let ai = MobileGestalt.aiSpoofPresets.first(where: { $0.id == aiID }), !ai.product.isEmpty {
                     set[MobileGestalt.prodType] = ai.product
@@ -310,6 +338,31 @@ struct MobileGestaltTool: View {
                     .font(.footnote)
             }
             .themedCard()
+
+            if model.isiPhone, model.hasArtwork {
+                Section {
+                    Picker(L("Device artwork (subtype)"), selection: $model.artworkSubtype) {
+                        Text("\(L("Original")) (\(model.originalSubtype))").tag(model.originalSubtype)
+                        if model.currentSubtype != model.originalSubtype,
+                           !MobileGestalt.subtypePresets.contains(where: { $0.id == model.currentSubtype }) {
+                            Text("\(L("Current")) (\(model.currentSubtype))").tag(model.currentSubtype)
+                        }
+                        ForEach(MobileGestalt.subtypePresets.filter {
+                            $0.minMajor <= ProcessInfo.processInfo.operatingSystemVersion.majorVersion
+                                && $0.id != model.originalSubtype
+                        }) { p in
+                            Text(p.label).tag(p.id)
+                        }
+                    }
+                    .disabled(model.busy || !model.loaded)
+                } header: {
+                    Text(L("Device artwork"))
+                } footer: {
+                    Text(L("Spoofs ArtworkDeviceSubType inside the ArtworkTraits dictionary to relocate the Dynamic Island or change the device's artwork. iPhone only. A full power-off restart is required."))
+                        .font(.footnote)
+                }
+                .themedCard()
+            }
 
             Section {
                 Picker(L("AI device spoof"), selection: $model.aiSpoofID) {
