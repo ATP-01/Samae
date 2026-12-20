@@ -1511,3 +1511,15 @@
 "Border opacity of unfocused Liquid Glass floating content (default 0.05)." = "अनफ़ोकस्ड Liquid Glass फ़्लोटिंग कंटेंट बॉर्डर अपारदर्शिता (डिफ़ॉल्ट 0.05)।";
 "Specular-highlight opacity of focused Liquid Glass floating content (default 0.1)." = "फ़ोकस्ड Liquid Glass फ़्लोटिंग कंटेंट स्पेक्युलर हाइलाइट अपारदर्शिता (डिफ़ॉल्ट 0.1)।";
 "Value: %.2f" = "मान: %.2f";
+"Glass background fills" = "ग्लास बैकग्राउंड फ़िल";
+"Debug glass background fills" = "ग्लास बैकग्राउंड फ़िल डिबग करें";
+"Glass unfocused border width" = "अनफ़ोकस्ड ग्लास बॉर्डर चौड़ाई";
+"Glass rotation strength" = "ग्लास रोटेशन ताकत";
+"Glass translation strength" = "ग्लास ट्रांसलेशन ताकत";
+"Glass transform mode" = "ग्लास ट्रांसफ़ॉर्म मोड";
+"Enables the Liquid Glass floating-content background fills." = "Liquid Glass फ़्लोटिंग कंटेंट बैकग्राउंड फ़िल सक्षम करता है।";
+"Tints glass background fills with debug colors (internal diagnostics)." = "ग्लास बैकग्राउंड फ़िल को डिबग रंगों से रंगता है (आंतरिक डायग्नोस्टिक्स)।";
+"Border width of unfocused Liquid Glass floating content (default 1.0)." = "अनफ़ोकस्ड Liquid Glass फ़्लोटिंग कंटेंट की बॉर्डर चौड़ाई (डिफ़ॉल्ट 1.0)।";
+"Strength of the Liquid Glass floating-content rotation effect (default 0.1)." = "Liquid Glass फ़्लोटिंग कंटेंट रोटेशन प्रभाव की ताकत (डिफ़ॉल्ट 0.1)।";
+"Strength of the Liquid Glass floating-content translation effect (default 2.0)." = "Liquid Glass फ़्लोटिंग कंटेंट ट्रांसलेशन प्रभाव की ताकत (डिफ़ॉल्ट 2.0)।";
+"Transform-scaling mode for Liquid Glass floating content (1–3, default 3)." = "Liquid Glass फ़्लोटिंग कंटेंट का ट्रांसफ़ॉर्म-स्केलिंग मोड (1–3, डिफ़ॉल्ट 3)।";

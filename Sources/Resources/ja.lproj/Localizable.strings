@@ -1511,3 +1511,15 @@
 "Border opacity of unfocused Liquid Glass floating content (default 0.05)." = "非フォーカスのLiquid Glassフローティングコンテンツの境界不透明度（デフォルト0.05）。";
 "Specular-highlight opacity of focused Liquid Glass floating content (default 0.1)." = "フォーカスされたLiquid Glassフローティングコンテンツの鏡面ハイライト不透明度（デフォルト0.1）。";
 "Value: %.2f" = "値：%.2f";
+"Glass background fills" = "ガラスの背景フィル";
+"Debug glass background fills" = "ガラスの背景フィルをデバッグ";
+"Glass unfocused border width" = "非フォーカスのガラス境界幅";
+"Glass rotation strength" = "ガラスの回転強度";
+"Glass translation strength" = "ガラスの移動強度";
+"Glass transform mode" = "ガラスの変形モード";
+"Enables the Liquid Glass floating-content background fills." = "Liquid Glassフローティングコンテンツの背景フィルを有効にします。";
+"Tints glass background fills with debug colors (internal diagnostics)." = "背景フィルをデバッグ色で着色します（内部診断）。";
+"Border width of unfocused Liquid Glass floating content (default 1.0)." = "非フォーカスのLiquid Glassフローティングコンテンツの境界幅（デフォルト1.0）。";
+"Strength of the Liquid Glass floating-content rotation effect (default 0.1)." = "Liquid Glassフローティングコンテンツの回転効果の強度（デフォルト0.1）。";
+"Strength of the Liquid Glass floating-content translation effect (default 2.0)." = "Liquid Glassフローティングコンテンツの移動効果の強度（デフォルト2.0）。";
+"Transform-scaling mode for Liquid Glass floating content (1–3, default 3)." = "Liquid Glassフローティングコンテンツの変形スケーリングモード（1〜3、デフォルト3）。";

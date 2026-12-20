@@ -1633,3 +1633,15 @@
 "Border opacity of unfocused Liquid Glass floating content (default 0.05)." = "Opacity ng border ng unfocused na Liquid Glass floating content (default 0.05).";
 "Specular-highlight opacity of focused Liquid Glass floating content (default 0.1)." = "Opacity ng specular highlight ng focused na Liquid Glass floating content (default 0.1).";
 "Value: %.2f" = "Halaga: %.2f";
+"Glass background fills" = "Mga background fill ng glass";
+"Debug glass background fills" = "I-debug ang mga background fill ng glass";
+"Glass unfocused border width" = "Lapad ng border ng unfocused na glass";
+"Glass rotation strength" = "Lakas ng rotation ng glass";
+"Glass translation strength" = "Lakas ng translation ng glass";
+"Glass transform mode" = "Transform mode ng glass";
+"Enables the Liquid Glass floating-content background fills." = "Ino-enable ang mga background fill ng Liquid Glass floating content.";
+"Tints glass background fills with debug colors (internal diagnostics)." = "Kinukulayan ang mga background fill ng debug colors (internal diagnostics).";
+"Border width of unfocused Liquid Glass floating content (default 1.0)." = "Lapad ng border ng unfocused na Liquid Glass floating content (default 1.0).";
+"Strength of the Liquid Glass floating-content rotation effect (default 0.1)." = "Lakas ng rotation effect ng Liquid Glass floating content (default 0.1).";
+"Strength of the Liquid Glass floating-content translation effect (default 2.0)." = "Lakas ng translation effect ng Liquid Glass floating content (default 2.0).";
+"Transform-scaling mode for Liquid Glass floating content (1–3, default 3)." = "Transform-scaling mode ng Liquid Glass floating content (1–3, default 3).";

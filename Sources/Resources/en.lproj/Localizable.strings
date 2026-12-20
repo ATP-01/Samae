@@ -1633,3 +1633,15 @@
 "Border opacity of unfocused Liquid Glass floating content (default 0.05)." = "Border opacity of unfocused Liquid Glass floating content (default 0.05).";
 "Specular-highlight opacity of focused Liquid Glass floating content (default 0.1)." = "Specular-highlight opacity of focused Liquid Glass floating content (default 0.1).";
 "Value: %.2f" = "Value: %.2f";
+"Glass background fills" = "Glass background fills";
+"Debug glass background fills" = "Debug glass background fills";
+"Glass unfocused border width" = "Glass unfocused border width";
+"Glass rotation strength" = "Glass rotation strength";
+"Glass translation strength" = "Glass translation strength";
+"Glass transform mode" = "Glass transform mode";
+"Enables the Liquid Glass floating-content background fills." = "Enables the Liquid Glass floating-content background fills.";
+"Tints glass background fills with debug colors (internal diagnostics)." = "Tints glass background fills with debug colors (internal diagnostics).";
+"Border width of unfocused Liquid Glass floating content (default 1.0)." = "Border width of unfocused Liquid Glass floating content (default 1.0).";
+"Strength of the Liquid Glass floating-content rotation effect (default 0.1)." = "Strength of the Liquid Glass floating-content rotation effect (default 0.1).";
+"Strength of the Liquid Glass floating-content translation effect (default 2.0)." = "Strength of the Liquid Glass floating-content translation effect (default 2.0).";
+"Transform-scaling mode for Liquid Glass floating content (1–3, default 3)." = "Transform-scaling mode for Liquid Glass floating content (1–3, default 3).";

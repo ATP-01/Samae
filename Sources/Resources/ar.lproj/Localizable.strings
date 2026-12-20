@@ -1581,3 +1581,15 @@
 "Border opacity of unfocused Liquid Glass floating content (default 0.05)." = "عتامة حدود المحتوى الزجاجي العائم غير المركّز (الافتراضي 0.05).";
 "Specular-highlight opacity of focused Liquid Glass floating content (default 0.1)." = "عتامة الإبراز اللمعي للمحتوى الزجاجي العائم المركّز (الافتراضي 0.1).";
 "Value: %.2f" = "القيمة: %.2f";
+"Glass background fills" = "تعبئة خلفية الزجاج";
+"Debug glass background fills" = "تصحيح تعبئة خلفية الزجاج";
+"Glass unfocused border width" = "عرض حدود الزجاج غير المركّز";
+"Glass rotation strength" = "قوة دوران الزجاج";
+"Glass translation strength" = "قوة إزاحة الزجاج";
+"Glass transform mode" = "وضع تحويل الزجاج";
+"Enables the Liquid Glass floating-content background fills." = "يفعّل تعبئات خلفية محتوى Liquid Glass العائم.";
+"Tints glass background fills with debug colors (internal diagnostics)." = "يلوّن تعبئات خلفية الزجاج بألوان تصحيح (تشخيص داخلي).";
+"Border width of unfocused Liquid Glass floating content (default 1.0)." = "عرض حدود محتوى Liquid Glass العائم غير المركّز (الافتراضي 1.0).";
+"Strength of the Liquid Glass floating-content rotation effect (default 0.1)." = "قوة تأثير دوران محتوى Liquid Glass العائم (الافتراضي 0.1).";
+"Strength of the Liquid Glass floating-content translation effect (default 2.0)." = "قوة تأثير إزاحة محتوى Liquid Glass العائم (الافتراضي 2.0).";
+"Transform-scaling mode for Liquid Glass floating content (1–3, default 3)." = "وضع تحجيم تحويل محتوى Liquid Glass العائم (1–3، الافتراضي 3).";

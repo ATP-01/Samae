@@ -1511,3 +1511,15 @@
 "Border opacity of unfocused Liquid Glass floating content (default 0.05)." = "Непрозрачность границы несфокусированного плавающего стеклянного контента (по умолчанию 0.05).";
 "Specular-highlight opacity of focused Liquid Glass floating content (default 0.1)." = "Непрозрачность бликов сфокусированного плавающего стеклянного контента (по умолчанию 0.1).";
 "Value: %.2f" = "Значение: %.2f";
+"Glass background fills" = "Заливки фона стекла";
+"Debug glass background fills" = "Отладка заливок фона стекла";
+"Glass unfocused border width" = "Ширина границы несфокусированного стекла";
+"Glass rotation strength" = "Сила вращения стекла";
+"Glass translation strength" = "Сила смещения стекла";
+"Glass transform mode" = "Режим трансформации стекла";
+"Enables the Liquid Glass floating-content background fills." = "Включает заливки фона плавающего контента Liquid Glass.";
+"Tints glass background fills with debug colors (internal diagnostics)." = "Окрашивает заливки фона отладочными цветами (внутренняя диагностика).";
+"Border width of unfocused Liquid Glass floating content (default 1.0)." = "Ширина границы несфокусированного плавающего контента Liquid Glass (по умолчанию 1.0).";
+"Strength of the Liquid Glass floating-content rotation effect (default 0.1)." = "Сила эффекта вращения плавающего контента Liquid Glass (по умолчанию 0.1).";
+"Strength of the Liquid Glass floating-content translation effect (default 2.0)." = "Сила эффекта смещения плавающего контента Liquid Glass (по умолчанию 2.0).";
+"Transform-scaling mode for Liquid Glass floating content (1–3, default 3)." = "Режим масштабирования трансформации плавающего контента Liquid Glass (1–3, по умолчанию 3).";

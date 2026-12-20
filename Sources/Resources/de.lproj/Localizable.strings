@@ -1511,3 +1511,15 @@
 "Border opacity of unfocused Liquid Glass floating content (default 0.05)." = "Randdeckkraft des unfokussierten schwebenden Glasinhalts (Standard 0.05).";
 "Specular-highlight opacity of focused Liquid Glass floating content (default 0.1)." = "Glanzlicht-Deckkraft des fokussierten schwebenden Glasinhalts (Standard 0.1).";
 "Value: %.2f" = "Wert: %.2f";
+"Glass background fills" = "Glas-Hintergrundfüllungen";
+"Debug glass background fills" = "Glas-Hintergrundfüllungen debuggen";
+"Glass unfocused border width" = "Randbreite des unfokussierten Glases";
+"Glass rotation strength" = "Glas-Rotationsstärke";
+"Glass translation strength" = "Glas-Verschiebungsstärke";
+"Glass transform mode" = "Glas-Transformationsmodus";
+"Enables the Liquid Glass floating-content background fills." = "Aktiviert die Hintergrundfüllungen des schwebenden Liquid-Glass-Inhalts.";
+"Tints glass background fills with debug colors (internal diagnostics)." = "Färbt Hintergrundfüllungen mit Debug-Farben (interne Diagnose).";
+"Border width of unfocused Liquid Glass floating content (default 1.0)." = "Randbreite des unfokussierten schwebenden Liquid-Glass-Inhalts (Standard 1.0).";
+"Strength of the Liquid Glass floating-content rotation effect (default 0.1)." = "Stärke des Rotationseffekts des schwebenden Liquid-Glass-Inhalts (Standard 0.1).";
+"Strength of the Liquid Glass floating-content translation effect (default 2.0)." = "Stärke des Verschiebungseffekts des schwebenden Liquid-Glass-Inhalts (Standard 2.0).";
+"Transform-scaling mode for Liquid Glass floating content (1–3, default 3)." = "Transformations-Skalierungsmodus des schwebenden Liquid-Glass-Inhalts (1–3, Standard 3).";

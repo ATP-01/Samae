@@ -1625,3 +1625,15 @@
 "Border opacity of unfocused Liquid Glass floating content (default 0.05)." = "未聚焦 Liquid Glass 浮动内容的边框不透明度（默认 0.05）。";
 "Specular-highlight opacity of focused Liquid Glass floating content (default 0.1)." = "聚焦 Liquid Glass 浮动内容的镜面高光不透明度（默认 0.1）。";
 "Value: %.2f" = "值：%.2f";
+"Glass background fills" = "玻璃背景填充";
+"Debug glass background fills" = "调试玻璃背景填充";
+"Glass unfocused border width" = "未聚焦玻璃边框宽度";
+"Glass rotation strength" = "玻璃旋转强度";
+"Glass translation strength" = "玻璃平移强度";
+"Glass transform mode" = "玻璃变换模式";
+"Enables the Liquid Glass floating-content background fills." = "启用 Liquid Glass 浮动内容的背景填充。";
+"Tints glass background fills with debug colors (internal diagnostics)." = "用调试颜色为背景填充着色（内部诊断）。";
+"Border width of unfocused Liquid Glass floating content (default 1.0)." = "未聚焦 Liquid Glass 浮动内容的边框宽度（默认 1.0）。";
+"Strength of the Liquid Glass floating-content rotation effect (default 0.1)." = "Liquid Glass 浮动内容旋转效果的强度（默认 0.1）。";
+"Strength of the Liquid Glass floating-content translation effect (default 2.0)." = "Liquid Glass 浮动内容平移效果的强度（默认 2.0）。";
+"Transform-scaling mode for Liquid Glass floating content (1–3, default 3)." = "Liquid Glass 浮动内容的变换缩放模式（1–3，默认 3）。";
