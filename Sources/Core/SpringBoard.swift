@@ -359,6 +359,10 @@ enum SBCatalog {
         SBTweak(key: "SBStatusBarSingleTapOpensControlCenter", domain: .globalPreferences, group: "Experimental",
                 titleKey: "Single-tap status bar opens Control Center",
                 detailKey: "Opens Control Center with a single tap on the status bar instead of a swipe."),
+        SBTweak(key: "CornerPocket", domain: .springboard, group: "Experimental",
+                titleKey: "Corner Pocket",
+                detailKey: "Writes the undocumented CornerPocket flag to SpringBoard as a dictionary ({ Enabled = true }). Experimental — test whether it has any effect on your build. Force-restart after applying.",
+                onValue: ["Enabled": true]),
         // Developer
         SBTweak(key: "BKDigitizerVisualizeTouches", domain: .backboardd, group: "Developer",
                 titleKey: "Visualize touches",
