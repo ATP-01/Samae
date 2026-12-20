@@ -1263,6 +1263,7 @@
 /* Passcode Lock Screen preview */
 "Lock Screen preview" = "Preview ng Lock Screen";
 "Enter Passcode" = "Ilagay ang Passcode";
+"Emergency" = "Emergency";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "Tinatantya lang — ang sariling wallpaper at blur ng device mo ang gagamitin sa totoong Lock Screen.";
 
 /* Passcode per-key picker */

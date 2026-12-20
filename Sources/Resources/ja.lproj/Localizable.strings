@@ -1141,6 +1141,7 @@
 /* Passcode Lock Screen preview */
 "Lock Screen preview" = "ロック画面プレビュー";
 "Enter Passcode" = "パスコードを入力";
+"Emergency" = "緊急";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "参考表示です — 実際のロック画面ではお使いのデバイスの壁紙とぼかしが適用されます。";
 
 /* Passcode per-key picker */

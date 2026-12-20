@@ -1141,6 +1141,7 @@
 /* Passcode Lock Screen preview */
 "Lock Screen preview" = "Aperçu de l'écran verrouillé";
 "Enter Passcode" = "Saisir le code";
+"Emergency" = "Urgence";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "Approximatif — le fond d'écran et le flou de votre appareil s'appliquent sur le vrai écran verrouillé.";
 
 /* Passcode per-key picker */

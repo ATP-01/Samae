@@ -843,41 +843,34 @@ private struct PasscodeLockPreview: View {
     let images: [Int: Data]     // digit -> image data
     var zoom: CGFloat = 1
 
-    private let keySize: CGFloat = 68
+    private let keySize: CGFloat = 70
     private let letters: [Int: String] =
         [2: "ABC", 3: "DEF", 4: "GHI", 5: "JKL", 6: "MNO", 7: "PQRS", 8: "TUV", 9: "WXYZ", 0: "+"]
     private var rows: [[Int]] { [[1, 2, 3], [4, 5, 6], [7, 8, 9], [-1, 0, -2]] }
 
     var body: some View {
         VStack(spacing: 0) {
-            VStack(spacing: 2) {
-                Image(systemName: "lock.fill")
-                    .font(.title3)
-                    .foregroundStyle(.white.opacity(0.9))
-                Text(verbatim: "9:41")
-                    .font(.system(size: 66, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white)
-            }
-            .padding(.top, 26)
+            dynamicIsland
+                .padding(.top, 12)
 
-            Spacer(minLength: 18)
+            Spacer(minLength: 20)
 
             Text(L("Enter Passcode"))
-                .font(.callout)
-                .foregroundStyle(.white.opacity(0.9))
-            HStack(spacing: 18) {
+                .font(.title3)
+                .foregroundStyle(.white)
+            HStack(spacing: 20) {
                 ForEach(0..<6, id: \.self) { _ in
-                    Circle().strokeBorder(.white.opacity(0.85), lineWidth: 1.5)
+                    Circle().strokeBorder(.white.opacity(0.95), lineWidth: 1.5)
                         .frame(width: 13, height: 13)
                 }
             }
-            .padding(.top, 14)
+            .padding(.top, 16)
 
-            Spacer(minLength: 22)
+            Spacer(minLength: 26)
 
-            VStack(spacing: 16) {
+            VStack(spacing: 17) {
                 ForEach(rows, id: \.self) { row in
-                    HStack(spacing: 20) {
+                    HStack(spacing: 22) {
                         ForEach(row, id: \.self) { d in
                             if d < 0 {
                                 Color.clear.frame(width: keySize, height: keySize)
@@ -888,44 +881,108 @@ private struct PasscodeLockPreview: View {
                     }
                 }
             }
-            .padding(.bottom, 28)
+
+            Spacer(minLength: 22)
+
+            HStack {
+                Text(L("Emergency"))
+                Spacer()
+                Text(L("Cancel"))
+            }
+            .font(.callout)
+            .foregroundStyle(.white)
+            .padding(.horizontal, 26)
+            .padding(.bottom, 20)
         }
         .frame(maxWidth: .infinity)
-        .background(
-            LinearGradient(colors: [Color(red: 0.11, green: 0.12, blue: 0.17),
-                                    Color(red: 0.04, green: 0.05, blue: 0.09)],
-                           startPoint: .top, endPoint: .bottom)
-        )
+        .background(previewWallpaper)
         .clipShape(RoundedRectangle(cornerRadius: 40, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 40, style: .continuous)
             .strokeBorder(.white.opacity(0.08), lineWidth: 1))
         .frame(maxWidth: 300)
     }
 
-    @ViewBuilder private func keyView(_ d: Int) -> some View {
-        ZStack {
-            if let data = images[d], let image = UIImage(data: data) {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .scaleEffect(zoom)
-            } else {
-                Circle().fill(.white.opacity(0.18))
-                VStack(spacing: 1) {
-                    Text(verbatim: String(d))
-                        .font(.system(size: 32, weight: .regular, design: .rounded))
+    // Night-wallpaper-ish backdrop so the glass keys read as glass. The real
+    // Lock Screen shows the device's own wallpaper and blur.
+    private var previewWallpaper: some View {
+        LinearGradient(
+            colors: [Color(red: 0.13, green: 0.16, blue: 0.24),
+                     Color(red: 0.07, green: 0.09, blue: 0.15),
+                     Color(red: 0.03, green: 0.04, blue: 0.08)],
+            startPoint: .top, endPoint: .bottom)
+    }
+
+    private var dynamicIsland: some View {
+        Capsule(style: .continuous)
+            .fill(.black)
+            .frame(width: 128, height: 34)
+            .overlay(
+                HStack {
+                    Image(systemName: "lock.fill")
+                        .font(.footnote)
                         .foregroundStyle(.white)
-                    if d != 0, let l = letters[d] {
-                        Text(verbatim: l)
-                            .font(.system(size: 10, weight: .semibold))
-                            .tracking(1.5)
-                            .foregroundStyle(.white.opacity(0.9))
+                    Spacer()
+                    Image(systemName: "faceid")
+                        .font(.body)
+                        .foregroundStyle(.green)
+                }
+                .padding(.horizontal, 12)
+            )
+    }
+
+    // Liquid-glass key bubble: frosted translucent circle, bright specular rim,
+    // top highlight and soft shadow — matching the real passcode keys.
+    private var glassBubble: some View {
+        Circle()
+            .fill(.ultraThinMaterial)
+            .overlay(Circle().fill(.white.opacity(0.05)))
+            .overlay(
+                Circle().strokeBorder(
+                    LinearGradient(colors: [.white.opacity(0.9),
+                                            .white.opacity(0.18),
+                                            .white.opacity(0.4)],
+                                   startPoint: .top, endPoint: .bottom),
+                    lineWidth: 1.2)
+            )
+            .overlay(
+                Ellipse()
+                    .fill(.white.opacity(0.22))
+                    .frame(width: keySize * 0.5, height: keySize * 0.28)
+                    .blur(radius: 6)
+                    .offset(y: -keySize * 0.22)
+                    .blendMode(.plusLighter)
+            )
+            .shadow(color: .black.opacity(0.35), radius: 6, y: 3)
+    }
+
+    @ViewBuilder private func keyView(_ d: Int) -> some View {
+        glassBubble
+            .overlay(
+                Group {
+                    if let data = images[d], let image = UIImage(data: data) {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFit()
+                            .scaleEffect(zoom)
+                            .padding(keySize * 0.06)
+                    } else {
+                        VStack(spacing: 1) {
+                            Text(verbatim: String(d))
+                                .font(.system(size: 32, weight: .regular, design: .rounded))
+                                .foregroundStyle(.white)
+                            if d != 0, let l = letters[d] {
+                                Text(verbatim: l)
+                                    .font(.system(size: 10, weight: .semibold))
+                                    .tracking(1.5)
+                                    .foregroundStyle(.white.opacity(0.9))
+                            }
+                        }
                     }
                 }
-            }
-        }
-        .frame(width: keySize, height: keySize)
-        .clipShape(Circle())
+                .frame(width: keySize, height: keySize)
+                .clipShape(Circle())
+            )
+            .frame(width: keySize, height: keySize)
     }
 }
 

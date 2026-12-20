@@ -1211,6 +1211,7 @@
 /* Passcode Lock Screen preview */
 "Lock Screen preview" = "معاينة شاشة القفل";
 "Enter Passcode" = "أدخل رمز الدخول";
+"Emergency" = "الطوارئ";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "تقريبي — تُطبَّق خلفية جهازك وتأثير الضبابية على شاشة القفل الفعلية.";
 
 /* Passcode per-key picker */

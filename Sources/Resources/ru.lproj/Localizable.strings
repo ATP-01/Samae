@@ -1141,6 +1141,7 @@
 /* Passcode Lock Screen preview */
 "Lock Screen preview" = "Предпросмотр экрана блокировки";
 "Enter Passcode" = "Введите код-пароль";
+"Emergency" = "Экстренный вызов";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "Приблизительно — на реальном экране блокировки применяются обои и размытие вашего устройства.";
 
 /* Passcode per-key picker */

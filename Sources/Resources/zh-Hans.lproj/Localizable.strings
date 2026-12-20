@@ -1255,6 +1255,7 @@
 /* Passcode Lock Screen preview */
 "Lock Screen preview" = "锁定屏幕预览";
 "Enter Passcode" = "输入密码";
+"Emergency" = "紧急";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "仅为近似效果 — 实际锁定屏幕会使用你设备自己的墙纸和模糊效果。";
 
 /* Passcode per-key picker */

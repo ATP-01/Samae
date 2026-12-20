@@ -1141,6 +1141,7 @@
 /* Passcode Lock Screen preview */
 "Lock Screen preview" = "Sperrbildschirm-Vorschau";
 "Enter Passcode" = "Code eingeben";
+"Emergency" = "Notruf";
 "Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "Näherung — auf dem echten Sperrbildschirm gelten das Hintergrundbild und der Weichzeichner deines Geräts.";
 
 /* Passcode per-key picker */
