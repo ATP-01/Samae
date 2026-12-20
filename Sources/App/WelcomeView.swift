@@ -11,6 +11,7 @@ struct WelcomeView: View {
     let onContinue: () -> Void
 
     var body: some View {
+        let theme = AppThemeStore.theme(for: themeID)
         NavigationStack {
             List {
                 Section {
@@ -26,12 +27,38 @@ struct WelcomeView: View {
                 .themedCard()
 
                 Section(L("What it does")) {
-                    featureRow("creditcard", L("Wallet Card Face"),
-                               L("Replace the artwork on your Wallet passes with your own image."))
-                    featureRow("switch.2", L("SpringBoard Tweaks"),
-                               L("Flip hidden SpringBoard preferences, such as always showing the Dynamic Island in screenshots."))
-                    featureRow("phone.badge.waveform", L("Call Recording Tones"),
-                               L("Silence the call-recording disclosure tones, with a one-tap restore."))
+                    featureRow("creditcard", .green, L("Wallet Card Face"),
+                               L("Replace pass artwork"))
+                    featureRow("switch.2", .indigo, L("System Tweaks"),
+                               L("Hidden preference toggles"))
+                    featureRow("square.on.square.dashed", .blue, L("UIKit"),
+                               L("Private UIKit keys, per-app or global"))
+                    featureRow("circle.hexagongrid.fill", .pink, L("Liquid Glass"),
+                               L("Glass switches for the system and X"))
+                    featureRow("app.badge.checkmark", .pink, L("Icon Themes"),
+                               L("Theme your app icons & auto-hide originals"))
+                    featureRow("app.badge", .red, L("App Badges"),
+                               L("Customize or clear Home Screen red badges"))
+                    featureRow("cellularbars", .blue, L("Status Bar"),
+                               L("Carrier, battery and bars (dual-SIM)"))
+                    featureRow("photo.on.rectangle.angled", .cyan, L("Wallpapers"),
+                               L("Apply PosterBoard .tendies packs"))
+                    featureRow("rectangle.ratio.3.to.4", .indigo, L("Change Resolution"),
+                               L("Set a custom render resolution"))
+                    featureRow("photo.on.rectangle", .pink, L("App Launch Images"),
+                               L("Replace per-app launch artwork"))
+                    featureRow("speaker.wave.2", .teal, L("App Sound Files"),
+                               L("Replace per-app bundled sounds"))
+                    featureRow("phone.badge.waveform", .orange, L("Call Recording Tones"),
+                               L("Silence the disclosure beeps"))
+                    featureRow("cpu", .mint, L("MobileGestalt"),
+                               L("Device capability flags (iOS 26 – 27.3 b1)"))
+                    featureRow("arrow.down.circle.dotted", .orange, L("OTA Update"),
+                               L("Block or restore iOS software updates"))
+                    featureRow("sparkles", .mint, L("Cleaner"),
+                               L("Free app caches and logs"))
+                    featureRow("checklist", .gray, L("Configuration Profiles"),
+                               L("Edit restriction & supervision switches"))
                 }
                 .themedCard()
 
@@ -54,26 +81,34 @@ struct WelcomeView: View {
             }
             .navigationTitle(L("Welcome"))
             .navigationBarTitleDisplayMode(.inline)
-        .themedScreenBackground(themeID)
+            .themedScreenBackground(themeID)
+            .toolbarBackground(.visible, for: .navigationBar)
             .safeAreaInset(edge: .bottom) {
                 Button(action: onContinue) {
-                    Text(L("Continue")).fontWeight(.semibold).frame(maxWidth: .infinity)
+                    Text(L("Continue"))
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 52)
+                        .samaeGlassCapsule(interactive: true, tint: theme.accent)
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .padding()
-                .background(.regularMaterial)
+                .buttonStyle(.plain)
+                .padding(.horizontal)
+                .padding(.vertical, 10)
+                .background(.ultraThinMaterial)
             }
         }
+        .tint(theme.accent)
         .interactiveDismissDisabled()
     }
 
-    private func featureRow(_ icon: String, _ title: String, _ detail: String) -> some View {
+    private func featureRow(_ icon: String, _ tint: Color, _ title: String, _ detail: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
-                .font(.title3)
-                .foregroundStyle(.blue)
-                .frame(width: 26)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(tint)
+                .frame(width: 30, height: 30)
+                .samaeGlassSurface(cornerRadius: 8, tint: tint.opacity(0.35))
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.subheadline.weight(.medium))
                 Text(detail).font(.footnote).foregroundStyle(.secondary)

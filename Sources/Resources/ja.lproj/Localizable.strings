@@ -1562,3 +1562,57 @@
 "Oneness unlock prototyping" = "Onenessロック解除プロトタイピング";
 "Enables internal/debug widgets in the widget gallery (the durable com.apple.chronod key SpringBoard migrates SBShowInternalWidgets into)." = "ウィジェットギャラリーで内部/デバッグウィジェットを有効にします（SpringBoardがSBShowInternalWidgetsを移行する永続的なcom.apple.chronodキー）。";
 "Internal unlock-flow prototyping flag from SpringBoardFoundation; effect is gated to internal builds." = "SpringBoardFoundationの内部ロック解除フロー用プロトタイピングフラグ。効果は内部ビルドに限定されます。";
+
+"Use flat icons everywhere" = "すべてでフラットアイコンを使用";
+"Forces flat (non-glass) icon rendering across the Home Screen." = "ホーム画面全体でフラット（非ガラス）のアイコン表示を強制します。";
+"Disable wallpaper parallax" = "壁紙の視差効果を無効にする";
+"Turns off the parallax motion effect on the wallpaper and icons." = "壁紙とアイコンの視差モーション効果をオフにします。";
+"Disable parallax on page dots" = "ページドットの視差を無効にする";
+"Turns off the parallax effect on the Home Screen page dots." = "ホーム画面のページドットの視差効果をオフにします。";
+"Disable dock highlight" = "Dockのハイライトを無効にする";
+"Removes the specular glass highlight on the dock." = "Dockの鏡面ガラスハイライトを削除します。";
+"Disable folder highlight" = "フォルダのハイライトを無効にする";
+"Removes the specular glass highlight on folders." = "フォルダの鏡面ガラスハイライトを削除します。";
+"Disable widget highlight" = "ウィジェットのハイライトを無効にする";
+"Removes the specular glass highlight on widgets." = "ウィジェットの鏡面ガラスハイライトを削除します。";
+"Disable Home button" = "ホームボタンを無効にする";
+"Disables the Home button. Use with caution on devices that rely on it." = "ホームボタンを無効にします。ホームボタンに依存するデバイスでは注意して使用してください。";
+"Disable Home double-press" = "ホームボタンのダブルプレスを無効にする";
+"Turns off the double-press Home button shortcut." = "ホームボタンのダブルプレスのショートカットをオフにします。";
+"Enable system gestures" = "システムジェスチャを有効にする";
+"Enables the system edge and multitasking gestures." = "システムのエッジおよびマルチタスクのジェスチャを有効にします。";
+"Hide Lock Screen notifications" = "ロック画面の通知を非表示";
+"Hides notifications on the Lock Screen." = "ロック画面の通知を非表示にします。";
+"Show legal text on Lock Screen" = "ロック画面に法的テキストを表示";
+"Shows regulatory/legal text on the Lock Screen." = "ロック画面に規制・法的テキストを表示します。";
+"Disable Camera Control" = "カメラコントロールを無効にする";
+"Disables the Camera Control (capture) button." = "カメラコントロール（撮影）ボタンを無効にします。";
+"Camera Control via Action button" = "アクションボタンでカメラコントロール";
+"Simulates the Camera Control button using the Action button." = "アクションボタンを使ってカメラコントロールボタンをシミュレートします。";
+"Camera Control pose" = "カメラコントロールのポーズ";
+"Enables the Camera Control pose feature." = "カメラコントロールのポーズ機能を有効にします。";
+"Enable video rotation" = "ビデオの回転を有効にする";
+"Allows the screen to rotate during video playback." = "ビデオ再生中に画面の回転を許可します。";
+"Battery widget always available" = "バッテリーウィジェットを常に利用可能に";
+"Keeps the battery widget available regardless of device support." = "デバイスの対応状況に関係なくバッテリーウィジェットを利用可能に保ちます。";
+"Use Duet in Notification Center" = "通知センターでDuetを使用";
+"Uses the Duet suggestion engine inside Notification Center." = "通知センター内でDuetの提案エンジンを使用します。";
+"Show internal apps" = "内部アプリを表示";
+"Reveals internal/hidden Apple system apps on the Home Screen." = "ホーム画面に内部／非表示のAppleシステムアプリを表示します。";
+"Play sound on wake" = "スリープ解除時に音を再生";
+"Plays a sound each time the device wakes." = "デバイスがスリープ解除するたびに音を再生します。";
+
+"Not every key here is guaranteed to work — many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet." = "ここのすべてのキーが動作するとは限りません — お使いのデバイスやiOSバージョンで効く場合に備えて多くを収録しています。特にガラス系のキーは今のところほとんど効果がありません。";
+"Most Liquid Glass keys currently have no effect and are kept here just in case they work on some builds." = "ほとんどのLiquid Glassキーは現在効果がなく、一部のビルドで動作する場合に備えてここに残しています。";
+
+"Disable all specular highlights" = "すべての鏡面ハイライトを無効にする";
+"Removes Liquid Glass specular/shine highlights everywhere (non-assertion variant)." = "Liquid Glassの鏡面／光沢ハイライトをすべての場所で削除します（assertionを使わない方）。";
+"Remove clear-glass shadows" = "クリアガラスの影を削除";
+"Drops the shadows cast behind clear Liquid Glass elements." = "透明なLiquid Glass要素の背後の影を削除します。";
+"Remove dock shadow" = "Dockの影を削除";
+"Removes the shadow cast behind the dock." = "Dockの背後の影を削除します。";
+"Remove search field shadow" = "検索フィールドの影を削除";
+"Removes the shadow behind the Home Screen search field." = "ホーム画面の検索フィールドの背後の影を削除します。";
+
+"Search tools" = "ツールを検索";
+"No tools match your search." = "検索に一致するツールはありません。";

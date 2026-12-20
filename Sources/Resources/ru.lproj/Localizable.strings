@@ -1562,3 +1562,57 @@
 "Oneness unlock prototyping" = "Прототипирование разблокировки Oneness";
 "Enables internal/debug widgets in the widget gallery (the durable com.apple.chronod key SpringBoard migrates SBShowInternalWidgets into)." = "Включает внутренние/отладочные виджеты в галерее виджетов (устойчивый ключ com.apple.chronod, в который SpringBoard переносит SBShowInternalWidgets).";
 "Internal unlock-flow prototyping flag from SpringBoardFoundation; effect is gated to internal builds." = "Флаг прототипирования разблокировки из SpringBoardFoundation; эффект действует только на внутренних сборках.";
+
+"Use flat icons everywhere" = "Везде использовать плоские значки";
+"Forces flat (non-glass) icon rendering across the Home Screen." = "Принудительно отображает плоские (без стекла) значки на домашнем экране.";
+"Disable wallpaper parallax" = "Отключить параллакс обоев";
+"Turns off the parallax motion effect on the wallpaper and icons." = "Отключает эффект движения параллакса для обоев и значков.";
+"Disable parallax on page dots" = "Отключить параллакс для точек страниц";
+"Turns off the parallax effect on the Home Screen page dots." = "Отключает эффект параллакса для точек страниц домашнего экрана.";
+"Disable dock highlight" = "Отключить блик дока";
+"Removes the specular glass highlight on the dock." = "Убирает зеркальный стеклянный блик на доке.";
+"Disable folder highlight" = "Отключить блик папок";
+"Removes the specular glass highlight on folders." = "Убирает зеркальный стеклянный блик на папках.";
+"Disable widget highlight" = "Отключить блик виджетов";
+"Removes the specular glass highlight on widgets." = "Убирает зеркальный стеклянный блик на виджетах.";
+"Disable Home button" = "Отключить кнопку «Домой»";
+"Disables the Home button. Use with caution on devices that rely on it." = "Отключает кнопку «Домой». Используйте осторожно на устройствах, которые на неё полагаются.";
+"Disable Home double-press" = "Отключить двойное нажатие «Домой»";
+"Turns off the double-press Home button shortcut." = "Отключает ярлык двойного нажатия кнопки «Домой».";
+"Enable system gestures" = "Включить системные жесты";
+"Enables the system edge and multitasking gestures." = "Включает системные жесты от краёв и многозадачности.";
+"Hide Lock Screen notifications" = "Скрыть уведомления на экране блокировки";
+"Hides notifications on the Lock Screen." = "Скрывает уведомления на экране блокировки.";
+"Show legal text on Lock Screen" = "Показывать юридический текст на экране блокировки";
+"Shows regulatory/legal text on the Lock Screen." = "Показывает нормативный/юридический текст на экране блокировки.";
+"Disable Camera Control" = "Отключить управление камерой";
+"Disables the Camera Control (capture) button." = "Отключает кнопку управления камерой (съёмки).";
+"Camera Control via Action button" = "Управление камерой через кнопку «Действие»";
+"Simulates the Camera Control button using the Action button." = "Имитирует кнопку управления камерой с помощью кнопки «Действие».";
+"Camera Control pose" = "Поза управления камерой";
+"Enables the Camera Control pose feature." = "Включает функцию позы для управления камерой.";
+"Enable video rotation" = "Включить поворот видео";
+"Allows the screen to rotate during video playback." = "Позволяет экрану поворачиваться во время воспроизведения видео.";
+"Battery widget always available" = "Виджет батареи всегда доступен";
+"Keeps the battery widget available regardless of device support." = "Делает виджет батареи доступным независимо от поддержки устройства.";
+"Use Duet in Notification Center" = "Использовать Duet в Центре уведомлений";
+"Uses the Duet suggestion engine inside Notification Center." = "Использует механизм рекомендаций Duet в Центре уведомлений.";
+"Show internal apps" = "Показывать внутренние приложения";
+"Reveals internal/hidden Apple system apps on the Home Screen." = "Показывает внутренние/скрытые системные приложения Apple на домашнем экране.";
+"Play sound on wake" = "Воспроизводить звук при пробуждении";
+"Plays a sound each time the device wakes." = "Воспроизводит звук каждый раз при пробуждении устройства.";
+
+"Not every key here is guaranteed to work — many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet." = "Не каждый ключ здесь гарантированно работает — многие добавлены на случай, если они сработают на вашем устройстве или версии iOS. В частности, стеклянные ключи пока в основном не дают эффекта.";
+"Most Liquid Glass keys currently have no effect and are kept here just in case they work on some builds." = "Большинство ключей Liquid Glass сейчас не дают эффекта; они оставлены здесь на случай, если сработают на некоторых сборках.";
+
+"Disable all specular highlights" = "Отключить все зеркальные блики";
+"Removes Liquid Glass specular/shine highlights everywhere (non-assertion variant)." = "Убирает повсюду зеркальные блики/блеск Liquid Glass (вариант без assertion).";
+"Remove clear-glass shadows" = "Убрать тени прозрачного стекла";
+"Drops the shadows cast behind clear Liquid Glass elements." = "Убирает тени за прозрачными элементами Liquid Glass.";
+"Remove dock shadow" = "Убрать тень дока";
+"Removes the shadow cast behind the dock." = "Убирает тень за доком.";
+"Remove search field shadow" = "Убрать тень поля поиска";
+"Removes the shadow behind the Home Screen search field." = "Убирает тень за полем поиска на домашнем экране.";
+
+"Search tools" = "Поиск инструментов";
+"No tools match your search." = "Нет инструментов, соответствующих запросу.";

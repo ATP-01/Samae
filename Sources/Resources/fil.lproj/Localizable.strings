@@ -1684,3 +1684,57 @@
 "Oneness unlock prototyping" = "Oneness unlock prototyping";
 "Enables internal/debug widgets in the widget gallery (the durable com.apple.chronod key SpringBoard migrates SBShowInternalWidgets into)." = "Ino-enable ang internal/debug widgets sa widget gallery (ang matibay na com.apple.chronod key na pinaglilipatan ng SpringBoard sa SBShowInternalWidgets).";
 "Internal unlock-flow prototyping flag from SpringBoardFoundation; effect is gated to internal builds." = "Internal unlock-flow prototyping flag mula sa SpringBoardFoundation; ang epekto ay limitado sa internal builds.";
+
+"Use flat icons everywhere" = "Gamitin ang flat na icon kahit saan";
+"Forces flat (non-glass) icon rendering across the Home Screen." = "Pinipilit ang flat (hindi glass) na icon rendering sa buong Home Screen.";
+"Disable wallpaper parallax" = "I-disable ang wallpaper parallax";
+"Turns off the parallax motion effect on the wallpaper and icons." = "Ina-off ang parallax motion effect sa wallpaper at mga icon.";
+"Disable parallax on page dots" = "I-disable ang parallax sa page dots";
+"Turns off the parallax effect on the Home Screen page dots." = "Ina-off ang parallax effect sa Home Screen page dots.";
+"Disable dock highlight" = "I-disable ang dock highlight";
+"Removes the specular glass highlight on the dock." = "Inaalis ang specular glass highlight sa dock.";
+"Disable folder highlight" = "I-disable ang folder highlight";
+"Removes the specular glass highlight on folders." = "Inaalis ang specular glass highlight sa mga folder.";
+"Disable widget highlight" = "I-disable ang widget highlight";
+"Removes the specular glass highlight on widgets." = "Inaalis ang specular glass highlight sa mga widget.";
+"Disable Home button" = "I-disable ang Home button";
+"Disables the Home button. Use with caution on devices that rely on it." = "Dina-disable ang Home button. Mag-ingat sa mga device na umaasa rito.";
+"Disable Home double-press" = "I-disable ang Home double-press";
+"Turns off the double-press Home button shortcut." = "Ina-off ang double-press Home button shortcut.";
+"Enable system gestures" = "I-enable ang system gestures";
+"Enables the system edge and multitasking gestures." = "Ine-enable ang system edge at multitasking gestures.";
+"Hide Lock Screen notifications" = "Itago ang Lock Screen notifications";
+"Hides notifications on the Lock Screen." = "Itinatago ang mga notification sa Lock Screen.";
+"Show legal text on Lock Screen" = "Ipakita ang legal na teksto sa Lock Screen";
+"Shows regulatory/legal text on the Lock Screen." = "Ipinapakita ang regulatory/legal na teksto sa Lock Screen.";
+"Disable Camera Control" = "I-disable ang Camera Control";
+"Disables the Camera Control (capture) button." = "Dina-disable ang Camera Control (capture) button.";
+"Camera Control via Action button" = "Camera Control sa pamamagitan ng Action button";
+"Simulates the Camera Control button using the Action button." = "Ginagaya ang Camera Control button gamit ang Action button.";
+"Camera Control pose" = "Camera Control pose";
+"Enables the Camera Control pose feature." = "Ine-enable ang Camera Control pose feature.";
+"Enable video rotation" = "I-enable ang video rotation";
+"Allows the screen to rotate during video playback." = "Pinapayagan ang screen na umikot habang nagpa-play ng video.";
+"Battery widget always available" = "Laging available ang battery widget";
+"Keeps the battery widget available regardless of device support." = "Pinananatiling available ang battery widget anuman ang suporta ng device.";
+"Use Duet in Notification Center" = "Gamitin ang Duet sa Notification Center";
+"Uses the Duet suggestion engine inside Notification Center." = "Gumagamit ng Duet suggestion engine sa loob ng Notification Center.";
+"Show internal apps" = "Ipakita ang internal apps";
+"Reveals internal/hidden Apple system apps on the Home Screen." = "Inilalabas ang internal/nakatagong Apple system apps sa Home Screen.";
+"Play sound on wake" = "Mag-play ng tunog kapag nagising";
+"Plays a sound each time the device wakes." = "Nagpa-play ng tunog sa tuwing magigising ang device.";
+
+"Not every key here is guaranteed to work — many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet." = "Hindi lahat ng key dito ay garantisadong gumagana — marami ang isinama kung sakaling magkabisa sa device o iOS version mo. Lalo na ang glass keys, kadalasan ay wala pang epekto.";
+"Most Liquid Glass keys currently have no effect and are kept here just in case they work on some builds." = "Karamihan sa Liquid Glass keys ay wala pang epekto sa ngayon; itinago dito kung sakaling gumana sa ilang build.";
+
+"Disable all specular highlights" = "I-disable ang lahat ng specular highlight";
+"Removes Liquid Glass specular/shine highlights everywhere (non-assertion variant)." = "Inaalis ang Liquid Glass specular/shine highlights kahit saan (non-assertion variant).";
+"Remove clear-glass shadows" = "Alisin ang clear-glass shadows";
+"Drops the shadows cast behind clear Liquid Glass elements." = "Inaalis ang mga anino sa likod ng clear na Liquid Glass elements.";
+"Remove dock shadow" = "Alisin ang dock shadow";
+"Removes the shadow cast behind the dock." = "Inaalis ang anino sa likod ng dock.";
+"Remove search field shadow" = "Alisin ang shadow ng search field";
+"Removes the shadow behind the Home Screen search field." = "Inaalis ang anino sa likod ng search field ng Home Screen.";
+
+"Search tools" = "Maghanap ng tools";
+"No tools match your search." = "Walang tool na tumutugma sa iyong paghahanap.";

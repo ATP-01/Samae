@@ -19,6 +19,11 @@ struct SpringBoardTool: View {
 
     var body: some View {
         List {
+            Section {
+                Text(L("Not every key here is guaranteed to work \u{2014} many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet."))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            .themedCard()
             ForEach(SBCatalog.availableGroups(for: domains).filter { !hiddenGroups.contains($0) && (onlyGroups?.contains($0) ?? true) }, id: \.self) { group in
                 Section {
                     DisclosureGroup(isExpanded: expandedBinding(for: group)) {
@@ -98,6 +103,10 @@ struct SpringBoardTool: View {
                                     }
                                 }
                             }
+                        }
+                        if group == "Liquid Glass" {
+                            Text(L("Most Liquid Glass keys currently have no effect and are kept here just in case they work on some builds."))
+                                .font(.caption).foregroundStyle(.orange)
                         }
                         if group == "Experimental" {
                             Text(L("These keys are from iOS 27.3. They are unlocked here for every user to try, but may have no effect on earlier versions."))

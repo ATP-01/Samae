@@ -1684,3 +1684,57 @@
 "Oneness unlock prototyping" = "Oneness unlock prototyping";
 "Enables internal/debug widgets in the widget gallery (the durable com.apple.chronod key SpringBoard migrates SBShowInternalWidgets into)." = "Enables internal/debug widgets in the widget gallery (the durable com.apple.chronod key SpringBoard migrates SBShowInternalWidgets into).";
 "Internal unlock-flow prototyping flag from SpringBoardFoundation; effect is gated to internal builds." = "Internal unlock-flow prototyping flag from SpringBoardFoundation; effect is gated to internal builds.";
+
+"Use flat icons everywhere" = "Use flat icons everywhere";
+"Forces flat (non-glass) icon rendering across the Home Screen." = "Forces flat (non-glass) icon rendering across the Home Screen.";
+"Disable wallpaper parallax" = "Disable wallpaper parallax";
+"Turns off the parallax motion effect on the wallpaper and icons." = "Turns off the parallax motion effect on the wallpaper and icons.";
+"Disable parallax on page dots" = "Disable parallax on page dots";
+"Turns off the parallax effect on the Home Screen page dots." = "Turns off the parallax effect on the Home Screen page dots.";
+"Disable dock highlight" = "Disable dock highlight";
+"Removes the specular glass highlight on the dock." = "Removes the specular glass highlight on the dock.";
+"Disable folder highlight" = "Disable folder highlight";
+"Removes the specular glass highlight on folders." = "Removes the specular glass highlight on folders.";
+"Disable widget highlight" = "Disable widget highlight";
+"Removes the specular glass highlight on widgets." = "Removes the specular glass highlight on widgets.";
+"Disable Home button" = "Disable Home button";
+"Disables the Home button. Use with caution on devices that rely on it." = "Disables the Home button. Use with caution on devices that rely on it.";
+"Disable Home double-press" = "Disable Home double-press";
+"Turns off the double-press Home button shortcut." = "Turns off the double-press Home button shortcut.";
+"Enable system gestures" = "Enable system gestures";
+"Enables the system edge and multitasking gestures." = "Enables the system edge and multitasking gestures.";
+"Hide Lock Screen notifications" = "Hide Lock Screen notifications";
+"Hides notifications on the Lock Screen." = "Hides notifications on the Lock Screen.";
+"Show legal text on Lock Screen" = "Show legal text on Lock Screen";
+"Shows regulatory/legal text on the Lock Screen." = "Shows regulatory/legal text on the Lock Screen.";
+"Disable Camera Control" = "Disable Camera Control";
+"Disables the Camera Control (capture) button." = "Disables the Camera Control (capture) button.";
+"Camera Control via Action button" = "Camera Control via Action button";
+"Simulates the Camera Control button using the Action button." = "Simulates the Camera Control button using the Action button.";
+"Camera Control pose" = "Camera Control pose";
+"Enables the Camera Control pose feature." = "Enables the Camera Control pose feature.";
+"Enable video rotation" = "Enable video rotation";
+"Allows the screen to rotate during video playback." = "Allows the screen to rotate during video playback.";
+"Battery widget always available" = "Battery widget always available";
+"Keeps the battery widget available regardless of device support." = "Keeps the battery widget available regardless of device support.";
+"Use Duet in Notification Center" = "Use Duet in Notification Center";
+"Uses the Duet suggestion engine inside Notification Center." = "Uses the Duet suggestion engine inside Notification Center.";
+"Show internal apps" = "Show internal apps";
+"Reveals internal/hidden Apple system apps on the Home Screen." = "Reveals internal/hidden Apple system apps on the Home Screen.";
+"Play sound on wake" = "Play sound on wake";
+"Plays a sound each time the device wakes." = "Plays a sound each time the device wakes.";
+
+"Not every key here is guaranteed to work — many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet." = "Not every key here is guaranteed to work — many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet.";
+"Most Liquid Glass keys currently have no effect and are kept here just in case they work on some builds." = "Most Liquid Glass keys currently have no effect and are kept here just in case they work on some builds.";
+
+"Disable all specular highlights" = "Disable all specular highlights";
+"Removes Liquid Glass specular/shine highlights everywhere (non-assertion variant)." = "Removes Liquid Glass specular/shine highlights everywhere (non-assertion variant).";
+"Remove clear-glass shadows" = "Remove clear-glass shadows";
+"Drops the shadows cast behind clear Liquid Glass elements." = "Drops the shadows cast behind clear Liquid Glass elements.";
+"Remove dock shadow" = "Remove dock shadow";
+"Removes the shadow cast behind the dock." = "Removes the shadow cast behind the dock.";
+"Remove search field shadow" = "Remove search field shadow";
+"Removes the shadow behind the Home Screen search field." = "Removes the shadow behind the Home Screen search field.";
+
+"Search tools" = "Search tools";
+"No tools match your search." = "No tools match your search.";

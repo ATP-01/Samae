@@ -1676,3 +1676,57 @@
 "Oneness unlock prototyping" = "Oneness 解锁原型";
 "Enables internal/debug widgets in the widget gallery (the durable com.apple.chronod key SpringBoard migrates SBShowInternalWidgets into)." = "在小组件库中启用内部/调试小组件（SpringBoard 将 SBShowInternalWidgets 迁移到的持久 com.apple.chronod 键）。";
 "Internal unlock-flow prototyping flag from SpringBoardFoundation; effect is gated to internal builds." = "来自 SpringBoardFoundation 的内部解锁流程原型标志；其效果仅限内部版本。";
+
+"Use flat icons everywhere" = "在所有位置使用扁平图标";
+"Forces flat (non-glass) icon rendering across the Home Screen." = "在主屏幕上强制使用扁平（非玻璃）图标渲染。";
+"Disable wallpaper parallax" = "停用墙纸视差效果";
+"Turns off the parallax motion effect on the wallpaper and icons." = "关闭墙纸和图标的视差运动效果。";
+"Disable parallax on page dots" = "停用页面圆点的视差效果";
+"Turns off the parallax effect on the Home Screen page dots." = "关闭主屏幕页面圆点的视差效果。";
+"Disable dock highlight" = "停用程序坞高光";
+"Removes the specular glass highlight on the dock." = "移除程序坞上的镜面玻璃高光。";
+"Disable folder highlight" = "停用文件夹高光";
+"Removes the specular glass highlight on folders." = "移除文件夹上的镜面玻璃高光。";
+"Disable widget highlight" = "停用小组件高光";
+"Removes the specular glass highlight on widgets." = "移除小组件上的镜面玻璃高光。";
+"Disable Home button" = "停用主屏幕按钮";
+"Disables the Home button. Use with caution on devices that rely on it." = "停用主屏幕按钮。在依赖该按钮的设备上请谨慎使用。";
+"Disable Home double-press" = "停用主屏幕按钮双击";
+"Turns off the double-press Home button shortcut." = "关闭主屏幕按钮双击快捷方式。";
+"Enable system gestures" = "启用系统手势";
+"Enables the system edge and multitasking gestures." = "启用系统边缘和多任务手势。";
+"Hide Lock Screen notifications" = "隐藏锁定屏幕通知";
+"Hides notifications on the Lock Screen." = "隐藏锁定屏幕上的通知。";
+"Show legal text on Lock Screen" = "在锁定屏幕显示法律文本";
+"Shows regulatory/legal text on the Lock Screen." = "在锁定屏幕上显示监管/法律文本。";
+"Disable Camera Control" = "停用相机控制";
+"Disables the Camera Control (capture) button." = "停用相机控制（拍摄）按钮。";
+"Camera Control via Action button" = "通过操作按钮使用相机控制";
+"Simulates the Camera Control button using the Action button." = "使用操作按钮模拟相机控制按钮。";
+"Camera Control pose" = "相机控制姿势";
+"Enables the Camera Control pose feature." = "启用相机控制姿势功能。";
+"Enable video rotation" = "启用视频旋转";
+"Allows the screen to rotate during video playback." = "允许在视频播放期间旋转屏幕。";
+"Battery widget always available" = "电池小组件始终可用";
+"Keeps the battery widget available regardless of device support." = "无论设备是否支持，都保持电池小组件可用。";
+"Use Duet in Notification Center" = "在通知中心使用 Duet";
+"Uses the Duet suggestion engine inside Notification Center." = "在通知中心内使用 Duet 建议引擎。";
+"Show internal apps" = "显示内部应用";
+"Reveals internal/hidden Apple system apps on the Home Screen." = "在主屏幕上显示内部/隐藏的 Apple 系统应用。";
+"Play sound on wake" = "唤醒时播放声音";
+"Plays a sound each time the device wakes." = "每次设备唤醒时播放声音。";
+
+"Not every key here is guaranteed to work — many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet." = "并非这里的每个键都保证有效 — 收录许多只是以防它们在你的设备或 iOS 版本上生效。尤其是玻璃相关的键目前大多没有效果。";
+"Most Liquid Glass keys currently have no effect and are kept here just in case they work on some builds." = "大多数 Liquid Glass 键目前没有效果，保留在此只是以防它们在某些版本上生效。";
+
+"Disable all specular highlights" = "停用所有镜面高光";
+"Removes Liquid Glass specular/shine highlights everywhere (non-assertion variant)." = "移除所有位置的 Liquid Glass 镜面/光泽高光（非 assertion 变体）。";
+"Remove clear-glass shadows" = "移除透明玻璃阴影";
+"Drops the shadows cast behind clear Liquid Glass elements." = "移除透明 Liquid Glass 元素后方的阴影。";
+"Remove dock shadow" = "移除程序坞阴影";
+"Removes the shadow cast behind the dock." = "移除程序坞后方的阴影。";
+"Remove search field shadow" = "移除搜索框阴影";
+"Removes the shadow behind the Home Screen search field." = "移除主屏幕搜索框后方的阴影。";
+
+"Search tools" = "搜索工具";
+"No tools match your search." = "没有与搜索匹配的工具。";

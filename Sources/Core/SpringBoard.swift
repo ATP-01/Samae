@@ -157,7 +157,6 @@ enum SBCatalog {
                 titleKey: "Show seconds in system time (HH:mm:ss)",
                 detailKey: "Sets AppleICUTimeFormatStrings so system time displays seconds. Force-restart after applying.",
                 onValue: ["1": "HH:mm:ss", "2": "HH:mm:ss"]),
-        // Status Bar
         SBTweak(key: "SBShowRSSI", domain: .globalPreferences, group: "Status Bar",
                 titleKey: "Show signal RSSI",
                 detailKey: "Replaces the signal bars with the numeric RSSI (dBm) value in the status bar."),
@@ -349,6 +348,18 @@ enum SBCatalog {
         SBTweak(key: "SBDisableSpecularEverywhereUsingLSSAssertion", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disable glass specular highlights",
                 detailKey: "Removes the Liquid Glass specular/shine highlights across system surfaces."),
+        SBTweak(key: "SBDisableSpecularEverywhere", domain: .globalPreferences, group: "Liquid Glass",
+                titleKey: "Disable all specular highlights",
+                detailKey: "Removes Liquid Glass specular/shine highlights everywhere (non-assertion variant)."),
+        SBTweak(key: "SBExcludeAllClearGlassShadows", domain: .globalPreferences, group: "Liquid Glass",
+                titleKey: "Remove clear-glass shadows",
+                detailKey: "Drops the shadows cast behind clear Liquid Glass elements."),
+        SBTweak(key: "SBExcludeDockShadow", domain: .globalPreferences, group: "Liquid Glass",
+                titleKey: "Remove dock shadow",
+                detailKey: "Removes the shadow cast behind the dock."),
+        SBTweak(key: "SBExcludeSearchShadow", domain: .globalPreferences, group: "Liquid Glass",
+                titleKey: "Remove search field shadow",
+                detailKey: "Removes the shadow behind the Home Screen search field."),
         SBTweak(key: "SBDisallowGlassTime", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disallow glass Lock Screen clock",
                 detailKey: "Stops the Lock Screen time from using the Liquid Glass treatment."),
@@ -553,6 +564,73 @@ enum SBCatalog {
                 titleKey: "Oneness unlock prototyping",
                 detailKey: "Internal unlock-flow prototyping flag from SpringBoardFoundation; effect is gated to internal builds.",
                 internalOnly: true),
+        // --- SpringBoardFoundation bound defaults (BSAbstractDefaultDomain
+        // _bindProperty:withDefaultKey:) persisting to com.apple.springboard. ---
+        // Status Bar
+        // Home Screen
+        SBTweak(key: "SBUseFlatIconsEverywhere", domain: .globalPreferences, group: "Home Screen",
+                titleKey: "Use flat icons everywhere",
+                detailKey: "Forces flat (non-glass) icon rendering across the Home Screen."),
+        SBTweak(key: "SBDisableParallax", domain: .globalPreferences, group: "Home Screen",
+                titleKey: "Disable wallpaper parallax",
+                detailKey: "Turns off the parallax motion effect on the wallpaper and icons."),
+        SBTweak(key: "SBDisableParallaxOnPageControl", domain: .globalPreferences, group: "Home Screen",
+                titleKey: "Disable parallax on page dots",
+                detailKey: "Turns off the parallax effect on the Home Screen page dots."),
+        SBTweak(key: "SBDisableDockSpecular", domain: .globalPreferences, group: "Home Screen",
+                titleKey: "Disable dock highlight",
+                detailKey: "Removes the specular glass highlight on the dock."),
+        SBTweak(key: "SBDisableFolderSpecular", domain: .globalPreferences, group: "Home Screen",
+                titleKey: "Disable folder highlight",
+                detailKey: "Removes the specular glass highlight on folders."),
+        SBTweak(key: "SBDisableWidgetSpecular", domain: .globalPreferences, group: "Home Screen",
+                titleKey: "Disable widget highlight",
+                detailKey: "Removes the specular glass highlight on widgets."),
+        // Hardware Buttons
+        SBTweak(key: "SBDisableHomeButton", domain: .globalPreferences, group: "Hardware Buttons",
+                titleKey: "Disable Home button",
+                detailKey: "Disables the Home button. Use with caution on devices that rely on it."),
+        SBTweak(key: "SBDisableHomeButtonDoublePress", domain: .globalPreferences, group: "Hardware Buttons",
+                titleKey: "Disable Home double-press",
+                detailKey: "Turns off the double-press Home button shortcut."),
+        // Gestures
+        SBTweak(key: "SBUseSystemGestures", domain: .globalPreferences, group: "Gestures",
+                titleKey: "Enable system gestures",
+                detailKey: "Enables the system edge and multitasking gestures."),
+        // Lock Screen
+        SBTweak(key: "SBHideNotifications", domain: .globalPreferences, group: "Lock Screen",
+                titleKey: "Hide Lock Screen notifications",
+                detailKey: "Hides notifications on the Lock Screen."),
+        SBTweak(key: "SBShowLegalTextOnLockScreen", domain: .globalPreferences, group: "Lock Screen",
+                titleKey: "Show legal text on Lock Screen",
+                detailKey: "Shows regulatory/legal text on the Lock Screen."),
+        // Camera
+        SBTweak(key: "SBSimulateCaptureButtonUsingActionButton", domain: .globalPreferences, group: "Camera",
+                titleKey: "Camera Control via Action button",
+                detailKey: "Simulates the Camera Control button using the Action button."),
+        SBTweak(key: "SBCaptureButtonEnableCameraPose", domain: .globalPreferences, group: "Camera",
+                titleKey: "Camera Control pose",
+                detailKey: "Enables the Camera Control pose feature."),
+        // Power
+        // Display
+        SBTweak(key: "SBEnableVideoRotation", domain: .globalPreferences, group: "Display",
+                titleKey: "Enable video rotation",
+                detailKey: "Allows the screen to rotate during video playback."),
+        // Notifications
+        SBTweak(key: "SBBatteryWidgetAlwaysAvailable", domain: .globalPreferences, group: "Notifications",
+                titleKey: "Battery widget always available",
+                detailKey: "Keeps the battery widget available regardless of device support."),
+        SBTweak(key: "SBNotificationCenterUseDuet", domain: .globalPreferences, group: "Notifications",
+                titleKey: "Use Duet in Notification Center",
+                detailKey: "Uses the Duet suggestion engine inside Notification Center."),
+        // Developer
+        SBTweak(key: "SBShowInternalApps", domain: .globalPreferences, group: "Developer",
+                titleKey: "Show internal apps",
+                detailKey: "Reveals internal/hidden Apple system apps on the Home Screen."),
+        // Experimental
+        SBTweak(key: "SBPlaySoundOnDeviceWake", domain: .globalPreferences, group: "Experimental",
+                titleKey: "Play sound on wake",
+                detailKey: "Plays a sound each time the device wakes."),
     ] + SBProfileCatalog.tweaks + SUCatalog.tweaks
 
     /// On iOS 27+, `/private/var/mobile/Library/Preferences/com.apple.springboard.plist`

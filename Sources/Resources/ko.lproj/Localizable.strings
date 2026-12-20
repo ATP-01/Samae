@@ -1684,3 +1684,57 @@
 "Oneness unlock prototyping" = "Oneness 잠금 해제 프로토타이핑";
 "Enables internal/debug widgets in the widget gallery (the durable com.apple.chronod key SpringBoard migrates SBShowInternalWidgets into)." = "위젯 갤러리에서 내부/디버그 위젯을 활성화합니다(SpringBoard가 SBShowInternalWidgets를 이전하는 영구 com.apple.chronod 키).";
 "Internal unlock-flow prototyping flag from SpringBoardFoundation; effect is gated to internal builds." = "SpringBoardFoundation의 내부 잠금 해제 흐름 프로토타이핑 플래그이며, 효과는 내부 빌드로 제한됩니다.";
+
+"Use flat icons everywhere" = "모든 곳에서 플랫 아이콘 사용";
+"Forces flat (non-glass) icon rendering across the Home Screen." = "홈 화면 전체에서 플랫(비유리) 아이콘 렌더링을 강제합니다.";
+"Disable wallpaper parallax" = "배경화면 시차 효과 비활성화";
+"Turns off the parallax motion effect on the wallpaper and icons." = "배경화면과 아이콘의 시차 모션 효과를 끕니다.";
+"Disable parallax on page dots" = "페이지 점의 시차 비활성화";
+"Turns off the parallax effect on the Home Screen page dots." = "홈 화면 페이지 점의 시차 효과를 끕니다.";
+"Disable dock highlight" = "Dock 하이라이트 비활성화";
+"Removes the specular glass highlight on the dock." = "Dock의 반사 유리 하이라이트를 제거합니다.";
+"Disable folder highlight" = "폴더 하이라이트 비활성화";
+"Removes the specular glass highlight on folders." = "폴더의 반사 유리 하이라이트를 제거합니다.";
+"Disable widget highlight" = "위젯 하이라이트 비활성화";
+"Removes the specular glass highlight on widgets." = "위젯의 반사 유리 하이라이트를 제거합니다.";
+"Disable Home button" = "홈 버튼 비활성화";
+"Disables the Home button. Use with caution on devices that rely on it." = "홈 버튼을 비활성화합니다. 홈 버튼에 의존하는 기기에서는 주의해서 사용하세요.";
+"Disable Home double-press" = "홈 버튼 두 번 누르기 비활성화";
+"Turns off the double-press Home button shortcut." = "홈 버튼 두 번 누르기 단축 동작을 끕니다.";
+"Enable system gestures" = "시스템 제스처 활성화";
+"Enables the system edge and multitasking gestures." = "시스템 가장자리 및 멀티태스킹 제스처를 활성화합니다.";
+"Hide Lock Screen notifications" = "잠금 화면 알림 숨기기";
+"Hides notifications on the Lock Screen." = "잠금 화면의 알림을 숨깁니다.";
+"Show legal text on Lock Screen" = "잠금 화면에 법적 문구 표시";
+"Shows regulatory/legal text on the Lock Screen." = "잠금 화면에 규제/법적 문구를 표시합니다.";
+"Disable Camera Control" = "카메라 컨트롤 비활성화";
+"Disables the Camera Control (capture) button." = "카메라 컨트롤(촬영) 버튼을 비활성화합니다.";
+"Camera Control via Action button" = "액션 버튼으로 카메라 컨트롤";
+"Simulates the Camera Control button using the Action button." = "액션 버튼을 사용하여 카메라 컨트롤 버튼을 시뮬레이션합니다.";
+"Camera Control pose" = "카메라 컨트롤 포즈";
+"Enables the Camera Control pose feature." = "카메라 컨트롤 포즈 기능을 활성화합니다.";
+"Enable video rotation" = "비디오 회전 활성화";
+"Allows the screen to rotate during video playback." = "비디오 재생 중 화면 회전을 허용합니다.";
+"Battery widget always available" = "배터리 위젯 항상 사용 가능";
+"Keeps the battery widget available regardless of device support." = "기기 지원 여부와 관계없이 배터리 위젯을 사용할 수 있게 유지합니다.";
+"Use Duet in Notification Center" = "알림 센터에서 Duet 사용";
+"Uses the Duet suggestion engine inside Notification Center." = "알림 센터 내에서 Duet 추천 엔진을 사용합니다.";
+"Show internal apps" = "내부 앱 표시";
+"Reveals internal/hidden Apple system apps on the Home Screen." = "홈 화면에 내부/숨겨진 Apple 시스템 앱을 표시합니다.";
+"Play sound on wake" = "깨어날 때 소리 재생";
+"Plays a sound each time the device wakes." = "기기가 깨어날 때마다 소리를 재생합니다.";
+
+"Not every key here is guaranteed to work — many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet." = "여기 있는 모든 키가 작동한다고 보장되지는 않습니다 — 기기나 iOS 버전에서 적용될 수 있어 많은 키를 포함해 두었습니다. 특히 글래스 키는 아직 대부분 효과가 없습니다.";
+"Most Liquid Glass keys currently have no effect and are kept here just in case they work on some builds." = "대부분의 Liquid Glass 키는 현재 효과가 없으며, 일부 빌드에서 작동할 경우에 대비해 여기에 남겨 두었습니다.";
+
+"Disable all specular highlights" = "모든 반사 하이라이트 비활성화";
+"Removes Liquid Glass specular/shine highlights everywhere (non-assertion variant)." = "모든 곳에서 Liquid Glass 반사/광택 하이라이트를 제거합니다(어서션 미사용 변형).";
+"Remove clear-glass shadows" = "투명 유리 그림자 제거";
+"Drops the shadows cast behind clear Liquid Glass elements." = "투명한 Liquid Glass 요소 뒤의 그림자를 제거합니다.";
+"Remove dock shadow" = "Dock 그림자 제거";
+"Removes the shadow cast behind the dock." = "Dock 뒤의 그림자를 제거합니다.";
+"Remove search field shadow" = "검색 필드 그림자 제거";
+"Removes the shadow behind the Home Screen search field." = "홈 화면 검색 필드 뒤의 그림자를 제거합니다.";
+
+"Search tools" = "도구 검색";
+"No tools match your search." = "검색과 일치하는 도구가 없습니다.";

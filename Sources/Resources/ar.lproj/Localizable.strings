@@ -1632,3 +1632,57 @@
 "Oneness unlock prototyping" = "نماذج أولية لفتح Oneness";
 "Enables internal/debug widgets in the widget gallery (the durable com.apple.chronod key SpringBoard migrates SBShowInternalWidgets into)." = "يفعّل الأدوات الداخلية/التجريبية في معرض الأدوات (مفتاح com.apple.chronod الدائم الذي ينقل إليه SpringBoard مفتاح SBShowInternalWidgets).";
 "Internal unlock-flow prototyping flag from SpringBoardFoundation; effect is gated to internal builds." = "علم نماذج أولية لتدفق الفتح من SpringBoardFoundation؛ تأثيره مقيّد بالإصدارات الداخلية.";
+
+"Use flat icons everywhere" = "استخدام أيقونات مسطحة في كل مكان";
+"Forces flat (non-glass) icon rendering across the Home Screen." = "يفرض عرض الأيقونات بشكل مسطح (غير زجاجي) على الشاشة الرئيسية.";
+"Disable wallpaper parallax" = "تعطيل تأثير التوازي للخلفية";
+"Turns off the parallax motion effect on the wallpaper and icons." = "يوقف تأثير الحركة التوازي على الخلفية والأيقونات.";
+"Disable parallax on page dots" = "تعطيل التوازي على نقاط الصفحات";
+"Turns off the parallax effect on the Home Screen page dots." = "يوقف تأثير التوازي على نقاط صفحات الشاشة الرئيسية.";
+"Disable dock highlight" = "تعطيل لمعان الدوك";
+"Removes the specular glass highlight on the dock." = "يزيل لمعان الزجاج العاكس على الدوك.";
+"Disable folder highlight" = "تعطيل لمعان المجلدات";
+"Removes the specular glass highlight on folders." = "يزيل لمعان الزجاج العاكس على المجلدات.";
+"Disable widget highlight" = "تعطيل لمعان الأدوات";
+"Removes the specular glass highlight on widgets." = "يزيل لمعان الزجاج العاكس على الأدوات.";
+"Disable Home button" = "تعطيل زر الشاشة الرئيسية";
+"Disables the Home button. Use with caution on devices that rely on it." = "يعطّل زر الشاشة الرئيسية. استخدمه بحذر على الأجهزة التي تعتمد عليه.";
+"Disable Home double-press" = "تعطيل الضغط المزدوج على زر الشاشة الرئيسية";
+"Turns off the double-press Home button shortcut." = "يوقف اختصار الضغط المزدوج على زر الشاشة الرئيسية.";
+"Enable system gestures" = "تفعيل إيماءات النظام";
+"Enables the system edge and multitasking gestures." = "يفعّل إيماءات الحواف وتعدد المهام في النظام.";
+"Hide Lock Screen notifications" = "إخفاء إشعارات شاشة القفل";
+"Hides notifications on the Lock Screen." = "يخفي الإشعارات على شاشة القفل.";
+"Show legal text on Lock Screen" = "إظهار النص القانوني على شاشة القفل";
+"Shows regulatory/legal text on the Lock Screen." = "يعرض النص التنظيمي/القانوني على شاشة القفل.";
+"Disable Camera Control" = "تعطيل التحكم بالكاميرا";
+"Disables the Camera Control (capture) button." = "يعطّل زر التحكم بالكاميرا (الالتقاط).";
+"Camera Control via Action button" = "التحكم بالكاميرا عبر زر الإجراء";
+"Simulates the Camera Control button using the Action button." = "يحاكي زر التحكم بالكاميرا باستخدام زر الإجراء.";
+"Camera Control pose" = "وضعية التحكم بالكاميرا";
+"Enables the Camera Control pose feature." = "يفعّل ميزة وضعية التحكم بالكاميرا.";
+"Enable video rotation" = "تفعيل تدوير الفيديو";
+"Allows the screen to rotate during video playback." = "يسمح للشاشة بالتدوير أثناء تشغيل الفيديو.";
+"Battery widget always available" = "أداة البطارية متاحة دائمًا";
+"Keeps the battery widget available regardless of device support." = "يُبقي أداة البطارية متاحة بغض النظر عن دعم الجهاز.";
+"Use Duet in Notification Center" = "استخدام Duet في مركز الإشعارات";
+"Uses the Duet suggestion engine inside Notification Center." = "يستخدم محرك اقتراحات Duet داخل مركز الإشعارات.";
+"Show internal apps" = "إظهار التطبيقات الداخلية";
+"Reveals internal/hidden Apple system apps on the Home Screen." = "يكشف تطبيقات Apple الداخلية/المخفية على الشاشة الرئيسية.";
+"Play sound on wake" = "تشغيل صوت عند الاستيقاظ";
+"Plays a sound each time the device wakes." = "يشغّل صوتًا في كل مرة يستيقظ فيها الجهاز.";
+
+"Not every key here is guaranteed to work — many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet." = "ليست كل المفاتيح هنا مضمونة العمل — أُضيف كثير منها تحسُّبًا لأن تعمل على جهازك أو إصدار iOS لديك. ومفاتيح الزجاج تحديدًا بلا تأثير غالبًا حتى الآن.";
+"Most Liquid Glass keys currently have no effect and are kept here just in case they work on some builds." = "معظم مفاتيح الزجاج السائل بلا تأثير حاليًا، وأُبقيت هنا تحسُّبًا لأن تعمل على بعض الإصدارات.";
+
+"Disable all specular highlights" = "تعطيل كل اللمعان العاكس";
+"Removes Liquid Glass specular/shine highlights everywhere (non-assertion variant)." = "يزيل لمعان/بريق Liquid Glass العاكس في كل مكان (النسخة غير المعتمدة على الـ assertion).";
+"Remove clear-glass shadows" = "إزالة ظلال الزجاج الشفاف";
+"Drops the shadows cast behind clear Liquid Glass elements." = "يزيل الظلال خلف عناصر Liquid Glass الشفافة.";
+"Remove dock shadow" = "إزالة ظل الدوك";
+"Removes the shadow cast behind the dock." = "يزيل الظل خلف الدوك.";
+"Remove search field shadow" = "إزالة ظل حقل البحث";
+"Removes the shadow behind the Home Screen search field." = "يزيل الظل خلف حقل البحث في الشاشة الرئيسية.";
+
+"Search tools" = "البحث في الأدوات";
+"No tools match your search." = "لا توجد أدوات تطابق بحثك.";

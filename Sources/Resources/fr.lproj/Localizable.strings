@@ -1562,3 +1562,57 @@
 "Oneness unlock prototyping" = "Prototypage de déverrouillage Oneness";
 "Enables internal/debug widgets in the widget gallery (the durable com.apple.chronod key SpringBoard migrates SBShowInternalWidgets into)." = "Active les widgets internes/de débogage dans la galerie de widgets (la clé persistante com.apple.chronod vers laquelle SpringBoard migre SBShowInternalWidgets).";
 "Internal unlock-flow prototyping flag from SpringBoardFoundation; effect is gated to internal builds." = "Indicateur de prototypage du flux de déverrouillage de SpringBoardFoundation ; son effet est limité aux builds internes.";
+
+"Use flat icons everywhere" = "Utiliser des icônes plates partout";
+"Forces flat (non-glass) icon rendering across the Home Screen." = "Force le rendu d’icônes plates (sans effet verre) sur l’écran d’accueil.";
+"Disable wallpaper parallax" = "Désactiver le parallaxe du fond d’écran";
+"Turns off the parallax motion effect on the wallpaper and icons." = "Désactive l’effet de mouvement parallaxe sur le fond d’écran et les icônes.";
+"Disable parallax on page dots" = "Désactiver le parallaxe sur les points de page";
+"Turns off the parallax effect on the Home Screen page dots." = "Désactive l’effet parallaxe sur les points de page de l’écran d’accueil.";
+"Disable dock highlight" = "Désactiver la brillance du dock";
+"Removes the specular glass highlight on the dock." = "Supprime le reflet de verre spéculaire du dock.";
+"Disable folder highlight" = "Désactiver la brillance des dossiers";
+"Removes the specular glass highlight on folders." = "Supprime le reflet de verre spéculaire des dossiers.";
+"Disable widget highlight" = "Désactiver la brillance des widgets";
+"Removes the specular glass highlight on widgets." = "Supprime le reflet de verre spéculaire des widgets.";
+"Disable Home button" = "Désactiver le bouton principal";
+"Disables the Home button. Use with caution on devices that rely on it." = "Désactive le bouton principal. À utiliser avec prudence sur les appareils qui en dépendent.";
+"Disable Home double-press" = "Désactiver le double appui sur le bouton principal";
+"Turns off the double-press Home button shortcut." = "Désactive le raccourci du double appui sur le bouton principal.";
+"Enable system gestures" = "Activer les gestes système";
+"Enables the system edge and multitasking gestures." = "Active les gestes de bord et de multitâche du système.";
+"Hide Lock Screen notifications" = "Masquer les notifications de l’écran verrouillé";
+"Hides notifications on the Lock Screen." = "Masque les notifications sur l’écran verrouillé.";
+"Show legal text on Lock Screen" = "Afficher le texte légal sur l’écran verrouillé";
+"Shows regulatory/legal text on the Lock Screen." = "Affiche le texte réglementaire/légal sur l’écran verrouillé.";
+"Disable Camera Control" = "Désactiver la commande Appareil photo";
+"Disables the Camera Control (capture) button." = "Désactive le bouton de commande Appareil photo (capture).";
+"Camera Control via Action button" = "Commande Appareil photo via le bouton Action";
+"Simulates the Camera Control button using the Action button." = "Simule le bouton de commande Appareil photo à l’aide du bouton Action.";
+"Camera Control pose" = "Pose de la commande Appareil photo";
+"Enables the Camera Control pose feature." = "Active la fonction de pose de la commande Appareil photo.";
+"Enable video rotation" = "Activer la rotation vidéo";
+"Allows the screen to rotate during video playback." = "Permet à l’écran de pivoter pendant la lecture vidéo.";
+"Battery widget always available" = "Widget de batterie toujours disponible";
+"Keeps the battery widget available regardless of device support." = "Garde le widget de batterie disponible quel que soit le support de l’appareil.";
+"Use Duet in Notification Center" = "Utiliser Duet dans le centre de notifications";
+"Uses the Duet suggestion engine inside Notification Center." = "Utilise le moteur de suggestions Duet dans le centre de notifications.";
+"Show internal apps" = "Afficher les apps internes";
+"Reveals internal/hidden Apple system apps on the Home Screen." = "Révèle les apps système Apple internes/masquées sur l’écran d’accueil.";
+"Play sound on wake" = "Émettre un son au réveil";
+"Plays a sound each time the device wakes." = "Émet un son chaque fois que l’appareil se réveille.";
+
+"Not every key here is guaranteed to work — many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet." = "Toutes les clés ici ne fonctionnent pas forcément — beaucoup sont incluses au cas où elles prendraient effet sur votre appareil ou version d’iOS. Les clés de verre, en particulier, n’ont pour l’instant le plus souvent aucun effet.";
+"Most Liquid Glass keys currently have no effect and are kept here just in case they work on some builds." = "La plupart des clés Liquid Glass n’ont aucun effet pour l’instant ; elles sont conservées ici au cas où elles fonctionneraient sur certaines versions.";
+
+"Disable all specular highlights" = "Désactiver tous les reflets spéculaires";
+"Removes Liquid Glass specular/shine highlights everywhere (non-assertion variant)." = "Supprime partout les reflets spéculaires/brillance de Liquid Glass (variante sans assertion).";
+"Remove clear-glass shadows" = "Supprimer les ombres du verre clair";
+"Drops the shadows cast behind clear Liquid Glass elements." = "Supprime les ombres derrière les éléments Liquid Glass transparents.";
+"Remove dock shadow" = "Supprimer l’ombre du dock";
+"Removes the shadow cast behind the dock." = "Supprime l’ombre derrière le dock.";
+"Remove search field shadow" = "Supprimer l’ombre du champ de recherche";
+"Removes the shadow behind the Home Screen search field." = "Supprime l’ombre derrière le champ de recherche de l’écran d’accueil.";
+
+"Search tools" = "Rechercher des outils";
+"No tools match your search." = "Aucun outil ne correspond à votre recherche.";

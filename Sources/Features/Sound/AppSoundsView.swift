@@ -59,7 +59,8 @@ struct AppSoundsView: View {
         .navigationTitle(L("App Sound Files"))
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
-        .searchable(text: $query, prompt: L("Search apps"))
+        .toolbarBackground(.visible, for: .navigationBar)
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L("Search apps"))
         .task { await reload() }
         .refreshable { await reload() }
     }

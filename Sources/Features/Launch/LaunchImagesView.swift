@@ -64,6 +64,7 @@ struct LaunchImagesView: View {
         .navigationTitle(L("App Launch Images"))
         .navigationBarTitleDisplayMode(.inline)
         .themedScreenBackground(themeID)
+        .toolbarBackground(.visible, for: .navigationBar)
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L("Search apps"))
         .task { await reload() }
         .refreshable { await reload() }
@@ -217,25 +218,26 @@ struct LaunchImagesDetailView: View {
                     selectedSlot = slot
                     showPhotoPicker = true
                 } label: {
-                    Label(L("Replace"), systemImage: "photo.badge.arrow.down")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 16)
-                        .frame(height: 38)
+                    Label(L("Replace"), systemImage: "photo.on.rectangle")
+                        .labelStyle(.iconOnly)
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundStyle(Color.accentColor)
+                        .frame(width: 46, height: 36)
                         .background(
                             ZStack {
                                 Capsule(style: .continuous).fill(.ultraThinMaterial)
-                                Capsule(style: .continuous).fill(Color.accentColor.opacity(0.55))
+                                Capsule(style: .continuous).fill(Color.accentColor.opacity(0.18))
                                 Capsule(style: .continuous).strokeBorder(
-                                    LinearGradient(colors: [.white.opacity(0.5), .white.opacity(0.12)],
+                                    LinearGradient(colors: [.white.opacity(0.28), .white.opacity(0.06)],
                                                    startPoint: .top, endPoint: .bottom),
-                                    lineWidth: 1)
+                                    lineWidth: 0.8)
                             }
                         )
-                        .shadow(color: Color.accentColor.opacity(0.3), radius: 8, y: 3)
+                        .shadow(color: .black.opacity(0.18), radius: 5, y: 2)
                 }
                 .buttonStyle(.plain)
                 .fixedSize(horizontal: true, vertical: false)
+                .accessibilityLabel(L("Replace"))
             }
         }
         .padding(.vertical, 4)

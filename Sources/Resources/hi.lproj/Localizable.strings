@@ -1562,3 +1562,57 @@
 "Oneness unlock prototyping" = "Oneness अनलॉक प्रोटोटाइपिंग";
 "Enables internal/debug widgets in the widget gallery (the durable com.apple.chronod key SpringBoard migrates SBShowInternalWidgets into)." = "विजेट गैलरी में आंतरिक/डिबग विजेट सक्षम करता है (वह टिकाऊ com.apple.chronod कुंजी जिसमें SpringBoard, SBShowInternalWidgets को माइग्रेट करता है)।";
 "Internal unlock-flow prototyping flag from SpringBoardFoundation; effect is gated to internal builds." = "SpringBoardFoundation का आंतरिक अनलॉक-फ़्लो प्रोटोटाइपिंग फ़्लैग; प्रभाव केवल आंतरिक बिल्ड पर सीमित है।";
+
+"Use flat icons everywhere" = "हर जगह फ्लैट आइकन इस्तेमाल करें";
+"Forces flat (non-glass) icon rendering across the Home Screen." = "होम स्क्रीन पर फ्लैट (नॉन-ग्लास) आइकन रेंडरिंग को बाध्य करता है।";
+"Disable wallpaper parallax" = "वॉलपेपर पैरलैक्स बंद करें";
+"Turns off the parallax motion effect on the wallpaper and icons." = "वॉलपेपर और आइकन पर पैरलैक्स मोशन इफ़ेक्ट बंद करता है।";
+"Disable parallax on page dots" = "पेज डॉट्स पर पैरलैक्स बंद करें";
+"Turns off the parallax effect on the Home Screen page dots." = "होम स्क्रीन पेज डॉट्स पर पैरलैक्स इफ़ेक्ट बंद करता है।";
+"Disable dock highlight" = "डॉक हाइलाइट बंद करें";
+"Removes the specular glass highlight on the dock." = "डॉक पर स्पेक्युलर ग्लास हाइलाइट हटाता है।";
+"Disable folder highlight" = "फ़ोल्डर हाइलाइट बंद करें";
+"Removes the specular glass highlight on folders." = "फ़ोल्डरों पर स्पेक्युलर ग्लास हाइलाइट हटाता है।";
+"Disable widget highlight" = "विजेट हाइलाइट बंद करें";
+"Removes the specular glass highlight on widgets." = "विजेट्स पर स्पेक्युलर ग्लास हाइलाइट हटाता है।";
+"Disable Home button" = "होम बटन बंद करें";
+"Disables the Home button. Use with caution on devices that rely on it." = "होम बटन बंद करता है। जिन डिवाइस इस पर निर्भर हैं, वहाँ सावधानी से इस्तेमाल करें।";
+"Disable Home double-press" = "होम डबल-प्रेस बंद करें";
+"Turns off the double-press Home button shortcut." = "होम बटन डबल-प्रेस शॉर्टकट बंद करता है।";
+"Enable system gestures" = "सिस्टम जेस्चर चालू करें";
+"Enables the system edge and multitasking gestures." = "सिस्टम एज और मल्टीटास्किंग जेस्चर चालू करता है।";
+"Hide Lock Screen notifications" = "लॉक स्क्रीन नोटिफिकेशन छिपाएँ";
+"Hides notifications on the Lock Screen." = "लॉक स्क्रीन पर नोटिफिकेशन छिपाता है।";
+"Show legal text on Lock Screen" = "लॉक स्क्रीन पर कानूनी टेक्स्ट दिखाएँ";
+"Shows regulatory/legal text on the Lock Screen." = "लॉक स्क्रीन पर नियामक/कानूनी टेक्स्ट दिखाता है।";
+"Disable Camera Control" = "कैमरा कंट्रोल बंद करें";
+"Disables the Camera Control (capture) button." = "कैमरा कंट्रोल (कैप्चर) बटन बंद करता है।";
+"Camera Control via Action button" = "एक्शन बटन से कैमरा कंट्रोल";
+"Simulates the Camera Control button using the Action button." = "एक्शन बटन का उपयोग करके कैमरा कंट्रोल बटन का अनुकरण करता है।";
+"Camera Control pose" = "कैमरा कंट्रोल पोज़";
+"Enables the Camera Control pose feature." = "कैमरा कंट्रोल पोज़ फ़ीचर चालू करता है।";
+"Enable video rotation" = "वीडियो रोटेशन चालू करें";
+"Allows the screen to rotate during video playback." = "वीडियो प्लेबैक के दौरान स्क्रीन को घूमने देता है।";
+"Battery widget always available" = "बैटरी विजेट हमेशा उपलब्ध";
+"Keeps the battery widget available regardless of device support." = "डिवाइस समर्थन की परवाह किए बिना बैटरी विजेट उपलब्ध रखता है।";
+"Use Duet in Notification Center" = "नोटिफिकेशन सेंटर में Duet इस्तेमाल करें";
+"Uses the Duet suggestion engine inside Notification Center." = "नोटिफिकेशन सेंटर के अंदर Duet सुझाव इंजन का उपयोग करता है।";
+"Show internal apps" = "आंतरिक ऐप्स दिखाएँ";
+"Reveals internal/hidden Apple system apps on the Home Screen." = "होम स्क्रीन पर आंतरिक/छिपे Apple सिस्टम ऐप्स दिखाता है।";
+"Play sound on wake" = "जगाने पर ध्वनि चलाएँ";
+"Plays a sound each time the device wakes." = "हर बार डिवाइस के जागने पर ध्वनि चलाता है।";
+
+"Not every key here is guaranteed to work — many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet." = "यहाँ हर कुंजी के काम करने की गारंटी नहीं है — कई को इसलिए शामिल किया गया है कि शायद आपके डिवाइस या iOS संस्करण पर असर करें। खास तौर पर ग्लास कुंजियों का अभी ज़्यादातर कोई असर नहीं है।";
+"Most Liquid Glass keys currently have no effect and are kept here just in case they work on some builds." = "ज़्यादातर Liquid Glass कुंजियों का अभी कोई असर नहीं है; इन्हें यहाँ इसलिए रखा गया है कि शायद कुछ बिल्ड पर काम करें।";
+
+"Disable all specular highlights" = "सभी स्पेक्युलर हाइलाइट बंद करें";
+"Removes Liquid Glass specular/shine highlights everywhere (non-assertion variant)." = "हर जगह Liquid Glass स्पेक्युलर/शाइन हाइलाइट हटाता है (नॉन-असर्शन वेरिएंट)।";
+"Remove clear-glass shadows" = "क्लियर-ग्लास छायाएँ हटाएँ";
+"Drops the shadows cast behind clear Liquid Glass elements." = "पारदर्शी Liquid Glass तत्वों के पीछे की छायाएँ हटाता है।";
+"Remove dock shadow" = "डॉक छाया हटाएँ";
+"Removes the shadow cast behind the dock." = "डॉक के पीछे की छाया हटाता है।";
+"Remove search field shadow" = "सर्च फ़ील्ड छाया हटाएँ";
+"Removes the shadow behind the Home Screen search field." = "होम स्क्रीन सर्च फ़ील्ड के पीछे की छाया हटाता है।";
+
+"Search tools" = "टूल खोजें";
+"No tools match your search." = "आपकी खोज से मेल खाने वाला कोई टूल नहीं है।";
