@@ -217,6 +217,8 @@ struct SpringBoardTool: View {
         case "Performance & Power": return "gauge.with.dots.needle.67percent"
         case "Location Logging": return "location"
         case "Thread Network": return "point.3.connected.trianglepath.dotted"
+        case "Spotlight": return "magnifyingglass"
+        case "Hidden Apps": return "eye.slash"
         default: return "gearshape"
         }
     }

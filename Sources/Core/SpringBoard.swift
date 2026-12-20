@@ -18,6 +18,12 @@ import SwiftUI
 /// means the key is removed.
 struct SBTweak: Identifiable {
     let key: String
+    /// Optional actual preference key name written/read on disk when it must
+    /// differ from `key`. `key` stays globally unique (it keys per-tweak
+    /// state); several tweaks may share one `prefKey` across different
+    /// domains (e.g. SBIconVisibility written to each app's own domain).
+    var prefKey: String? = nil
+    var effectiveKey: String { prefKey ?? key }
     let domain: PlistDomain
     let group: String
     let titleKey: String
@@ -77,10 +83,26 @@ enum SBCatalog {
     static let groups: [String] = [
         "Dynamic Island", "Lock Screen", "Power", "Date & Time", "Status Bar",
         "Control Center", "AirDrop", "Writing Direction", "Liquid Glass", "Animations", "Experimental", "Gestures", "Diagnostics", "Camera", "Demo Mode",
-        "Display", "Safari", "Clipboard", "Accessibility", "Wi-Fi", "Developer",
+        "Display", "Safari", "Clipboard", "Accessibility", "Wi-Fi", "Spotlight", "Developer", "Hidden Apps",
     ] + SBProfileCatalog.groups + SUCatalog.groups
 
     static let tweaks: [SBTweak] = [
+        // Hidden Apps — reveal a preinstalled app icon by writing SBIconVisibility=1
+        // to the app's OWN preference domain (what SpringBoard checks per app, e.g.
+        // -[WAUtil isPreinstalledWiFiAppVisible] reads SBIconVisibility from
+        // com.apple.wifi.app). Each shares the SBIconVisibility pref key but keeps a
+        // unique catalog key so their state never collides. Off removes the key
+        // (restores the default hidden state).
+        SBTweak(key: "SBIconVisibilityTapToRadar", prefKey: "SBIconVisibility", domain: .tapToRadar,
+                group: "Hidden Apps",
+                titleKey: "TapToRadar",
+                detailKey: "Reveal Apple's internal bug-reporter app icon (com.apple.TapToRadar) on the Home Screen.",
+                onValue: 1),
+        SBTweak(key: "SBIconVisibilityWiFiApp", prefKey: "SBIconVisibility", domain: .wifiApp,
+                group: "Hidden Apps",
+                titleKey: "Wi-Fi Diagnostics app",
+                detailKey: "Reveal the hidden Wi-Fi diagnostics app icon (com.apple.wifi.app) on the Home Screen.",
+                onValue: 1),
         // Dynamic Island
         SBTweak(key: "SBAlwaysRenderSystemApertureFillOnGPU", domain: .globalPreferences, group: "Dynamic Island",
                 titleKey: "Always render aperture fill on GPU",
@@ -422,10 +444,10 @@ enum SBCatalog {
         SBTweak(key: "SBForceButterfly", domain: .globalPreferences, group: "Experimental",
                 titleKey: "Force Butterfly",
                 detailKey: "Forces the internal “Butterfly” layout mode on."),
-        SBTweak(key: "SBHomeScreenShowsSearchButton", domain: .globalPreferences, group: "Experimental",
+        SBTweak(key: "SBHomeScreenShowsSearchButton", domain: .globalPreferences, group: "Spotlight",
                 titleKey: "Show Home Screen search button",
                 detailKey: "Shows the Search button above the dock on the Home Screen."),
-        SBTweak(key: "SBHorizontalReachabilityEnabledIfSupported", domain: .globalPreferences, group: "Experimental",
+        SBTweak(key: "SBHorizontalReachabilityEnabledIfSupported", domain: .globalPreferences, group: "Gestures",
                 titleKey: "Horizontal Reachability",
                 detailKey: "Enables horizontal Reachability on devices that support it."),
         SBTweak(key: "SBRequireFreshTouch", domain: .globalPreferences, group: "Experimental",
@@ -434,10 +456,10 @@ enum SBCatalog {
         SBTweak(key: "SBShouldSupportVerticalBars", domain: .globalPreferences, group: "Experimental",
                 titleKey: "Support vertical bars",
                 detailKey: "Enables the vertical status-bar layout where supported."),
-        SBTweak(key: "SBShowHingeAngleHUD", domain: .globalPreferences, group: "Experimental",
+        SBTweak(key: "SBShowHingeAngleHUD", domain: .globalPreferences, group: "Developer",
                 titleKey: "Show hinge angle HUD",
                 detailKey: "Shows a developer overlay with the device hinge angle (foldable hardware)."),
-        SBTweak(key: "SBStatusBarSingleTapOpensControlCenter", domain: .globalPreferences, group: "Experimental",
+        SBTweak(key: "SBStatusBarSingleTapOpensControlCenter", domain: .globalPreferences, group: "Status Bar",
                 titleKey: "Single-tap status bar opens Control Center",
                 detailKey: "Opens Control Center with a single tap on the status bar instead of a swipe."),
         SBTweak(key: "CornerPocket", domain: .globalPreferences, group: "Experimental",
@@ -483,22 +505,23 @@ enum SBCatalog {
                 titleKey: "Show Wi-Fi UI",
                 detailKey: "Reveals additional hidden Wi-Fi interface options in Settings.",
                 onValue: "true"),
-        // Experimental global-preference keys (user-requested).
-        SBTweak(key: "SBSearchDisabledShortcuts", domain: .globalPreferences, group: "Experimental",
-                titleKey: "SBSearchDisabledShortcuts",
-                detailKey: "Writes SBSearchDisabledShortcuts to .GlobalPreferences. Experimental \u{2014} this key may expect a list value rather than a flag.",
+        // Spotlight search
+        SBTweak(key: "SBSearchDisabledShortcuts", domain: .globalPreferences, group: "Spotlight",
+                titleKey: "Disable Spotlight shortcuts",
+                detailKey: "Turns off suggested app shortcuts in Spotlight search.",
                 onValue: true),
-        SBTweak(key: "SBSearchDisabledDomains", domain: .globalPreferences, group: "Experimental",
-                titleKey: "SBSearchDisabledDomains",
-                detailKey: "Writes SBSearchDisabledDomains to .GlobalPreferences. Experimental \u{2014} this key may expect a list value rather than a flag.",
+        SBTweak(key: "SBSearchDisabledDomains", domain: .globalPreferences, group: "Spotlight",
+                titleKey: "Disable Spotlight search domains",
+                detailKey: "Excludes certain result categories from Spotlight search.",
                 onValue: true),
-        SBTweak(key: "SBDisableAutomaticMallocStackLogging", domain: .globalPreferences, group: "Experimental",
-                titleKey: "SBDisableAutomaticMallocStackLogging",
-                detailKey: "Writes SBDisableAutomaticMallocStackLogging to .GlobalPreferences.",
+        // Memory / debugging
+        SBTweak(key: "SBDisableAutomaticMallocStackLogging", domain: .globalPreferences, group: "Developer",
+                titleKey: "Disable malloc stack logging",
+                detailKey: "Stops SpringBoard from auto-recording memory allocation stacks (a debugging aid).",
                 onValue: true),
-        SBTweak(key: "SBEnableDynamicJetsamLimits", domain: .globalPreferences, group: "Experimental",
-                titleKey: "SBEnableDynamicJetsamLimits",
-                detailKey: "Writes SBEnableDynamicJetsamLimits to .GlobalPreferences.",
+        SBTweak(key: "SBEnableDynamicJetsamLimits", domain: .globalPreferences, group: "Developer",
+                titleKey: "Dynamic Jetsam memory limits",
+                detailKey: "Lets SpringBoard vary per-app memory (Jetsam) limits dynamically.",
                 onValue: true),
     ] + SBProfileCatalog.tweaks + SUCatalog.tweaks
 
@@ -608,30 +631,30 @@ final class SpringBoardModel: ObservableObject {
                 let dict = store.dictionary(for: domain)
                 for tweak in SBCatalog.tweaks(for: domain) {
                     if tweak.textField {
-                        if tweak.numericField, let n = dict[tweak.key] as? NSNumber {
+                        if tweak.numericField, let n = dict[tweak.effectiveKey] as? NSNumber {
                             textResult[tweak.key] = n.stringValue
                         } else {
-                            textResult[tweak.key] = dict[tweak.key] as? String ?? ""
+                            textResult[tweak.key] = dict[tweak.effectiveKey] as? String ?? ""
                         }
                         continue
                     }
                     if tweak.explicitTriState {
-                        if let v = dict[tweak.key] as? Bool { explicitResult[tweak.key] = v ? "true" : "false" }
+                        if let v = dict[tweak.effectiveKey] as? Bool { explicitResult[tweak.key] = v ? "true" : "false" }
                         else { explicitResult[tweak.key] = "unset" }
                         continue
                     }
                     if let spec = tweak.slider {
-                        result[tweak.key] = dict[tweak.key] != nil
-                        if let raw = dict[tweak.key] as? NSNumber {
+                        result[tweak.key] = dict[tweak.effectiveKey] != nil
+                        if let raw = dict[tweak.effectiveKey] as? NSNumber {
                             sliderResult[tweak.key] = (raw.doubleValue / spec.secondsMultiplier)
                                 .clamped(spec.minValue, spec.maxValue)
                         } else {
                             sliderResult[tweak.key] = spec.defaultValue
                         }
                     } else if tweak.onValue != nil {
-                        result[tweak.key] = dict[tweak.key] != nil
+                        result[tweak.key] = dict[tweak.effectiveKey] != nil
                     } else {
-                        result[tweak.key] = (dict[tweak.key] as? Bool) ?? false
+                        result[tweak.key] = (dict[tweak.effectiveKey] as? Bool) ?? false
                     }
                 }
             }
@@ -700,7 +723,7 @@ final class SpringBoardModel: ObservableObject {
                             } else {
                                 value = v
                             }
-                            for d in targets { stage(value, forKey: tweak.key, in: d) }
+                            for d in targets { stage(value, forKey: tweak.effectiveKey, in: d) }
                             continue
                         }
                         if tweak.explicitTriState {
@@ -712,7 +735,7 @@ final class SpringBoardModel: ObservableObject {
                             case "false": value = false
                             default: value = Optional<Any>.none
                             }
-                            for d in targets { stage(value, forKey: tweak.key, in: d) }
+                            for d in targets { stage(value, forKey: tweak.effectiveKey, in: d) }
                             continue
                         }
                         let toggleChanged = desired[tweak.key] != base[tweak.key]
@@ -731,7 +754,7 @@ final class SpringBoardModel: ObservableObject {
                                 value = tweak.onValue ?? true
                             }
                             for d in targets {
-                                stage(value, forKey: tweak.key, in: d)
+                                stage(value, forKey: tweak.effectiveKey, in: d)
                                 for extra in tweak.companionKeys { stage(true, forKey: extra, in: d) }
                             }
                         } else {
@@ -744,7 +767,7 @@ final class SpringBoardModel: ObservableObject {
                             let offValue: Any? = (tweak.slider == nil && tweak.onValue == nil)
                                 ? false : Optional<Any>.none
                             for d in targets {
-                                stage(offValue, forKey: tweak.key, in: d)
+                                stage(offValue, forKey: tweak.effectiveKey, in: d)
                                 for extra in tweak.companionKeys { stage(offValue, forKey: extra, in: d) }
                                 if d == .globalPreferences { globalOff = true }
                             }
