@@ -137,6 +137,22 @@ struct ToolsView: View {
                 }
                 .themedCard()
                 NavigationLink {
+                    UIKitTool()
+                } label: {
+                    ToolRow(icon: "square.on.square.dashed", tint: .blue,
+                            title: L("UIKit"),
+                            detail: L("Private UIKit keys, per-app or global"))
+                }
+                .themedCard()
+                NavigationLink {
+                    SpringBoardTool(domains: [.softwareUpdateServices], titleKey: "Software Updates", onlyGroups: Set(SUCatalog.groups))
+                } label: {
+                    ToolRow(icon: "arrow.triangle.2.circlepath.circle", tint: .green,
+                            title: L("Software Updates"),
+                            detail: L("softwareupdateservicesd preference keys"))
+                }
+                .themedCard()
+                NavigationLink {
                     LiquidGlassTool()
                 } label: {
                     ToolRow(icon: "circle.hexagongrid.fill", tint: .pink,

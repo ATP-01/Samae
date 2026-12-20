@@ -43,6 +43,9 @@ struct SBTweak: Identifiable {
     /// When set, the string value is picked from these options (segmented picker)
     /// instead of a free text field. Values are written verbatim.
     var stringOptions: [String]? = nil
+    /// When true (with textField), the entered value is written as an Int
+    /// instead of a String — for integer-valued preferences.
+    var numericField: Bool = false
     /// Extra domains the same key/value is also written to on Apply (mirror),
     /// in addition to `domain`. Empty for the usual single-domain case.
     var mirrorDomains: [PlistDomain] = []
@@ -75,7 +78,7 @@ enum SBCatalog {
         "Dynamic Island", "Lock Screen", "Power", "Date & Time", "Status Bar",
         "Control Center", "AirDrop", "Writing Direction", "Liquid Glass", "Animations", "Experimental", "Gestures", "Diagnostics", "Camera", "Demo Mode",
         "Display", "Safari", "Clipboard", "Accessibility", "Wi-Fi", "Developer",
-    ] + SBProfileCatalog.groups
+    ] + SBProfileCatalog.groups + SUCatalog.groups
 
     static let tweaks: [SBTweak] = [
         // Dynamic Island
@@ -399,7 +402,24 @@ enum SBCatalog {
                 titleKey: "Show Wi-Fi UI",
                 detailKey: "Reveals additional hidden Wi-Fi interface options in Settings.",
                 onValue: "true"),
-    ] + SBProfileCatalog.tweaks
+        // Experimental global-preference keys (user-requested).
+        SBTweak(key: "SBSearchDisabledShortcuts", domain: .globalPreferences, group: "Experimental",
+                titleKey: "SBSearchDisabledShortcuts",
+                detailKey: "Writes SBSearchDisabledShortcuts to .GlobalPreferences. Experimental \u{2014} this key may expect a list value rather than a flag.",
+                onValue: true),
+        SBTweak(key: "SBSearchDisabledDomains", domain: .globalPreferences, group: "Experimental",
+                titleKey: "SBSearchDisabledDomains",
+                detailKey: "Writes SBSearchDisabledDomains to .GlobalPreferences. Experimental \u{2014} this key may expect a list value rather than a flag.",
+                onValue: true),
+        SBTweak(key: "SBDisableAutomaticMallocStackLogging", domain: .globalPreferences, group: "Experimental",
+                titleKey: "SBDisableAutomaticMallocStackLogging",
+                detailKey: "Writes SBDisableAutomaticMallocStackLogging to .GlobalPreferences.",
+                onValue: true),
+        SBTweak(key: "SBEnableDynamicJetsamLimits", domain: .globalPreferences, group: "Experimental",
+                titleKey: "SBEnableDynamicJetsamLimits",
+                detailKey: "Writes SBEnableDynamicJetsamLimits to .GlobalPreferences.",
+                onValue: true),
+    ] + SBProfileCatalog.tweaks + SUCatalog.tweaks
 
     /// On iOS 27+, `/private/var/mobile/Library/Preferences/com.apple.springboard.plist`
     /// is unwritable from a sandboxed app and SpringBoard does not pick up its keys
@@ -507,7 +527,11 @@ final class SpringBoardModel: ObservableObject {
                 let dict = store.dictionary(for: domain)
                 for tweak in SBCatalog.tweaks(for: domain) {
                     if tweak.textField {
-                        textResult[tweak.key] = dict[tweak.key] as? String ?? ""
+                        if tweak.numericField, let n = dict[tweak.key] as? NSNumber {
+                            textResult[tweak.key] = n.stringValue
+                        } else {
+                            textResult[tweak.key] = dict[tweak.key] as? String ?? ""
+                        }
                         continue
                     }
                     if tweak.explicitTriState {
@@ -587,7 +611,14 @@ final class SpringBoardModel: ObservableObject {
                         if tweak.textField {
                             guard (desiredText[tweak.key] ?? "") != (baseText[tweak.key] ?? "") else { continue }
                             let v = (desiredText[tweak.key] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-                            let value: Any? = v.isEmpty ? Optional<Any>.none : v
+                            let value: Any?
+                            if v.isEmpty {
+                                value = Optional<Any>.none
+                            } else if tweak.numericField, let n = Int(v) {
+                                value = NSNumber(value: n)
+                            } else {
+                                value = v
+                            }
                             for d in targets { stage(value, forKey: tweak.key, in: d) }
                             continue
                         }
