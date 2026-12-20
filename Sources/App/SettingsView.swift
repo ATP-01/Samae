@@ -38,6 +38,9 @@ struct SettingsView: View {
         ("de", "Deutsch"),
         ("es", "Español"),
         ("hi", "हिन्दी"),
+        ("ko", "한국어"),
+        ("fil", "Filipino"),
+        ("hy", "Հայերեն"),
     ]
 
     private var cardColorBinding: Binding<Color> {

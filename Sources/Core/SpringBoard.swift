@@ -35,6 +35,8 @@ struct SBTweak: Identifiable {
     var onValue: Any? = nil
     /// Minimum major iOS version this tweak applies to; hidden on older systems.
     var minOSMajor: Int? = nil
+    /// Maximum major iOS version this tweak applies to; hidden on newer systems.
+    var maxOSMajor: Int? = nil
     /// Companion boolean keys in the same domain toggled alongside `key`.
     var companionKeys: [String] = []
     /// When set, this is a numeric value driven by a slider instead of a plain
@@ -348,15 +350,6 @@ enum SBCatalog {
         SBTweak(key: "SBDisableSpecularEverywhereUsingLSSAssertion", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disable glass specular highlights",
                 detailKey: "Removes the Liquid Glass specular/shine highlights across system surfaces."),
-        SBTweak(key: "SBDisableSpecularEverywhere", domain: .globalPreferences, group: "Liquid Glass",
-                titleKey: "Disable all specular highlights",
-                detailKey: "Removes Liquid Glass specular/shine highlights everywhere (non-assertion variant)."),
-        SBTweak(key: "SBExcludeAllClearGlassShadows", domain: .globalPreferences, group: "Liquid Glass",
-                titleKey: "Remove clear-glass shadows",
-                detailKey: "Drops the shadows cast behind clear Liquid Glass elements."),
-        SBTweak(key: "SBExcludeDockShadow", domain: .globalPreferences, group: "Liquid Glass",
-                titleKey: "Remove dock shadow",
-                detailKey: "Removes the shadow cast behind the dock."),
         SBTweak(key: "SBExcludeSearchShadow", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Remove search field shadow",
                 detailKey: "Removes the shadow behind the Home Screen search field."),
@@ -369,35 +362,14 @@ enum SBCatalog {
                 titleKey: "Icon font size",
                 detailKey: "Point size of the Control Center icon glyphs.",
                 slider: SBSliderSpec(minValue: 6, maxValue: 20, defaultValue: 11, step: 0.5, unitKey: "pt", secondsMultiplier: 1, isFloat: true)),
-        SBTweak(key: "ControlIconViewFontWeight", domain: .globalPreferences, group: "Control Center",
-                titleKey: "Icon font weight",
-                detailKey: "Glyph weight, 0 (light) to 1 (bold).",
-                slider: SBSliderSpec(minValue: 0, maxValue: 1, defaultValue: 0.55, step: 0.05, unitKey: "", secondsMultiplier: 1, isFloat: true)),
-        SBTweak(key: "ControlIconViewVerticalOffset", domain: .globalPreferences, group: "Control Center",
-                titleKey: "Icon vertical offset",
-                detailKey: "Moves the glyph up (negative) or down (positive).",
-                slider: SBSliderSpec(minValue: -20, maxValue: 20, defaultValue: -8, step: 0.5, unitKey: "pt", secondsMultiplier: 1, isFloat: true)),
-        SBTweak(key: "ControlIconViewImageScale", domain: .globalPreferences, group: "Control Center",
-                titleKey: "Icon image scale",
-                detailKey: "Scale factor for the glyph image.",
-                slider: SBSliderSpec(minValue: 0.5, maxValue: 2.0, defaultValue: 1.15, step: 0.05, unitKey: "x", secondsMultiplier: 1, isFloat: true)),
-        SBTweak(key: "ControlIconViewTextlineAlignment", domain: .globalPreferences, group: "Control Center",
-                titleKey: "Text line alignment",
-                detailKey: "How the icon label lines are aligned.",
-                textField: true, stringOptions: ["left", "center", "right"]),
-        SBTweak(key: "ControlIconViewBaselineAlignment", domain: .globalPreferences, group: "Control Center",
-                titleKey: "Baseline alignment",
-                detailKey: "How the glyph sits on its baseline.",
-                textField: true, stringOptions: ["left", "center", "right"]),
         SBTweak(key: "com.apple.SwiftUI.DisableSolarium", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disable Liquid Glass",
-                detailKey: "Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center."),
+                detailKey: "Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center.",
+                maxOSMajor: 26),
         SBTweak(key: "SolariumForceFallback", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Enable Solarium Fallback",
-                detailKey: "Gives every Liquid Glass element a gray background instead of the glass material."),
-        SBTweak(key: "SolariumDisableOuterRefraction", domain: .globalPreferences, group: "Liquid Glass",
-                titleKey: "Disable Outer Refraction",
-                detailKey: "Removes the outer refraction/edge bending on Liquid Glass surfaces."),
+                detailKey: "Gives every Liquid Glass element a gray background instead of the glass material.",
+                maxOSMajor: 26),
         SBTweak(key: "SolariumAllowHDR", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disable Solarium HDR",
                 detailKey: "Disables Liquid Glass HDR rendering.",
@@ -407,13 +379,13 @@ enum SBCatalog {
                 detailKey: "Applies Liquid Glass to apps that were not built against the iOS 26+ SDK."),
         // Demo Mode — Apple Store demo / display-unit flags. Dangerous: can
         // lock the Home Screen, block Control Center, delete web clips.
-        SBTweak(key: "SBStoreDemoAppLock", domain: .springboard, group: "Demo Mode",
+        SBTweak(key: "SBStoreDemoAppLock", domain: .globalPreferences, group: "Demo Mode",
                 titleKey: "Store demo app lock",
                 detailKey: "Locks the device to the demo app. Combine with other demo flags for full store-demo behaviour."),
-        SBTweak(key: "SBAllowsTestingStoreDemoMode", domain: .springboard, group: "Demo Mode",
+        SBTweak(key: "SBAllowsTestingStoreDemoMode", domain: .globalPreferences, group: "Demo Mode",
                 titleKey: "Allow testing store demo mode",
                 detailKey: "Permits SpringBoard's store-demo code paths to run."),
-        SBTweak(key: "SBMenuBarDemoMode", domain: .springboard, group: "Demo Mode",
+        SBTweak(key: "SBMenuBarDemoMode", domain: .globalPreferences, group: "Demo Mode",
                 titleKey: "Menu bar demo mode",
                 detailKey: "Enables a menu-bar demo mode (iPad). Numeric value.",
                 slider: SBSliderSpec(minValue: 0, maxValue: 3, defaultValue: 0, step: 1, unitKey: "", secondsMultiplier: 1)),
@@ -542,16 +514,16 @@ enum SBCatalog {
         // Writable SpringBoard feature flags read from standardUserDefaults
         // (com.apple.springboard), from SBHardwareButtonHintDropletViewController /
         // SBBannerAuthority / SBApplicationShortcutStore in SpringBoard 26.1.
-        SBTweak(key: "SBHardwareButtonHintDropletsEnabled", domain: .springboard, group: "Hardware Buttons",
+        SBTweak(key: "SBHardwareButtonHintDropletsEnabled", domain: .globalPreferences, group: "Hardware Buttons",
                 titleKey: "Hardware button hint droplets",
                 detailKey: "Shows the hint droplets near the hardware buttons (e.g. Action button / Camera Control)."),
-        SBTweak(key: "SBHardwareButtonHintDropletsAlwaysVisibleInSnapshots", domain: .springboard, group: "Hardware Buttons",
+        SBTweak(key: "SBHardwareButtonHintDropletsAlwaysVisibleInSnapshots", domain: .globalPreferences, group: "Hardware Buttons",
                 titleKey: "Keep button hints in screenshots",
                 detailKey: "Keeps the hardware-button hint droplets visible in snapshots and screenshots."),
-        SBTweak(key: "SBAllowNotificationsDuringScreenSharing", domain: .springboard, group: "Notifications",
+        SBTweak(key: "SBAllowNotificationsDuringScreenSharing", domain: .globalPreferences, group: "Notifications",
                 titleKey: "Allow notifications while screen sharing",
                 detailKey: "Shows notification banners even while the screen is being shared or recorded."),
-        SBTweak(key: "SBSuppressAppShortcutTruncation", domain: .springboard, group: "Home Screen",
+        SBTweak(key: "SBSuppressAppShortcutTruncation", domain: .globalPreferences, group: "Home Screen",
                 titleKey: "Don\u{2019}t truncate Quick Action titles",
                 detailKey: "Stops SpringBoard from truncating long titles in the Home Screen Quick Actions menu."),
         // From SpringBoardFoundation (SBLocalDefaults / SBFMobileKeyBag). SpringBoard
@@ -560,7 +532,7 @@ enum SBCatalog {
         SBTweak(key: "showInternalWidgets", domain: .chronod, group: "Developer",
                 titleKey: "Show internal widgets",
                 detailKey: "Enables internal/debug widgets in the widget gallery (the durable com.apple.chronod key SpringBoard migrates SBShowInternalWidgets into)."),
-        SBTweak(key: "SBOnenessUnlockPrototyping", domain: .springboard, group: "Developer",
+        SBTweak(key: "SBOnenessUnlockPrototyping", domain: .globalPreferences, group: "Developer",
                 titleKey: "Oneness unlock prototyping",
                 detailKey: "Internal unlock-flow prototyping flag from SpringBoardFoundation; effect is gated to internal builds.",
                 internalOnly: true),
@@ -646,7 +618,7 @@ enum SBCatalog {
     /// those writes are expected to stick.
     static var availableTweaks: [SBTweak] {
         let major = ProcessInfo.processInfo.operatingSystemVersion.majorVersion
-        return tweaks.filter { ($0.minOSMajor ?? 0) <= major }
+        return tweaks.filter { ($0.minOSMajor ?? 0) <= major && ($0.maxOSMajor ?? Int.max) >= major }
     }
 
     static var availableGroups: [String] {

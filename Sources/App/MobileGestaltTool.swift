@@ -46,14 +46,14 @@ final class MGModel: ObservableObject {
         var en: [String: Bool] = [:]
         for g in MGGroup.allCases {
             for t in MobileGestalt.tweaks(in: g) {
-                en[t.key] = MobileGestalt.isEnabled(t, in: extra)
+                en[t.key] = MobileGestalt.liveEnabled(t, extra: extra)
             }
         }
         enabled = en
         loadedEnabled = en
         var exp: [String: Bool] = [:]
         for k in MGExperimental.keys {
-            exp[k.key] = ((extra[k.key] as? NSNumber)?.intValue == 1)
+            exp[k.key] = MobileGestalt.liveEnabledRaw(name: k.name, key: k.key, extra: extra)
         }
         expEnabled = exp
         loadedExp = exp

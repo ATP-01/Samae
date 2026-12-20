@@ -24,6 +24,9 @@
 		<string>de</string>
 		<string>es</string>
 		<string>hi</string>
+		<string>ko</string>
+		<string>fil</string>
+		<string>hy</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>Samae</string>

@@ -224,7 +224,28 @@ enum PosterStore {
                 log("removed descriptor \(item)")
             }
         }
+        clearRenderStaging(container: container, log: log)
         saveManifest([])
+    }
+
+    /// Empties PosterBoard's render-staging folders. When a descriptor can't be
+    /// rendered, PosterBoard retries and leaves thousands of stub dirs under
+    /// com.apple.PosterKit/temp; that backlog keeps it looping and can stop it
+    /// opening even after the bad descriptor is gone. Safe to wipe — it is
+    /// transient staging that PosterBoard rebuilds on demand.
+    private static func clearRenderStaging(container: URL, log: (String) -> Void = { _ in }) {
+        let support = container
+            .appendingPathComponent("Library")
+            .appendingPathComponent("Application Support")
+            .appendingPathComponent("com.apple.PosterKit")
+        for sub in ["temp", "trash"] {
+            let dir = support.appendingPathComponent(sub)
+            try? Hotd0g.grant(dir.path)
+            guard fm.fileExists(atPath: dir.path) else { continue }
+            let items = (try? fm.contentsOfDirectory(atPath: dir.path)) ?? []
+            for item in items { try? removeTree(at: dir.appendingPathComponent(item)) }
+            if !items.isEmpty { log("cleared \(items.count) item(s) from com.apple.PosterKit/\(sub)") }
+        }
     }
 
     // MARK: - Archive handling (app-sandbox temp dir — no Hotd0g needed)
@@ -462,27 +483,48 @@ enum PosterStore {
 
     /// Re-randomizes the descriptor identifier so re-imports don't collide.
     private static func randomizeID(in url: URL) {
+        // Descriptors that ship suggestion metadata have their identifiers
+        // cross-referenced across three files: suggestionMetadata ⇄
+        // descriptor.identifier ⇄ Wallpaper.plist. Rewriting one without the
+        // others desynchronizes PosterKit's suggestion lookup — and on iOS 26
+        // the modern Posters app (com.apple.Posters.CollectionsPosterApp)
+        // resolves wallpapers through that lookup, so a desynced descriptor
+        // makes it loop and PosterBoard never opens. Leave these untouched.
+        let suggestionMeta = url.appendingPathComponent(
+            "com.apple.posterkit.provider.identifierURL.suggestionMetadata.plist")
+        if fm.fileExists(atPath: suggestionMeta.path) { return }
+
         let id = Int.random(in: 9999...99999)
         guard let enumerator = fm.enumerator(at: url, includingPropertiesForKeys: [.isRegularFileKey],
                                              options: [.skipsHiddenFiles, .skipsPackageDescendants]) else { return }
         for case let file as URL in enumerator {
-            switch file.lastPathComponent {
-            case "com.apple.posterkit.provider.descriptor.identifier":
-                try? String(id).data(using: .utf8)?.write(to: file)
-            case "com.apple.posterkit.provider.contents.userInfo":
-                setPlistValue(key: "wallpaperRepresentingIdentifier", value: id, at: file)
-            case "Wallpaper.plist":
+            let fileName = file.lastPathComponent
+            if fileName == "com.apple.posterkit.provider.descriptor.identifier" {
+                // Only numeric identifiers may be randomized. Mercury, Unity and
+                // Kaleidoscope use symbolic string ids (e.g. "v6x.colorA") that
+                // must stay intact or the extension can't resolve the descriptor.
+                if let content = try? String(contentsOf: file, encoding: .utf8),
+                   Int(content.trimmingCharacters(in: .whitespacesAndNewlines)) != nil {
+                    try? String(id).data(using: .utf8)?.write(to: file)
+                }
+            } else if fileName == "com.apple.posterkit.provider.contents.userInfo" {
+                // Only update when the key already exists, so we never graft an
+                // identifier onto a descriptor that didn't reference one.
+                setPlistValue(key: "wallpaperRepresentingIdentifier", value: id, at: file, onlyIfPresent: true)
+            } else if fileName.hasSuffix("Wallpaper.plist") {
+                // Match prefixed names too (e.g. "<id>.Wallpaper.plist"), not
+                // just the bare "Wallpaper.plist", so the identifier stays in
+                // sync with descriptor.identifier.
                 setPlistValue(key: "identifier", value: id, at: file)
-            default:
-                break
             }
         }
     }
 
-    private static func setPlistValue(key: String, value: Any, at file: URL) {
+    private static func setPlistValue(key: String, value: Any, at file: URL, onlyIfPresent: Bool = false) {
         guard let data = fm.contents(atPath: file.path),
               var plist = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any]
         else { return }
+        if onlyIfPresent && plist[key] == nil { return }
         plist[key] = value
         guard let updated = try? PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
         else { return }

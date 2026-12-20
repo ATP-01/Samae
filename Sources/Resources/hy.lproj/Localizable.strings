@@ -1,0 +1,1740 @@
+// Samae localization
+"%d files" = "%d ֆայլ";
+"A toolbox for your iPhone" = "Գործիքակազմ ձեր iPhone-ի համար";
+"About" = "Ծրագրի մասին";
+"Access" = "Մուտք";
+"Access uses the hotd0g sandbox escape: it forges a FileProvider bookmark that siriactionsd resolves, which issues a sandbox extension for the Wallet, preference and tone files. No App Group, no pairing file, no jailbreak." = "Մուտքը օգտագործում է hotd0g sandbox escape-ը. այն կեղծում է FileProvider էջանշան, որը siriactionsd-ն լուծում է՝ տրամադրելով sandbox ընդլայնում Wallet-ի, կարգավորումների և ազդանշանների ֆայլերի համար։ Առանց App Group-ի, առանց զուգակցման ֆայլի, առանց jailbreak-ի։";
+"After writing, swipe up to force-quit Wallet and reopen it, or the cached artwork will not refresh. The original is backed up automatically." = "Գրառումից հետո վերևից սահեցրեք՝ Wallet-ը բռնի փակելու և վերաբացելու համար, հակառակ դեպքում քեշավորված ձևավորումը չի թարմացվի։ Բնօրինակը ավտոմատ պահուստավորվում է։";
+"Apple Card and Apple Cash render in real time with Metal and have no static artwork, so a replacement will not show." = "Apple Card-ը և Apple Cash-ը ցուցադրվում են իրական ժամանակում Metal-ով և չունեն ստատիկ ձևավորում, ուստի փոխարինումը չի ցուցադրվի։";
+"Apply" = "Կիրառել";
+"Applying changes…" = "Փոփոխությունների կիրառում…";
+"Backup" = "Պահուստ";
+"Backups" = "Պահուստներ";
+"Before you start" = "Նախքան սկսելը";
+"Call Recording Tones" = "Զանգի ձայնագրման ազդանշաններ";
+"Cancel" = "Չեղարկել";
+"Cards" = "Քարտեր";
+"Changes written. Restart the device (or respring) to apply." = "Փոփոխությունները գրառվեցին։ Վերագործարկեք սարքը (կամ արեք respring)՝ կիրառելու համար։";
+"Channel" = "Ալիք";
+"Compatibility" = "Համատեղելիություն";
+"Continue" = "Շարունակել";
+"Copied" = "Պատճենվեց";
+"Copy" = "Պատճենել";
+"Could not list cards: " = "Չհաջողվեց ցուցակել քարտերը՝ ";
+"Could not obtain a lease: " = "Չհաջողվեց ստանալ վարձակալություն՝ ";
+"Could not obtain access: " = "Չհաջողվեց ստանալ մուտք՝ ";
+"Credits & Licenses" = "Շնորհակալություններ և լիցենզիաներ";
+"Delete" = "Ջնջել";
+"Diagnostics" = "Ախտորոշում";
+"Every change backs up the original file first, and can be restored from the Backups tab." = "Յուրաքանչյուր փոփոխություն նախ պահուստավորում է բնօրինակ ֆայլը, և այն կարելի է վերականգնել «Պահուստներ» ներդիրից։";
+"Every change backs up the original file here first." = "Յուրաքանչյուր փոփոխություն նախ այստեղ պահուստավորում է բնօրինակ ֆայլը։";
+"Experimental" = "Փորձարարական";
+"Failed: " = "Ձախողվեց՝ ";
+"Flip hidden SpringBoard preferences, such as always showing the Dynamic Island in screenshots." = "Փոխեք SpringBoard-ի թաքնված կարգավորումները, օրինակ՝ էկրանահանումներում միշտ ցույց տալ Dynamic Island-ը։";
+"For learning and research. Rewriting system files is unofficial and may make Wallet, SpringBoard or call recording behave unexpectedly. Originals are backed up first, but use at your own risk." = "Ուսուցման և հետազոտության համար։ Համակարգային ֆայլերի վերագրումը ոչ պաշտոնական է և կարող է հանգեցնել Wallet-ի, SpringBoard-ի կամ զանգի ձայնագրման անսպասելի վարքագծի։ Բնօրինակները նախ պահուստավորվում են, սակայն օգտագործեք ձեր ռիսկով։";
+"GitHub Repository" = "GitHub պահոց";
+"Hidden SpringBoard preferences" = "SpringBoard-ի թաքնված կարգավորումներ";
+"Lock tone files" = "Կողպել ազդանշանների ֆայլերը";
+"Locking files…" = "Ֆայլերի կողպում…";
+"Marks the files immutable so the system keeps the current tones. Silence and restore are blocked while locked." = "Ֆայլերը նշում է որպես անփոփոխ, որպեսզի համակարգը պահի ընթացիկ ազդանշանները։ Կողպված վիճակում լռեցումն ու վերականգնումը արգելափակված են։";
+"No .pkpass found in the Passes directory" = "Passes պանակում .pkpass չգտնվեց";
+"No backups yet" = "Դեռ պահուստներ չկան";
+"No original tone backup is available." = "Բնօրինակ ազդանշանի պահուստ հասանելի չէ։";
+"No pairing file, no computer and no jailbreak. A self-signed certificate with the Siri entitlement is enough. Available features vary by iOS version, device and signing." = "Առանց զուգակցման ֆայլի, առանց համակարգչի և առանց jailbreak-ի։ Siri entitlement-ով ինքնաստորագրված վկայականը բավարար է։ Հասանելի գործառույթները տարբերվում են ըստ iOS-ի տարբերակի, սարքի և ստորագրման։";
+"None" = "Չկա";
+"Not connected" = "Միացված չէ";
+"OK" = "Լավ";
+"Original" = "Բնօրինակ";
+"Original preferences restored. Restart the device to apply." = "Բնօրինակ կարգավորումները վերականգնվեցին։ Վերագործարկեք սարքը՝ կիրառելու համար։";
+"Output" = "Արդյունք";
+"Preview" = "Նախադիտում";
+"Puts the original pre-write artwork files back." = "Վերադարձնում է գրառումից առաջվա բնօրինակ ձևավորման ֆայլերը։";
+"Read/write failed: " = "Ընթերցումը/գրառումը ձախողվեց՝ ";
+"Ready" = "Պատրաստ է";
+"Replace" = "Փոխարինել";
+"Replace pass artwork" = "Փոխարինել քարտի ձևավորումը";
+"Replace the artwork on your Wallet passes with your own image." = "Փոխարինեք ձեր Wallet քարտերի ձևավորումը ձեր սեփական պատկերով։";
+"Replaces the three call-recording disclosure tones with silence. The originals are backed up before the first change and can be restored any time." = "Փոխարինում է զանգի ձայնագրման երեք ազդարարման ազդանշանները լռությամբ։ Բնօրինակները պահուստավորվում են առաջին փոփոխությունից առաջ և կարելի է վերականգնել ցանկացած պահի։";
+"Restore" = "Վերականգնել";
+"Restore failed: " = "Վերականգնումը ձախողվեց՝ ";
+"Restore original preferences" = "Վերականգնել բնօրինակ կարգավորումները";
+"Restore original tones" = "Վերականգնել բնօրինակ ազդանշանները";
+"Restore this card?" = "Վերականգնե՞լ այս քարտը։";
+"Restored %d files. Force-quit Wallet and reopen it to apply." = "Վերականգնվեց %d ֆայլ։ Բռնի փակեք Wallet-ը և վերաբացեք՝ կիրառելու համար։";
+"Restoring" = "Վերականգնում";
+"Restoring tones…" = "Ազդանշանների վերականգնում…";
+"Restoring…" = "Վերականգնում…";
+"Retry" = "Կրկնել";
+"Run diagnostics" = "Գործարկել ախտորոշումը";
+"Running diagnostics…" = "Ախտորոշման գործարկում…";
+"Scanning Wallet…" = "Wallet-ի սկանավորում…";
+"Silence the call-recording disclosure tones, with a one-tap restore." = "Լռեցրեք զանգի ձայնագրման ազդարարման ազդանշանները՝ մեկ հպումով վերականգնումով։";
+"Silence the disclosure beeps" = "Լռեցնել ազդարարման ազդանշանները";
+"Silence tones" = "Լռեցնել ազդանշանները";
+"Silenced" = "Լռեցված";
+"Silencing tones…" = "Ազդանշանների լռեցում…";
+"Some changes only take effect after you force-quit the affected app or restart the device." = "Որոշ փոփոխություններ ուժի մեջ են մտնում միայն համապատասխան հավելվածը բռնի փակելուց կամ սարքը վերագործարկելուց հետո։";
+"SpringBoard Tweaks" = "SpringBoard-ի կարգավորումներ";
+"Status" = "Կարգավիճակ";
+"Supported" = "Աջակցվում է";
+"Supported OS" = "Աջակցվող ՕՀ";
+"System" = "Համակարգ";
+"Target" = "Թիրախ";
+"The bundled silent tones are missing." = "Ներկառուցված լուռ ազդանշանները բացակայում են։";
+"The original recording tones were restored." = "Բնօրինակ ձայնագրման ազդանշանները վերականգնվեցին։";
+"The recording tones are now silent." = "Ձայնագրման ազդանշաններն այժմ լուռ են։";
+"The tone files are locked. Unlock them first." = "Ազդանշանների ֆայլերը կողպված են։ Նախ ապակողպեք դրանք։";
+"These are unofficial changes to system files. Use only a device you own, and accept the risk yourself." = "Սրանք համակարգային ֆայլերի ոչ պաշտոնական փոփոխություններ են։ Օգտագործեք միայն ձեզ պատկանող սարքի վրա և ինքներդ ընդունեք ռիսկը։";
+"These write to the user preference domain under Library/Preferences. A reboot is usually needed before SpringBoard picks them up, and whether a key is honored depends on the iOS version. The original plist is backed up before the first change." = "Սրանք գրառվում են օգտատիրոջ կարգավորումների տիրույթում՝ Library/Preferences-ի ներքո։ Սովորաբար անհրաժեշտ է վերագործարկում, մինչ SpringBoard-ը դրանք կընդունի, իսկ բանալու գործելը կախված է iOS-ի տարբերակից։ Բնօրինակ plist-ը պահուստավորվում է առաջին փոփոխությունից առաջ։";
+"This software is provided without warranty, under the GNU GPL v3." = "Այս ծրագրաշարը տրամադրվում է առանց երաշխիքի՝ GNU GPL v3-ի ներքո։";
+"Tone files locked." = "Ազդանշանների ֆայլերը կողպվեցին։";
+"Tone files unlocked." = "Ազդանշանների ֆայլերն ապակողպվեցին։";
+"Tools" = "Գործիքներ";
+"Unknown" = "Անհայտ";
+"Unlocking files…" = "Ֆայլերի ապակողպում…";
+"Version" = "Տարբերակ";
+"Wallet" = "Wallet";
+"Wallet Card Face" = "Wallet քարտի տեսք";
+"Welcome" = "Բարի գալուստ";
+"Welcome to Samae" = "Բարի գալուստ Samae";
+"What it does" = "Ի՞նչ է անում";
+"Write" = "Գրել";
+"Writing" = "Գրառում";
+"Wrote %d files (sha256 %@…). Force-quit Wallet and reopen it to refresh the artwork." = "Գրառվեց %d ֆայլ (sha256 %@…)։ Բռնի փակեք Wallet-ը և վերաբացեք՝ ձևավորումը թարմացնելու համար։";
+"is missing" = "բացակայում է";
+"verification failed: " = "ստուգումը ձախողվեց՝ ";
+"Dynamic Island" = "Dynamic Island";
+"Lock Screen" = "Կողպման էկրան";
+"Power" = "Սնուցում";
+"Status Bar" = "Կարգավիճակի գոտի";
+"Developer" = "Մշակող";
+"Show Dynamic Island in screenshots" = "Ցույց տալ Dynamic Island-ը էկրանահանումներում";
+"On a device with a Dynamic Island, screenshots keep showing it even with no Live Activity." = "Dynamic Island ունեցող սարքի վրա էկրանահանումները շարունակում են ցույց տալ այն նույնիսկ առանց Live Activity-ի։";
+"Hide the Dynamic Island UI" = "Թաքցնել Dynamic Island-ի ինտերֆեյսը";
+"Suppresses the software Dynamic Island while using the device. The physical cutout stays." = "Ճնշում է ծրագրային Dynamic Island-ը սարքն օգտագործելիս։ Ֆիզիկական կտրվածքը մնում է։";
+"Show authentication debug lines" = "Ցույց տալ նույնականացման վրիպազերծման գծերը";
+"Draws the red/green engineering indicators during Lock Screen authentication." = "Գծում է կարմիր/կանաչ ինժեներական ցուցիչները կողպման էկրանի նույնականացման ժամանակ։";
+"Hide the back-to-app breadcrumb" = "Թաքցնել «վերադառնալ հավելված» չիպը";
+"Removes the top-left “back to …” chip after following a link into another app." = "Հեռացնում է վերևի ձախ «վերադառնալ …» չիպը մեկ այլ հավելված հղումով անցնելուց հետո։";
+"Show supervision text on Lock Screen" = "Ցույց տալ վերահսկման տեքստը կողպման էկրանին";
+"Shows the device-supervision line on the Lock Screen." = "Ցույց է տալիս սարքի վերահսկման տողը կողպման էկրանին։";
+"Don’t lock after a crash" = "Չկողպել վթարից հետո";
+"Keeps the device unlocked after a SpringBoard crash instead of returning to the Lock Screen." = "Պահում է սարքը ապակողպ SpringBoard-ի վթարից հետո՝ կողպման էկրան վերադառնալու փոխարեն։";
+"Hide the charging banner" = "Թաքցնել լիցքավորման ազդագիրը";
+"Hides the on-screen charging notice. Charging itself is unchanged." = "Թաքցնում է էկրանի լիցքավորման ծանուցումը։ Լիցքավորումն ինքնին անփոփոխ է։";
+"Stay awake while charging" = "Արթուն մնալ լիցքավորման ժամանակ";
+"Keeps the screen from auto-dimming and locking while connected to power." = "Թույլ չի տալիս էկրանին ավտոմատ մթագնել և կողպվել սնուցմանը միացած ժամանակ։";
+"Hide low power alerts" = "Թաքցնել ցածր լիցքի ծանուցումները";
+"Hides the low-battery prompts. It does not turn on Low Power Mode." = "Թաքցնում է ցածր մարտկոցի հուշումները։ Այն չի միացնում Low Power Mode-ը։";
+"Show build number in the status bar" = "Ցույց տալ կառուցման համարը կարգավիճակի գոտում";
+"Replaces the status-bar clock area with the system build number." = "Փոխարինում է կարգավիճակի գոտու ժամացույցի հատվածը համակարգի կառուցման համարով։";
+"Freeze the Clock icon second hand" = "Սառեցնել Ժամացույց պատկերակի վայրկյանի սլաքը";
+"Metal performance HUD" = "Metal-ի արդյունավետության HUD";
+"Forces the Metal performance overlay on apps that render with Metal." = "Պարտադրում է Metal-ի արդյունավետության շերտը Metal-ով ցուցադրվող հավելվածների վրա։";
+"Accessory developer mode" = "Աքսեսուարների մշակողի ռեժիմ";
+"Enables the accessory developer options." = "Միացնում է աքսեսուարների մշակողի ընտրանքները։";
+"No activity yet." = "Դեռ ակտիվություն չկա։";
+"Session Log" = "Սեանսի մատյան";
+"Clear" = "Մաքրել";
+"What each operation did" = "Ինչ արեց յուրաքանչյուր գործողություն";
+
+/* v0.3 — respring + structured log */
+"Refresh SpringBoard" = "Թարմացնել SpringBoard-ը";
+"Reload the home screen to apply system changes" = "Վերաբեռնել գլխավոր էկրանը՝ համակարգային փոփոխությունները կիրառելու համար";
+"Respring now" = "Respring հիմա";
+"Changes written. Respring or restart the device to apply them." = "Փոփոխությունները գրառվեցին։ Արեք respring կամ վերագործարկեք սարքը՝ դրանք կիրառելու համար։";
+"Original preferences restored. Respring or restart the device to apply them." = "Բնօրինակ կարգավորումները վերականգնվեցին։ Արեք respring կամ վերագործարկեք սարքը՝ կիրառելու համար։";
+"These are written through cfprefsd, the same domain SpringBoard reads. SpringBoard usually picks them up after a respring; whether a key is honored depends on the iOS version. The original plist is backed up before the first change." = "Սրանք գրառվում են cfprefsd-ի միջոցով՝ նույն տիրույթը, որը կարդում է SpringBoard-ը։ SpringBoard-ը սովորաբար ընդունում է դրանք respring-ից հետո. բանալու գործելը կախված է iOS-ի տարբերակից։ Բնօրինակ plist-ը պահուստավորվում է առաջին փոփոխությունից առաջ։";
+"Info" = "Տեղեկություն";
+"Success" = "Հաջողություն";
+"Warning" = "Զգուշացում";
+"Error" = "Սխալ";
+"All Levels" = "Բոլոր մակարդակները";
+"Search log" = "Որոնել մատյանում";
+"Filter by level" = "Զտել ըստ մակարդակի";
+"No entries match this filter." = "Այս զտիչին համապատասխան գրառումներ չկան։";
+"Share Log" = "Կիսվել մատյանով";
+"Samae is released under the GNU GPL v3. Source is available in the repository above." = "Samae-ն թողարկվում է GNU GPL v3-ի ներքո։ Ելակետային կոդը հասանելի է վերևի պահոցում։";
+"NeoSpring respring is a WebKit-based technique. It is not a jailbreak and does not modify system binaries." = "NeoSpring respring-ը WebKit-ի վրա հիմնված տեխնիկա է։ Այն jailbreak չէ և չի փոփոխում համակարգային երկուական ֆայլերը։";
+"Silence recording tones" = "Լռեցնել ձայնագրման ազդանշանները";
+"Original tones backed up" = "Բնօրինակ ազդանշանները պահուստավորվեցին";
+"Tones silenced" = "Ազդանշանները լռեցվեցին";
+"Original tones" = "Բնօրինակ ազդանշաններ";
+"Checking…" = "Ստուգում…";
+"Recording beeps are off" = "Ձայնագրման ազդանշանները անջատված են";
+"Default disclosure beeps play" = "Նվագում են լռելյայն ազդարարման ազդանշանները";
+"Reading current state…" = "Ընթացիկ վիճակի ընթերցում…";
+"Override carrier, time, battery and bars" = "Վերասահմանել օպերատորը, ժամը, մարտկոցը և գոտիները";
+"Carrier name" = "Օպերատորի անունը";
+"Carrier text" = "Օպերատորի տեքստ";
+"The primary cellular name shown in the status bar." = "Կարգավիճակի գոտում ցուցադրվող հիմնական բջջային անունը։";
+"Clock text" = "Ժամացույցի տեքստ";
+"Battery percentage" = "Մարտկոցի տոկոս";
+"Shown value" = "Ցուցադրվող արժեք";
+"Cellular bars" = "Բջջային գոտիներ";
+"Bars" = "Գոտիներ";
+"Wi-Fi bars" = "Wi-Fi գոտիներ";
+"Restore original status bar" = "Վերականգնել բնօրինակ կարգավիճակի գոտին";
+"Writes /var/mobile/Library/SpringBoard/statusBarOverrides, which SpringBoard reads directly. Refresh SpringBoard after applying. The original is backed up before the first change." = "Գրառում է /var/mobile/Library/SpringBoard/statusBarOverrides, որը SpringBoard-ը կարդում է անմիջապես։ Կիրառելուց հետո թարմացրեք SpringBoard-ը։ Բնօրինակը պահուստավորվում է առաջին փոփոխությունից առաջ։";
+"Later" = "Ավելի ուշ";
+"Status bar overrides written. Refresh SpringBoard to apply." = "Կարգավիճակի գոտու վերասահմանումները գրառվեցին։ Թարմացրեք SpringBoard-ը՝ կիրառելու համար։";
+"Status bar restored. Refresh SpringBoard to apply." = "Կարգավիճակի գոտին վերականգնվեց։ Թարմացրեք SpringBoard-ը՝ կիրառելու համար։";
+"Carrier" = "Օպերատոր";
+"Second SIM name" = "Երկրորդ SIM-ի անունը";
+"Second SIM bars" = "Երկրորդ SIM-ի գոտիներ";
+"Override the cellular name shown in the status bar. The second SIM only appears on a dual-SIM device." = "Վերասահմանեք կարգավիճակի գոտում ցուցադրվող բջջային անունը։ Երկրորդ SIM-ը հայտնվում է միայն երկակի SIM սարքի վրա։";
+"Carrier, battery and bars (dual-SIM)" = "Օպերատոր, մարտկոց և գոտիներ (երկակի SIM)";
+"Hidden preference toggles" = "Թաքնված կարգավորումների անջատիչներ";
+"did not stick in cfprefsd" = "չպահպանվեց cfprefsd-ում";
+"This build is signed with an application-identifier that belongs to another app, so the helper service refuses the connection. Re-sign with a wildcard profile or one whose app id matches com.hitori.samae." = "Այս կառուցումը ստորագրված է մեկ այլ հավելվածի պատկանող application-identifier-ով, ուստի օժանդակ ծառայությունը մերժում է կապը։ Վերստորագրեք wildcard պրոֆիլով կամ այնպիսիով, որի app id-ն համապատասխանում է com.hitori.samae-ին։";
+"iOS 27 only supports the carrier name and signal bars; battery, clock and Wi-Fi have no equivalent. Set a carrier name first." = "iOS 27-ը աջակցում է միայն օպերատորի անունն ու ազդանշանի գոտիները. մարտկոցը, ժամացույցը և Wi-Fi-ը համարժեք չունեն։ Նախ սահմանեք օպերատորի անունը։";
+"could not build StatusBarOverrides.archive" = "չհաջողվեց կառուցել StatusBarOverrides.archive";
+"verification failed: StatusBarOverrides.archive" = "ստուգումը ձախողվեց՝ StatusBarOverrides.archive";
+"iOS 27 reads StatusBarOverrides.archive: only the carrier name and signal bars have an equivalent. Battery, clock and Wi-Fi are hidden here. Refresh SpringBoard after applying." = "iOS 27-ը կարդում է StatusBarOverrides.archive. միայն օպերատորի անունն ու ազդանշանի գոտիներն ունեն համարժեք։ Մարտկոցը, ժամացույցը և Wi-Fi-ը այստեղ թաքցված են։ Կիրառելուց հետո թարմացրեք SpringBoard-ը։";
+"Carrier override written to StatusBarOverrides.archive. iOS 27 replaces the whole cellular entry, so the signal bars may read 0 until a reboot restores the stock entry. Refresh SpringBoard to apply." = "Օպերատորի վերասահմանումը գրառվեց StatusBarOverrides.archive-ում։ iOS 27-ը փոխարինում է ամբողջ բջջային գրառումը, ուստի ազդանշանի գոտիները կարող են ցույց տալ 0, մինչև վերագործարկումը վերականգնի ստանդարտ գրառումը։ Թարմացրեք SpringBoard-ը՝ կիրառելու համար։";
+"iOS 27 reads StatusBarOverrides.archive: only the carrier name and signal bars have an equivalent. Battery, clock and Wi-Fi are hidden here. Applying replaces the whole cellular entry, so signal bars can read 0; a reboot restores the stock entry." = "iOS 27-ը կարդում է StatusBarOverrides.archive. միայն օպերատորի անունն ու ազդանշանի գոտիներն ունեն համարժեք։ Մարտկոցը, ժամացույցը և Wi-Fi-ը այստեղ թաքցված են։ Կիրառումը փոխարինում է ամբողջ բջջային գրառումը, ուստի ազդանշանի գոտիները կարող են ցույց տալ 0. վերագործարկումը վերականգնում է ստանդարտ գրառումը։";
+"iOS 27 can only override the carrier name: turn on “Carrier name”, type a name, then apply." = "iOS 27-ը կարող է վերասահմանել միայն օպերատորի անունը. միացրեք «Օպերատորի անունը», մուտքագրեք անուն, ապա կիրառեք։";
+"Carrier name written. Refresh SpringBoard to apply. After restoring, reboot immediately or SpringBoard may write the old name back." = "Օպերատորի անունը գրառվեց։ Թարմացրեք SpringBoard-ը՝ կիրառելու համար։ Վերականգնումից հետո անմիջապես վերագործարկեք, հակառակ դեպքում SpringBoard-ը կարող է հետ գրառել հին անունը։";
+"Status bar restored. Refreshing SpringBoard now." = "Կարգավիճակի գոտին վերականգնվեց։ SpringBoard-ի թարմացում հիմա։";
+"Enable at least one status bar override before applying." = "Կիրառելուց առաջ միացրեք առնվազն մեկ կարգավիճակի գոտու վերասահմանում։";
+"Status bar overrides written. Refresh SpringBoard to apply. When restoring later, reboot immediately without respringing." = "Կարգավիճակի գոտու վերասահմանումները գրառվեցին։ Թարմացրեք SpringBoard-ը՝ կիրառելու համար։ Հետագայում վերականգնելիս անմիջապես վերագործարկեք առանց respring-ի։";
+"Original status bar restored. Restart your device without refreshing SpringBoard." = "Բնօրինակ կարգավիճակի գոտին վերականգնվեց։ Վերագործարկեք ձեր սարքը՝ առանց SpringBoard-ը թարմացնելու։";
+"Status bar archive removed. Reboot your device immediately without respringing — respringing causes SpringBoard to write the old override back from systemstatusd." = "Կարգավիճակի գոտու արխիվը հեռացվեց։ Անմիջապես վերագործարկեք ձեր սարքը՝ առանց respring-ի — respring-ը ստիպում է SpringBoard-ին հետ գրառել հին վերասահմանումը systemstatusd-ից։";
+"Changes written. Refresh SpringBoard to apply them." = "Փոփոխությունները գրառվեցին։ Թարմացրեք SpringBoard-ը՝ դրանք կիրառելու համար։";
+"Original preferences restored. Refresh SpringBoard to apply." = "Բնօրինակ կարգավորումները վերականգնվեցին։ Թարմացրեք SpringBoard-ը՝ կիրառելու համար։";
+"iOS 27 gates this key to internal builds; customer builds may ignore it." = "iOS 27-ն այս բանալին սահմանափակում է ներքին կառուցումներով. հաճախորդի կառուցումները կարող են անտեսել այն։";
+"Change Card Face" = "Փոխել քարտի տեսքը";
+"Restore Original Card Face" = "Վերականգնել քարտի բնօրինակ տեսքը";
+"Card Info" = "Քարտի տեղեկություն";
+"Name" = "Անուն";
+"Subtitle" = "Ենթավերնագիր";
+"Type" = "Տեսակ";
+"Backup History" = "Պահուստների պատմություն";
+"Card" = "Քարտ";
+"Crop & Preview" = "Կտրել և նախադիտել";
+"Drag to reposition and pinch to zoom." = "Քաշեք՝ դիրքը փոխելու, և սեղմեք՝ խոշորացնելու համար։";
+"Zoom" = "Խոշորացում";
+"Reset Crop" = "Վերակայել կտրումը";
+"Custom App Icons" = "Հատուկ հավելվածի պատկերակներ";
+"Replace icons & auto-hide originals" = "Փոխարինել պատկերակները և ավտոմատ թաքցնել բնօրինակները";
+"Add Custom Icon" = "Ավելացնել հատուկ պատկերակ";
+"Themed Icons" = "Թեմատիկ պատկերակներ";
+"Restore All & Original Layout" = "Վերականգնել ամենը և բնօրինակ դասավորությունը";
+"Restore all custom icons?" = "Վերականգնե՞լ բոլոր հատուկ պատկերակները։";
+"This removes all Samae WebClips and restores your original Home Screen layout." = "Սա հեռացնում է բոլոր Samae WebClip-երը և վերականգնում ձեր գլխավոր էկրանի բնօրինակ դասավորությունը։";
+"Target App" = "Թիրախ հավելված";
+"Choose from Home Screen" = "Ընտրել գլխավոր էկրանից";
+"Bundle ID (e.g. com.tencent.xin)" = "Bundle ID (օրինակ՝ com.tencent.xin)";
+"Display Name" = "Ցուցադրվող անուն";
+"Icon Image" = "Պատկերակի պատկեր";
+"Choose Icon Image" = "Ընտրել պատկերակի պատկեր";
+"Change Icon Image" = "Փոխել պատկերակի պատկերը";
+"Auto-hide original app & replace in place" = "Ավտոմատ թաքցնել բնօրինակ հավելվածը և փոխարինել տեղում";
+"Moves the original app icon into the App Library and places the custom icon in its exact Home Screen spot after a SpringBoard refresh." = "SpringBoard-ի թարմացումից հետո բնօրինակ հավելվածի պատկերակը տեղափոխում է App Library և դնում հատուկ պատկերակը գլխավոր էկրանի նույն տեղում։";
+"New Custom Icon" = "Նոր հատուկ պատկերակ";
+"Home Screen Apps" = "Գլխավոր էկրանի հավելվածներ";
+"Search apps or Bundle ID" = "Որոնել հավելվածներ կամ Bundle ID";
+"Enter a valid Bundle ID (for example com.tencent.xin)." = "Մուտքագրեք վավեր Bundle ID (օրինակ՝ com.tencent.xin)։";
+"Enter a display name for the icon." = "Մուտքագրեք պատկերակի ցուցադրվող անունը։";
+"Applying custom icon…" = "Հատուկ պատկերակի կիրառում…";
+"Custom icon applied. Refresh SpringBoard to see it on your Home Screen." = "Հատուկ պատկերակը կիրառվեց։ Թարմացրեք SpringBoard-ը՝ այն գլխավոր էկրանին տեսնելու համար։";
+"Original app icon restored. Refresh SpringBoard to apply." = "Հավելվածի բնօրինակ պատկերակը վերականգնվեց։ Թարմացրեք SpringBoard-ը՝ կիրառելու համար։";
+"All custom icons removed and original layout restored. Refresh SpringBoard to apply." = "Բոլոր հատուկ պատկերակները հեռացվեցին և բնօրինակ դասավորությունը վերականգնվեց։ Թարմացրեք SpringBoard-ը՝ կիրառելու համար։";
+"Hide Icons" = "Թաքցնել պատկերակները";
+"Hide VPN" = "Թաքցնել VPN-ը";
+"Hide Location" = "Թաքցնել տեղորոշումը";
+"Hide Rotation Lock" = "Թաքցնել պտտման կողպումը";
+"Hide Alarm" = "Թաքցնել զարթուցիչը";
+"Hide Silent Bell" = "Թաքցնել լուռ զանգակը";
+"Hide Focus" = "Թաքցնել Focus-ը";
+
+"Cannot read PNG" = "Հնարավոր չէ կարդալ PNG-ն";
+"Custom icons removed. Refresh SpringBoard to apply." = "Հատուկ պատկերակները հեռացվեցին։ Թարմացրեք SpringBoard-ը՝ կիրառելու համար։";
+"Done" = "Պատրաստ է";
+"Drafts loaded. Review Status Bar and SpringBoard Tweaks, then tap Apply in each tool." = "Սևագրերը բեռնվեցին։ Վերանայեք «Կարգավիճակի գոտի» և «SpringBoard-ի կարգավորումներ», ապա յուրաքանչյուր գործիքում հպեք «Կիրառել»։";
+"Export settings" = "Արտահանել կարգավորումները";
+"Import icon theme" = "Ներմուծել պատկերակների թեմա";
+"Import or export settings and presets" = "Ներմուծել կամ արտահանել կարգավորումներն ու կարգավորումների հավաքածուները";
+"Import settings" = "Ներմուծել կարգավորումները";
+"Invalid or duplicate Bundle ID" = "Անվավեր կամ կրկնվող Bundle ID";
+"JSON includes status bar settings, presets and supported preference switches. It excludes images, certificates and system backups." = "JSON-ը ներառում է կարգավիճակի գոտու կարգավորումները, կարգավորումների հավաքածուները և աջակցվող անջատիչները։ Այն բացառում է պատկերները, վկայականները և համակարգային պահուստները։";
+"Load settings" = "Բեռնել կարգավորումները";
+"Preset name" = "Հավաքածուի անունը";
+"Preview unavailable" = "Նախադիտումը հասանելի չէ";
+"Remove custom icons and keep current layout" = "Հեռացնել հատուկ պատկերակները և պահել ընթացիկ դասավորությունը";
+"Remove only custom icons and keep your current Home Screen layout?" = "Հեռացնե՞լ միայն հատուկ պատկերակները և պահել ձեր գլխավոր էկրանի ընթացիկ դասավորությունը։";
+"Reset one item" = "Վերակայել մեկ տարր";
+"Restore the first layout backup? Later Home Screen changes will be lost." = "Վերականգնե՞լ դասավորության առաջին պահուստը։ Գլխավոր էկրանի հետագա փոփոխությունները կկորչեն։";
+"Save" = "Պահել";
+"Save current preset" = "Պահել ընթացիկ հավաքածուն";
+"Select PNG files" = "Ընտրել PNG ֆայլեր";
+"Select PNGs named by Bundle ID, for example com.apple.Maps.png. Review titles before applying." = "Ընտրեք Bundle ID-ով անվանված PNG-ներ, օրինակ՝ com.apple.Maps.png։ Կիրառելուց առաջ վերանայեք վերնագրերը։";
+"Select a preset or reset an item, then tap Apply." = "Ընտրեք հավաքածու կամ վերակայեք տարր, ապա հպեք «Կիրառել»։";
+"Status bar presets" = "Կարգավիճակի գոտու հավաքածուներ";
+"This replaces drafts and saved presets. Review each tool and tap Apply before leaving the app." = "Սա փոխարինում է սևագրերն ու պահված հավաքածուները։ Վերանայեք յուրաքանչյուր գործիք և հպեք «Կիրառել»՝ հավելվածից դուրս գալուց առաջ։";
+"Title" = "Վերնագիր";
+"Transfer settings" = "Փոխանցել կարգավորումները";
+"Use a unique name of up to 48 characters." = "Օգտագործեք եզակի անուն՝ մինչև 48 նիշ։";
+"Back up your device before making changes. Modifying system files carries a risk of SpringBoard crashes, Recovery Mode, or data loss." = "Փոփոխություններ կատարելուց առաջ պահուստավորեք ձեր սարքը։ Համակարգային ֆայլերի փոփոխումը պարունակում է SpringBoard-ի վթարների, Recovery Mode-ի կամ տվյալների կորստի ռիսկ։";
+"These are unofficial changes to system files. Use only on a device you own, and you assume all risk. The developer is not responsible for bootloops or data loss." = "Սրանք համակարգային ֆայլերի ոչ պաշտոնական փոփոխություններ են։ Օգտագործեք միայն ձեզ պատկանող սարքի վրա, և դուք եք ստանձնում ամբողջ ռիսկը։ Մշակողը պատասխանատու չէ bootloop-երի կամ տվյալների կորստի համար։";
+"This software is provided as-is without warranty, under the GNU GPL v3." = "Այս ծրագրաշարը տրամադրվում է ինչպես կա՝ առանց երաշխիքի, GNU GPL v3-ի ներքո։";
+"Network type" = "Ցանցի տեսակ";
+"Satellite" = "Արբանյակ";
+"Hide Bluetooth" = "Թաքցնել Bluetooth-ը";
+"Show seconds in system time (HH:mm:ss)" = "Ցույց տալ վայրկյանները համակարգի ժամում (HH:mm:ss)";
+"Sets AppleICUTimeFormatStrings so system time displays seconds. Force-restart after applying." = "Displays seconds in system and app timestamps (does not affect the status bar).";
+"Date & Time" = "Ամսաթիվ և ժամ";
+"Camera" = "Տեսախցիկ";
+"Live histogram" = "Ուղիղ հիստոգրամ";
+"Shows a real-time luminance/color histogram in the Camera viewfinder." = "Ցույց է տալիս իրական ժամանակի լուսավորության/գույնի հիստոգրամ տեսախցիկի տեսադաշտում։";
+"Telephoto zoom PIP" = "Հեռանկարային խոշորացման PIP";
+"Shows a corner framing preview window when zoomed in." = "Խոշորացնելիս ցույց է տալիս անկյունային կադրման նախադիտման պատուհան։";
+"Lock button as shutter" = "Կողպման կոճակը որպես փակ";
+"Press the Side button to take a photo in Camera." = "Սեղմեք կողային կոճակը՝ տեսախցիկում լուսանկարելու համար։";
+"Viewfinder pro indicators" = "Տեսադաշտի պրո ցուցիչներ";
+"Enables top-bar capture indicators in the Camera viewfinder." = "Միացնում է վերին գոտու նկարահանման ցուցիչները տեսախցիկի տեսադաշտում։";
+"Always show shutter speed" = "Միշտ ցույց տալ փակի արագությունը";
+"Keeps the live exposure duration visible in the viewfinder." = "Պահում է ուղիղ էքսպոզիցիայի տևողությունը տեսանելի տեսադաշտում։";
+"Always show white balance" = "Միշտ ցույց տալ սպիտակի հավասարակշռությունը";
+"Keeps the live white balance visible in the viewfinder." = "Պահում է ուղիղ սպիտակի հավասարակշռությունը տեսանելի տեսադաշտում։";
+"Dual front & rear video" = "Առջևի և հետևի կրկնակի տեսանկարահանում";
+"Enables simultaneous front and rear video recording in Camera." = "Միացնում է տեսախցիկում առջևի և հետևի միաժամանակյա տեսանկարահանումը։";
+"System Tweaks" = "Համակարգային կարգավորումներ";
+"Hidden camera switches" = "Live histogram, zoom PIP and pro indicators";
+"App Badges" = "Հավելվածների կրծքանշաններ";
+"Customize or clear Home Screen red badges" = "Հարմարեցրեք կամ մաքրեք գլխավոր էկրանի կարմիր կրծքանշանները";
+"Clear All App Badges" = "Մաքրել հավելվածների բոլոր կրծքանշանները";
+"Clear all app badges?" = "Մաքրե՞լ հավելվածների բոլոր կրծքանշանները։";
+"Clear All" = "Մաքրել ամենը";
+"Apps" = "Հավելվածներ";
+"Number or text (empty to clear)" = "Թիվ կամ տեքստ (դատարկ՝ մաքրելու համար)";
+"Loading app badges…" = "Հավելվածների կրծքանշանների բեռնում…";
+"Updating badge…" = "Կրծքանշանի թարմացում…";
+"Clearing all badges…" = "Բոլոր կրծքանշանների մաքրում…";
+"applicationState.db not found." = "App badge database not found.";
+"Badge updated. Refresh SpringBoard to apply (or force-restart if it doesn't update)." = "Կրծքանշանը թարմացվեց։ Թարմացրեք SpringBoard-ը՝ կիրառելու համար (կամ բռնի վերագործարկեք, եթե չի թարմացվում)։";
+"All badges cleared. Refresh SpringBoard to apply (or force-restart if they don't clear)." = "Բոլոր կրծքանշանները մաքրվեցին։ Թարմացրեք SpringBoard-ը՝ կիրառելու համար (կամ բռնի վերագործարկեք, եթե չեն մաքրվում)։";
+"Clears all Home Screen red notification badges." = "Մաքրում է գլխավոր էկրանի բոլոր կարմիր ծանուցման կրծքանշանները։";
+"Clear App Badge" = "Մաքրել հավելվածի կրծքանշանը";
+"Clears the Home Screen red notification badge for a single app." = "Մաքրում է գլխավոր էկրանի կարմիր ծանուցման կրծքանշանը մեկ հավելվածի համար։";
+"App" = "Հավելված";
+"Clear badge for ${app}" = "Մաքրել ${app}-ի կրծքանշանը";
+"Clear Badges & Respring" = "Մաքրել կրծքանշանները և Respring";
+"Clears all Home Screen red badges and refreshes SpringBoard." = "Մաքրում է գլխավոր էկրանի բոլոր կարմիր կրծքանշանները և թարմացնում SpringBoard-ը։";
+"Clears all badges or a single app's badge, then refreshes SpringBoard." = "Մաքրում է բոլոր կրծքանշանները կամ մեկ հավելվածի կրծքանշանը, ապա թարմացնում SpringBoard-ը։";
+"Leave empty to clear all apps." = "Դատարկ թողեք՝ բոլոր հավելվածները մաքրելու համար։";
+"Clear badge for ${app} and respring" = "Մաքրել ${app}-ի կրծքանշանը և respring";
+"Set Up Access" = "Կարգավորել մուտքը";
+"Carrier Folder" = "Օպերատորի պանակ";
+"Test Access" = "Ստուգել մուտքը";
+"Pick any folder under On My iPhone" = "Ընտրեք ցանկացած պանակ «On My iPhone»-ի ներքո";
+"Check the exploit against system folders" = "Ստուգել exploit-ը համակարգային պանակների դեմ";
+"Pick any folder under On My iPhone. Samae only uses its FileProvider identifier; its contents are never read." = "Ընտրեք ցանկացած պանակ «On My iPhone»-ի ներքո։ Samae-ն օգտագործում է միայն դրա FileProvider նույնացուցիչը. դրա բովանդակությունը երբեք չի ընթերցվում։";
+"That folder is not a Files provider folder. Pick a folder under On My iPhone." = "Այդ պանակը Files մատակարարի պանակ չէ։ Ընտրեք պանակ «On My iPhone»-ի ներքո։";
+"Set up a carrier folder under On My iPhone in Tools → Access." = "Կարգավորեք օպերատորի պանակ «On My iPhone»-ի ներքո՝ Գործիքներ → Մուտք-ում։";
+"The carrier folder could not be saved: " = "Օպերատորի պանակը չհաջողվեց պահել՝ ";
+
+
+/* PosterBoard (Wallpapers) */
+"Could not find the PosterBoard container. Set up access first." = "Չհաջողվեց գտնել PosterBoard-ի տարան։ Նախ կարգավորեք մուտքը։";
+"%@ is not a valid .tendies archive." = "%@-ը վավեր .tendies արխիվ չէ։";
+"%@ is an invalid .tendies archive: %@" = "%@-ը անվավեր .tendies արխիվ է՝ %@";
+"No wallpaper descriptors were found in %@." = "%@-ում պաստառի նկարագրիչներ չգտնվեցին։";
+"Apply Wallpapers" = "Կիրառել պաստառները";
+"Writes the imported wallpaper packs into PosterBoard. Open PosterBoard afterwards and close it from the App Switcher to apply." = "Ներմուծված պաստառների փաթեթները գրառում է PosterBoard-ում։ Հետո բացեք PosterBoard-ը և փակեք այն App Switcher-ից՝ կիրառելու համար։";
+"Import .tendies" = "Ներմուծել .tendies";
+"Browse Wallpapers" = "Դիտել պաստառները";
+"Import up to about 5 wallpaper packs at a time. Importing many at once is not recommended." = "Ներմուծեք միաժամանակ մոտ 5 պաստառի փաթեթ։ Շատերը միանգամից ներմուծելը խորհուրդ չի տրվում։";
+"Imported" = "Ներմուծված";
+"Applying…" = "Կիրառում…";
+"Open PosterBoard" = "Բացել PosterBoard-ը";
+"Applied %d descriptor(s). Open PosterBoard, then close it from the App Switcher to finish." = "Կիրառվեց %d նկարագրիչ։ Բացեք PosterBoard-ը, ապա փակեք այն App Switcher-ից՝ ավարտելու համար։";
+"Loading wallpapers…" = "Պաստառների բեռնում…";
+"Couldn't load wallpapers" = "Չհաջողվեց բեռնել պաստառները";
+"Search wallpapers" = "Որոնել պաստառներ";
+"Import Failed" = "Ներմուծումը ձախողվեց";
+"Add to Imported" = "Ավելացնել ներմուծվածներին";
+"Wallpapers" = "Պաստառներ";
+"Apply PosterBoard .tendies packs" = "Կիրառել PosterBoard .tendies փաթեթներ";
+"Try Again" = "Կրկին փորձել";
+"No results" = "Արդյունքներ չկան";
+
+
+/* SpringBoard: AirDrop + Writing Direction */
+"AirDrop" = "AirDrop";
+"Writing Direction" = "Գրելու ուղղություն";
+"Keep AirDrop on Everyone" = "Պահել AirDrop-ը «Բոլորի» վրա";
+"Overrides the 10-minute limit so AirDrop stays on “Everyone” instead of reverting to Contacts Only." = "Վերասահմանում է 10-րոպեանոց սահմանափակումը, որպեսզի AirDrop-ը մնա «Բոլորի» վրա՝ «Միայն կոնտակտների» վերադառնալու փոխարեն։";
+"Force right-to-left layout" = "Պարտադրել աջից-ձախ դասավորություն";
+"Forces the whole system UI into right-to-left writing direction, regardless of language. Force-restart after applying." = "Պարտադրում է ամբողջ համակարգի ինտերֆեյսը աջից-ձախ գրելու ուղղությամբ՝ անկախ լեզվից։ Կիրառելուց հետո բռնի վերագործարկեք։";
+"Force left-to-right layout" = "Պարտադրել ձախից-աջ դասավորություն";
+"Forces the whole system UI into left-to-right writing direction, regardless of language. Force-restart after applying." = "Պարտադրում է ամբողջ համակարգի ինտերֆեյսը ձախից-աջ գրելու ուղղությամբ՝ անկախ լեզվից։ Կիրառելուց հետո բռնի վերագործարկեք։";
+"iOS 27 may ignore SpringBoard writes from a sandboxed app — test and verify it sticks." = "iOS 27-ը կարող է անտեսել sandbox-ված հավելվածից SpringBoard-ի գրառումները — ստուգեք և համոզվեք, որ այն պահպանվում է։";
+
+
+/* SpringBoard: idle slider, Liquid Glass, Reduce Motion */
+"Minimum Lock Screen idle time" = "Կողպման էկրանի նվազագույն պարապ ժամանակ";
+"Disable the glass dock" = "Անջատել ապակե dock-ը";
+"Turns off the Liquid Glass dock background and uses the legacy opaque dock." = "Անջատում է Liquid Glass dock-ի ֆոնը և օգտագործում հին անթափանց dock-ը։";
+"Force Liquid Glass fallback" = "Պարտադրել Liquid Glass-ի այլընտրանքը";
+"Forces the Solarium (Liquid Glass) fallback appearance, reverting newer glass surfaces to the legacy look." = "Պարտադրում է Solarium-ի (Liquid Glass) այլընտրանքային տեսքը՝ նոր ապակե մակերեսները վերադարձնելով հին տեսքին։";
+"Liquid Glass" = "Liquid Glass";
+"Open Reduce Motion settings" = "Բացել «Նվազեցնել շարժումը» կարգավորումները";
+"If a tweak doesn’t take effect after Apply: apply it, open Reduce Motion, turn it on then off, and reboot your device." = "Եթե կարգավորումը չի գործում «Կիրառել»-ից հետո՝ կիրառեք այն, բացեք «Նվազեցնել շարժումը», միացրեք ապա անջատեք, և վերագործարկեք ձեր սարքը։";
+
+
+/* Icon theme repo + folder import */
+"Invalid repository URL." = "Անվավեր պահոցի URL։";
+"Could not load the repository." = "Չհաջողվեց բեռնել պահոցը։";
+"Could not download the theme." = "Չհաջողվեց ներբեռնել թեման։";
+"The theme archive could not be opened." = "Թեմայի արխիվը չհաջողվեց բացել։";
+"No icons named by Bundle ID were found." = "Bundle ID-ով անվանված պատկերակներ չգտնվեցին։";
+"The folder could not be read." = "Պանակը չհաջողվեց կարդալ։";
+"Repository JSON URL" = "Պահոցի JSON URL";
+"Load" = "Բեռնել";
+"Use default repo" = "Օգտագործել լռելյայն պահոցը";
+"Paste any Cowabunga-format icon-themes.json URL, or use the built-in repo." = "Տեղադրեք Cowabunga-ֆորմատի icon-themes.json ցանկացած URL, կամ օգտագործեք ներկառուցված պահոցը։";
+"Loading themes…" = "Թեմաների բեռնում…";
+"Downloading" = "Ներբեռնում";
+"This theme has no valid download URL." = "Այս թեման վավեր ներբեռնման URL չունի։";
+"Browse Theme Repo" = "Դիտել թեմաների պահոցը";
+"Import Theme Folder" = "Ներմուծել թեմայի պանակ";
+"Pick an online theme, a theme folder (files named by Bundle ID such as com.apple.Maps-large.png), or individual PNGs. Review titles before applying." = "Ընտրեք առցանց թեմա, թեմայի պանակ (Bundle ID-ով անվանված ֆայլեր, օրինակ՝ com.apple.Maps-large.png) կամ առանձին PNG-ներ։ Կիրառելուց առաջ վերանայեք վերնագրերը։";
+
+
+/* Liquid Glass extra keys */
+"Disable glass specular highlights" = "Անջատել ապակե հայելային լուսարձակումները";
+"Removes the Liquid Glass specular/shine highlights across system surfaces." = "Հեռացնում է Liquid Glass հայելային/փայլ լուսարձակումները համակարգի մակերեսների վրա։";
+"Disallow glass Lock Screen clock" = "Արգելել ապակե կողպման էկրանի ժամացույցը";
+"Stops the Lock Screen time from using the Liquid Glass treatment." = "Կանգնեցնում է կողպման էկրանի ժամի կողմից Liquid Glass մշակման օգտագործումը։";
+"Icon visibility override" = "Պատկերակի տեսանելիության վերասահմանում";
+"Toggles the SBIconVisibility override. Test the effect on your build." = "Փոխարկում է SBIconVisibility վերասահմանումը։ Ստուգեք ազդեցությունը ձեր կառուցման վրա։";
+
+
+/* Icon ownership filter */
+"None of the theme's icons match apps installed on this device." = "Թեմայի ոչ մի պատկերակ չի համապատասխանում այս սարքում տեղադրված հավելվածներին։";
+"Applied %d icon(s); skipped %d not installed. " = "Կիրառվեց %d պատկերակ. բաց թողնվեց %d՝ չտեղադրված։ ";
+
+
+/* Settings tab */
+"Glass tool icons" = "Ապակե գործիքի պատկերակներ";
+"Use Liquid Glass icon badges instead of the colored ones." = "Օգտագործել Liquid Glass պատկերակների կրծքանշանները գունավորների փոխարեն։";
+"Appearance" = "Տեսք";
+"Glass badges use native Liquid Glass on iOS 26+, with a translucent fallback on earlier versions." = "Ապակե կրծքանշանները օգտագործում են բնական Liquid Glass iOS 26+-ում՝ կիսաթափանց այլընտրանքով ավելի հին տարբերակներում։";
+"Settings" = "Կարգավորումներ";
+
+
+/* Icon force-restore */
+"No IconState backup to restore." = "Վերականգնելու IconState պահուստ չկա։";
+"Icon layout restored from backup. Refresh SpringBoard or reboot to apply." = "Պատկերակների դասավորությունը վերականգնվեց պահուստից։ Թարմացրեք SpringBoard-ը կամ վերագործարկեք՝ կիրառելու համար։";
+"Restore icon layout from backup" = "Վերականգնել պատկերակների դասավորությունը պահուստից";
+
+
+/* Language picker */
+"Language" = "Լեզու";
+"System Default" = "Համակարգի լռելյայն";
+"Choose the app language. Restart the app to apply." = "Ընտրեք հավելվածի լեզուն։ Վերագործարկեք հավելվածը՝ կիրառելու համար։";
+"Restart required" = "Պահանջվում է վերագործարկում";
+"Change the language, then quit and reopen the app." = "Փոխեք լեզուն, ապա փակեք և վերաբացեք հավելվածը։";
+
+
+/* Theme browser */
+"Saved" = "Պահված է";
+"Online" = "Առցանց";
+"Paste any Cowabunga-format themes JSON URL, or use the built-in repo." = "Տեղադրեք Cowabunga-ֆորմատի themes JSON ցանկացած URL, կամ օգտագործեք ներկառուցված պահոցը։";
+"Browse Passcode Themes" = "Դիտել գաղտնաբառի թեմաները";
+
+
+/* Home Screen presets + theme browser */
+"Save current Home Screen" = "Պահել ընթացիկ գլխավոր էկրանը";
+"Home Screen Presets" = "Գլխավոր էկրանի հավաքածուներ";
+"Save the whole Home Screen — including the current theme — then switch back anytime." = "Պահեք ամբողջ գլխավոր էկրանը՝ ներառյալ ընթացիկ թեման, ապա ցանկացած պահի վերադարձեք։";
+"Save Home Screen" = "Պահել գլխավոր էկրանը";
+"Save the current Home Screen layout and applied theme under a name." = "Պահեք գլխավոր էկրանի ընթացիկ դասավորությունն ու կիրառված թեման անունով։";
+"Home Screen" = "Գլխավոր էկրան";
+"Saving Home Screen…" = "Գլխավոր էկրանի պահում…";
+"Restoring Home Screen…" = "Գլխավոր էկրանի վերականգնում…";
+"Home Screen saved." = "Գլխավոր էկրանը պահվեց։";
+"Home Screen restored. Refresh SpringBoard to see it." = "Գլխավոր էկրանը վերականգնվեց։ Թարմացրեք SpringBoard-ը՝ այն տեսնելու համար։";
+"Couldn’t save: " = "Չհաջողվեց պահել՝ ";
+"Couldn’t restore: " = "Չհաջողվեց վերականգնել՝ ";
+"Enter a name for this Home Screen." = "Մուտքագրեք այս գլխավոր էկրանի անունը։";
+"Could not read the current Home Screen state." = "Չհաջողվեց կարդալ գլխավոր էկրանի ընթացիկ վիճակը։";
+"That Home Screen backup is missing." = "Գլխավոր էկրանի այդ պահուստը բացակայում է։";
+"That Home Screen backup is empty." = "Գլխավոր էկրանի այդ պահուստը դատարկ է։";
+"Loading" = "Բեռնում";
+
+/* view toggle */
+"View" = "Տեսք";
+"Grid" = "Ցանց";
+"List" = "Ցուցակ";
+
+/* System tweaks: Display/Safari/Clipboard/Accessibility + tone */
+"Display" = "Էկրան";
+"Safari" = "Safari";
+"Clipboard" = "Սեղմատախտակ";
+"Accessibility" = "Մատչելիություն";
+"External display high refresh rate & VRR" = "Արտաքին էկրանի բարձր թարմացման հաճախականություն և VRR";
+"Unlimited Safari tabs" = "Անսահմանափակ Safari ներդիրներ";
+"Safari automatic dark mode for web pages" = "Safari-ի ավտոմատ մուգ ռեժիմ վեբ էջերի համար";
+"Disable Universal Clipboard only" = "Անջատել միայն Universal Clipboard-ը";
+"Announce all silent pastes" = "Հայտարարել բոլոր լուռ տեղադրումները";
+"Play sound on paste" = "Նվագել ձայն տեղադրելիս";
+"Hide Back Tap confirmation banner" = "Թաքցնել Back Tap-ի հաստատման ազդագիրը";
+"Music Haptics enhanced percussion" = "Music Haptics-ի ուժեղացված հարվածային";
+"Music Haptics enhanced vocals" = "Music Haptics-ի ուժեղացված վոկալ";
+"AssistiveTouch bubble mode" = "AssistiveTouch-ի պղպջակ ռեժիմ";
+"Unlocks high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays." = "Բացում է բարձր թարմացման հաճախականությունն ու Variable Refresh Rate-ը (VRR) արտաքին USB-C էկրանների վրա։";
+"Removes Safari’s 500-tab limit." = "Հեռացնում է Safari-ի 500 ներդիրի սահմանափակումը։";
+"Enables Safari’s built-in automatic dark appearance for light websites (iOS 27+)." = "Միացնում է Safari-ի ներկառուցված ավտոմատ մուգ տեսքը բաց կայքերի համար (iOS 27+)։";
+"Stops cross-device clipboard sync while keeping Handoff enabled." = "Կանգնեցնում է սարքերի միջև սեղմատախտակի համաժամեցումը՝ Handoff-ը միացված պահելով։";
+"Forces the top paste banner even for silently allowed background reads." = "Պարտադրում է վերին տեղադրման ազդագիրը նույնիսկ լուռ թույլատրված ֆոնային ընթերցումների համար։";
+"Plays a system alert sound whenever an app reads or pastes from the clipboard." = "Նվագում է համակարգի ազդանշան ամեն անգամ, երբ հավելվածը կարդում կամ տեղադրում է սեղմատախտակից։";
+"Suppresses the top notification banner when triggering Back Tap." = "Ճնշում է վերին ծանուցման ազդագիրը Back Tap-ը գործարկելիս։";
+"Boosts drum and percussion tactile feedback in Music Haptics." = "Ուժեղացնում է թմբուկի և հարվածային շոշափելի արձագանքը Music Haptics-ում։";
+"Boosts vocal tactile feedback in Music Haptics." = "Ուժեղացնում է վոկալ շոշափելի արձագանքը Music Haptics-ում։";
+"Enables the floating bubble interaction style for AssistiveTouch." = "Միացնում է լողացող պղպջակի փոխազդեցության ոճը AssistiveTouch-ի համար։";
+"No modifiable disclosure tone files were found." = "Փոփոխելի ազդարարման ազդանշանների ֆայլեր չգտնվեցին։";
+
+/* Support links */
+"Support" = "Աջակցություն";
+"Donate via PayPal" = "Նվիրաբերել PayPal-ով";
+"Report an issue on GitHub" = "Հաղորդել խնդրի մասին GitHub-ում";
+"Join the Discord" = "Միանալ Discord-ին";
+"Donations are optional and always appreciated. Use GitHub to report bugs, or Discord for help and updates." = "Նվիրատվություններն ընտրովի են և միշտ գնահատվում են։ Օգտագործեք GitHub-ը սխալների մասին հաղորդելու, կամ Discord-ը օգնության և թարմացումների համար։";
+
+/* Icon Themes redesign */
+"Icon Themes" = "Պատկերակների թեմաներ";
+"Browse icon themes" = "Դիտել պատկերակների թեմաները";
+"Online themes and your saved ones, in one place" = "Առցանց թեմաները և ձեր պահածները՝ մեկ տեղում";
+"Import theme from a folder" = "Ներմուծել թեմա պանակից";
+"Set one app’s icon" = "Սահմանել մեկ հավելվածի պատկերակը";
+"Advanced: pick PNG files" = "Ընդլայնված՝ ընտրել PNG ֆայլեր";
+"Tap a theme to apply it. Only apps you have installed are themed, and your layout is backed up first." = "Հպեք թեմային՝ այն կիրառելու համար։ Ձևավորվում են միայն ձեր տեղադրած հավելվածները, և ձեր դասավորությունը նախ պահուստավորվում է։";
+
+/* Wallpapers redesign */
+"Animated previews, sorted by category and awards" = "Շարժապատկեր նախադիտումներ՝ դասակարգված ըստ կատեգորիայի և մրցանակների";
+"Get Wallpapers" = "Ստանալ պաստառներ";
+"Nothing added yet. Browse or import a wallpaper to get started." = "Դեռ ոչինչ ավելացված չէ։ Դիտեք կամ ներմուծեք պաստառ՝ սկսելու համար։";
+"Remove All" = "Հեռացնել ամենը";
+"Ready to Apply" = "Պատրաստ է կիրառման";
+"More than 5 packs at once is not recommended — apply in smaller batches." = "Միանգամից 5-ից ավելի փաթեթ խորհուրդ չի տրվում — կիրառեք ավելի փոքր խմբերով։";
+"Remove all added wallpapers?" = "Հեռացնե՞լ բոլոր ավելացված պաստառները։";
+"Animate previews" = "Շարժապատկերել նախադիտումները";
+"Reload" = "Վերաբեռնել";
+"Wallpaper Source…" = "Պաստառի աղբյուր…";
+"Wallpaper Source" = "Պաստառի աղբյուր";
+"Paste a JSON feed in the Nugget-Wallpapers format, or use the built-in repo." = "Տեղադրեք JSON հոսք Nugget-Wallpapers ֆորմատով, կամ օգտագործեք ներկառուցված պահոցը։";
+"Category" = "Կատեգորիա";
+"%d wallpapers" = "%d պաստառ";
+"Sort" = "Դասավորել";
+"Remove from Ready to Apply" = "Հեռացնել «Պատրաստ է կիրառման»-ից";
+"Add to Ready to Apply" = "Ավելացնել «Պատրաստ է կիրառման»-ին";
+"Apple" = "Apple";
+"Community" = "Համայնք";
+"%d ready to apply" = "%d պատրաստ է կիրառման";
+"More than 5 at once is not recommended" = "Միանգամից 5-ից ավելին խորհուրդ չի տրվում";
+"All" = "Բոլորը";
+"Featured" = "Ընտրված";
+"Name (A–Z)" = "Անուն (Ա–Ֆ)";
+"Newest first" = "Նախ՝ նորագույնը";
+"Contest winners first" = "Նախ՝ մրցույթի հաղթողները";
+"Contest winners" = "Մրցույթի հաղթողներ";
+"Everything else" = "Մնացած ամեն ինչ";
+
+/* Glass + animation tweaks */
+"Animations" = "Անիմացիաներ";
+"Disallow glass buttons" = "Արգելել ապակե կոճակները";
+"Stops SpringBoard buttons from using the Liquid Glass material." = "Կանգնեցնում է SpringBoard-ի կոճակների կողմից Liquid Glass նյութի օգտագործումը։";
+"Disallow glass on the Lock Screen" = "Արգելել ապակին կողպման էկրանին";
+"Turns off the Liquid Glass treatment across the Lock Screen." = "Անջատում է Liquid Glass մշակումը ամբողջ կողպման էկրանին։";
+"Disable icon fly-in animation" = "Անջատել պատկերակների ներթռիչ անիմացիան";
+"Skips the animation of Home Screen icons flying in after unlocking or closing an app." = "Բաց է թողնում գլխավոր էկրանի պատկերակների ներթռիչ անիմացիան ապակողպումից կամ հավելված փակելուց հետո։";
+
+/* Skip apps + Configuration Profiles */
+"Skip Clock" = "Բաց թողնել Ժամացույցը";
+"Skip Calendar" = "Բաց թողնել Օրացույցը";
+"Leave These Apps Alone" = "Այս հավելվածներին ձեռք չտալ";
+"Clock and Calendar animate their icons (seconds hand, today’s date). Theming them freezes that, so they are skipped by default." = "Ժամացույցն ու Օրացույցը շարժապատկերում են իրենց պատկերակները (վայրկյանի սլաք, այսօրվա ամսաթիվ)։ Դրանք ձևավորելը սառեցնում է այդ ամենը, ուստի դրանք լռելյայն բաց են թողնվում։";
+"Configuration Profiles" = "Կազմաձևման պրոֆիլներ";
+"Edit restriction & supervision switches" = "Խմբագրել սահմանափակման և վերահսկման անջատիչները";
+"Edit the restriction and supervision switches stored in the device configuration profiles. Originals are backed up before the first change." = "Խմբագրեք սարքի կազմաձևման պրոֆիլներում պահված սահմանափակման և վերահսկման անջատիչները։ Բնօրինակները պահուստավորվում են առաջին փոփոխությունից առաջ։";
+"Restrictions (UserSettings)" = "Սահմանափակումներ (UserSettings)";
+"Supervision (CloudConfigurationDetails)" = "Վերահսկում (CloudConfigurationDetails)";
+"Changes here take effect after you reboot the device." = "Այստեղի փոփոխություններն ուժի մեջ են մտնում սարքը վերագործարկելուց հետո։";
+"Loading…" = "Բեռնում…";
+"No editable switches were found." = "Խմբագրելի անջատիչներ չգտնվեցին։";
+"%d switches" = "%d անջատիչ";
+"Search switches" = "Որոնել անջատիչներ";
+"Restore original" = "Վերականգնել բնօրինակը";
+"Restore original profile?" = "Վերականգնե՞լ բնօրինակ պրոֆիլը։";
+"Writes the backed-up copy from before your first edit." = "Գրառում է պահուստավորված պատճենը ձեր առաջին խմբագրումից առաջվանից։";
+"Reboot to apply." = "Վերագործարկեք՝ կիրառելու համար։";
+"Saved." = "Պահվեց։";
+"Saved. Reboot your device to apply the changes." = "Պահվեց։ Վերագործարկեք ձեր սարքը՝ փոփոխությունները կիրառելու համար։";
+"%@ was not found on this device." = "%@-ը չգտնվեց այս սարքում։";
+"%@ could not be read." = "%@-ը չհաջողվեց կարդալ։";
+
+/* Experimental iOS 27.3 tweaks */
+"These keys are from iOS 27.3. They are unlocked here for every user to try, but may have no effect on earlier versions." = "Այս բանալիները iOS 27.3-ից են։ Դրանք այստեղ բացված են յուրաքանչյուր օգտատիրոջ փորձելու համար, բայց կարող են ազդեցություն չունենալ ավելի հին տարբերակներում։";
+"Force all apps to support limited resizing" = "Պարտադրել բոլոր հավելվածներին աջակցել սահմանափակ չափափոխմանը";
+"Lets every app be resized into the new limited window sizes, even apps that do not opt in." = "Թույլ է տալիս յուրաքանչյուր հավելվածի չափափոխվել նոր սահմանափակ պատուհանի չափերին, նույնիսկ չմիացած հավելվածներին։";
+"Force Butterfly" = "Պարտադրել Butterfly-ը";
+"Forces the internal “Butterfly” layout mode on." = "Պարտադրում է ներքին «Butterfly» դասավորության ռեժիմը։";
+"Show Home Screen search button" = "Ցույց տալ գլխավոր էկրանի որոնման կոճակը";
+"Shows the Search button above the dock on the Home Screen." = "Ցույց է տալիս Որոնման կոճակը dock-ի վերևում գլխավոր էկրանին։";
+"Horizontal Reachability" = "Հորիզոնական Reachability";
+"Enables horizontal Reachability on devices that support it." = "Միացնում է հորիզոնական Reachability-ն այն աջակցող սարքերում։";
+"Require fresh touch" = "Պահանջել նոր հպում";
+"Requires a new, fresh touch before certain gestures are recognized." = "Պահանջում է նոր, թարմ հպում՝ նախքան որոշ ժեստերի ճանաչումը։";
+"Support vertical bars" = "Աջակցել ուղղահայաց գոտիներին";
+"Enables the vertical status-bar layout where supported." = "Միացնում է ուղղահայաց կարգավիճակի գոտու դասավորությունը այնտեղ, որտեղ աջակցվում է։";
+"Show hinge angle HUD" = "Ցույց տալ ծխնու անկյան HUD-ը";
+"Shows a developer overlay with the device hinge angle (foldable hardware)." = "Ցույց է տալիս մշակողի շերտ՝ սարքի ծխնու անկյունով (ծալվող սարքավորում)։";
+"Single-tap status bar opens Control Center" = "Կարգավիճակի գոտու մեկ հպումը բացում է Control Center-ը";
+"Opens Control Center with a single tap on the status bar instead of a swipe." = "Բացում է Control Center-ը կարգավիճակի գոտու մեկ հպումով՝ սահեցման փոխարեն։";
+
+/* Dialer Theme */
+"Dialer Theme" = "Հավաքման թեմա";
+"Replace the Phone dialpad key artwork" = "Փոխարինել Phone հավաքման ստեղների ձևավորումը";
+"Could not find the Phone app's dialer cache. Open the Phone app once, then try again." = "Չհաջողվեց գտնել Phone հավելվածի հավաքման քեշը։ Մեկ անգամ բացեք Phone հավելվածը, ապա կրկին փորձեք։";
+"No dialer key images were found to theme." = "Ձևավորելու համար հավաքման ստեղների պատկերներ չգտնվեցին։";
+"No dialer backup is available." = "Հավաքման պահուստ հասանելի չէ։";
+"Discard changes" = "Չեղարկել փոփոխությունները";
+"Reload current keys" = "Վերաբեռնել ընթացիկ ստեղները";
+"Restore original dialer keys" = "Վերականգնել բնօրինակ հավաքման ստեղները";
+"Restore original dialer keys?" = "Վերականգնե՞լ բնօրինակ հավաքման ստեղները։";
+"Writes the backed-up original key images. Open the Phone app and switch appearance afterwards." = "Գրառում է պահուստավորված բնօրինակ ստեղների պատկերները։ Հետո բացեք Phone հավելվածը և փոխեք տեսքը։";
+"Tap a key to pick an image, then Apply. Images are resized to the original key size." = "Հպեք ստեղնին՝ պատկեր ընտրելու համար, ապա «Կիրառել»։ Պատկերները չափափոխվում են բնօրինակ ստեղնի չափին։";
+"Done. Open the Phone app and switch its appearance (or restart) until the new keys appear. Do not force-quit the Phone app." = "Պատրաստ է։ Բացեք Phone հավելվածը և փոխեք դրա տեսքը (կամ վերագործարկեք), մինչև նոր ստեղները հայտնվեն։ Բռնի մի՛ փակեք Phone հավելվածը։";
+
+/* Change Resolution + passcode-to-dialer */
+"Change Resolution" = "Փոխել լուծաչափը";
+"Set a custom render resolution" = "Սահմանել հատուկ ցուցադրման լուծաչափ";
+"Resolution" = "Լուծաչափ";
+"This device" = "Այս սարքը";
+"Current override" = "Ընթացիկ վերասահմանում";
+"New resolution" = "Նոր լուծաչափ";
+"Choose a preset" = "Ընտրել հավաքածու";
+"Width" = "Լայնություն";
+"Height" = "Բարձրություն";
+"Apply resolution" = "Կիրառել լուծաչափը";
+"Apply this resolution?" = "Կիրառե՞լ այս լուծաչափը։";
+"Restore original resolution" = "Վերականգնել բնօրինակ լուծաչափը";
+"Restore original resolution?" = "Վերականգնե՞լ բնօրինակ լուծաչափը։";
+"Width 320–4096, height 480–4096. Portrait pixel values (e.g. 1179 × 2556)." = "Լայնություն 320–4096, բարձրություն 480–4096։ Ուղղաձիգ պիքսելային արժեքներ (օրինակ՝ 1179 × 2556)։";
+"Changing the resolution can make the UI blurry or unusable. Respring or reboot to apply, and use Restore if anything looks wrong." = "Լուծաչափի փոփոխումը կարող է ինտերֆեյսը դարձնել մշուշոտ կամ անօգտագործելի։ Արեք respring կամ վերագործարկեք՝ կիրառելու համար, և օգտագործեք «Վերականգնել», եթե ինչ-որ բան սխալ տեսք ունի։";
+"The original plist is backed up first. Respring or reboot to see the change." = "Բնօրինակ plist-ը նախ պահուստավորվում է։ Արեք respring կամ վերագործարկեք՝ փոփոխությունը տեսնելու համար։";
+"Writes back the original plist (or removes it if it did not exist). Respring or reboot to apply." = "Հետ է գրառում բնօրինակ plist-ը (կամ հեռացնում, եթե այն գոյություն չուներ)։ Արեք respring կամ վերագործարկեք՝ կիրառելու համար։";
+"Resolution set to " = "Լուծաչափը սահմանված է՝ ";
+"Respring or reboot to apply." = "Արեք respring կամ վերագործարկեք՝ կիրառելու համար։";
+"Original resolution restored. Respring or reboot to apply." = "Բնօրինակ լուծաչափը վերականգնվեց։ Արեք respring կամ վերագործարկեք՝ կիրառելու համար։";
+"Presets" = "Հավաքածուներ";
+"Model or dimensions" = "Մոդել կամ չափսեր";
+"Similar aspect ratio" = "Նման կողմերի հարաբերակցություն";
+"Other iPhones" = "Այլ iPhone-ներ";
+"iPads" = "iPad-ներ";
+"Custom dimensions" = "Հատուկ չափսեր";
+"Resolution is out of the safe range (320×480 to 4096×4096)." = "Լուծաչափը անվտանգ միջակայքից դուրս է (320×480-ից մինչև 4096×4096)։";
+"The resolution override could not be verified after writing." = "Լուծաչափի վերասահմանումը չհաջողվեց ստուգել գրառումից հետո։";
+"No resolution backup is available." = "Լուծաչափի պահուստ հասանելի չէ։";
+"Use a passcode theme" = "Օգտագործել գաղտնաբառի թեմա";
+"Passcode Themes" = "Գաղտնաբառի թեմաներ";
+"No saved passcode themes. Create one in Passcode Theme first." = "Պահված գաղտնաբառի թեմաներ չկան։ Նախ ստեղծեք մեկը «Գաղտնաբառի թեմա»-ում։";
+
+/* Update notification */
+"Update available: %@" = "Հասանելի է թարմացում՝ %@";
+"You have %@. Tap to view the release." = "Դուք ունեք %@։ Հպեք՝ թողարկումը դիտելու համար։";
+"Get update" = "Ստանալ թարմացումը";
+"Dismiss" = "Փակել";
+"Check for updates" = "Ստուգել թարմացումները";
+"You’re up to date." = "Դուք ունեք վերջին տարբերակը։";
+"Current version: %@" = "Ընթացիկ տարբերակ՝ %@";
+
+/* Solarium / explicit-bool tweaks */
+
+/* Glass specular/shadow toggles + notification idle timer */
+"sec" = "վրկ";
+"Minimum time the Lock Screen stays idle before it dims/locks. Stored in seconds; set it in seconds below." = "Նվազագույն ժամանակը, որ կողպման էկրանը մնում է պարապ, մինչև մթագնի/կողպվի։ Պահվում է վայրկյաններով. սահմանեք այն վայրկյաններով ստորև։";
+
+/* Internet Sharing + icon visibility + snapshots/auto-dim */
+"Value" = "Արժեք";
+"Disable app snapshots" = "Անջատել հավելվածների լուսանկարները";
+"Stops SpringBoard from taking the App Switcher preview snapshots when you leave an app." = "Կանգնեցնում է SpringBoard-ի կողմից App Switcher-ի նախադիտման լուսանկարների վերցնելը, երբ դուրս եք գալիս հավելվածից։";
+"Disable auto-dim" = "Անջատել ավտոմատ մթագնումը";
+"Stops the screen from automatically dimming before it locks." = "Կանգնեցնում է էկրանի ավտոմատ մթագնումը կողպվելուց առաջ։";
+
+/* Internet sharing detail (mirrored) */
+
+/* Internet sharing detail (GlobalPreferences) */
+
+/* Sandbox token (blobswap) */
+"Paste Token from Clipboard" = "Տեղադրել թոքենը սեղմատախտակից";
+"Clear Imported Tokens" = "Մաքրել ներմուծված թոքենները";
+"Imported tokens cleared." = "Ներմուծված թոքենները մաքրվեցին։";
+"Activation Helper" = "Ակտիվացման օգնական";
+"Paste a sandbox token copied from the blobswap hotd0g helper so Samae can run with any Bundle ID without needing the exact profile App ID." = "Տեղադրեք blobswap hotd0g օգնականից պատճենված sandbox թոքեն, որպեսզի Samae-ն կարողանա աշխատել ցանկացած Bundle ID-ով՝ առանց ճշգրիտ պրոֆիլի App ID-ի անհրաժեշտության։";
+"Active Token Paths" = "Ակտիվ թոքենների ուղիներ";
+"Sandbox Token (blobswap)" = "Sandbox թոքեն (blobswap)";
+"Clipboard is empty." = "Սեղմատախտակը դատարկ է։";
+"Token imported and activated." = "Թոքենը ներմուծվեց և ակտիվացվեց։";
+"Invalid or expired sandbox token." = "Անվավեր կամ ժամկետանց sandbox թոքեն։";
+"Sandbox Token" = "Sandbox թոքեն";
+"Run under any Bundle ID with a blobswap token" = "Աշխատել ցանկացած Bundle ID-ով՝ blobswap թոքենով";
+
+/* SBDisableProximity + System Actions */
+"Disable proximity sensor" = "Անջատել մոտիկության տվիչը";
+"Screen Time" = "Screen Time";
+"Neutralize Screen Time Agent" = "Չեզոքացնել Screen Time Agent-ը";
+"Screen Time Agent neutralized." = "Screen Time Agent-ը չեզոքացվեց։";
+"Restore Screen Time Agent" = "Վերականգնել Screen Time Agent-ը";
+"Screen Time Agent restored." = "Screen Time Agent-ը վերականգնվեց։";
+"watchOS Compatibility" = "watchOS համատեղելիություն";
+"Enable watchOS Compatibility" = "Միացնել watchOS համատեղելիությունը";
+"watchOS compatibility keys written." = "watchOS համատեղելիության բանալիները գրառվեցին։";
+"Restore NanoRegistry" = "Վերականգնել NanoRegistry-ն";
+"NanoRegistry restored." = "NanoRegistry-ն վերականգնվեց։";
+"Writes the NanoRegistry pairing keys to com.apple.NanoRegistry.plist, creating the file if it is missing. A reboot is required." = "Գրառում է NanoRegistry-ի զուգակցման բանալիները com.apple.NanoRegistry.plist-ում՝ ստեղծելով ֆայլը, եթե այն բացակայում է։ Պահանջվում է վերագործարկում։";
+"System Actions" = "Համակարգային գործողություններ";
+"Screen Time & watchOS compatibility" = "Screen Time և watchOS համատեղելիություն";
+"The file could not be verified after writing." = "Ֆայլը չհաջողվեց ստուգել գրառումից հետո։";
+
+/* Lock Screen footnote */
+"Lock Screen Footnote" = "Կողպման էկրանի ծանոթագրություն";
+"Set the text shown at the bottom of the Lock Screen (LockScreenFootnote)." = "Սահմանեք կողպման էկրանի ներքևում ցուցադրվող տեքստը (LockScreenFootnote)։";
+"Footnote text" = "Ծանոթագրության տեքստ";
+"Leave empty to remove the footnote. Changes take effect after you reboot." = "Դատարկ թողեք՝ ծանոթագրությունը հեռացնելու համար։ Փոփոխություններն ուժի մեջ են մտնում վերագործարկելուց հետո։";
+
+/* Gestures / Diagnostics / Developer keys */
+"Gestures" = "Ժեստեր";
+"Enable gestures" = "Միացնել ժեստերը";
+"Writes the GesturesEnabled preference." = "Գրառում է GesturesEnabled կարգավորումը։";
+"Wake gesture haptic" = "Արթնացման ժեստի հապտիկ";
+"Plays a haptic tap when the raise-to-wake gesture fires (CoreMotion)." = "Նվագում է հապտիկ հպում, երբ գործարկվում է բարձրացնել-արթնացնել ժեստը (CoreMotion)։";
+"App Store debug gesture" = "App Store-ի վրիպազերծման ժեստ";
+"Enables the hidden debug gesture in the App Store app." = "Միացնում է App Store հավելվածի թաքնված վրիպազերծման ժեստը։";
+"iMessage diagnostics" = "iMessage-ի ախտորոշում";
+"Enables the iMessage diagnostics logging preference." = "Միացնում է iMessage-ի ախտորոշման մատյանագրման կարգավորումը։";
+"IDS diagnostics" = "IDS ախտորոշում";
+"Enables the Identity Services (IDS) diagnostics logging preference." = "Միացնում է Identity Services-ի (IDS) ախտորոշման մատյանագրման կարգավորումը։";
+"VC diagnostics" = "VC ախտորոշում";
+"Enables the FaceTime/VideoConference diagnostics logging preference." = "Միացնում է FaceTime/VideoConference-ի ախտորոշման մատյանագրման կարգավորումը։";
+"Visualize touches" = "Պատկերացնել հպումները";
+"Shows on-screen touch points system-wide (backboardd)." = "Ցույց է տալիս էկրանի հպման կետերը ամբողջ համակարգում (backboardd)։";
+"Hide Apple logo on launch" = "Թաքցնել Apple-ի լոգոն գործարկման ժամանակ";
+"Hides the Apple logo shown during boot/launch (backboardd)." = "Թաքցնում է բեռնման/գործարկման ժամանակ ցուցադրվող Apple-ի լոգոն (backboardd)։";
+
+/* System aperture + RSSI */
+"Always render aperture fill on GPU" = "Միշտ ցուցադրել բացվածքի լրացումը GPU-ի վրա";
+"Forces the system aperture (Dynamic Island) fill to always render on the GPU." = "Պարտադրում է համակարգի բացվածքի (Dynamic Island) լրացումը միշտ ցուցադրել GPU-ի վրա։";
+"Never render aperture fill on GPU" = "Երբեք չցուցադրել բացվածքի լրացումը GPU-ի վրա";
+"Forces the system aperture (Dynamic Island) fill to never render on the GPU." = "Պարտադրում է համակարգի բացվածքի (Dynamic Island) լրացումը երբեք չցուցադրել GPU-ի վրա։";
+"Show aperture on cloned displays" = "Ցույց տալ բացվածքը կլոնավորված էկրաններում";
+"Keeps the system aperture (Dynamic Island) visible when the display is mirrored/cloned." = "Պահում է համակարգի բացվածքը (Dynamic Island) տեսանելի, երբ էկրանը արտացոլվում/կլոնավորվում է։";
+"Show signal RSSI" = "Ցույց տալ ազդանշանի RSSI-ն";
+"Replaces the signal bars with the numeric RSSI (dBm) value in the status bar." = "Փոխարինում է ազդանշանի գոտիները թվային RSSI (dBm) արժեքով կարգավիճակի գոտում։";
+
+/* SBDisableProximity detail */
+
+/* WebClip removal */
+"Couldn't remove the WebClip. Reboot the device and try the restore again." = "Չհաջողվեց հեռացնել WebClip-ը։ Վերագործարկեք սարքը և կրկին փորձեք վերականգնումը։";
+
+/* SBDisableProximity tri-state */
+"Controls SBDisableProximity. Starts unset (nothing written) — tap the button to pick true or false, or back to unset to remove it." = "Կառավարում է SBDisableProximity-ն։ Սկսվում է չսահմանված (ոչինչ չի գրառվում) — հպեք կոճակին՝ true կամ false ընտրելու, կամ հետ՝ չսահմանված՝ այն հեռացնելու համար։";
+
+/* Cleaner */
+"App Caches" = "Հավելվածների քեշեր";
+"Free cached data per app" = "Ազատել քեշավորված տվյալները ըստ հավելվածի";
+"Logs" = "Մատյաններ";
+"Scan Logs" = "Սկանավորել մատյանները";
+"Clean Logs" = "Մաքրել մատյանները";
+"Clears /var/mobile/Library/Logs (crash, diagnostic and system logs). Safe to remove." = "Մաքրում է /var/mobile/Library/Logs (վթարի, ախտորոշման և համակարգային մատյաններ)։ Հեռացնելն անվտանգ է։";
+"Cleaner" = "Մաքրիչ";
+"Free app caches and logs" = "Ազատել հավելվածների քեշերը և մատյանները";
+"No app caches found. Tap Scan." = "Հավելվածների քեշեր չգտնվեցին։ Հպեք «Սկանավորել»։";
+"Clean all (%@)" = "Մաքրել ամենը (%@)";
+"%d apps" = "%d հավելված";
+"Scan" = "Սկանավորել";
+"Scanning…" = "Սկանավորում…";
+"Cleaning…" = "Մաքրում…";
+"Freed %@." = "Ազատվեց %@։";
+
+/* Dialer reset */
+"Reset keys (delete cache)" = "Վերակայել ստեղները (ջնջել քեշը)";
+"Reset dialer keys?" = "Վերակայե՞լ հավաքման ստեղները։";
+"Reset" = "Վերակայել";
+"Deletes the TelephonyUI-10 cache folder and restarts SpringBoard. iOS rebuilds the stock keys the next time you open the dialer." = "Ջնջում է TelephonyUI-10 քեշի պանակը և վերագործարկում SpringBoard-ը։ iOS-ը վերակառուցում է ստանդարտ ստեղները հաջորդ անգամ, երբ բացեք հավաքման վահանակը։";
+
+/* GlobalPreferences wait message + clock icon */
+"Stops the live second hand on the Home Screen Clock app icon." = "Կանգնեցնում է գլխավոր էկրանի Ժամացույց հավելվածի պատկերակի ուղիղ վայրկյանի սլաքը։";
+"Saved to GlobalPreferences and verified on disk. Wait 1–2 minutes for the change to settle, then force-restart your device (don’t respring) to apply it." = "Պահվեց GlobalPreferences-ում և ստուգվեց սկավառակի վրա։ Սպասեք 1–2 րոպե, որ փոփոխությունը հաստատվի, ապա բռնի վերագործարկեք ձեր սարքը (մի՛ արեք respring)՝ այն կիրառելու համար։";
+"Original GlobalPreferences restored and verified on disk. Wait 1–2 minutes, then force-restart your device (don’t respring) to apply it." = "Բնօրինակ GlobalPreferences-ը վերականգնվեց և ստուգվեց սկավառակի վրա։ Սպասեք 1–2 րոպե, ապա բռնի վերագործարկեք ձեր սարքը (մի՛ արեք respring)՝ այն կիրառելու համար։";
+
+/* Hide themed icon labels */
+"Hide labels on themed apps" = "Թաքցնել պիտակները ձևավորված հավելվածների վրա";
+"Removes the name under each themed icon. Applies to icons you theme from now on; re-apply a theme to update existing ones." = "Հեռացնում է անունը յուրաքանչյուր ձևավորված պատկերակի տակ։ Վերաբերում է այսուհետ ձևավորվող պատկերակներին. կրկին կիրառեք թեման՝ առկաները թարմացնելու համար։";
+
+/* Cleaner cache kinds */
+"App Data" = "Հավելվածի տվյալներ";
+"App Groups" = "Հավելվածների խմբեր";
+"Extensions" = "Ընդլայնումներ";
+
+/* CarPlay Wallpaper */
+"CarPlay Wallpaper" = "CarPlay պաստառ";
+"Replace the CarPlay wallpapers" = "Փոխարինել CarPlay-ի պաստառները";
+"Quick Start" = "Արագ մեկնարկ";
+"Pick a photo for a wallpaper slot, then Apply. Your image is rendered into the slot's exact size. Reconnect CarPlay to see it." = "Ընտրեք լուսանկար պաստառի բնիշի համար, ապա «Կիրառել»։ Ձեր պատկերը ցուցադրվում է բնիշի ճշգրիտ չափով։ Վերամիացեք CarPlay-ին՝ այն տեսնելու համար։";
+"No CarPlay wallpaper cache was found yet. Connect to CarPlay once so it generates the wallpapers." = "CarPlay-ի պաստառի քեշ դեռ չգտնվեց։ Մեկ անգամ միացեք CarPlay-ին, որպեսզի այն ստեղծի պաստառները։";
+"Wallpaper slots" = "Պաստառի բնիշներ";
+"Dark and Light are the two CarPlay appearances. Each slot keeps a backup you can restore." = "Մուգ և Բաց են CarPlay-ի երկու տեսքերը։ Յուրաքանչյուր բնիշ պահում է պահուստ, որը կարող եք վերականգնել։";
+"Channel order" = "Ալիքների հերթականություն";
+"If the applied wallpaper's colors look swapped (red/blue), switch the channel order and apply again." = "Եթե կիրառված պաստառի գույները փոխված տեսք ունեն (կարմիր/կապույտ), փոխեք ալիքների հերթականությունը և կրկին կիրառեք։";
+"Pick" = "Ընտրել";
+"Applied. Reconnect CarPlay to see the new wallpaper." = "Կիրառվեց։ Վերամիացեք CarPlay-ին՝ նոր պաստառը տեսնելու համար։";
+"Restored. Reconnect CarPlay to see the original." = "Վերականգնվեց։ Վերամիացեք CarPlay-ին՝ բնօրինակը տեսնելու համար։";
+"Connect to CarPlay once" = "Մեկ անգամ միացեք CarPlay-ին";
+"Plug into your car (or wireless CarPlay) so iOS generates the wallpaper cache. Then come back here." = "Միացեք ձեր մեքենային (կամ անլար CarPlay-ին), որպեսզի iOS-ը ստեղծի պաստառի քեշը։ Ապա վերադարձեք այստեղ։";
+"Pick your images" = "Ընտրեք ձեր պատկերները";
+"Tap Pick next to the Dark and/or Light slot and choose a photo. It's cropped to fill the slot's exact size." = "Հպեք «Ընտրել»-ին Մուգ և/կամ Բաց բնիշի կողքին և ընտրեք լուսանկար։ Այն կտրվում է՝ լրացնելու բնիշի ճշգրիտ չափը։";
+"Your photo overwrites that wallpaper's cache file. The original is backed up so you can restore it any time." = "Ձեր լուսանկարը վերագրում է այդ պաստառի քեշի ֆայլը։ Բնօրինակը պահուստավորվում է, որպեսզի կարողանաք ցանկացած պահի վերականգնել։";
+"Reconnect CarPlay" = "Վերամիացնել CarPlay-ը";
+"Disconnect and reconnect CarPlay (or restart the head unit) to see the new wallpaper." = "Անջատեք և վերամիացեք CarPlay-ը (կամ վերագործարկեք գլխավոր սարքը)՝ նոր պաստառը տեսնելու համար։";
+
+/* Appearance labels */
+"Dark" = "Մուգ";
+"Light" = "Բաց";
+
+
+/* PosterBoard — remove installed wallpapers */
+"Remove installed wallpapers" = "Հեռացնել տեղադրված պաստառները";
+"Remove installed wallpapers?" = "Հեռացնե՞լ տեղադրված պաստառները։";
+"Remove" = "Հեռացնել";
+"This clears the wallpaper descriptors on the device. Open PosterBoard afterwards and close it from the App Switcher to finish." = "Սա մաքրում է սարքի պաստառի նկարագրիչները։ Հետո բացեք PosterBoard-ը և փակեք այն App Switcher-ից՝ ավարտելու համար։";
+"Removed installed wallpapers. Open PosterBoard, then close it from the App Switcher to finish." = "Տեղադրված պաստառները հեռացվեցին։ Բացեք PosterBoard-ը, ապա փակեք այն App Switcher-ից՝ ավարտելու համար։";
+"Deletes every wallpaper descriptor this app wrote to PosterBoard. Use this to clear duplicates from applying a pack more than once." = "Ջնջում է յուրաքանչյուր պաստառի նկարագրիչ, որ այս հավելվածը գրառել է PosterBoard-ում։ Օգտագործեք սա՝ փաթեթը մեկից ավելի անգամ կիրառելուց առաջացած կրկնօրինակները մաքրելու համար։";
+
+/* PosterBoard — per-item delete */
+"Remove all wallpapers" = "Հեռացնել բոլոր պաստառները";
+"Installed wallpapers" = "Տեղադրված պաստառներ";
+"Swipe a wallpaper to delete just that one, or remove all at once. Open PosterBoard and close it from the App Switcher afterwards." = "Սահեցրեք պաստառը՝ միայն այն ջնջելու, կամ հեռացրեք բոլորը միանգամից։ Հետո բացեք PosterBoard-ը և փակեք այն App Switcher-ից։";
+
+/* Resolution — Mac/QuickTime recovery warning */
+"Before applying, connect your device to your Mac and tap Trust. If the screen ever goes black, open QuickTime Player on the Mac (File ▸ New Movie Recording, then pick your device) to see the screen so you can restore the resolution — or at least back up your files." = "Կիրառելուց առաջ միացրեք ձեր սարքը ձեր Mac-ին և հպեք «Trust»։ Եթե էկրանը երբևէ սևանա, Mac-ում բացեք QuickTime Player (File ▸ New Movie Recording, ապա ընտրեք ձեր սարքը)՝ էկրանը տեսնելու համար, որպեսզի կարողանաք վերականգնել լուծաչափը — կամ գոնե պահուստավորեք ձեր ֆայլերը։";
+
+/* SpringBoard — status bar / display / developer keys */
+"Show recording status bar override" = "Ցույց տալ ձայնագրման կարգավիճակի գոտու վերասահմանումը";
+"Shows the status bar override indicator while the screen is being recorded." = "Ցույց է տալիս կարգավիճակի գոտու վերասահմանման ցուցիչը էկրանը ձայնագրելիս։";
+"Hide screen-sharing status bar override" = "Թաքցնել էկրանի համօգտագործման կարգավիճակի գոտու վերասահմանումը";
+"Suppresses the status bar override that appears on this device during screen sharing." = "Ճնշում է այս սարքում էկրանի համօգտագործման ժամանակ հայտնվող կարգավիճակի գոտու վերասահմանումը։";
+"Force landscape override" = "Պարտադրել հորիզոնական վերասահմանումը";
+"Forces SpringBoard to allow landscape orientation on devices that normally stay portrait." = "Պարտադրում է SpringBoard-ին թույլատրել հորիզոնական կողմնորոշումը սարքերում, որոնք սովորաբար մնում են ուղղաձիգ։";
+"Visualize hit-test regions" = "Պատկերացնել hit-test շրջանները";
+"Outlines touch hit-test regions on screen system-wide (backboardd)." = "Ուրվագծում է հպման hit-test շրջանները էկրանին ամբողջ համակարգում (backboardd)։";
+"Visualize mouse pointer" = "Պատկերացնել մկնիկի ցուցիչը";
+"Shows a debug overlay for the mouse/trackpad pointer (backboardd)." = "Ցույց է տալիս վրիպազերծման շերտ մկնիկի/տրեքփադի ցուցիչի համար (backboardd)։";
+"Show build number" = "Ցույց տալ կառուցման համարը";
+"Shows the iOS build number overlaid on screen (backboardd)." = "Ցույց է տալիս iOS-ի կառուցման համարը էկրանի վրա ծածկված (backboardd)։";
+
+/* SpringBoard — Wi-Fi UI keys */
+"Wi-Fi" = "Wi-Fi";
+"Show Wi-Fi Aware UI" = "Ցույց տալ Wi-Fi Aware ինտերֆեյսը";
+"Reveals the hidden Wi-Fi Aware interface in Settings." = "Բացահայտում է թաքնված Wi-Fi Aware ինտերֆեյսը «Կարգավորումներ»-ում։";
+"Show Wi-Fi UI" = "Ցույց տալ Wi-Fi ինտերֆեյսը";
+"Reveals additional hidden Wi-Fi interface options in Settings." = "Բացահայտում է լրացուցիչ թաքնված Wi-Fi ինտերֆեյսի ընտրանքներ «Կարգավորումներ»-ում։";
+
+/* PosterBoard — video wallpaper import */
+"The video is too long. Use a clip up to %d seconds." = "Տեսանյութը չափազանց երկար է։ Օգտագործեք մինչև %d վայրկյան տեսահատված։";
+"Could not read a video track from that file." = "Չհաջողվեց կարդալ տեսահոլովակ այդ ֆայլից։";
+"The video wallpaper template is missing from the app bundle." = "Տեսապաստառի ձևանմուշը բացակայում է հավելվածի փաթեթից։";
+"Loop back and forth" = "Կրկնել առաջ ու հետ";
+"Import a video" = "Ներմուծել տեսանյութ";
+"Video wallpaper" = "Տեսապաստառ";
+"Turns a short video (up to 12 seconds) into a PosterBoard wallpaper. The template is iPad-oriented (810 × 1080); it still installs on iPhone but may be cropped." = "Կարճ տեսանյութը (մինչև 12 վայրկյան) վերածում է PosterBoard պաստառի։ Ձևանմուշը նախատեսված է iPad-ի համար (810 × 1080). այն դեռ տեղադրվում է iPhone-ում, բայց կարող է կտրված լինել։";
+"Could not load that video." = "Չհաջողվեց բեռնել այդ տեսանյութը։";
+"Video wallpaper added. Open PosterBoard, then close it from the App Switcher to finish." = "Տեսապաստառն ավելացվեց։ Բացեք PosterBoard-ը, ապա փակեք այն App Switcher-ից՝ ավարտելու համար։";
+
+/* Status bar reset + What's New */
+"could not delete " = "չհաջողվեց ջնջել ";
+"Resetting…" = "Վերակայում…";
+"Status bar override deleted. Reboot your device without respringing to apply." = "Կարգավիճակի գոտու վերասահմանումը ջնջվեց։ Վերագործարկեք ձեր սարքը առանց respring-ի՝ կիրառելու համար։";
+"Status bar override deleted. Refresh SpringBoard to apply." = "Կարգավիճակի գոտու վերասահմանումը ջնջվեց։ Թարմացրեք SpringBoard-ը՝ կիրառելու համար։";
+"Reset status bar" = "Վերակայել կարգավիճակի գոտին";
+"Reset fully deletes the status bar override file so iOS falls back to the real status bar." = "Վերակայումը ամբողջությամբ ջնջում է կարգավիճակի գոտու վերասահմանման ֆայլը, որպեսզի iOS-ը վերադառնա իրական կարգավիճակի գոտուն։";
+"What’s New" = "Ինչ նոր կա";
+"Version %@" = "Տարբերակ %@";
+"Video wallpapers" = "Տեսապաստառներ";
+"Import a short video and turn it into a PosterBoard wallpaper." = "Ներմուծեք կարճ տեսանյութ և վերածեք այն PosterBoard պաստառի։";
+"Manage installed wallpapers" = "Կառավարել տեղադրված պաստառները";
+"Delete wallpapers one at a time or clear them all, with duplicates prevented." = "Ջնջեք պաստառները մեկ առ մեկ կամ մաքրեք բոլորը՝ կրկնօրինակների կանխմամբ։";
+"Fully delete the status bar override in one tap." = "Ամբողջությամբ ջնջել կարգավիճակի գոտու վերասահմանումը մեկ հպումով։";
+"New Wi-Fi & SpringBoard keys" = "Նոր Wi-Fi և SpringBoard բանալիներ";
+"Added Wi-Fi UI options and more status bar, display and developer toggles." = "Ավելացվեցին Wi-Fi ինտերֆեյսի ընտրանքներ և ավելի շատ կարգավիճակի գոտու, էկրանի և մշակողի անջատիչներ։";
+"Glass icons by default" = "Ապակե պատկերակներ լռելյայն";
+"Tool icons now use Liquid Glass out of the box." = "Գործիքի պատկերակներն այժմ օգտագործում են Liquid Glass լռելյայն։";
+
+/* Cleaner — scan progress */
+"Scanning… %d of %d" = "Սկանավորում… %d-ը %d-ից";
+
+/* Resolution — reset (delete plist) */
+"Reset resolution" = "Վերակայել լուծաչափը";
+"Reset resolution?" = "Վերակայե՞լ լուծաչափը։";
+"Reset fully deletes the resolution plist so iOS falls back to the device's native resolution." = "Վերակայումը ամբողջությամբ ջնջում է լուծաչափի plist-ը, որպեսզի iOS-ը վերադառնա սարքի բնական լուծաչափին։";
+"Deletes the resolution plist entirely and clears its backup. Respring or reboot to apply." = "Ամբողջությամբ ջնջում է լուծաչափի plist-ը և մաքրում դրա պահուստը։ Արեք respring կամ վերագործարկեք՝ կիրառելու համար։";
+"Resolution plist deleted. Respring or reboot to apply." = "Լուծաչափի plist-ը ջնջվեց։ Արեք respring կամ վերագործարկեք՝ կիրառելու համար։";
+"could not delete the resolution plist" = "չհաջողվեց ջնջել լուծաչափի plist-ը";
+
+/* SpringBoard — turned-off restart guidance */
+"Turned options off and verified on disk. Force-restart your device now — don’t respring and don’t wait, or iOS may write the old values back." = "Ընտրանքներն անջատվեցին և ստուգվեցին սկավառակի վրա։ Բռնի վերագործարկեք ձեր սարքը հիմա — մի՛ արեք respring և մի՛ սպասեք, հակառակ դեպքում iOS-ը կարող է հետ գրառել հին արժեքները։";
+
+/* Settings — re-assert writes option + revert alert */
+"Re-assert tweak changes" = "Վերահաստատել կարգավորումների փոփոխությունները";
+"Writes GlobalPreferences tweaks several times so iOS can't revert them, and warns you if the system writes them back. Slower — turn on only if changes don't stick." = "Գրառում է GlobalPreferences կարգավորումները մի քանի անգամ, որպեսզի iOS-ը չկարողանա դրանք հետ շրջել, և զգուշացնում է ձեզ, եթե համակարգը դրանք հետ գրառի։ Ավելի դանդաղ է — միացրեք միայն, եթե փոփոխությունները չեն պահպանվում։";
+"iOS wrote the old values back right after saving — the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more." = "iOS-ը հետ գրառեց հին արժեքները պահելուց անմիջապես հետո — համակարգը հետ շրջեց փոփոխությունը։ Բռնի վերագործարկեք ձեր սարքը հիմա. եթե շարունակում է հետ շրջել, կիրառեք ևս մեկ անգամ։";
+
+// Liquid Glass
+"Glass redesign for WeChat, QQ, X, Weibo, Taobao, RED" = "Ապակե վերաձևավորում WeChat-ի, QQ-ի, X-ի, Weibo-ի, Taobao-ի, RED-ի համար";
+"Checking installed apps…" = "Տեղադրված հավելվածների ստուգում…";
+"File access isn't set up yet." = "Ֆայլերի մուտքը դեռ կարգավորված չէ։";
+"Open Tools → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Բացեք Գործիքներ → Կարգավորել մուտքը և ընտրեք ցանկացած պանակ «On My iPhone»-ի ներքո, կամ ներմուծեք Sandbox թոքեն։ Samae-ն նախ փորձում է ավտոմատ գտնել մեկը։";
+"The helper service is unavailable right now." = "Օժանդակ ծառայությունն այս պահին հասանելի չէ։";
+"Try again" = "Կրկին փորձել";
+"Fully quit the app before toggling, then force-restart your device so the system doesn't write the old values back." = "Ամբողջությամբ փակեք հավելվածը փոխարկելուց առաջ, ապա բռնի վերագործարկեք ձեր սարքը, որպեսզի համակարգը հետ չգրառի հին արժեքները։";
+"WeChat not found, or never signed in." = "WeChat չգտնվեց, կամ երբեք մուտք չի գործվել։";
+"QQ not detected, or never signed in." = "QQ չհայտնաբերվեց, կամ երբեք մուտք չի գործվել։";
+"Account" = "Հաշիվ";
+"Other apps" = "Այլ հավելվածներ";
+"Not installed" = "Տեղադրված չէ";
+"%@ turned on. Fully quit the app, then force-restart your device." = "%@-ը միացվեց։ Ամբողջությամբ փակեք հավելվածը, ապա բռնի վերագործարկեք ձեր սարքը։";
+"%@ turned off. Fully quit the app, then force-restart your device." = "%@-ը անջատվեց։ Ամբողջությամբ փակեք հավելվածը, ապա բռնի վերագործարկեք ձեր սարքը։";
+"Couldn't apply the change. Make sure the app is fully closed and try again." = "Չհաջողվեց կիրառել փոփոխությունը։ Համոզվեք, որ հավելվածն ամբողջությամբ փակ է, և կրկին փորձեք։";
+"Full file access (unsandboxed)." = "Ֆայլերի լրիվ մուտք (առանց sandbox-ի)։";
+"File access via imported token." = "Ֆայլերի մուտք ներմուծված թոքենի միջոցով։";
+"File access via carrier folder." = "Ֆայլերի մուտք օպերատորի պանակի միջոցով։";
+"No file-access route yet." = "Ֆայլերի մուտքի ուղի դեռ չկա։";
+
+// Liquid Glass (X)
+"Enable the X (Twitter) glass redesign" = "Միացնել X-ի (Twitter) ապակե վերաձևավորումը";
+"X not found, or never signed in." = "X չգտնվեց, կամ երբեք մուտք չի գործվել։";
+"X turned on. Fully quit X, then force-restart your device." = "X-ը միացվեց։ Ամբողջությամբ փակեք X-ը, ապա բռնի վերագործարկեք ձեր սարքը։";
+"X turned off. Fully quit X, then force-restart your device." = "X-ը անջատվեց։ Ամբողջությամբ փակեք X-ը, ապա բռնի վերագործարկեք ձեր սարքը։";
+"Couldn't apply the change. Make sure X is fully closed and try again." = "Չհաջողվեց կիրառել փոփոխությունը։ Համոզվեք, որ X-ն ամբողջությամբ փակ է, և կրկին փորձեք։";
+
+// Access status
+"Automatic (On My iPhone)" = "Ավտոմատ (On My iPhone)";
+"Full access — no sandbox" = "Լրիվ մուտք — առանց sandbox-ի";
+"Connected via sandbox token" = "Միացված է sandbox թոքենի միջոցով";
+"Connected automatically" = "Միացված է ավտոմատ";
+"Access Connected" = "Մուտքը միացված է";
+
+// Icon Themes
+"Theme your app icons & auto-hide originals" = "Ձևավորեք հավելվածների պատկերակները և ավտոմատ թաքցրեք բնօրինակները";
+"Paste" = "Տեղադրել";
+"Default" = "Լռելյայն";
+"Theme source" = "Թեմայի աղբյուր";
+
+// Liquid Glass (system)
+"System glass" = "Համակարգային ապակի";
+"Native iOS Liquid Glass switches. Tap Apply, then force-restart your device." = "Բնական iOS Liquid Glass անջատիչներ։ Հպեք «Կիրառել», ապա բռնի վերագործարկեք ձեր սարքը։";
+"Open Settings → Set Up Access and pick any folder under On My iPhone, or import a Sandbox Token. Samae tries to find one automatically first." = "Բացեք Կարգավորումներ → Կարգավորել մուտքը և ընտրեք ցանկացած պանակ «On My iPhone»-ի ներքո, կամ ներմուծեք Sandbox թոքեն։ Samae-ն նախ փորձում է ավտոմատ գտնել մեկը։";
+
+/* Session additions: themes, Control Center, floating tab bar */
+"Theme" = "Թեմա";
+"Automatic" = "Ավտոմատ";
+"Glass switches for the system and X" = "Ապակե անջատիչներ համակարգի և X-ի համար";
+"Accent color for Samae, with presets drawn from the app icon. Light/Dark applies to Samae only." = "Շեշտադրման գույն Samae-ի համար՝ հավելվածի պատկերակից վերցված հավաքածուներով։ Բաց/Մուգ-ը վերաբերում է միայն Samae-ին։";
+"Default Blue" = "Լռելյայն կապույտ";
+"Glass Blue" = "Ապակե կապույտ";
+"Glass Lavender" = "Ապակե նարդոսագույն";
+"Glass Pink" = "Ապակե վարդագույն";
+"Glass Peach" = "Ապակե դեղձագույն";
+"Glass Mint" = "Ապակե անանուխ";
+"Control Center" = "Control Center";
+"Icon font size" = "Պատկերակի տառաչափ";
+"Point size of the Control Center icon glyphs." = "Control Center-ի պատկերակների գլիֆների կետային չափը։";
+"Icon font weight" = "Պատկերակի տառի հաստություն";
+"Glyph weight, 0 (light) to 1 (bold)." = "Գլիֆի հաստություն՝ 0 (բարակ)-ից 1 (հաստ)։";
+"Icon vertical offset" = "Պատկերակի ուղղահայաց շեղում";
+"Moves the glyph up (negative) or down (positive)." = "Տեղափոխում է գլիֆը վերև (բացասական) կամ ներքև (դրական)։";
+"Icon image scale" = "Պատկերակի պատկերի մասշտաբ";
+"Scale factor for the glyph image." = "Գլիֆի պատկերի մասշտաբի գործակից։";
+"Text line alignment" = "Տեքստի տողի հավասարեցում";
+"Baseline alignment" = "Հիմնագծի հավասարեցում";
+"left, center or right." = "ձախ, կենտրոն կամ աջ։";
+"pt" = "pt";
+"x" = "×";
+"Floating tab bar" = "Լողացող ներդիրների գոտի";
+"Uses the floating Liquid Glass tab bar in apps that support it. Force-restart after applying." = "Օգտագործում է լողացող Liquid Glass ներդիրների գոտին այն աջակցող հավելվածներում։ Կիրառելուց հետո բռնի վերագործարկեք։";
+"Experimental — these Control Center icon-layout values may have no effect on some builds. Enable a key, adjust it, then Apply and force-restart." = "Փորձարարական — Control Center-ի պատկերակների դասավորության այս արժեքները կարող են ազդեցություն չունենալ որոշ կառուցումներում։ Միացրեք բանալին, կարգավորեք այն, ապա «Կիրառել» և բռնի վերագործարկեք։";
+
+/* 2.2 What's New */
+"Real app names everywhere" = "Իրական հավելվածների անուններ ամենուրեք";
+"App icons in Badges & Cleaner" = "Հավելվածների պատկերակներ «Կրծքանշաններ»-ում և «Մաքրիչ»-ում";
+"App themes" = "Հավելվածի թեմաներ";
+"Control Center layout" = "Control Center-ի դասավորություն";
+"More translations" = "Ավելի շատ թարգմանություններ";
+"App names now come from the LaunchServices store, so Badges and Cleaner show the right names on iOS 27." = "Հավելվածների անուններն այժմ գալիս են LaunchServices պահեստից, ուստի «Կրծքանշաններ»-ն ու «Մաքրիչ»-ը ցույց են տալիս ճիշտ անունները iOS 27-ում։";
+"Each app now shows its real icon next to its name." = "Յուրաքանչյուր հավելված այժմ ցույց է տալիս իր իրական պատկերակն իր անվան կողքին։";
+"Pick an accent color with presets matched to the app icon, plus Light or Dark." = "Ընտրեք շեշտադրման գույն՝ հավելվածի պատկերակին համապատասխան հավաքածուներով, գումարած Բաց կամ Մուգ։";
+"Toggle the Liquid Glass floating tab bar from the Liquid Glass page." = "Փոխարկեք Liquid Glass լողացող ներդիրների գոտին Liquid Glass էջից։";
+"New Control Center group: tweak icon size, weight, offset, scale and alignment." = "Նոր Control Center խումբ՝ կարգավորեք պատկերակի չափը, հաստությունը, շեղումը, մասշտաբը և հավասարեցումը։";
+"Every new option is translated across all supported languages." = "Յուրաքանչյուր նոր ընտրանք թարգմանված է բոլոր աջակցվող լեզուներով։";
+
+/* Theme: card & background */
+"Card color" = "Քարտի գույն";
+"Card opacity" = "Քարտի անթափանցություն";
+"Reset card style" = "Վերակայել քարտի ոճը";
+"Choose background photo" = "Ընտրել ֆոնի լուսանկար";
+"Change background photo" = "Փոխել ֆոնի լուսանկարը";
+"Remove background photo" = "Հեռացնել ֆոնի լուսանկարը";
+
+/* Control Center alignment picker */
+"Left" = "Ձախ";
+"Center" = "Կենտրոն";
+"Right" = "Աջ";
+"How the icon label lines are aligned." = "Ինչպես են հավասարեցված պատկերակի պիտակի տողերը։";
+"How the glyph sits on its baseline." = "Ինչպես է գլիֆը նստում իր հիմնագծի վրա։";
+
+/* 2.4 What's New */
+"Accent presets matched to the icon, Light/Dark, a custom card color and transparency, and a photo background." = "Պատկերակին համապատասխան շեշտադրման հավաքածուներ, Բաց/Մուգ, հատուկ քարտի գույն և թափանցություն, և լուսանկարային ֆոն։";
+"Status bar carrier fix" = "Կարգավիճակի գոտու օպերատորի ուղղում";
+"Renaming the carrier no longer forces the 5G indicator." = "Օպերատորի վերանվանումն այլևս չի պարտադրում 5G ցուցիչը։";
+
+/* MobileGestalt */
+"Always-On Display" = "Always-On Display";
+"AOD Vibrancy" = "AOD աշխուժություն";
+"Boot Chime" = "Բեռնման ձայն";
+"SRD UI" = "SRD ինտերֆեյս";
+"Apple Intelligence" = "Apple Intelligence";
+"Pulse Width Modulation" = "Pulse Width Modulation";
+"Apple Pencil" = "Apple Pencil";
+"Camera Control" = "Camera Control";
+"Action Button" = "Action Button";
+"Stage Manager" = "Stage Manager";
+"MobileGestalt" = "MobileGestalt";
+"Spoof ProductType" = "Կեղծել ProductType-ը";
+"iPadOS" = "iPadOS";
+"Hardware" = "Սարքավորում";
+"Internal" = "Ներքին";
+"Eligibility" = "Իրավասություն";
+"Preferences" = "Կարգավորումներ";
+"Region" = "Տարածաշրջան";
+"80% Charge Limit" = "80% լիցքավորման սահմանափակում";
+"Internal Install" = "Ներքին տեղադրում";
+"Internal Storage" = "Ներքին պահոց";
+"Crash Detection" = "Վթարի հայտնաբերում";
+"Tap to Wake" = "Հպել՝ արթնացնելու համար";
+"Model identifier" = "Մոդելի նույնացուցիչ";
+"Enable the Dynamic Island UI." = "Միացնել Dynamic Island-ի ինտերֆեյսը։";
+"Enable Always-On Display." = "Միացնել Always-On Display-ը։";
+"Enable Always-On Display vibrancy." = "Միացնել Always-On Display-ի աշխուժությունը։";
+"Expose the 80% charge limit option." = "Բացահայտել 80% լիցքավորման սահմանափակման ընտրանքը։";
+"Enable the startup chime." = "Միացնել գործարկման ձայնը։";
+"Mark the device as an internal install." = "Նշել սարքը որպես ներքին տեղադրում։";
+"Mark the build as internal." = "Նշել կառուցումը որպես ներքին։";
+"Expose Security Research Device UI." = "Բացահայտել Security Research Device-ի ինտերֆեյսը։";
+"Enable Apple Intelligence (also sets the internal flags)." = "Միացնել Apple Intelligence-ը (նաև սահմանում է ներքին դրոշները)։";
+"Enable Crash Detection (Collision SOS)." = "Միացնել Վթարի հայտնաբերումը (Collision SOS)։";
+"Enable pulse-width maximization." = "Միացնել իմպուլսի լայնության առավելագույնացումը։";
+"Enable Apple Pencil support." = "Միացնել Apple Pencil-ի աջակցությունը։";
+"Enable the Camera Control button." = "Միացնել Camera Control կոճակը։";
+"Enable the Action Button." = "Միացնել Action Button-ը։";
+"Enable tap to wake." = "Միացնել հպել-արթնացնել-ը։";
+"Enable Stage Manager (enhanced multitasking)." = "Միացնել Stage Manager-ը (ընդլայնված բազմախնդրություն)։";
+"Unlock region restrictions" = "Բացել տարածաշրջանային սահմանափակումները";
+"Sets RegionCode to LL (US), lifting region limits." = "Սահմանում է RegionCode-ը LL (ԱՄՆ), վերացնելով տարածաշրջանային սահմանները։";
+"Reports a different device model identifier. Use with care." = "Հաղորդում է սարքի այլ մոդելի նույնացուցիչ։ Օգտագործեք զգուշությամբ։";
+"Edits the device capability cache (MobileGestalt). Changes need a full power-off restart, not a respring. Spoofing values your device doesn't really support may cause glitches." = "Խմբագրում է սարքի հնարավորությունների քեշը (MobileGestalt)։ Փոփոխությունները պահանջում են ամբողջական անջատում-վերագործարկում, ոչ թե respring։ Ձեր սարքի իրականում չաջակցվող արժեքների կեղծումը կարող է խափանումներ առաջացնել։";
+"Applied. Power your device fully off and on to load the change — a respring is not enough." = "Կիրառվեց։ Ամբողջությամբ անջատեք և միացրեք ձեր սարքը՝ փոփոխությունը բեռնելու համար — respring-ը բավարար չէ։";
+"The change didn't stick. This build (likely iOS 27.3 beta 2 or later) no longer allows MobileGestalt edits." = "Փոփոխությունը չպահպանվեց։ Այս կառուցումը (հավանաբար iOS 27.3 beta 2 կամ ավելի ուշ) այլևս թույլ չի տալիս MobileGestalt խմբագրումներ։";
+"Couldn't apply: " = "Չհաջողվեց կիրառել՝ ";
+"MobileGestalt cache not found." = "MobileGestalt-ի քեշ չգտնվեց։";
+"MobileGestalt cache could not be parsed." = "MobileGestalt-ի քեշը չհաջողվեց վերլուծել։";
+"Device capability flags (iOS 26 – 27.3 b1)" = "Սարքի հնարավորությունների դրոշներ (iOS 26 – 27.3 b1)";
+
+/* MobileGestalt iPadOS */
+"Enable iPadOS UI" = "Միացնել iPadOS ինտերֆեյսը";
+"Switch the interface toward iPadOS (Medusa capabilities)." = "Փոխել ինտերֆեյսը դեպի iPadOS (Medusa հնարավորություններ)։";
+
+/* MG backup/restore + status bar v2 */
+"Restore original values" = "Վերականգնել բնօրինակ արժեքները";
+"No backup yet" = "Դեռ պահուստ չկա";
+"A backup of your original MobileGestalt values is saved automatically before the first change. Restore brings them back." = "Ձեր բնօրինակ MobileGestalt արժեքների պահուստը ավտոմատ պահվում է առաջին փոփոխությունից առաջ։ «Վերականգնել»-ը դրանք հետ է բերում։";
+"Restore original values?" = "Վերականգնե՞լ բնօրինակ արժեքները։";
+"This reverts every MobileGestalt change back to how your device was before Samae edited it. A power-off restart is required." = "Սա հետ է շրջում յուրաքանչյուր MobileGestalt փոփոխություն՝ ինչպիսին ձեր սարքն էր, մինչ Samae-ն խմբագրեց այն։ Պահանջվում է անջատում-վերագործարկում։";
+"Restored to the original values. Power your device fully off and on to load the change." = "Վերականգնվեց բնօրինակ արժեքներին։ Ամբողջությամբ անջատեք և միացրեք ձեր սարքը՝ փոփոխությունը բեռնելու համար։";
+"Restore didn't stick. This build no longer allows MobileGestalt edits." = "Վերականգնումը չպահպանվեց։ Այս կառուցումն այլևս թույլ չի տալիս MobileGestalt խմբագրումներ։";
+"Couldn't restore: " = "Չհաջողվեց վերականգնել՝ ";
+"No MobileGestalt backup found." = "MobileGestalt-ի պահուստ չգտնվեց։";
+"Override network type" = "Վերասահմանել ցանցի տեսակը";
+
+/* MG expansion (GestaltX keys) */
+"Device" = "Սարք";
+"Intelligence" = "Բանականություն";
+"Advanced" = "Ընդլայնված";
+"High-Luminance Always-On Display" = "Բարձր պայծառության Always-On Display";
+"Always-On Display Flipbook" = "Always-On Display Flipbook";
+"AOD Flipbook Count" = "AOD Flipbook-ի քանակ";
+"HDR Photo Display" = "HDR լուսանկարի ցուցադրում";
+"DisplayPort Output" = "DisplayPort ելք";
+"Liquid Glass Low-Power Rendering" = "Liquid Glass ցածր էներգիայի ցուցադրում";
+"Boot & Shutdown Chime" = "Բեռնման և անջատման ձայն";
+"Crash Detection (Collision SOS)" = "Վթարի հայտնաբերում (Collision SOS)";
+"Audio Mix" = "Audio Mix";
+"Spatial FaceTime Audio" = "Տարածական FaceTime աուդիո";
+"Siri AI Mode" = "Siri AI ռեժիմ";
+"On-Device Siri" = "Սարքի վրա Siri";
+"Audio Intelligence" = "Audio Intelligence";
+"Personal Translator" = "Անձնական թարգմանիչ";
+"Photos Clean Up" = "Լուսանկարների մաքրում";
+"Handwriting Synthesis" = "Ձեռագրի սինթեզ";
+"Always-Listening Hey Siri" = "Մշտապես լսող Hey Siri";
+"iPad App Compatibility" = "iPad հավելվածի համատեղելիություն";
+"Apple Internal Features" = "Apple-ի ներքին գործառույթներ";
+"Internal Build" = "Ներքին կառուցում";
+"Security Research Device" = "Security Research Device";
+"Internal Settings Bundle" = "Ներքին կարգավորումների փաթեթ";
+"Model number" = "Մոդելի համար";
+"Enable Always-On Display. May increase power use." = "Միացնել Always-On Display-ը։ Կարող է ավելացնել էներգիայի օգտագործումը։";
+"Adjust Always-On rendering capabilities." = "Կարգավորել Always-On ցուցադրման հնարավորությունները։";
+"Allow Always-On Display to reach a higher brightness level." = "Թույլ տալ Always-On Display-ին հասնել ավելի բարձր պայծառության մակարդակի։";
+"Enable AOD flipbook widgets on the Lock Screen." = "Միացնել AOD flipbook վիջեթները կողպման էկրանին։";
+"Set how many AOD flipbook entries are allowed. Experimental." = "Սահմանել, թե քանի AOD flipbook գրառում է թույլատրվում։ Փորձարարական։";
+"Disable Wallpaper Parallax" = "Անջատել պաստառի պարալաքսը";
+"Stop the wallpaper from moving with device motion." = "Կանգնեցնել պաստառի շարժումը սարքի շարժման հետ։";
+"Enable true HDR rendering for photos." = "Միացնել իսկական HDR ցուցադրումը լուսանկարների համար։";
+"Advertise PWM display support. Behavior depends on the panel." = "Հայտարարել PWM էկրանի աջակցություն։ Վարքը կախված է վահանակից։";
+"Advertise DisplayPort output. Compatible hardware still required." = "Հայտարարել DisplayPort ելք։ Համատեղելի սարքավորումը դեռ պահանջվում է։";
+"Use the low-performance rendering capability on iOS 26 and later." = "Օգտագործել ցածր արդյունավետության ցուցադրման հնարավորությունը iOS 26-ում և ավելի ուշ։";
+"Expose the startup and shutdown sound capability." = "Բացահայտել գործարկման և անջատման ձայնի հնարավորությունը։";
+"Expose tap-to-wake on devices where it is hidden." = "Բացահայտել հպել-արթնացնել-ը սարքերում, որտեղ այն թաքնված է։";
+"Show Camera Control settings. Does not add a physical button." = "Ցույց տալ Camera Control-ի կարգավորումները։ Չի ավելացնում ֆիզիկական կոճակ։";
+"Show the Action Button settings page." = "Ցույց տալ Action Button-ի կարգավորումների էջը։";
+"Show collision detection in Emergency SOS. Hardware support still required." = "Ցույց տալ բախման հայտնաբերումը Emergency SOS-ում։ Սարքավորման աջակցությունը դեռ պահանջվում է։";
+"Enable the audio mix capability for supported media." = "Միացնել audio mix հնարավորությունը աջակցվող մեդիայի համար։";
+"Enable spatial audio playback for FaceTime." = "Միացնել տարածական աուդիոյի նվագարկումը FaceTime-ի համար։";
+"Enable Apple Intelligence. Needs supported hardware and region." = "Միացնել Apple Intelligence-ը։ Պահանջում է աջակցվող սարքավորում և տարածաշրջան։";
+"Set SiriMode to 2. Experimental; downloads and availability not guaranteed." = "Սահմանել SiriMode-ը 2։ Փորձարարական. ներբեռնումները և հասանելիությունը երաշխավորված չեն։";
+"Changing this may affect the Apple Intelligence Siri interface." = "Սա փոխելը կարող է ազդել Apple Intelligence Siri ինտերֆեյսի վրա։";
+"Advertise the iOS 27 audio intelligence capability." = "Հայտարարել iOS 27 audio intelligence հնարավորությունը։";
+"Advertise the personal translator capability." = "Հայտարարել անձնական թարգմանչի հնարավորությունը։";
+"Advertise the photos inpainting (Clean Up) capability." = "Հայտարարել լուսանկարների inpainting (Մաքրում) հնարավորությունը։";
+"Advertise the handwriting synthesis model capability." = "Հայտարարել ձեռագրի սինթեզի մոդելի հնարավորությունը։";
+"Advertise always-listening Hey Siri support." = "Հայտարարել մշտապես լսող Hey Siri-ի աջակցությունը։";
+"Expose Apple Pencil settings. Hardware support still required." = "Բացահայտել Apple Pencil-ի կարգավորումները։ Սարքավորման աջակցությունը դեռ պահանջվում է։";
+"Expose Stage Manager support. Layout varies by device." = "Բացահայտել Stage Manager-ի աջակցությունը։ Դասավորությունը տարբերվում է ըստ սարքի։";
+"Allow iPad app compatibility types on iPhone." = "Թույլ տալ iPad հավելվածի համատեղելիության տեսակները iPhone-ում։";
+"Expose internal menus. Some services may behave differently." = "Բացահայտել ներքին մենյուները։ Որոշ ծառայություններ կարող են այլ կերպ վարվել։";
+"Changes the system-wide InternalBuild flag. Services may behave differently." = "Փոխում է ամբողջ համակարգի InternalBuild դրոշը։ Ծառայությունները կարող են այլ կերպ վարվել։";
+"Change the SRD capability flag. Does not turn the device into an Apple SRD." = "Փոխել SRD հնարավորության դրոշը։ Չի վերածում սարքը Apple SRD-ի։";
+"Expose Apple's internal settings bundle." = "Բացահայտել Apple-ի ներքին կարգավորումների փաթեթը։";
+"Keep Current" = "Պահել ընթացիկը";
+"United States" = "Միացյալ Նահանգներ";
+"Hong Kong" = "Հոնկոնգ";
+"Japan" = "Ճապոնիա";
+"China (Mainland)" = "Չինաստան (մայրցամաք)";
+"Taiwan" = "Թայվան";
+"United Kingdom" = "Միացյալ Թագավորություն";
+"Canada" = "Կանադա";
+"Switches RegionCode and RegionInfo. Keep Current leaves it alone." = "Փոխում է RegionCode-ը և RegionInfo-ն։ «Պահել ընթացիկը»-ն թողնում է անփոփոխ։";
+"Reports a different device model identifier and model A-number. Use with care." = "Հաղորդում է սարքի այլ մոդելի նույնացուցիչ և մոդելի A-համար։ Օգտագործեք զգուշությամբ։";
+"Important - read before editing" = "Կարևոր — կարդացեք խմբագրելուց առաջ";
+"Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. A full power-off restart is required for any change to apply - a respring is not enough. Spoofing capabilities your device does not really have may cause instability; if that happens, use Restore and restart." = "Samae-ն ավտոմատ պահում է ձեր բնօրինակ արժեքների պահուստը առաջին իսկ փոփոխությունից առաջ, որպեսզի կարողանաք ցանկացած պահի հպել «Վերականգնել»։ Ցանկացած փոփոխության կիրառման համար պահանջվում է ամբողջական անջատում-վերագործարկում — respring-ը բավարար չէ։ Ձեր սարքի իրականում չունեցած հնարավորությունների կեղծումը կարող է անկայունություն առաջացնել. եթե դա տեղի ունենա, օգտագործեք «Վերականգնել» և վերագործարկեք։";
+"Backup saved - Restore is available." = "Պահուստը պահվեց — «Վերականգնել»-ը հասանելի է։";
+"No backup yet - one will be created automatically on your first Apply." = "Դեռ պահուստ չկա — այն ավտոմատ կստեղծվի ձեր առաջին «Կիրառել»-ի ժամանակ։";
+
+/* OTA Update */
+"OTA Update" = "OTA թարմացում";
+"Block or restore iOS software updates" = "Արգելափակել կամ վերականգնել iOS-ի ծրագրային թարմացումները";
+"Block OTA software updates" = "Արգելափակել OTA ծրագրային թարմացումները";
+"Block OTA updates" = "Արգելափակել OTA թարմացումները";
+"Prevents iOS from offering over-the-air updates. Writes SUQueryCustomerBuilds to the two Software Update preference plists, and (on supported iOS) sets the three MobileGestalt internal flags so iOS queries internal Apple catalogs that don't ship signed OTAs. Does not stop updating through iTunes/Finder or IPSW — only OTA." = "Կանխում է iOS-ին առաջարկել օդային (OTA) թարմացումներ։ Գրառում է SUQueryCustomerBuilds-ը երկու Software Update կարգավորումների plist-երում, և (աջակցվող iOS-ում) սահմանում է երեք MobileGestalt ներքին դրոշները, որպեսզի iOS-ը հարցումներ անի Apple-ի ներքին կատալոգներին, որոնք ստորագրված OTA չունեն։ Չի կանգնեցնում թարմացումը iTunes/Finder-ի կամ IPSW-ի միջոցով — միայն OTA։";
+"Affects com.apple.softwareupdateservicesd.plist and com.apple.MobileSoftwareUpdate.plist." = "Ազդում է com.apple.softwareupdateservicesd.plist-ի և com.apple.MobileSoftwareUpdate.plist-ի վրա։";
+"Also use MobileGestalt" = "Նաև օգտագործել MobileGestalt";
+"MobileGestalt layer" = "MobileGestalt շերտ";
+"MobileGestalt layer: only supported on iOS 26.0 – 27.3 beta 1." = "MobileGestalt շերտ՝ աջակցվում է միայն iOS 26.0 – 27.3 beta 1-ում։";
+"Sets InternalBuild, InternalInstall and InternalSettings flags in the device-capability cache. A full power-off restart is required for this layer to take effect. A backup is captured automatically before the first change — use the MobileGestalt tool's Restore if anything goes wrong." = "Սահմանում է InternalBuild, InternalInstall և InternalSettings դրոշները սարքի հնարավորությունների քեշում։ Այս շերտի ուժի մեջ մտնելու համար պահանջվում է ամբողջական անջատում-վերագործարկում։ Պահուստը ավտոմատ ֆիքսվում է առաջին փոփոխությունից առաջ — եթե ինչ-որ բան սխալ ընթանա, օգտագործեք MobileGestalt գործիքի «Վերականգնել»-ը։";
+"Preference plists" = "Կարգավորումների plist-եր";
+"Current status" = "Ընթացիկ կարգավիճակ";
+"OTA updates are now blocked. Preference plists and MobileGestalt flags are set. Respring to apply." = "OTA թարմացումներն այժմ արգելափակված են։ Կարգավորումների plist-երը և MobileGestalt դրոշները սահմանված են։ Արեք respring՝ կիրառելու համար։";
+"OTA preference plists are set. Respring to apply." = "OTA կարգավորումների plist-երը սահմանված են։ Արեք respring՝ կիրառելու համար։";
+"OTA block cleared. Respring to apply." = "OTA արգելափակումը մաքրվեց։ Արեք respring՝ կիրառելու համար։";
+"The change didn't stick. Nothing was saved." = "Փոփոխությունը չպահպանվեց։ Ոչինչ չպահվեց։";
+
+/* Liquid Glass extra */
+"App Notification" = "Հավելվածի ծանուցում";
+"This is a notification!" = "Սա ծանուցում է։";
+"Some Liquid Glass keys don't take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying." = "Որոշ Liquid Glass բանալիներ ուժի մեջ չեն մտնում iOS 27-ում։ «Անջատել Liquid Glass»-ն ու «Solarium այլընտրանք»-ը երկու ամենահուսալի անջատիչներն են. Solarium HDR, արտաքին բեկում, կառուցման ստուգում և հայելային անջատիչները կարող են անտեսվել՝ կախված ձեր կառուցումից։ Կիրառելուց հետո բռնի վերագործարկեք ձեր սարքը։";
+"Disable Liquid Glass" = "Անջատել Liquid Glass-ը";
+"Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center." = "Վերադարձնում է ինտերֆեյսը iOS 18-ի ոչ-ապակե ոճին։ iOS 27+-ում սա կարող է տեսողական սխալներ առաջացնել, հատկապես Control Center-ում։";
+"Enable Solarium Fallback" = "Միացնել Solarium այլընտրանքը";
+"Gives every Liquid Glass element a gray background instead of the glass material." = "Յուրաքանչյուր Liquid Glass տարրին տալիս է մոխրագույն ֆոն՝ ապակե նյութի փոխարեն։";
+"Disable Outer Refraction" = "Անջատել արտաքին բեկումը";
+"Removes the outer refraction/edge bending on Liquid Glass surfaces." = "Հեռացնում է արտաքին բեկումը/եզրի ծռումը Liquid Glass մակերեսների վրա։";
+"Disable Solarium HDR" = "Անջատել Solarium HDR-ը";
+"Disables Liquid Glass HDR rendering." = "Անջատում է Liquid Glass HDR ցուցադրումը։";
+"Ignore Liquid Glass app build check" = "Անտեսել Liquid Glass հավելվածի կառուցման ստուգումը";
+"Applies Liquid Glass to apps that were not built against the iOS 26+ SDK." = "Կիրառում է Liquid Glass այն հավելվածների վրա, որոնք կառուցված չեն iOS 26+ SDK-ի դեմ։";
+
+/* Screen Time rename to .bak */
+"Moves ScreenTimeAgent.plist aside to ScreenTimeAgent.plist.bak so Screen Time cannot load. A full power-off restart is required for it to take effect. Restore puts the original file back." = "Տեղափոխում է ScreenTimeAgent.plist-ը ScreenTimeAgent.plist.bak, որպեսզի Screen Time-ը չկարողանա բեռնվել։ Ուժի մեջ մտնելու համար պահանջվում է ամբողջական անջատում-վերագործարկում։ «Վերականգնել»-ը հետ է դնում բնօրինակ ֆայլը։";
+
+/* Demo Mode */
+"Demo Mode" = "Ցուցադրական ռեժիմ";
+"Store demo app lock" = "Խանութի ցուցադրական հավելվածի կողպում";
+"Locks the device to the demo app. Combine with other demo flags for full store-demo behaviour." = "Կողպում է սարքը ցուցադրական հավելվածին։ Համադրեք այլ ցուցադրական դրոշների հետ՝ խանութի լրիվ ցուցադրական վարքի համար։";
+"Allow testing store demo mode" = "Թույլ տալ խանութի ցուցադրական ռեժիմի փորձարկումը";
+"Permits SpringBoard's store-demo code paths to run." = "Թույլ է տալիս SpringBoard-ի խանութ-ցուցադրական կոդի ուղիների աշխատանքը։";
+"Menu bar demo mode" = "Մենյուի գոտու ցուցադրական ռեժիմ";
+"Enables a menu-bar demo mode (iPad). Numeric value." = "Միացնում է մենյուի գոտու ցուցադրական ռեժիմը (iPad)։ Թվային արժեք։";
+"Store demo mode" = "Խանութի ցուցադրական ռեժիմ";
+"Turns Apple Store demo mode on. May lock the Home Screen and delete web clips on reboot." = "Միացնում է Apple Store-ի ցուցադրական ռեժիմը։ Կարող է կողպել գլխավոր էկրանը և ջնջել վեբ-կլիպերը վերագործարկման ժամանակ։";
+"Lock Home Screen icons" = "Կողպել գլխավոր էկրանի պատկերակները";
+"While demo mode is on, prevents rearranging or editing Home Screen icons." = "Ցուցադրական ռեժիմի միացած ժամանակ կանխում է գլխավոր էկրանի պատկերակների վերադասավորումը կամ խմբագրումը։";
+"Demo program number" = "Ցուցադրական ծրագրի համար";
+"Demo program ID (numeric)." = "Ցուցադրական ծրագրի ID (թվային)։";
+"Nano press demo mode" = "Nano press ցուցադրական ռեժիմ";
+"Apple Watch press/demo mode. iOS 27 only." = "Apple Watch-ի press/ցուցադրական ռեժիմ։ Միայն iOS 27։";
+"Dangerous — Apple Store demo-mode flags. They can lock your Home Screen, block Control Center and delete web clips on reboot. Only enable if you know what you are doing. To undo, turn every demo key off, Apply, then force-restart." = "Վտանգավոր — Apple Store-ի ցուցադրական ռեժիմի դրոշներ։ Դրանք կարող են կողպել ձեր գլխավոր էկրանը, արգելափակել Control Center-ը և ջնջել վեբ-կլիպերը վերագործարկման ժամանակ։ Միացրեք միայն, եթե գիտեք, թե ինչ եք անում։ Հետ շրջելու համար անջատեք յուրաքանչյուր ցուցադրական բանալին, «Կիրառել», ապա բռնի վերագործարկեք։";
+"Store Demo Mode" = "Խանութի ցուցադրական ռեժիմ";
+"Reports the device as an Apple Store demo unit. May lock Home Screen and delete web clips. Pair with demo-settings keys for full effect." = "Հաղորդում է սարքը որպես Apple Store-ի ցուցադրական միավոր։ Կարող է կողպել գլխավոր էկրանը և ջնջել վեբ-կլիպերը։ Համադրեք demo-settings բանալիների հետ՝ լրիվ ազդեցության համար։";
+
+/* Theme source redesign */
+"Reset to default source" = "Վերակայել լռելյայն աղբյուրին";
+
+/* MG persistent intent */
+"Your choices are saved, but the system rejected the write. Likely iOS 27.3 beta 2 or later which no longer allows MobileGestalt edits. The toggles still reflect your selection." = "Ձեր ընտրությունները պահված են, բայց համակարգը մերժեց գրառումը։ Հավանաբար iOS 27.3 beta 2 կամ ավելի ուշ, որն այլևս թույլ չի տալիս MobileGestalt խմբագրումներ։ Անջատիչները դեռ արտացոլում են ձեր ընտրությունը։";
+"Your choices are still saved and will be re-attempted next time you tap Apply." = "Ձեր ընտրությունները դեռ պահված են և կրկին կփորձվեն հաջորդ անգամ, երբ հպեք «Կիրառել»։";
+
+/* Test Access v2 */
+"Signing" = "Ստորագրում";
+"Carrier (blobswap)" = "Օպերատոր (blobswap)";
+"Bookmark saved" = "Էջանշանը պահվեց";
+"FileProvider identifier present" = "FileProvider նույնացուցիչը առկա է";
+"MCM class-7 token" = "MCM class-7 թոքեն";
+"Token minted and consumed" = "Թոքենը ստեղծվեց և օգտագործվեց";
+"App Group" = "App Group";
+"XPC connect" = "XPC միացում";
+"Refused" = "Մերժված";
+"Representative paths" = "Ներկայացուցչական ուղիներ";
+"MobileGestalt cache" = "MobileGestalt քեշ";
+"Readable (%@)" = "Ընթեռնելի (%@)";
+"Unreadable" = "Անընթեռնելի";
+
+/* Launch Images + App Sound Files tool rows */
+"App Launch Images" = "Հավելվածի գործարկման պատկերներ";
+"Replace per-app launch artwork" = "Փոխարինել հավելվածի գործարկման ձևավորումը";
+"App Sound Files" = "Հավելվածի ձայնային ֆայլեր";
+"Replace per-app bundled sounds" = "Փոխարինել հավելվածի ներկառուցված ձայները";
+
+/* Launch Images + App Sound Files feature strings */
+"Audio files" = "Աուդիո ֆայլեր";
+"Could not read that photo." = "Չհաջողվեց կարդալ այդ լուսանկարը։";
+"No audio files found in this app." = "Այս հավելվածում աուդիո ֆայլեր չգտնվեցին։";
+"No launch images found. Open the app once, then come back here." = "Գործարկման պատկերներ չգտնվեցին։ Մեկ անգամ բացեք հավելվածը, ապա վերադարձեք այստեղ։";
+"No launch snapshots found. Open the app once, then come back here." = "Գործարկման լուսանկարներ չգտնվեցին։ Մեկ անգամ բացեք հավելվածը, ապա վերադարձեք այստեղ։";
+"No user apps found." = "Օգտատիրոջ հավելվածներ չգտնվեցին։";
+"Reading installed apps…" = "Տեղադրված հավելվածների ընթերցում…";
+"Replace an app's launch snapshot with any photo. Samae keeps the original so you can restore it later." = "Փոխարինեք հավելվածի գործարկման լուսանկարը ցանկացած լուսանկարով։ Samae-ն պահում է բնօրինակը, որպեսզի կարողանաք հետագայում վերականգնել այն։";
+"Replace any audio file an app ships with your own sound. Samae keeps the original so you can restore it later." = "Փոխարինեք հավելվածի ցանկացած աուդիո ֆայլ ձեր սեփական ձայնով։ Samae-ն պահում է բնօրինակը, որպեսզի կարողանաք հետագայում վերականգնել այն։";
+"Replace with file" = "Փոխարինել ֆայլով";
+"Replace with photo" = "Փոխարինել լուսանկարով";
+"Replaced." = "Փոխարինվեց։";
+"Restored." = "Վերականգնվեց։";
+"Scanning bundle…" = "Փաթեթի սկանավորում…";
+"Scanning launch snapshots…" = "Գործարկման լուսանկարների սկանավորում…";
+"Search apps" = "Որոնել հավելվածներ";
+"Snapshots" = "Լուսանկարներ";
+"Supported formats: caf, aif, m4a, m4r, wav, mp3, aac." = "Աջակցվող ֆորմատներ՝ caf, aif, m4a, m4r, wav, mp3, aac։";
+"Tap a snapshot to replace it with a photo. The original is kept." = "Հպեք լուսանկարին՝ այն լուսանկարով փոխարինելու համար։ Բնօրինակը պահվում է։";
+"That audio file is too large." = "Այդ աուդիո ֆայլը չափազանց մեծ է։";
+"That audio file no longer exists." = "Այդ աուդիո ֆայլն այլևս գոյություն չունի։";
+"That file is not a supported audio format." = "Այդ ֆայլն աջակցվող աուդիո ֆորմատ չէ։";
+"That launch snapshot no longer exists." = "Այդ գործարկման լուսանկարն այլևս գոյություն չունի։";
+"The app's bundle could not be located." = "Հավելվածի փաթեթը չհաջողվեց գտնել։";
+"The device container could not be reached." = "Սարքի տարան չհաջողվեց հասանել։";
+"The image is too large to replace this launch snapshot." = "Պատկերը չափազանց մեծ է այս գործարկման լուսանկարը փոխարինելու համար։";
+"This image could not be used. Choose another image." = "Այս պատկերը չհաջողվեց օգտագործել։ Ընտրեք այլ պատկեր։";
+
+/* Themed-icon zoom (Passcode Themes + Dialer) */
+"Icon zoom" = "Պատկերակի խոշորացում";
+"Reset zoom" = "Վերակայել խոշորացումը";
+"Scale the themed image inside each key (0.1×–10×)." = "Մասշտաբավորեք ձևավորված պատկերը յուրաքանչյուր ստեղնի ներսում (0.1×–10×)։";
+
+/* Passcode Lock Screen preview */
+"Lock Screen preview" = "Կողպման էկրանի նախադիտում";
+"Enter Passcode" = "Մուտքագրեք գաղտնաբառը";
+"Emergency" = "Արտակարգ";
+"Approximate — your device's own wallpaper and blur apply on the real Lock Screen." = "Մոտավոր — ձեր սարքի սեփական պաստառն ու մշուշումը կիրառվում են իրական կողպման էկրանին։";
+
+/* Passcode per-key picker */
+"Tap a key to add or change its image. Fill all 10 to apply." = "Հպեք ստեղնին՝ դրա պատկերը ավելացնելու կամ փոխելու համար։ Լրացրեք բոլոր 10-ը՝ կիրառելու համար։";
+"Could not use that image." = "Չհաջողվեց օգտագործել այդ պատկերը։";
+
+/* Session additions */
+", but the bundle ID is " = "՝ բայց bundle ID-ն է ";
+". The helper service refuses that mismatch (4097). Re-sign with a provisioning profile whose App ID matches the bundle ID (or a wildcard). The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = "։ Օժանդակ ծառայությունը մերժում է այդ անհամապատասխանությունը (4097)։ Վերստորագրեք provisioning պրոֆիլով, որի App ID-ն համապատասխանում է bundle ID-ին (կամ wildcard-ով)։ MCM թոքենը ծածկում է միայն MCM տարայի ուղիները, օրինակ՝ MobileGestalt-ի քեշը. Library գործիքները պահանջում են համապատասխան ստորագրություն։";
+".GlobalPreferences (all apps)" = ".GlobalPreferences (բոլոր հավելվածները)";
+"AI device spoof" = "AI սարքի կեղծում";
+"Advanced & Testing" = "Ընդլայնված և փորձարկում";
+"All apps (global)" = "Բոլոր հավելվածները (գլոբալ)";
+"Allow Splat software updates" = "Թույլ տալ Splat ծրագրային թարմացումներ";
+"Allow updating Splat to the same version as currently installed splat" = "Թույլ տալ Splat-ի թարմացումը նույն տարբերակին, ինչ ներկայումս տեղադրված splat-ը";
+"Allows device to update to the same build version as currently installed version" = "Թույլ է տալիս սարքին թարմացվել նույն կառուցման տարբերակին, ինչ ներկայումս տեղադրված տարբերակը";
+"Applied. Restart the affected app (or respring) to load the change." = "Կիրառվեց։ Վերագործարկեք համապատասխան հավելվածը (կամ արեք respring)՝ փոփոխությունը բեռնելու համար։";
+"Applying passcode theme…" = "Գաղտնաբառի թեմայի կիրառում…";
+"Auto Update" = "Ավտոմատ թարմացում";
+"Auto install Rapid Security Response" = "Ավտոմատ տեղադրել Rapid Security Response";
+"Auto install Rapid Security Response (previous user specified setting). Probably not what you're looking for. You likely want to use SUAutoInstallSecurityResponse" = "Ավտոմատ տեղադրել Rapid Security Response (նախկին օգտատիրոջ նշած կարգավորում)։ Հավանաբար սա այն չէ, ինչ փնտրում եք։ Հավանաբար ցանկանում եք օգտագործել SUAutoInstallSecurityResponse";
+"Auto install system and data files" = "Ավտոմատ տեղադրել համակարգային և տվյալների ֆայլերը";
+"Auto-scan interval for splat updates" = "Ավտոմատ սկանավորման ընդմիջում splat թարմացումների համար";
+"Backup failed; the original was not overwritten." = "Պահուստավորումը ձախողվեց. բնօրինակը չի վերագրվել։";
+"Backup saved — Restore is available." = "Պահուստը պահվեց — «Վերականգնել»-ը հասանելի է։";
+"Bar appearance version" = "Գոտու տեսքի տարբերակ";
+"Bars use Dynamic Type" = "Գոտիները օգտագործում են Dynamic Type";
+"Battery & Power" = "Մարտկոց և սնուցում";
+"Bluetooth Logging" = "Bluetooth մատյանագրում";
+"Build (e.g. 24B115)" = "Կառուցում (օրինակ՝ 24B115)";
+"Changes the auto scan interval to once a week for internal builds" = "Փոխում է ավտոմատ սկանավորման ընդմիջումը շաբաթը մեկ անգամ՝ ներքին կառուցումների համար";
+"Choose app" = "Ընտրել հավելված";
+"Corner Pocket" = "Անկյունային գրպան";
+"Could not reach the helper service: " = "Չհաջողվեց հասանել օժանդակ ծառայությանը՝ ";
+"Could not render the image into the wallpaper format." = "Չհաջողվեց պատկերը ցուցադրել պաստառի ֆորմատով։";
+"Couldn't find the CarPlay wallpaper container. Open CarPlay (connect once) and try again." = "Չհաջողվեց գտնել CarPlay-ի պաստառի տարան։ Բացեք CarPlay-ը (մեկ անգամ միացեք) և կրկին փորձեք։";
+"Credits" = "Շնորհակալություններ";
+"Data Access" = "Տվյալների մուտք";
+"Delay before auto-downloading on battery after the update is fully-unramped" = "Հետաձգում մարտկոցով ավտոմատ ներբեռնումից առաջ՝ թարմացումն ամբողջությամբ բացվելուց հետո";
+"Delay before scheduling another auto installation" = "Հետաձգում մեկ այլ ավտոմատ տեղադրում պլանավորելուց առաջ";
+"Delete all snapshots" = "Ջնջել բոլոր լուսանկարները";
+"Deleted %d snapshots." = "Ջնջվեց %d լուսանկար։";
+"Deleted." = "Ջնջվեց։";
+"Deletes this app's launch snapshot files. iOS recreates them the next time you open the app." = "Ջնջում է այս հավելվածի գործարկման լուսանկարների ֆայլերը։ iOS-ը վերստեղծում է դրանք հաջորդ անգամ, երբ բացեք հավելվածը։";
+"Desktop navigation bar" = "Աշխատասեղանի նավիգացիոն գոտի";
+"Diagnostic profile keys & experimental toggles" = "Ախտորոշիչ պրոֆիլի բանալիներ և փորձարարական անջատիչներ";
+"Disabled SU availability alerts" = "Անջատված SU հասանելիության ծանուցումներ";
+"Disabled Splat rollback" = "Անջատված Splat հետգլորում";
+"Disabled automatic downloads of software update assets" = "Անջատված ծրագրային թարմացման ակտիվների ավտոմատ ներբեռնումներ";
+"Disabled full replacement fallback if prepare fails with patching error" = "Անջատված լրիվ փոխարինման այլընտրանք, եթե նախապատրաստումը ձախողվի patching սխալով";
+"Disables build version number comparison" = "Անջատում է կառուցման տարբերակի համարի համեմատությունը";
+"Disables managed update requests" = "Անջատում է կառավարվող թարմացման հարցումները";
+"Disables wifi-only download period, allowing cellular download immediately" = "Անջատում է միայն-wifi ներբեռնման ժամանակահատվածը՝ թույլ տալով բջջային ներբեռնում անմիջապես";
+"Enable Rapid Return to Service for testing" = "Միացնել Rapid Return to Service-ը փորձարկման համար";
+"Enable/Disable the reserve space feature" = "Միացնել/Անջատել պահուստային տարածքի գործառույթը";
+"Enabled auto download of deleted builds" = "Միացված ջնջված կառուցումների ավտոմատ ներբեռնում";
+"Enables managed update delay period" = "Միացնում է կառավարվող թարմացման հետաձգման ժամանակահատվածը";
+"Enables/Disabled automatic update client setting" = "Միացնում/Անջատում է ավտոմատ թարմացման հաճախորդի կարգավորումը";
+"Enables/Disabled automatic update client setting (previous user specified setting). Probably not what you're looking for. You likely want to use SUAutomaticUpdateV2Enabled" = "Միացնում/Անջատում է ավտոմատ թարմացման հաճախորդի կարգավորումը (նախկին օգտատիրոջ նշած կարգավորում)։ Հավանաբար սա այն չէ, ինչ փնտրում եք։ Հավանաբար ցանկանում եք օգտագործել SUAutomaticUpdateV2Enabled";
+"Every known MobileGestalt capability key from iOS 14 onward. Enabling writes the value 1; disabling restores the original value or removes the key. Most of these are not simple on/off flags — spoofing capabilities your device doesn’t have can cause instability. Keep the backup and use Restore if needed." = "iOS 14-ից ի վեր բոլոր հայտնի MobileGestalt հնարավորությունների բանալիները։ Միացնելը գրառում է 1 արժեքը. անջատելը վերականգնում է բնօրինակ արժեքը կամ հեռացնում բանալին։ Դրանցից շատերը պարզ միացնել/անջատել դրոշներ չեն — ձեր սարքի չունեցած հնարավորությունների կեղծումը կարող է անկայունություն առաջացնել։ Պահեք պահուստը և անհրաժեշտության դեպքում օգտագործեք «Վերականգնել»։";
+"Fake Splat installed" = "Կեղծ Splat տեղադրված";
+"Forces the auto install Rapid Security Reponse setting OFF for client option and asset attribute" = "Պարտադրում է Rapid Security Response-ի ավտոմատ տեղադրման կարգավորումը ԱՆՋԱՏ՝ հաճախորդի ընտրանքի և ակտիվի հատկանիշի համար";
+"Forces the auto install Rapid Security Reponse setting ON for client option and asset attribute" = "Պարտադրում է Rapid Security Response-ի ավտոմատ տեղադրման կարգավորումը ՄԻԱՑ՝ հաճախորդի ընտրանքի և ակտիվի հատկանիշի համար";
+"Forces the auto install setting OFF for client option and asset attribute" = "Պարտադրում է ավտոմատ տեղադրման կարգավորումը ԱՆՋԱՏ՝ հաճախորդի ընտրանքի և ակտիվի հատկանիշի համար";
+"Forces the auto install setting ON for client option and asset attribute" = "Պարտադրում է ավտոմատ տեղադրման կարգավորումը ՄԻԱՑ՝ հաճախորդի ընտրանքի և ակտիվի հատկանիշի համար";
+"Forces the auto install system and data files setting OFF for client option and asset attribute" = "Պարտադրում է համակարգային և տվյալների ֆայլերի ավտոմատ տեղադրման կարգավորումը ԱՆՋԱՏ՝ հաճախորդի ընտրանքի և ակտիվի հատկանիշի համար";
+"Forces the auto install system and data files setting ON for client option and asset attribute" = "Պարտադրում է համակարգային և տվյալների ֆայլերի ավտոմատ տեղադրման կարգավորումը ՄԻԱՑ՝ հաճախորդի ընտրանքի և ակտիվի հատկանիշի համար";
+"Forces the device to only return full replacement update assets" = "Պարտադրում է սարքին վերադարձնել միայն լրիվ փոխարինման թարմացման ակտիվներ";
+"Fully quit X before toggling, then force-restart your device so the system doesn't write the old values back." = "Ամբողջությամբ փակեք X-ը փոխարկելուց առաջ, ապա բռնի վերագործարկեք ձեր սարքը, որպեսզի համակարգը հետ չգրառի հին արժեքները։";
+"Generative Model Systems" = "Գեներատիվ մոդելի համակարգեր";
+"Hang Tracer" = "Hang Tracer";
+"If set to false, enable splombo" = "Եթե սահմանված է false, միացնել splombo";
+"If set to false, the device will report an error of insufficient space" = "Եթե սահմանված է false, սարքը կհաղորդի անբավարար տարածքի սխալ";
+"If set to true, AppOffload will be needed (if enabled)" = "Եթե սահմանված է true, AppOffload-ը կպահանջվի (եթե միացված է)";
+"If set to true, CacheDelete will be needed (if enabled)" = "Եթե սահմանված է true, CacheDelete-ը կպահանջվի (եթե միացված է)";
+"If set to true, MobileAsset query for SU, brain and doc asset will have NULL ReleaseType" = "Եթե սահմանված է true, SU, brain և doc ակտիվի MobileAsset հարցումը կունենա NULL ReleaseType";
+"If set to true, MobileAsset query for SU, brain and doc asset will use Empty ReleaseType" = "Եթե սահմանված է true, SU, brain և doc ակտիվի MobileAsset հարցումը կօգտագործի Empty ReleaseType";
+"If set to true, MobileAssetSuspend will be needed (if enabled)" = "Եթե սահմանված է true, MobileAssetSuspend-ը կպահանջվի (եթե միացված է)";
+"If set to true, allow auto-downloading on battery" = "Եթե սահմանված է true, թույլ տալ ավտոմատ ներբեռնում մարտկոցով";
+"If set to true, always promote the alternate update" = "Եթե սահմանված է true, միշտ առաջ մղել այլընտրանքային թարմացումը";
+"If set to true, battery will be considered as plugged-in and fully charged" = "Եթե սահմանված է true, մարտկոցը կդիտարկվի որպես միացված և լրիվ լիցքավորված";
+"If set to true, battery will be considered as plugged-in. If false, battery will be considered as not plugged in. This overrides SUIgnoreBatteryInfo" = "Եթե սահմանված է true, մարտկոցը կդիտարկվի որպես միացված։ Եթե false՝ որպես չմիացված։ Սա վերասահմանում է SUIgnoreBatteryInfo-ն";
+"If set to true, battery will be considered as wirelessly charging. If false, battery will be considered as wirelessly charging. This overrides SUIgnoreBatteryInfo" = "Եթե սահմանված է true, մարտկոցը կդիտարկվի որպես անլար լիցքավորվող։ Եթե false՝ որպես անլար լիցքավորվող։ Սա վերասահմանում է SUIgnoreBatteryInfo-ն";
+"If set to true, customer power policies will be used on internal build" = "Եթե սահմանված է true, ներքին կառուցման վրա կօգտագործվեն հաճախորդի էներգիայի քաղաքականությունները";
+"If set to true, descriptors will be considered granularly ramped" = "Եթե սահմանված է true, նկարագրիչները կդիտարկվեն որպես մանրակրկիտ բացված";
+"If set to true, descriptors will be considered ramped" = "Եթե սահմանված է true, նկարագրիչները կդիտարկվեն որպես բացված";
+"If set to true, disable jitter for auto downloads" = "Եթե սահմանված է true, անջատել jitter-ը ավտոմատ ներբեռնումների համար";
+"If set to true, disable jitter for auto installations" = "Եթե սահմանված է true, անջատել jitter-ը ավտոմատ տեղադրումների համար";
+"If set to true, disable the alternate scan" = "Եթե սահմանված է true, անջատել այլընտրանքային սկանավորումը";
+"If set to true, don't post followups" = "Եթե սահմանված է true, չուղարկել հետևողական հարցումներ";
+"If set to true, enable pre SU staging for optional assets in SUCore" = "Եթե սահմանված է true, միացնել նախնական SU staging-ը ընտրովի ակտիվների համար SUCore-ում";
+"If set to true, enable pre SU staging in SUCore" = "Եթե սահմանված է true, միացնել նախնական SU staging-ը SUCore-ում";
+"If set to true, force an installation failure" = "Եթե սահմանված է true, պարտադրել տեղադրման ձախողում";
+"If set to true, prepared updates will not be purged if a newer update is located" = "Եթե սահմանված է true, նախապատրաստված թարմացումները չեն մաքրվի, եթե ավելի նոր թարմացում գտնվի";
+"If set to true, scans will be buddy-initiated" = "Եթե սահմանված է true, սկանավորումները կնախաձեռնվեն buddy-ի կողմից";
+"If set to true, skip all actual space operations and use the overrides" = "Եթե սահմանված է true, բաց թողնել բոլոր իրական տարածքի գործողությունները և օգտագործել վերասահմանումները";
+"If set to true, skip the apply phase." = "Եթե սահմանված է true, բաց թողնել կիրառման փուլը։";
+"If set to true, skip the download and the apply phases." = "Եթե սահմանված է true, բաց թողնել ներբեռնման և կիրառման փուլերը։";
+"If set to true, suppress issuing apple connect SSO token when downloading SU asset." = "Եթե սահմանված է true, ճնշել apple connect SSO թոքենի տրամադրումը SU ակտիվը ներբեռնելիս։";
+"If set to true, suppress issuing apple connect SSO token when installing SU." = "Եթե սահմանված է true, ճնշել apple connect SSO թոքենի տրամադրումը SU-ն տեղադրելիս։";
+"If set to true, the SUCoreXPCActivity scheduler will be used for scheduling" = "Եթե սահմանված է true, պլանավորման համար կօգտագործվի SUCoreXPCActivity պլանավորիչը";
+"If set to true, updates won't be blocked on live fs" = "Եթե սահմանված է true, թարմացումները չեն արգելափակվի live fs-ի վրա";
+"If set, use this audience to perform the alternate scan" = "Եթե սահմանված է, օգտագործել այս audience-ը այլընտրանքային սկանավորումն իրականացնելու համար";
+"If set, use this token for personalization" = "Եթե սահմանված է, օգտագործել այս թոքենը անհատականացման համար";
+"If set, use this username for personalization" = "Եթե սահմանված է, օգտագործել այս օգտանունը անհատականացման համար";
+"Important — read before editing" = "Կարևոր — կարդացեք խմբագրելուց առաջ";
+"Install & Delay" = "Տեղադրում և հետաձգում";
+"Installed apps" = "Տեղադրված հավելվածներ";
+"Interval time in seconds between recommended update notifications" = "Ընդմիջման ժամանակը վայրկյաններով առաջարկվող թարմացման ծանուցումների միջև";
+"License" = "Լիցենզիա";
+"Location Logging" = "Տեղորոշման մատյանագրում";
+"MCM token active for MobileGestalt only" = "MCM թոքենը ակտիվ է միայն MobileGestalt-ի համար";
+"Marketing version (e.g. 27.2)" = "Շուկայական տարբերակ (օրինակ՝ 27.2)";
+"Motion effects enabled" = "Շարժման էֆեկտները միացված են";
+"No backup yet — one will be created automatically on your first Apply." = "Դեռ պահուստ չկա — այն ավտոմատ կստեղծվի ձեր առաջին «Կիրառել»-ի ժամանակ։";
+"No pairing file, no computer and no jailbreak. A plain self-signed certificate is enough; the Siri entitlement is optional. Available features vary by iOS version, device and signing." = "Առանց զուգակցման ֆայլի, առանց համակարգչի և առանց jailbreak-ի։ Հասարակ ինքնաստորագրված վկայականը բավարար է. Siri entitlement-ը ընտրովի է։ Հասանելի գործառույթները տարբերվում են ըստ iOS-ի տարբերակի, սարքի և ստորագրման։";
+"Number of bytes allowed to stage psus optional assets" = "psus ընտրովի ակտիվները staging-ի համար թույլատրված բայթերի քանակը";
+"Number of seconds for the cleanup to finish; even => success; odd => failure." = "Վայրկյանների քանակը մաքրումն ավարտելու համար. զույգ => հաջողություն. կենտ => ձախողում։";
+"Off" = "Անջատ";
+"Override carrier download policy properties. Don't set via sus_tool; use defaults write instead" = "Վերասահմանել օպերատորի ներբեռնման քաղաքականության հատկությունները։ Մի՛ սահմանեք sus_tool-ի միջոցով. փոխարենը օգտագործեք defaults write";
+"Override the 7-day follow-up delay for splat-only updates (in seconds). For testing purposes only." = "Վերասահմանել 7-օրյա հետևողական հետաձգումը միայն-splat թարմացումների համար (վայրկյաններով)։ Միայն փորձարկման նպատակով։";
+"Overrides the auto download interval to a specified number of seconds" = "Վերասահմանում է ավտոմատ ներբեռնման ընդմիջումը նշված վայրկյանների քանակին";
+"Overrides the auto scan interval to a specified number of seconds" = "Վերասահմանում է ավտոմատ սկանավորման ընդմիջումը նշված վայրկյանների քանակին";
+"Passcode Theme" = "Գաղտնաբառի թեմա";
+"Path to override the documentation (presented in the pane)" = "Փաստաթղթերը վերասահմանելու ուղի (ներկայացված վահանակում)";
+"Performance & Power" = "Արդյունավետություն և սնուցում";
+"Pick a system app (e.g. com.apple.Preferences) or a user app, or leave empty for all apps. Enabling a key writes it to that domain; disabling removes it. Experimental." = "Ընտրեք համակարգային հավելված (օրինակ՝ com.apple.Preferences) կամ օգտատիրոջ հավելված, կամ դատարկ թողեք բոլոր հավելվածների համար։ Բանալին միացնելը գրառում է այն այդ տիրույթում. անջատելը հեռացնում է այն։ Փորձարարական։";
+"Play sound on unsatisfiable constraints" = "Նվագել ձայն անբավարարելի սահմանափակումների դեպքում";
+"Play sound when constraints engage" = "Նվագել ձայն, երբ սահմանափակումները գործում են";
+"Private UIKit keys, per-app or global" = "Մասնավոր UIKit բանալիներ՝ ըստ հավելվածի կամ գլոբալ";
+"Push & Connections" = "Push և միացումներ";
+"Replaces the three call-recording disclosure tones with silence. The originals are backed up before the first change." = "Փոխարինում է զանգի ձայնագրման երեք ազդարարման ազդանշանները լռությամբ։ Բնօրինակները պահուստավորվում են առաջին փոփոխությունից առաջ։";
+"Restore this backup?" = "Վերականգնե՞լ այս պահուստը։";
+"Restoring passcode theme…" = "Գաղտնաբառի թեմայի վերականգնում…";
+"SSO & Personalization" = "SSO և անհատականացում";
+"Samae saves an automatic backup of your original values before the very first change, so you can tap Restore any time. A full power-off restart is required for any change to apply — a respring is not enough. Spoofing capabilities your device doesn't really have may cause instability; if that happens, use Restore and restart." = "Samae-ն ավտոմատ պահում է ձեր բնօրինակ արժեքների պահուստը առաջին իսկ փոփոխությունից առաջ, որպեսզի կարողանաք ցանկացած պահի հպել «Վերականգնել»։ Ցանկացած փոփոխության կիրառման համար պահանջվում է ամբողջական անջատում-վերագործարկում — respring-ը բավարար չէ։ Ձեր սարքի իրականում չունեցած հնարավորությունների կեղծումը կարող է անկայունություն առաջացնել. եթե դա տեղի ունենա, օգտագործեք «Վերականգնել» և վերագործարկեք։";
+"Search keys" = "Որոնել բանալիներ";
+"Set this to a numerical value from 0 to 100 to override the current battery level. This overrides SUIgnoreBatteryInfo" = "Սահմանեք սա 0-ից 100 թվային արժեքի՝ ընթացիկ մարտկոցի մակարդակը վերասահմանելու համար։ Սա վերասահմանում է SUIgnoreBatteryInfo-ն";
+"Set this to override the keybag state." = "Սահմանեք սա keybag-ի վիճակը վերասահմանելու համար։";
+"Set this to override the network monitor." = "Սահմանեք սա ցանցի մոնիտորը վերասահմանելու համար։";
+"Set to override the build version of the associated splat for a splombo" = "Սահմանեք splombo-ի համար կապակցված splat-ի կառուցման տարբերակը վերասահմանելու համար";
+"Sets /var/mobile/Library/Logs/CrashReporter/gpsd in gpsd." = "Սահմանում է /var/mobile/Library/Logs/CrashReporter/gpsd-ն gpsd-ում։";
+"Sets 0 in .GlobalPreferences." = "Սահմանում է 0 .GlobalPreferences-ում։";
+"Sets 1 in .GlobalPreferences." = "Սահմանում է 1 .GlobalPreferences-ում։";
+"Sets 1 in com.apple.control-center.PerformanceTraceModule." = "Սահմանում է 1 com.apple.control-center.PerformanceTraceModule-ում։";
+"Sets 1 in com.apple.coreaudio.careporting." = "Սահմանում է 1 com.apple.coreaudio.careporting-ում։";
+"Sets 1 in com.apple.tailspin." = "Սահմանում է 1 com.apple.tailspin-ում։";
+"Sets 100 in .GlobalPreferences." = "Սահմանում է 100 .GlobalPreferences-ում։";
+"Sets 1000 in gpsd." = "Սահմանում է 1000 gpsd-ում։";
+"Sets 20 in .GlobalPreferences." = "Սահմանում է 20 .GlobalPreferences-ում։";
+"Sets 20000 in .GlobalPreferences." = "Սահմանում է 20000 .GlobalPreferences-ում։";
+"Sets 50 in com.apple.voicetrigger." = "Սահմանում է 50 com.apple.voicetrigger-ում։";
+"Sets 5000 in .GlobalPreferences." = "Սահմանում է 5000 .GlobalPreferences-ում։";
+"Sets 6 in .GlobalPreferences." = "Սահմանում է 6 .GlobalPreferences-ում։";
+"Sets 6 in com.apple.apsd." = "Սահմանում է 6 com.apple.apsd-ում։";
+"Sets 6 in com.apple.assistant.logging." = "Սահմանում է 6 com.apple.assistant.logging-ում։";
+"Sets 6 in gpsd." = "Սահմանում է 6 gpsd-ում։";
+"Sets 7 in com.apple.voiceserviceslogging." = "Սահմանում է 7 com.apple.voiceserviceslogging-ում։";
+"Sets 7 in com.apple.voicetrigger." = "Սահմանում է 7 com.apple.voicetrigger-ում։";
+"Sets automatic installation end time to N seconds after prepare completes" = "Սահմանում է ավտոմատ տեղադրման ավարտի ժամանակը N վայրկյան՝ նախապատրաստումն ավարտվելուց հետո";
+"Sets automatic installation start time to N seconds after prepare completes." = "Սահմանում է ավտոմատ տեղադրման մեկնարկի ժամանակը N վայրկյան՝ նախապատրաստումն ավարտվելուց հետո։";
+"Sets automatic installation unlock end time to N seconds after prepare completes" = "Սահմանում է ավտոմատ տեղադրման ապակողպման ավարտի ժամանակը N վայրկյան՝ նախապատրաստումն ավարտվելուց հետո";
+"Sets automatic installation unlock start time to N seconds after prepare completes" = "Սահմանում է ավտոմատ տեղադրման ապակողպման մեկնարկի ժամանակը N վայրկյան՝ նախապատրաստումն ավարտվելուց հետո";
+"Sets compressed in .GlobalPreferences." = "Սահմանում է compressed .GlobalPreferences-ում։";
+"Sets identityTest in .GlobalPreferences." = "Սահմանում է identityTest .GlobalPreferences-ում։";
+"Sets mandatory update dictionary value SUMandatoryUpdateCheckForUpdateFromFactory" = "Սահմանում է պարտադիր թարմացման բառարանի արժեքը SUMandatoryUpdateCheckForUpdateFromFactory";
+"Sets mandatory update dictionary value SUMandatoryUpdateCheckForUpdateOnErase" = "Սահմանում է պարտադիր թարմացման բառարանի արժեքը SUMandatoryUpdateCheckForUpdateOnErase";
+"Sets mandatory update dictionary value SUMandatoryUpdateRequiredFromFactory" = "Սահմանում է պարտադիր թարմացման բառարանի արժեքը SUMandatoryUpdateRequiredFromFactory";
+"Sets mandatory update dictionary value SUMandatoryUpdateRequiredOnErase" = "Սահմանում է պարտադիր թարմացման բառարանի արժեքը SUMandatoryUpdateRequiredOnErase";
+"Sets on in .GlobalPreferences." = "Սահմանում է on .GlobalPreferences-ում։";
+"Sets on in com.apple.apsd." = "Սահմանում է on com.apple.apsd-ում։";
+"Sets on in com.apple.assistant.logging." = "Սահմանում է on com.apple.assistant.logging-ում։";
+"Sets on in com.apple.commcenter." = "Սահմանում է on com.apple.commcenter-ում։";
+"Sets on in com.apple.corecapture.configure.bt." = "Սահմանում է on com.apple.corecapture.configure.bt-ում։";
+"Sets on in com.apple.homed." = "Սահմանում է on com.apple.homed-ում։";
+"Sets on in com.apple.locationd." = "Սահմանում է on com.apple.locationd-ում։";
+"Sets on in com.apple.persistentconnection." = "Սահմանում է on com.apple.persistentconnection-ում։";
+"Sets on in com.apple.powerlogd." = "Սահմանում է on com.apple.powerlogd-ում։";
+"Sets on in gpsd." = "Սահմանում է on gpsd-ում։";
+"Sets the MDM user initiated scan SU path 0 = Default 1 = slow lane 2 = fast lane" = "Սահմանում է MDM-ի օգտատիրոջ նախաձեռնած սկանավորման SU ուղին՝ 0 = Լռելյայն, 1 = դանդաղ գիծ, 2 = արագ գիծ";
+"Sets the delay value in seconds for presenting auto update banner (30 minutes by default)" = "Սահմանում է հետաձգման արժեքը վայրկյաններով ավտոմատ թարմացման ազդագիրը ներկայացնելու համար (լռելյայն՝ 30 րոպե)";
+"Sets the managed update delay period interval to be in minutes instead of days" = "Սահմանում է կառավարվող թարմացման հետաձգման ժամանակահատվածը րոպեներով՝ օրերի փոխարեն";
+"Sets the managed update delay period to specified number of days. Requires SUShouldDelayUpdates = true" = "Սահմանում է կառավարվող թարմացման հետաձգման ժամանակահատվածը նշված օրերի քանակին։ Պահանջում է SUShouldDelayUpdates = true";
+"Sets the time interval(in minutes) for the submission of Analytics events" = "Սահմանում է ժամանակային ընդմիջումը (րոպեներով) Analytics իրադարձությունների ներկայացման համար";
+"Sets {FWCoreDumpEnable=on, FWStreamLoggingEnable=on} in com.apple.MobileBluetooth.debug." = "Սահմանում է {FWCoreDumpEnable=on, FWStreamLoggingEnable=on} com.apple.MobileBluetooth.debug-ում։";
+"Sets {History=12, Profile=2, Sleep=0} in com.apple.commcenter." = "Սահմանում է {History=12, Profile=2, Sleep=0} com.apple.commcenter-ում։";
+"Sets {PrivateDataLogging=on} in com.apple.MobileBluetooth.debug." = "Սահմանում է {PrivateDataLogging=on} com.apple.MobileBluetooth.debug-ում։";
+"Sets {StackDebugEnabled=on} in com.apple.MobileBluetooth.debug." = "Սահմանում է {StackDebugEnabled=on} com.apple.MobileBluetooth.debug-ում։";
+"Sets {lmpRouting=on} in com.apple.MobileBluetooth.debug." = "Սահմանում է {lmpRouting=on} com.apple.MobileBluetooth.debug-ում։";
+"Signature mismatch" = "Ստորագրության անհամապատասխանություն";
+"Simulates an MDM administrator pushing a requested product marketing version" = "Նմանակում է MDM ադմինիստրատորի կողմից պահանջված արտադրանքի շուկայական տարբերակի մղումը";
+"Simulates unmet installation constraints" = "Նմանակում է չբավարարված տեղադրման սահմանափակումներ";
+"Siri & Voice Logging" = "Siri և ձայնի մատյանագրում";
+"Software Updates" = "Ծրագրային թարմացումներ";
+"Space & Reserve" = "Տարածք և պահուստ";
+"Splat & Rollback" = "Splat և հետգլորում";
+"Spoof iOS version" = "Կեղծել iOS-ի տարբերակը";
+"Spoofs ProductType, HardwareModel and CPUModel together so Apple Intelligence and Siri checks see a supported device. Can temporarily break Face ID and stability — keep the backup." = "Միասին կեղծում է ProductType-ը, HardwareModel-ը և CPUModel-ը, որպեսզի Apple Intelligence-ի և Siri-ի ստուգումները տեսնեն աջակցվող սարք։ Կարող է ժամանակավորապես խախտել Face ID-ն և կայունությունը — պահեք պահուստը։";
+"Suggested rollback splat version" = "Առաջարկվող հետգլորման splat տարբերակ";
+"Tap a snapshot to replace it with a photo. Swipe left on a snapshot to delete or restore it. The original is kept." = "Հպեք լուսանկարին՝ այն լուսանկարով փոխարինելու համար։ Սահեցրեք ձախ լուսանկարի վրա՝ այն ջնջելու կամ վերականգնելու համար։ Բնօրինակը պահվում է։";
+"Target preference domain" = "Թիրախ կարգավորումների տիրույթ";
+"Target: %@" = "Թիրախ՝ %@";
+"Telephony Logging" = "Հեռախոսակապի մատյանագրում";
+"The folder could not be opened." = "Պանակը չհաջողվեց բացել։";
+"The sample rate (probability) of enabling the Get-Off testing flow" = "Get-Off փորձարկման հոսքը միացնելու ընտրանքի հաճախությունը (հավանականությունը)";
+"The signed application-identifier does not match this app's bundle ID, so siriactionsd refuses the helper connection (4097). Re-sign with a profile whose App ID matches the bundle ID. The MCM token only covers MCM container paths such as the MobileGestalt cache; Library tools need the matching signature." = "Ստորագրված application-identifier-ը չի համապատասխանում այս հավելվածի bundle ID-ին, ուստի siriactionsd-ն մերժում է օժանդակ կապը (4097)։ Վերստորագրեք պրոֆիլով, որի App ID-ն համապատասխանում է bundle ID-ին։ MCM թոքենը ծածկում է միայն MCM տարայի ուղիները, օրինակ՝ MobileGestalt-ի քեշը. Library գործիքները պահանջում են համապատասխան ստորագրություն։";
+"This build's signature uses application-identifier " = "Այս կառուցման ստորագրությունն օգտագործում է application-identifier ";
+"Thread Network" = "Thread ցանց";
+"To override the ramping portion of the session id" = "Session id-ի ramping հատվածը վերասահմանելու համար";
+"UIKit" = "UIKit";
+"UIKit keys" = "UIKit բանալիներ";
+"Version & MDM" = "Տարբերակ և MDM";
+"Wallet & Identity" = "Wallet և ինքնություն";
+"Write DeviceSupportsGenerativeModelSystems for Apple Intelligence eligibility. iOS may still block AI on unsupported hardware." = "Գրառել DeviceSupportsGenerativeModelSystems՝ Apple Intelligence-ի իրավասության համար։ iOS-ը դեռ կարող է արգելափակել AI-ն չաջակցվող սարքավորման վրա։";
+"Writes ProductVersion and BuildVersion into MobileGestalt. Apps and system components will see these values; OTA/update behavior may break. Leave empty to keep current." = "Գրառում է ProductVersion-ը և BuildVersion-ը MobileGestalt-ում։ Հավելվածներն ու համակարգի բաղադրիչները կտեսնեն այս արժեքները. OTA/թարմացման վարքը կարող է խախտվել։ Դատարկ թողեք՝ ընթացիկը պահելու համար։";
+"Writes SBDisableAutomaticMallocStackLogging to .GlobalPreferences." = "Գրառում է SBDisableAutomaticMallocStackLogging-ը .GlobalPreferences-ում։";
+"Writes SBEnableDynamicJetsamLimits to .GlobalPreferences." = "Գրառում է SBEnableDynamicJetsamLimits-ը .GlobalPreferences-ում։";
+"Writes SBSearchDisabledDomains to .GlobalPreferences. Experimental — this key may expect a list value rather than a flag." = "Գրառում է SBSearchDisabledDomains-ը .GlobalPreferences-ում։ Փորձարարական — այս բանալին կարող է ակնկալել ցուցակի արժեք, ոչ թե դրոշ։";
+"Writes SBSearchDisabledShortcuts to .GlobalPreferences. Experimental — this key may expect a list value rather than a flag." = "Գրառում է SBSearchDisabledShortcuts-ը .GlobalPreferences-ում։ Փորձարարական — այս բանալին կարող է ակնկալել ցուցակի արժեք, ոչ թե դրոշ։";
+"Writes the undocumented CornerPocket flag to SpringBoard as a dictionary ({ Enabled = true }). Experimental — test whether it has any effect on your build. Force-restart after applying." = "Գրառում է չփաստաթղթավորված CornerPocket դրոշը SpringBoard-ում որպես բառարան ({ Enabled = true })։ Փորձարարական — ստուգեք՝ արդյոք այն որևէ ազդեցություն ունի ձեր կառուցման վրա։ Կիրառելուց հետո բռնի վերագործարկեք։";
+"Writing to .GlobalPreferences affects every app." = ".GlobalPreferences-ում գրառելը ազդում է յուրաքանչյուր հավելվածի վրա։";
+"Wrote the values, but couldn’t verify them on disk." = "Արժեքները գրառվեցին, բայց չհաջողվեց ստուգել դրանք սկավառակի վրա։";
+"if set to true, scans will be initiated with inboxupdaterd" = "եթե սահմանված է true, սկանավորումները կնախաձեռնվեն inboxupdaterd-ով";
+"override the reserve size for software update on the device" = "վերասահմանել պահուստային չափը սարքի ծրագրային թարմացման համար";
+"override the system growth estiamtion of the new software update" = "վերասահմանել նոր ծրագրային թարմացման համակարգային աճի գնահատումը";
+"softwareupdateservicesd preference keys" = "softwareupdateservicesd կարգավորումների բանալիներ";
+"verification failed: statusBarOverrides" = "ստուգումը ձախողվեց՝ statusBarOverrides";
+"Hidden Apps" = "Թաքնված հավելվածներ";
+"TapToRadar" = "TapToRadar";
+"Wi-Fi Diagnostics app" = "Wi-Fi ախտորոշման հավելված";
+"Reveal Apple's internal bug-reporter app icon (com.apple.TapToRadar) on the Home Screen." = "Բացահայտել Apple-ի ներքին սխալ-հաղորդիչ հավելվածի պատկերակը (com.apple.TapToRadar) գլխավոր էկրանին։";
+"Reveal the hidden Wi-Fi diagnostics app icon (com.apple.wifi.app) on the Home Screen." = "Բացահայտել թաքնված Wi-Fi ախտորոշման հավելվածի պատկերակը (com.apple.wifi.app) գլխավոր էկրանին։";
+"Value: %d" = "Արժեք՝ %d";
+"Disable Spotlight shortcuts" = "Անջատել Spotlight-ի դյուրանցումները";
+"Turns off suggested app shortcuts in Spotlight search." = "Անջատում է առաջարկվող հավելվածների դյուրանցումները Spotlight որոնման մեջ։";
+"Disable Spotlight search domains" = "Անջատել Spotlight-ի որոնման տիրույթները";
+"Excludes certain result categories from Spotlight search." = "Բացառում է որոշ արդյունքների կատեգորիաներ Spotlight որոնումից։";
+"Disable malloc stack logging" = "Անջատել malloc stack մատյանագրումը";
+"Stops SpringBoard from auto-recording memory allocation stacks (a debugging aid)." = "Կանգնեցնում է SpringBoard-ի կողմից հիշողության հատկացման stack-երի ավտոմատ ձայնագրումը (վրիպազերծման օժանդակ միջոց)։";
+"Dynamic Jetsam memory limits" = "Դինամիկ Jetsam հիշողության սահմանափակումներ";
+"Lets SpringBoard vary per-app memory (Jetsam) limits dynamically." = "Թույլ է տալիս SpringBoard-ին դինամիկ կերպով փոփոխել ըստ հավելվածի հիշողության (Jetsam) սահմանափակումները։";
+"Spotlight" = "Spotlight";
+"Suppress alerts during Keynote" = "Ճնշել ծանուցումները Keynote-ի ժամանակ";
+"Hides system alerts while a Keynote presentation is running." = "Թաքցնում է համակարգի ծանուցումները Keynote ներկայացման ընթացքում։";
+"Suppress “No SIM” alert" = "Ճնշել «No SIM» ծանուցումը";
+"Stops the “No SIM Card Installed” alert from appearing." = "Կանգնեցնում է «No SIM Card Installed» ծանուցման հայտնվելը։";
+"Alerts" = "Ծանուցումներ";
+"Auto download deleted build" = "Ավտոմատ ներբեռնել ջնջված կառուցումը";
+"Auto download override interval" = "Ավտոմատ ներբեռնման վերասահմանման ընդմիջում";
+"Auto install retry delay" = "Ավտոմատ տեղադրման կրկնման հետաձգում";
+"Auto install security response" = "Ավտոմատ տեղադրել անվտանգության պատասխանը";
+"Auto install security response force OFF" = "Ավտոմատ տեղադրել անվտանգության պատասխանը՝ պարտադիր ԱՆՋԱՏ";
+"Auto install security response force ON" = "Ավտոմատ տեղադրել անվտանգության պատասխանը՝ պարտադիր ՄԻԱՑ";
+"Auto install security response (previous)" = "Ավտոմատ տեղադրել անվտանգության պատասխանը (նախկին)";
+"Auto install system data files" = "Ավտոմատ տեղադրել համակարգային տվյալների ֆայլերը";
+"Auto install system data files force OFF" = "Ավտոմատ տեղադրել համակարգային տվյալների ֆայլերը՝ պարտադիր ԱՆՋԱՏ";
+"Auto install system data files force ON" = "Ավտոմատ տեղադրել համակարգային տվյալների ֆայլերը՝ պարտադիր ՄԻԱՑ";
+"Auto SU end delta" = "Ավտոմատ SU ավարտի դելտա";
+"Auto SU start delta" = "Ավտոմատ SU մեկնարկի դելտա";
+"Auto SU unlock end delta" = "Ավտոմատ SU ապակողպման ավարտի դելտա";
+"Auto SU unlock start delta" = "Ավտոմատ SU ապակողպման մեկնարկի դելտա";
+"Auto scan override interval" = "Ավտոմատ սկանավորման վերասահմանման ընդմիջում";
+"Auto update force OFF" = "Ավտոմատ թարմացում՝ պարտադիր ԱՆՋԱՏ";
+"Auto update force ON" = "Ավտոմատ թարմացում՝ պարտադիր ՄԻԱՑ";
+"Automatic update V2 enabled" = "Ավտոմատ թարմացում V2 միացված";
+"Automatic update V2 enabled (previous)" = "Ավտոմատ թարմացում V2 միացված (նախկին)";
+"Banner delay" = "Ազդագրի հետաձգում";
+"Buddy initiated scan" = "Buddy-ի նախաձեռնած սկանավորում";
+"Disable auto download" = "Անջատել ավտոմատ ներբեռնումը";
+"Disable auto download jitter" = "Անջատել ավտոմատ ներբեռնման jitter-ը";
+"Disable auto install jitter" = "Անջատել ավտոմատ տեղադրման jitter-ը";
+"Inbox updaterd initiated scan" = "inboxupdaterd-ի նախաձեռնած սկանավորում";
+"Scan weekly internally" = "Սկանավորել շաբաթական ներքին";
+"Delay in minutes" = "Հետաձգում րոպեներով";
+"Disable full replacement fallback" = "Անջատել լրիվ փոխարինման այլընտրանքը";
+"Force full replacement" = "Պարտադրել լրիվ փոխարինում";
+"Should delay updates" = "Պետք է հետաձգել թարմացումները";
+"Skip apply" = "Բաց թողնել կիրառումը";
+"Skip download" = "Բաց թողնել ներբեռնումը";
+"Update delay interval" = "Թարմացման հետաձգման ընդմիջում";
+"Allow same build updates" = "Թույլ տալ նույն կառուցման թարմացումներ";
+"Check for update from factory" = "Ստուգել թարմացումը գործարանից";
+"Check for update on erase" = "Ստուգել թարմացումը ջնջման ժամանակ";
+"Disable availability alerts" = "Անջատել հասանելիության ծանուցումները";
+"Disable build number comparison" = "Անջատել կառուցման համարի համեմատությունը";
+"Disable managed request" = "Անջատել կառավարվող հարցումը";
+"MDM software update path" = "MDM ծրագրային թարմացման ուղի";
+"Query customer builds" = "Հարցում հաճախորդի կառուցումների";
+"Requested PMV" = "Պահանջված PMV";
+"Update required from factory" = "Թարմացում պահանջվում է գործարանից";
+"Update required on erase" = "Թարմացում պահանջվում է ջնջման ժամանակ";
+"Use empty patches" = "Օգտագործել դատարկ patch-եր";
+"Allow same splat update" = "Թույլ տալ նույն splat թարմացումը";
+"Allow splat update" = "Թույլ տալ splat թարմացում";
+"Alternate audience" = "Այլընտրանքային audience";
+"Always promote alternate" = "Միշտ առաջ մղել այլընտրանքը";
+"Disable alternate scan" = "Անջատել այլընտրանքային սկանավորումը";
+"Disable rollback" = "Անջատել հետգլորումը";
+"Disable splombo" = "Անջատել splombo-ն";
+"Fake splat installed" = "Կեղծ splat տեղադրված";
+"Override splat combo build version" = "Վերասահմանել splat combo կառուցման տարբերակը";
+"Preferences suggested rollback splat version" = "Կարգավորումների առաջարկվող հետգլորման splat տարբերակ";
+"Splat follow up delay override" = "Splat հետևողական հետաձգման վերասահմանում";
+"Splat scan interval" = "Splat սկանավորման ընդմիջում";
+"Disable purge on newer update found" = "Անջատել մաքրումը ավելի նոր թարմացում գտնելու դեպքում";
+"Software update reserve disabled" = "Ծրագրային թարմացման պահուստն անջատված է";
+"Software update reserve size" = "Ծրագրային թարմացման պահուստի չափ";
+"Space override cleanup time" = "Տարածքի վերասահմանման մաքրման ժամանակ";
+"Space override have enough space" = "Տարածքի վերասահմանում՝ բավարար տարածք կա";
+"Space override max PSUS optional size" = "Տարածքի վերասահմանում՝ PSUS ընտրովի առավելագույն չափ";
+"Space override need app offload" = "Տարածքի վերասահմանում՝ պետք է հավելվածի offload";
+"Space override need cache delete" = "Տարածքի վերասահմանում՝ պետք է քեշի ջնջում";
+"Space override need mobile asset suspend" = "Տարածքի վերասահմանում՝ պետք է mobile asset suspend";
+"System growth margin size" = "Համակարգի աճի լուսանցքի չափ";
+"Use space overrides" = "Օգտագործել տարածքի վերասահմանումները";
+"Battery info override plugged in" = "Մարտկոցի տեղեկության վերասահմանում՝ միացված";
+"Battery info override wireless charging" = "Մարտկոցի տեղեկության վերասահմանում՝ անլար լիցքավորում";
+"Battery level override" = "Մարտկոցի մակարդակի վերասահմանում";
+"Customer power policies" = "Հաճախորդի էներգիայի քաղաքականություններ";
+"Disable user Wi-Fi only period" = "Անջատել օգտատիրոջ միայն-Wi-Fi ժամանակահատվածը";
+"Ignore battery info" = "Անտեսել մարտկոցի տեղեկությունը";
+"Network monitor override" = "Ցանցի մոնիտորի վերասահմանում";
+"Override allow auto download on battery" = "Վերասահմանել՝ թույլ տալ ավտոմատ ներբեռնում մարտկոցով";
+"Override auto download on battery delay" = "Վերասահմանել մարտկոցով ավտոմատ ներբեռնման հետաձգումը";
+"SSO token for personalization" = "SSO թոքեն անհատականացման համար";
+"SSO username for personalization" = "SSO օգտանուն անհատականացման համար";
+"Suppress SSO token in download" = "Ճնշել SSO թոքենը ներբեռնման ժամանակ";
+"Suppress SSO token in install" = "Ճնշել SSO թոքենը տեղադրման ժամանակ";
+"Analytics submission interval" = "Analytics ներկայացման ընդմիջում";
+"Bypass system root warning" = "Շրջանցել համակարգի root զգուշացումը";
+"Disable follow ups" = "Անջատել հետևողական հարցումները";
+"Enable pre SU staging" = "Միացնել նախնական SU staging-ը";
+"Enable pre SU staging for optional assets" = "Միացնել նախնական SU staging-ը ընտրովի ակտիվների համար";
+"Enable rapid return to service" = "Միացնել rapid return to service-ը";
+"Fake install failure" = "Կեղծ տեղադրման ձախողում";
+"Keybag state" = "Keybag-ի վիճակ";
+"Override carrier download policy properties" = "Վերասահմանել օպերատորի ներբեռնման քաղաքականության հատկությունները";
+"Override documentation path" = "Վերասահմանել փաստաթղթերի ուղին";
+"Override granular ramping" = "Վերասահմանել մանրակրկիտ ramping-ը";
+"Override ramping" = "Վերասահմանել ramping-ը";
+"Override session ID ramping portion" = "Վերասահմանել session ID-ի ramping հատվածը";
+"Recommended update interval" = "Առաջարկվող թարմացման ընդմիջում";
+"Test get off sample rate" = "Test get off ընտրանքի հաճախություն";
+"Unmet constraints" = "Չբավարարված սահմանափակումներ";
+"Use XPC activity scheduler" = "Օգտագործել XPC activity պլանավորիչը";
+"Restrictions" = "Սահմանափակումներ";
+"Supervision" = "Վերահսկում";
+"Device restriction switches" = "Սարքի սահմանափակման անջատիչներ";
+"Supervised-device switches" = "Վերահսկվող սարքի անջատիչներ";
+"Text shown at the bottom of the Lock Screen" = "Կողպման էկրանի ներքևում ցուցադրվող տեքստ";
+"Ignore floating tab bar link check" = "Անտեսել լողացող ներդիրների գոտու link ստուգումը";
+"Disable backdrop blur" = "Անջատել ֆոնի մշուշումը";
+"Low-quality backdrop blur" = "Ցածրորակ ֆոնի մշուշում";
+"Force large titles" = "Պարտադրել մեծ վերնագրեր";
+"Force right-to-left (RTL)" = "Պարտադրել աջից-ձախ (RTL)";
+"Suspended status bar hidden" = "Կասեցված կարգավիճակի գոտին թաքցված";
+"Suspended status bar style" = "Կասեցված կարգավիճակի գոտու ոճ";
+"Glass unfocused border opacity" = "Ապակու չֆոկուսված եզրի անթափանցություն";
+"Glass specular highlight opacity" = "Ապակու հայելային լուսարձակման անթափանցություն";
+"Skips the linked-SDK check so the floating tab bar applies even to apps not built for it." = "Բաց է թողնում linked-SDK ստուգումը, որպեսզի լողացող ներդիրների գոտին կիրառվի նույնիսկ դրա համար չկառուցված հավելվածների վրա։";
+"Turns off the blur behind UIKit backdrop views (bars, panels) in the selected app." = "Անջատում է UIKit backdrop տեսքերի (գոտիներ, վահանակներ) հետևի մշուշումը ընտրված հավելվածում։";
+"Uses a cheaper, lower-quality blur for UIKit backdrop views in the selected app." = "Օգտագործում է ավելի էժան, ցածրորակ մշուշում UIKit backdrop տեսքերի համար ընտրված հավելվածում։";
+"Forces large navigation-bar titles in the selected app." = "Պարտադրում է նավիգացիոն գոտու մեծ վերնագրեր ընտրված հավելվածում։";
+"Forces a right-to-left layout in the selected app." = "Պարտադրում է աջից-ձախ դասավորություն ընտրված հավելվածում։";
+"Status-bar hidden state while the app is suspended (integer)." = "Կարգավիճակի գոտու թաքնված վիճակ, երբ հավելվածը կասեցված է (ամբողջ թիվ)։";
+"Status-bar style while the app is suspended (integer)." = "Կարգավիճակի գոտու ոճ, երբ հավելվածը կասեցված է (ամբողջ թիվ)։";
+"Border opacity of unfocused Liquid Glass floating content (default 0.05)." = "Չֆոկուսված Liquid Glass լողացող բովանդակության եզրի անթափանցություն (լռելյայն՝ 0.05)։";
+"Specular-highlight opacity of focused Liquid Glass floating content (default 0.1)." = "Ֆոկուսված Liquid Glass լողացող բովանդակության հայելային լուսարձակման անթափանցություն (լռելյայն՝ 0.1)։";
+"Value: %.2f" = "Արժեք՝ %.2f";
+"Glass background fills" = "Ապակու ֆոնի լրացումներ";
+"Debug glass background fills" = "Վրիպազերծել ապակու ֆոնի լրացումները";
+"Glass unfocused border width" = "Ապակու չֆոկուսված եզրի լայնություն";
+"Glass rotation strength" = "Ապակու պտտման ուժգնություն";
+"Glass translation strength" = "Ապակու տեղաշարժի ուժգնություն";
+"Glass transform mode" = "Ապակու փոխակերպման ռեժիմ";
+"Enables the Liquid Glass floating-content background fills." = "Միացնում է Liquid Glass լողացող բովանդակության ֆոնի լրացումները։";
+"Tints glass background fills with debug colors (internal diagnostics)." = "Ներկում է ապակու ֆոնի լրացումները վրիպազերծման գույներով (ներքին ախտորոշում)։";
+"Border width of unfocused Liquid Glass floating content (default 1.0)." = "Չֆոկուսված Liquid Glass լողացող բովանդակության եզրի լայնություն (լռելյայն՝ 1.0)։";
+"Strength of the Liquid Glass floating-content rotation effect (default 0.1)." = "Liquid Glass լողացող բովանդակության պտտման էֆեկտի ուժգնություն (լռելյայն՝ 0.1)։";
+"Strength of the Liquid Glass floating-content translation effect (default 2.0)." = "Liquid Glass լողացող բովանդակության տեղաշարժի էֆեկտի ուժգնություն (լռելյայն՝ 2.0)։";
+"Transform-scaling mode for Liquid Glass floating content (1–3, default 3)." = "Փոխակերպման-մասշտաբավորման ռեժիմ Liquid Glass լողացող բովանդակության համար (1–3, լռելյայն՝ 3)։";
+"Glass override rotation X" = "Ապակու վերասահմանում՝ պտտում X";
+"Glass override rotation Y" = "Ապակու վերասահմանում՝ պտտում Y";
+"Glass override translation X" = "Ապակու վերասահմանում՝ տեղաշարժ X";
+"Glass override translation Y" = "Ապակու վերասահմանում՝ տեղաշարժ Y";
+"Glass transform min width" = "Ապակու փոխակերպում՝ նվազագույն լայնություն";
+"Glass transform max width" = "Ապակու փոխակերպում՝ առավելագույն լայնություն";
+"Glass transform min height" = "Ապակու փոխակերպում՝ նվազագույն բարձրություն";
+"Glass transform max height" = "Ապակու փոխակերպում՝ առավելագույն բարձրություն";
+"Glass transform min size" = "Ապակու փոխակերպում՝ նվազագույն չափ";
+"Glass transform max size" = "Ապակու փոխակերպում՝ առավելագույն չափ";
+"Glass transform min area" = "Ապակու փոխակերպում՝ նվազագույն մակերես";
+"Glass transform max area" = "Ապակու փոխակերպում՝ առավելագույն մակերես";
+"Forces the glass rotation X. −1 (far left) = off / use the content’s own value." = "Պարտադրում է ապակու պտտումը X։ −1 (ծայր ձախ) = անջատ / օգտագործել բովանդակության սեփական արժեքը։";
+"Forces the glass rotation Y. −1 (far left) = off / use the content’s own value." = "Պարտադրում է ապակու պտտումը Y։ −1 (ծայր ձախ) = անջատ / օգտագործել բովանդակության սեփական արժեքը։";
+"Forces the glass translation X. −1 (far left) = off / use the content’s own value." = "Պարտադրում է ապակու տեղաշարժը X։ −1 (ծայր ձախ) = անջատ / օգտագործել բովանդակության սեփական արժեքը։";
+"Forces the glass translation Y. −1 (far left) = off / use the content’s own value." = "Պարտադրում է ապակու տեղաշարժը Y։ −1 (ծայր ձախ) = անջատ / օգտագործել բովանդակության սեփական արժեքը։";
+"Lower width bound for the glass transform ramp (default 320)." = "Ապակու փոխակերպման ramp-ի ստորին լայնության սահման (լռելյայն՝ 320)։";
+"Upper width bound for the glass transform ramp (default 1760)." = "Ապակու փոխակերպման ramp-ի վերին լայնության սահման (լռելյայն՝ 1760)։";
+"Lower height bound for the glass transform ramp (default 190)." = "Ապակու փոխակերպման ramp-ի ստորին բարձրության սահման (լռելյայն՝ 190)։";
+"Upper height bound for the glass transform ramp (default 680)." = "Ապակու փոխակերպման ramp-ի վերին բարձրության սահման (լռելյայն՝ 680)։";
+"Lower size bound for the glass transform ramp (default 320)." = "Ապակու փոխակերպման ramp-ի ստորին չափի սահման (լռելյայն՝ 320)։";
+"Upper size bound for the glass transform ramp (default 1760)." = "Ապակու փոխակերպման ramp-ի վերին չափի սահման (լռելյայն՝ 1760)։";
+"Lower area bound for the glass transform ramp (default 60800)." = "Ապակու փոխակերպման ramp-ի ստորին մակերեսի սահման (լռելյայն՝ 60800)։";
+"Upper area bound for the glass transform ramp (default 985600)." = "Ապակու փոխակերպման ramp-ի վերին մակերեսի սահման (լռելյայն՝ 985600)։";
+"Number" = "Թիվ";
+"Hardware Buttons" = "Սարքավորման կոճակներ";
+"Notifications" = "Ծանուցումներ";
+"Hardware button hint droplets" = "Սարքավորման կոճակի հուշման կաթիլներ";
+"Keep button hints in screenshots" = "Պահել կոճակի հուշումները էկրանահանումներում";
+"Allow notifications while screen sharing" = "Թույլ տալ ծանուցումներ էկրանի համօգտագործման ժամանակ";
+"Don’t truncate Quick Action titles" = "Չկրճատել Quick Action-ի վերնագրերը";
+"Shows the hint droplets near the hardware buttons (e.g. Action button / Camera Control)." = "Ցույց է տալիս հուշման կաթիլները սարքավորման կոճակների մոտ (օրինակ՝ Action button / Camera Control)։";
+"Keeps the hardware-button hint droplets visible in snapshots and screenshots." = "Պահում է սարքավորման կոճակի հուշման կաթիլները տեսանելի լուսանկարներում և էկրանահանումներում։";
+"Shows notification banners even while the screen is being shared or recorded." = "Ցույց է տալիս ծանուցման ազդագրերը նույնիսկ էկրանի համօգտագործման կամ ձայնագրման ժամանակ։";
+"Stops SpringBoard from truncating long titles in the Home Screen Quick Actions menu." = "Կանգնեցնում է SpringBoard-ի կողմից երկար վերնագրերի կրճատումը գլխավոր էկրանի Quick Actions մենյուում։";
+"Show internal widgets" = "Ցույց տալ ներքին վիջեթները";
+"Oneness unlock prototyping" = "Oneness ապակողպման նախատիպավորում";
+"Enables internal/debug widgets in the widget gallery (the durable com.apple.chronod key SpringBoard migrates SBShowInternalWidgets into)." = "Միացնում է ներքին/վրիպազերծման վիջեթները վիջեթների պատկերասրահում (մշտական com.apple.chronod բանալին, որի մեջ SpringBoard-ը տեղափոխում է SBShowInternalWidgets-ը)։";
+"Internal unlock-flow prototyping flag from SpringBoardFoundation; effect is gated to internal builds." = "Ներքին ապակողպման հոսքի նախատիպավորման դրոշ SpringBoardFoundation-ից. ազդեցությունը սահմանափակված է ներքին կառուցումներով։";
+
+"Use flat icons everywhere" = "Օգտագործել հարթ պատկերակներ ամենուրեք";
+"Forces flat (non-glass) icon rendering across the Home Screen." = "Պարտադրում է հարթ (ոչ-ապակե) պատկերակների ցուցադրումը ամբողջ գլխավոր էկրանին։";
+"Disable wallpaper parallax" = "Անջատել պաստառի պարալաքսը";
+"Turns off the parallax motion effect on the wallpaper and icons." = "Անջատում է պարալաքսի շարժման էֆեկտը պաստառի և պատկերակների վրա։";
+"Disable parallax on page dots" = "Անջատել պարալաքսը էջի կետերի վրա";
+"Turns off the parallax effect on the Home Screen page dots." = "Անջատում է պարալաքսի էֆեկտը գլխավոր էկրանի էջի կետերի վրա։";
+"Disable dock highlight" = "Անջատել dock-ի լուսարձակումը";
+"Removes the specular glass highlight on the dock." = "Հեռացնում է հայելային ապակե լուսարձակումը dock-ի վրա։";
+"Disable folder highlight" = "Անջատել պանակի լուսարձակումը";
+"Removes the specular glass highlight on folders." = "Հեռացնում է հայելային ապակե լուսարձակումը պանակների վրա։";
+"Disable widget highlight" = "Անջատել վիջեթի լուսարձակումը";
+"Removes the specular glass highlight on widgets." = "Հեռացնում է հայելային ապակե լուսարձակումը վիջեթների վրա։";
+"Disable Home button" = "Անջատել Home կոճակը";
+"Disables the Home button. Use with caution on devices that rely on it." = "Անջատում է Home կոճակը։ Օգտագործեք զգուշությամբ դրանից կախված սարքերում։";
+"Disable Home double-press" = "Անջատել Home-ի կրկնակի սեղմումը";
+"Turns off the double-press Home button shortcut." = "Անջատում է Home կոճակի կրկնակի սեղման դյուրանցումը։";
+"Enable system gestures" = "Միացնել համակարգային ժեստերը";
+"Enables the system edge and multitasking gestures." = "Միացնում է համակարգի եզրի և բազմախնդրության ժեստերը։";
+"Hide Lock Screen notifications" = "Թաքցնել կողպման էկրանի ծանուցումները";
+"Hides notifications on the Lock Screen." = "Թաքցնում է ծանուցումները կողպման էկրանին։";
+"Show legal text on Lock Screen" = "Ցույց տալ իրավական տեքստը կողպման էկրանին";
+"Shows regulatory/legal text on the Lock Screen." = "Ցույց է տալիս կարգավորող/իրավական տեքստը կողպման էկրանին։";
+"Disable Camera Control" = "Անջատել Camera Control-ը";
+"Disables the Camera Control (capture) button." = "Անջատում է Camera Control (նկարահանման) կոճակը։";
+"Camera Control via Action button" = "Camera Control Action կոճակի միջոցով";
+"Simulates the Camera Control button using the Action button." = "Նմանակում է Camera Control կոճակը Action կոճակի միջոցով։";
+"Camera Control pose" = "Camera Control-ի դիրք";
+"Enables the Camera Control pose feature." = "Միացնում է Camera Control-ի դիրքի գործառույթը։";
+"Enable video rotation" = "Միացնել տեսանյութի պտտումը";
+"Allows the screen to rotate during video playback." = "Թույլ է տալիս էկրանին պտտվել տեսանյութի նվագարկման ժամանակ։";
+"Battery widget always available" = "Մարտկոցի վիջեթը միշտ հասանելի";
+"Keeps the battery widget available regardless of device support." = "Պահում է մարտկոցի վիջեթը հասանելի՝ անկախ սարքի աջակցությունից։";
+"Use Duet in Notification Center" = "Օգտագործել Duet-ը Notification Center-ում";
+"Uses the Duet suggestion engine inside Notification Center." = "Օգտագործում է Duet առաջարկների շարժիչը Notification Center-ի ներսում։";
+"Show internal apps" = "Ցույց տալ ներքին հավելվածները";
+"Reveals internal/hidden Apple system apps on the Home Screen." = "Բացահայտում է ներքին/թաքնված Apple համակարգային հավելվածները գլխավոր էկրանին։";
+"Play sound on wake" = "Նվագել ձայն արթնանալիս";
+"Plays a sound each time the device wakes." = "Նվագում է ձայն ամեն անգամ, երբ սարքն արթնանում է։";
+
+"Not every key here is guaranteed to work — many are included in case they take effect on your device or iOS version. Glass keys in particular mostly have no effect yet." = "Այստեղ ոչ բոլոր բանալիներն են երաշխավորված աշխատել — շատերն ավելացված են այն դեպքի համար, եթե ուժի մեջ մտնեն ձեր սարքում կամ iOS-ի տարբերակում։ Հատկապես ապակե բանալիները դեռ հիմնականում ազդեցություն չունեն։";
+"Most Liquid Glass keys currently have no effect and are kept here just in case they work on some builds." = "Liquid Glass-ի բանալիների մեծ մասն այս պահին ազդեցություն չունի և պահվում է այստեղ միայն այն դեպքի համար, եթե աշխատեն որոշ կառուցումներում։";
+
+"Disable all specular highlights" = "Անջատել բոլոր հայելային լուսարձակումները";
+"Removes Liquid Glass specular/shine highlights everywhere (non-assertion variant)." = "Հեռացնում է Liquid Glass հայելային/փայլ լուսարձակումները ամենուր (ոչ-assertion տարբերակ)։";
+"Remove clear-glass shadows" = "Հեռացնել թափանցիկ ապակու ստվերները";
+"Drops the shadows cast behind clear Liquid Glass elements." = "Հեռացնում է թափանցիկ Liquid Glass տարրերի հետևի ստվերները։";
+"Remove dock shadow" = "Հեռացնել dock-ի ստվերը";
+"Removes the shadow cast behind the dock." = "Հեռացնում է dock-ի հետևի ստվերը։";
+"Remove search field shadow" = "Հեռացնել որոնման դաշտի ստվերը";
+"Removes the shadow behind the Home Screen search field." = "Հեռացնում է գլխավոր էկրանի որոնման դաշտի հետևի ստվերը։";
+
+"Search tools" = "Որոնել գործիքներ";
+"No tools match your search." = "Ձեր որոնմանը համապատասխան գործիք չկա։";

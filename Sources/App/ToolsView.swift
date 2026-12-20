@@ -22,6 +22,7 @@ struct ToolsView: View {
         let title: String
         let detail: String
         let destination: AnyView
+        var enabled: Bool = true
     }
 
     // MARK: Catalog
@@ -88,7 +89,8 @@ struct ToolsView: View {
         if MGCompat.isSupported {
             items.append(ToolDef(icon: "cpu", tint: .mint,
                     title: L("MobileGestalt"), detail: L("Device capability flags (iOS 26 – 27.3 b1)"),
-                    destination: AnyView(MobileGestaltTool())))
+                    destination: AnyView(MobileGestaltTool()),
+                    enabled: !MGCompat.isiOS26))
         }
         items.append(contentsOf: [
             ToolDef(icon: "wrench.and.screwdriver.fill", tint: .brown,
@@ -135,12 +137,20 @@ struct ToolsView: View {
 
     @ViewBuilder
     private func row(_ tool: ToolDef) -> some View {
-        NavigationLink {
-            tool.destination
-        } label: {
+        if tool.enabled {
+            NavigationLink {
+                tool.destination
+            } label: {
+                ToolRow(icon: tool.icon, tint: tool.tint, title: tool.title, detail: tool.detail)
+            }
+            .themedCard()
+        } else {
+            // Greyed, non-navigable (e.g. MobileGestalt on iOS 26).
             ToolRow(icon: tool.icon, tint: tool.tint, title: tool.title, detail: tool.detail)
+                .opacity(0.4)
+                .themedCard()
+                .allowsHitTesting(false)
         }
-        .themedCard()
     }
 
     // MARK: Body

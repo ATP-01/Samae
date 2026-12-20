@@ -43,7 +43,7 @@ enum MobileGestalt {
     static let aodHighLum = "7brdL5xrEUWnlF9C0kdg5A"
     static let aodFlipbook = "aoJSd/MXk7M40NgXTM6x+g"
     static let aodFlipbookCount = "qqrspu7CpuPdZwSDxNY+Fg"
-    static let parallax = "UIParallaxCapability"
+    static let parallax = "mmu76v66k1dAtghToInT8g"
     static let hdrPhoto = "a1r7npIrhXsZ7SmKRKC1eA"
     static let pwm = "6IejgN+1Fmu5/QrZFOIeNw"
     static let displayPort = "CoWnN4xo783YGn4wLrUatA"
@@ -62,7 +62,7 @@ enum MobileGestalt {
 
     // MARK: - Intelligence
     static let appIntell = "A62OafQ85EJAiiqKn4agtg"
-    static let siriMode = "d7xzPJkz+bFfaP9HdCdIAg"
+    static let siriMode = "a3n5T9sFtlyQ74NEp9ESxg"
     static let siriOnDevice = "K/R1GfGfCkXvEhaPS2Vrng"
     static let audioIntell = "rb2tKZxlj0Gm2tBmUQSLqQ"
     static let personalXl8 = "M1n2sAqf33NAOgZRGxQYBA"
@@ -91,14 +91,85 @@ enum MobileGestalt {
     static let regionCode = "h63QSdBCiT/z0WU6rdQv6Q"
     static let regionSysconfig = "yK+xavymRGZ3xWc1tb8XDg"
     static let prodType = "h9jDsbgj7xIVeIQ8S3/X3Q"
-    static let modelNumber = "Yl2TeZFH5dpL5aQ91oCdSQ"
-    static let hwModel = "oYicEKzVTz4/CxxE05pEgQ"
+    static let modelNumber = "D0cJ8r7U5zve6uA6QbOiLA"
+    static let hwModel = "2/Q5f5zB6Zyq5NLRO8IZzA"
     static let cpuModel = "5pYKlGnYYBzGvAlIU8RjEQ"
     static let regulatory = "97JDvERpVwO+GHtthIh7hA"
     static let productVersion = "qNNddlUK+B/YlooNoymwgA"
     static let buildVersion = "mZfUC7qo4pURNhyMHZ62RQ"
     static let humanVersion = "ToLFRidm+eJGWnpw6W4Wwg"
-    static let genModel = "P5Go9WVVA604m7rKhbVndw"
+    static let genModel = "I3lidq+FVH2CeOi/ARa0tg"
+
+    /// Plaintext MobileGestalt key name for each curated hash, used to read the
+    /// LIVE value via MGCopyAnswer (reflects hardware defaults and applied
+    /// overrides, and survives a reboot — unlike a bare CacheExtra lookup).
+    static let keyNames: [String: String] = [
+        island: "DeviceSupportsDynamicIsland",
+        aod: "DeviceSupportsAlwaysOnDisplay",
+        aoTime: "DeviceSupportsAlwaysOnTime",
+        aodVibrancy: "DeviceSupportsAODVibrancy",
+        aodHighLum: "DeviceSupportsHighLuminanceAlwaysOnDisplay",
+        aodFlipbook: "DeviceSupportsAlwaysOnDisplayFlipbook",
+        aodFlipbookCount: "MaximumFlipbookCount",
+        parallax: "UIParallaxCapability",
+        hdrPhoto: "DeviceSupportsHDRPhotoDisplay",
+        pwm: "DeviceSupportsPulseWidthMaximization",
+        displayPort: "DeviceSupportsDisplayPort",
+        liquidGlass: "IsSolariumLowPerformanceDevice",
+        bootChime: "DeviceSupportsBootChime",
+        chargeLim: "DeviceSupports80ChargeLimit",
+        tapToWake: "DeviceSupportsTapToWake",
+        camButton: "CameraButtonCapability",
+        actButton: "RingerButtonCapability",
+        crashDet: "DeviceSupportsCollisionSOS",
+        audioMix: "DeviceSupportsAudioMix",
+        spatialFT: "DeviceSupportsSpatialFaceTimeAudioPlayback",
+        appIntell: "DeviceSupportsGenerativeModelSystems",
+        siriMode: "SiriMode",
+        siriOnDevice: "DeviceSupportsSiriUnderstandingOnDevice",
+        audioIntell: "DeviceSupportsAudioIntelligence",
+        personalXl8: "DeviceSupportsPersonalTranslator",
+        photosCleanUp: "DeviceSupportsPhotosInpainting",
+        handwriting: "DeviceSupportsHandwritingSynthesisModel",
+        heySiriAL: "DeviceSupportsAlwaysListeningHeySiri",
+        genModel: "generative-model-systems",
+        appPencil: "DeviceSupportsApplePencil",
+        stageMgr: "DeviceSupportsEnhancedMultitasking",
+        ipadApps: "SupportedDeviceFamilies",
+        ipad: "ipad",
+        intInstall: "apple-internal-install",
+        intStorage: "InternalBuild",
+        srd: "ResearchFuse",
+        internalSettings: "HasInternalSettingsBundle",
+        storeDemoMode: "StoreDemoMode",
+    ]
+
+    /// Live on-state for a capability. Reads the real MobileGestalt value with
+    /// MGCopyAnswer when possible (so hardware defaults and applied overrides
+    /// both show correctly and survive a reboot); otherwise falls back to the
+    /// CacheExtra override this app wrote.
+    static func liveEnabled(_ tweak: MGTweak, extra: [String: Any]) -> Bool {
+        // An explicit CacheExtra override the app wrote wins, so a just-applied
+        // toggle reads on immediately (before the reboot that makes it live).
+        if let v = extra[tweak.key] { return valueMatches(v, tweak.value) }
+        // Otherwise show the device's real state: hardware defaults and overrides
+        // iOS has already merged into the live cache (this survives a reboot).
+        if let name = keyNames[tweak.key], let live = MGQueryValue(name) {
+            return valueMatches(live, tweak.value)
+        }
+        return false
+    }
+
+    /// Live on-state for a raw Experimental key (enabled == a truthy value).
+    static func liveEnabledRaw(name: String, key: String, extra: [String: Any]) -> Bool {
+        if let n = extra[key] as? NSNumber { return n.boolValue }
+        if extra[key] != nil { return true }
+        if let live = MGQueryValue(name) {
+            if let n = live as? NSNumber { return n.boolValue }
+            return true
+        }
+        return false
+    }
 
     static func tweaks(in group: MGGroup) -> [MGTweak] {
         switch group {
@@ -356,5 +427,11 @@ enum MGCompat {
             return false
         }
         return true
+    }
+
+    /// True on iOS 26.x specifically. The MobileGestalt override there doesn't
+    /// survive a reboot reliably, so the tool is shown but disabled on 26.
+    static var isiOS26: Bool {
+        ProcessInfo.processInfo.operatingSystemVersion.majorVersion == 26
     }
 }
