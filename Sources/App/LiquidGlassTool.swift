@@ -89,7 +89,7 @@ struct LiquidGlassTool: View {
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .foregroundStyle(.orange)
-                Text(L("Some Liquid Glass keys don\'t take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying."))
+                Text(L("On iOS 27, SpringBoard glass keys only work when written to the com.apple.springboard domain, so Apply mirrors them there and verifies the write. Disable Liquid Glass is iOS 26-only; Solarium Fallback still works on iOS 27. Force-restart your device after applying."))
                     .font(.footnote)
             }
             .padding(.vertical, 2)

@@ -1041,7 +1041,8 @@
 /* Liquid Glass extra */
 "App Notification" = "Уведомление приложения";
 "This is a notification!" = "Это уведомление!";
-"Some Liquid Glass keys don't take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying." = "Некоторые ключи Liquid Glass не действуют на iOS 27. Disable Liquid Glass и Solarium Fallback - два самых надёжных переключателя; тумблеры Solarium HDR, внешней рефракции, проверки сборки и спекулярности могут игнорироваться в зависимости от сборки. После применения выполните принудительную перезагрузку.";
+"On iOS 27, SpringBoard glass keys only work when written to the com.apple.springboard domain, so Apply mirrors them there and verifies the write. Disable Liquid Glass is iOS 26-only; Solarium Fallback still works on iOS 27. Force-restart your device after applying." = "В iOS 27 ключи стекла SpringBoard работают только при записи в домен com.apple.springboard, поэтому Apply зеркалит их туда и проверяет запись. Disable Liquid Glass — только для iOS 26; Solarium Fallback по-прежнему работает в iOS 27. После применения принудительно перезапустите устройство.";
+"Could not write com.apple.springboard.plist, so SpringBoard glass changes may not apply. Other settings were written; tap Apply to retry." = "Не удалось записать com.apple.springboard.plist, поэтому изменения стекла SpringBoard могут не примениться. Остальные настройки записаны; нажмите Apply, чтобы повторить.";
 "Disable Liquid Glass" = "Отключить Liquid Glass";
 "Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center." = "Возвращает интерфейс к стилю без стекла из iOS 18. На iOS 27+ это может вызвать визуальные ошибки, особенно в Пункте управления.";
 "Enable Solarium Fallback" = "Включить Solarium Fallback";

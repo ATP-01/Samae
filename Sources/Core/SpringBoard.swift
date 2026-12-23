@@ -346,16 +346,17 @@ enum SBCatalog {
         // Liquid Glass
         SBTweak(key: "SBDisableGlassDock", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disable the glass dock",
-                detailKey: "Turns off the Liquid Glass dock background and uses the legacy opaque dock."),
+                detailKey: "Turns off the Liquid Glass dock background and uses the legacy opaque dock.", mirrorDomains: [.springboard]),
         SBTweak(key: "SBDisableSpecularEverywhereUsingLSSAssertion", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disable glass specular highlights",
-                detailKey: "Removes the Liquid Glass specular/shine highlights across system surfaces."),
+                detailKey: "Removes the Liquid Glass specular/shine highlights across system surfaces.",
+                companionKeys: ["SBDisableSpecularEverywhere"], mirrorDomains: [.springboard]),
         SBTweak(key: "SBExcludeSearchShadow", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Remove search field shadow",
-                detailKey: "Removes the shadow behind the Home Screen search field."),
+                detailKey: "Removes the shadow behind the Home Screen search field.", mirrorDomains: [.springboard]),
         SBTweak(key: "SBDisallowGlassTime", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disallow glass Lock Screen clock",
-                detailKey: "Stops the Lock Screen time from using the Liquid Glass treatment."),
+                detailKey: "Stops the Lock Screen time from using the Liquid Glass treatment.", mirrorDomains: [.springboard]),
 
         // Control Center icon view layout (iOS 27.3)
         SBTweak(key: "ControlIconViewFontPointSize", domain: .globalPreferences, group: "Control Center",
@@ -369,7 +370,7 @@ enum SBCatalog {
         SBTweak(key: "SolariumForceFallback", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Enable Solarium Fallback",
                 detailKey: "Gives every Liquid Glass element a gray background instead of the glass material.",
-                maxOSMajor: 26),
+                companionKeys: ["UISolariumForceFallback"]),
         SBTweak(key: "SolariumAllowHDR", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disable Solarium HDR",
                 detailKey: "Disables Liquid Glass HDR rendering.",
@@ -405,10 +406,10 @@ enum SBCatalog {
                 minOSMajor: 27),
         SBTweak(key: "SBDisallowGlassButtons", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disallow glass buttons",
-                detailKey: "Stops SpringBoard buttons from using the Liquid Glass material."),
+                detailKey: "Stops SpringBoard buttons from using the Liquid Glass material.", mirrorDomains: [.springboard]),
         SBTweak(key: "SBDisallowGlassLockScreen", domain: .globalPreferences, group: "Liquid Glass",
                 titleKey: "Disallow glass on the Lock Screen",
-                detailKey: "Turns off the Liquid Glass treatment across the Lock Screen."),
+                detailKey: "Turns off the Liquid Glass treatment across the Lock Screen.", mirrorDomains: [.springboard]),
         // Animations
         SBTweak(key: "SBDisableSnapshots", domain: .globalPreferences, group: "Animations",
                 titleKey: "Disable app snapshots",
@@ -542,7 +543,7 @@ enum SBCatalog {
         // Home Screen
         SBTweak(key: "SBUseFlatIconsEverywhere", domain: .globalPreferences, group: "Home Screen",
                 titleKey: "Use flat icons everywhere",
-                detailKey: "Forces flat (non-glass) icon rendering across the Home Screen."),
+                detailKey: "Forces flat (non-glass) icon rendering across the Home Screen.", mirrorDomains: [.springboard]),
         SBTweak(key: "SBDisableParallax", domain: .globalPreferences, group: "Home Screen",
                 titleKey: "Disable wallpaper parallax",
                 detailKey: "Turns off the parallax motion effect on the wallpaper and icons."),
@@ -551,13 +552,13 @@ enum SBCatalog {
                 detailKey: "Turns off the parallax effect on the Home Screen page dots."),
         SBTweak(key: "SBDisableDockSpecular", domain: .globalPreferences, group: "Home Screen",
                 titleKey: "Disable dock highlight",
-                detailKey: "Removes the specular glass highlight on the dock."),
+                detailKey: "Removes the specular glass highlight on the dock.", mirrorDomains: [.springboard]),
         SBTweak(key: "SBDisableFolderSpecular", domain: .globalPreferences, group: "Home Screen",
                 titleKey: "Disable folder highlight",
-                detailKey: "Removes the specular glass highlight on folders."),
+                detailKey: "Removes the specular glass highlight on folders.", mirrorDomains: [.springboard]),
         SBTweak(key: "SBDisableWidgetSpecular", domain: .globalPreferences, group: "Home Screen",
                 titleKey: "Disable widget highlight",
-                detailKey: "Removes the specular glass highlight on widgets."),
+                detailKey: "Removes the specular glass highlight on widgets.", mirrorDomains: [.springboard]),
         // Hardware Buttons
         SBTweak(key: "SBDisableHomeButton", domain: .globalPreferences, group: "Hardware Buttons",
                 titleKey: "Disable Home button",
@@ -605,17 +606,20 @@ enum SBCatalog {
                 detailKey: "Plays a sound each time the device wakes."),
     ] + SBProfileCatalog.tweaks + SUCatalog.tweaks
 
-    /// On iOS 27+, `/private/var/mobile/Library/Preferences/com.apple.springboard.plist`
-    /// is unwritable from a sandboxed app and SpringBoard does not pick up its keys
-    /// from `.GlobalPreferences.plist`. Show only `.GlobalPreferences` tweaks on iOS 27+.
-    static var springboardDomainWritable: Bool {
+    /// SpringBoard does not pick up its bound-default keys from
+    /// `.GlobalPreferences.plist` on iOS 27+, so SB* glass tweaks mirror their
+    /// writes into `com.apple.springboard` (direct plist write via hotd0g).
+    /// Whether that file is writable from a sandboxed app on iOS 27+ is
+    /// unverified; Apply attempts it, verifies by reading back, and reports
+    /// failure instead of assuming. This flag only drives the UI warning.
+    static var springboardWritesExpectedToStick: Bool {
         !ProcessInfo.processInfo.isOperatingSystemAtLeast(
             OperatingSystemVersion(majorVersion: 27, minorVersion: 0, patchVersion: 0))
     }
 
     /// Every catalog tweak is shown so the SpringBoard-domain switches can be
-    /// tested on iOS 27 too; `springboardDomainWritable` still reports whether
-    /// those writes are expected to stick.
+    /// tested on iOS 27 too; `springboardWritesExpectedToStick` only drives
+    /// the UI warning and no longer gates any write.
     static var availableTweaks: [SBTweak] {
         let major = ProcessInfo.processInfo.operatingSystemVersion.majorVersion
         return tweaks.filter { ($0.minOSMajor ?? 0) <= major && ($0.maxOSMajor ?? Int.max) >= major }
@@ -769,7 +773,7 @@ final class SpringBoardModel: ObservableObject {
         let store = PlistStore.shared
         let targetDomains = PlistDomain.allCases.filter { domains.contains($0) }
 
-        let result: Result<(reboot: Bool, globalOff: Bool, reverted: Bool), Error> = await Task.detached(priority: .userInitiated) {
+        let result: Result<(reboot: Bool, globalOff: Bool, reverted: Bool, springBoardFailed: Bool), Error> = await Task.detached(priority: .userInitiated) {
             do {
                 // Only .GlobalPreferences is cached by cfprefsd across the whole
                 // system and needs a full reboot; every other domain is picked
@@ -855,12 +859,39 @@ final class SpringBoardModel: ObservableObject {
                     }
                 }
                 var reverted = false
+                var springBoardFailed = false
                 for domain in PlistDomain.allCases {
                     guard let changes = perDomain[domain], !changes.isEmpty else { continue }
+                    if domain == .springboard {
+                        // Mirrored SpringBoard keys: attempt the direct plist
+                        // write even sandboxed on iOS 27+, verify by reading
+                        // back, and report failure without losing the other
+                        // domains' writes.
+                        do {
+                            if try store.write(domain, changes: changes, log: { collector.add($0) }) { reverted = true }
+                            let readBack = store.dictionary(for: .springboard)
+                            let mismatched = changes.filter { key, value in
+                                if let value {
+                                    return (readBack[key] as? NSNumber)?.boolValue != (value as? NSNumber)?.boolValue
+                                }
+                                return readBack[key] != nil
+                            }.map(\.key).sorted()
+                            if mismatched.isEmpty {
+                                collector.add("[springboard] verified \(changes.count) key(s) in com.apple.springboard.plist")
+                            } else {
+                                collector.add("[springboard] readback mismatch: \(mismatched.joined(separator: ", "))")
+                                springBoardFailed = true
+                            }
+                        } catch {
+                            collector.add("[springboard] write failed: \(error.localizedDescription)")
+                            springBoardFailed = true
+                        }
+                        continue
+                    }
                     if try store.write(domain, changes: changes, log: { collector.add($0) }) { reverted = true }
                     if domain == .globalPreferences { touchedGlobal = true }
                 }
-                return .success((touchedGlobal, globalOff, reverted))
+                return .success((touchedGlobal, globalOff, reverted, springBoardFailed))
             } catch {
                 collector.add("❌ \(error.localizedDescription)")
                 return .failure(error)
@@ -873,6 +904,12 @@ final class SpringBoardModel: ObservableObject {
         case .success(let flags):
             let requiresReboot = flags.reboot
             for tweak in SBCatalog.availableTweaks(for: domains) {
+                if flags.springBoardFailed && tweak.mirrorDomains.contains(.springboard) {
+                    // Keep the tweak dirty so Apply can retry the mirrored
+                    // springboard-domain write; the global copy already landed
+                    // and re-staging it is idempotent.
+                    continue
+                }
                 if tweak.textField {
                     baselineText[tweak.key] = textValues[tweak.key] ?? ""
                     continue
@@ -885,7 +922,12 @@ final class SpringBoardModel: ObservableObject {
                 if tweak.slider != nil { baselineSliders[tweak.key] = desiredSliders[tweak.key] }
             }
             suggestRespring = !requiresReboot
-            if flags.reverted {
+            if flags.springBoardFailed {
+                // Retry prompt only; don't also prompt a respring for
+                // SpringBoard changes that didn't land.
+                suggestRespring = false
+                alertMessage = L("Could not write com.apple.springboard.plist, so SpringBoard glass changes may not apply. Other settings were written; tap Apply to retry.")
+            } else if flags.reverted {
                 suggestRespring = false
                 alertMessage = L("iOS wrote the old values back right after saving \u{2014} the system reverted the change. Force-restart your device now; if it keeps reverting, apply once more.")
             } else if requiresReboot && flags.globalOff {

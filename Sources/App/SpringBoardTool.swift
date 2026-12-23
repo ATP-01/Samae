@@ -82,7 +82,7 @@ struct SpringBoardTool: View {
                                             Text(L("iOS 27 gates this key to internal builds; customer builds may ignore it."))
                                                 .font(.caption2).foregroundStyle(.orange)
                                         }
-                                        if tweak.domain == .springboard && !SBCatalog.springboardDomainWritable {
+                                        if tweak.domain == .springboard && !SBCatalog.springboardWritesExpectedToStick {
                                             Text(L("iOS 27 may ignore SpringBoard writes from a sandboxed app — test and verify it sticks."))
                                                 .font(.caption2).foregroundStyle(.orange)
                                         }

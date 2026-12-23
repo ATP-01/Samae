@@ -1041,7 +1041,8 @@
 /* Liquid Glass extra */
 "App Notification" = "ऐप सूचना";
 "This is a notification!" = "यह एक सूचना है!";
-"Some Liquid Glass keys don't take effect on iOS 27. Disable Liquid Glass and Solarium Fallback are the two most reliable switches; the Solarium HDR, outer refraction, build-check and specular toggles may be ignored depending on your build. Force-restart your device after applying." = "कुछ Liquid Glass कीज़ iOS 27 पर लागू नहीं होतीं। Disable Liquid Glass और Solarium Fallback सबसे विश्वसनीय दो स्विच हैं; Solarium HDR, आउटर रिफ्रेक्शन, बिल्ड-चेक और स्पेकुलर टॉगल आपके बिल्ड के आधार पर अनदेखे किए जा सकते हैं। लागू करने के बाद डिवाइस को फ़ोर्स-रीस्टार्ट करें।";
+"On iOS 27, SpringBoard glass keys only work when written to the com.apple.springboard domain, so Apply mirrors them there and verifies the write. Disable Liquid Glass is iOS 26-only; Solarium Fallback still works on iOS 27. Force-restart your device after applying." = "iOS 27 पर SpringBoard ग्लास कुंजियाँ केवल com.apple.springboard डोमेन में लिखे जाने पर काम करती हैं, इसलिए Apply उन्हें वहाँ मिरर करके लेखन सत्यापित करता है। Disable Liquid Glass केवल iOS 26 के लिए है; Solarium Fallback iOS 27 पर अब भी काम करता है। लागू करने के बाद डिवाइस को फ़ोर्स-रीस्टार्ट करें।";
+"Could not write com.apple.springboard.plist, so SpringBoard glass changes may not apply. Other settings were written; tap Apply to retry." = "com.apple.springboard.plist नहीं लिखा जा सका, इसलिए SpringBoard ग्लास परिवर्तन लागू नहीं हो सकते। अन्य सेटिंग्स लिख दी गईं; पुनः प्रयास के लिए Apply टैप करें।";
 "Disable Liquid Glass" = "Liquid Glass अक्षम करें";
 "Reverts the UI to the iOS 18 non-glass style. On iOS 27+ this may cause visual bugs, especially in Control Center." = "UI को iOS 18 के नॉन-ग्लास स्टाइल पर वापस लाता है। iOS 27+ पर यह विज़ुअल बग्स पैदा कर सकता है, विशेषतः Control Center में।";
 "Enable Solarium Fallback" = "Solarium Fallback सक्षम करें";
